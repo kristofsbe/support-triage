@@ -58,26 +58,15 @@ class Settings(BaseSettings):
     # How PydanticAI asks for structured output: native JSON-schema output (default), a tool call, or a prompt.
     llm_output_mode: Literal["native", "tool", "prompted"] = "native"
 
-    # Decide / routing
-    auto_send_categories: list[str] = Field(
-        default_factory=lambda: ["general_question", "maintenance_booking", "invoice_billing"]
-    )
-    auto_send_threshold: float = 0.85
-    repeat_contact_days: int = 7
-
-    # SLA
+    # Demo mode: SLA windows 2 min / 30 s and the Play-demo button (policy lives in domain/policy.py)
     demo_mode: bool = False
-    sla_review_minutes: int = 240
-    sla_urgent_minutes: int = 15
-    sla_review_minutes_demo: int = 2
-    sla_urgent_seconds_demo: int = 30
 
     # Privacy
     pii_masking: bool = False
     retention_days: int = 365
 
     # CRM
-    crm_backend: Literal["memory", "salesforce", "dataverse"] = "memory"
+    crm_backend: Literal["postgres", "salesforce", "dataverse"] = "postgres"
     salesforce_instance_url: str = ""
     salesforce_client_id: str = ""
     salesforce_client_secret: SecretStr = SecretStr("")
@@ -109,18 +98,6 @@ class Settings(BaseSettings):
     admin_password: SecretStr | None = None
     session_secret: SecretStr = SecretStr("dev-only-change-me")
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3100"])
-
-    @property
-    def sla_review_seconds(self) -> int:
-        return self.sla_review_minutes_demo * 60 if self.demo_mode else self.sla_review_minutes * 60
-
-    @property
-    def sla_urgent_seconds(self) -> int:
-        return self.sla_urgent_seconds_demo if self.demo_mode else self.sla_urgent_minutes * 60
-
-    @property
-    def sla_beat_seconds(self) -> int:
-        return 30 if self.demo_mode else 300
 
 
 @lru_cache

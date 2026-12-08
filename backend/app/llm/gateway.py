@@ -30,10 +30,10 @@ from pydantic import BaseModel
 
 from app.core.logging import get_logger
 from app.core.settings import LlmMode, Settings
+from app.engine.workflow import stable_hash
 from app.llm.cassettes import Cassette, CassetteStore, cassette_key
 from app.llm.pricing import cost_usd
 from app.llm.prompts import PromptSpec
-from app.workflow.engine import stable_hash
 
 os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
 

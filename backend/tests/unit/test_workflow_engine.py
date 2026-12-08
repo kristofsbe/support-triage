@@ -3,7 +3,7 @@ from typing import Any, ClassVar
 import pytest
 from pydantic import BaseModel
 
-from app.workflow import (
+from app.engine import (
     MemoryStepStore,
     Node,
     Park,

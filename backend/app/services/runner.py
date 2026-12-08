@@ -15,15 +15,14 @@ from app.core.settings import Settings, get_settings
 from app.core.tables import InboundEventRow, TicketRow
 from app.core.tracing import flush, span, trace_id_for
 from app.crm.base import CrmClient
-from app.crm.memory import MemoryCrm
+from app.crm.postgres import PostgresCrm
+from app.engine.workflow import StepRecord, TaskContext, Workflow, WorkflowResult
 from app.kb.search import PgKbSearch
 from app.llm.gateway import LlmGateway
 from app.mail.smtp import SmtpMailer
-from app.services.settings_store import load_triage_settings, to_decision_config
 from app.services.sql_store import SqlSink, SqlStepStore
-from app.workflow.engine import StepRecord, TaskContext, Workflow, WorkflowResult
-from app.workflows.triage.deps import TriageDeps
-from app.workflows.triage.schema import TRIAGE_SCHEMA
+from app.triage.deps import TriageDeps
+from app.triage.schema import TRIAGE_SCHEMA
 
 log = get_logger(__name__)
 
@@ -63,7 +62,7 @@ def make_crm(settings: Settings, sm: async_sessionmaker[AsyncSession]) -> CrmCli
         from app.crm.dataverse import DataverseCrm  # pyright: ignore[reportMissingImports]
 
         return DataverseCrm(settings)  # type: ignore[no-any-return]
-    return MemoryCrm(sm)
+    return PostgresCrm(sm)
 
 
 @dataclass
@@ -121,7 +120,6 @@ async def run_ticket(engine: AsyncEngine, ticket_id: str, *, gateway: LlmGateway
                 ev = (
                     await s.execute(select(InboundEventRow).where(InboundEventRow.id == t.event_id))
                 ).scalar_one()
-                tsettings = await load_triage_settings(s)
                 ctx = context_for(t, ev.payload)
                 decision = t.pending_decision
                 trace_id = t.trace_id or trace_id_for(ticket_id)
@@ -135,7 +133,6 @@ async def run_ticket(engine: AsyncEngine, ticket_id: str, *, gateway: LlmGateway
                 llm=gateway or LlmGateway(settings),
                 mailer=SmtpMailer(settings, sm),
                 sink=SqlSink(sm, trace_id),
-                decision=to_decision_config(tsettings),
             )
             store = (
                 CrashingStepStore(sm, settings.crash_after_node)

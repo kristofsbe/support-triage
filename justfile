@@ -13,11 +13,11 @@ default:
 # Create .env from .env.example and merge keys from ~/.config/ai-demos/.env (never printed)
 env:
     @test -f .env || cp .env.example .env
-    @{{py}} python scripts/merge_env.py ~/.config/ai-demos/.env .env
+    @{{py}} python -m app.cli env ~/.config/ai-demos/.env .env
 
 # Check keys, services, seed, cassettes and eval setup
 doctor:
-    @{{py}} python -m app.doctor
+    @{{py}} python -m app.cli doctor
 
 # --- stack -------------------------------------------------------------------------------
 
@@ -120,24 +120,24 @@ gitleaks:
 
 # Rebuild cassettes/synthetic from the hand-written fixtures (no key needed)
 synth-cassettes:
-    {{py}} python scripts/build_synthetic_cassettes.py
+    {{py}} python -m app.cli synth-cassettes
 
 # Record real cassettes (needs ANTHROPIC_API_KEY): default setup on the eval set + the demo script
 record mode="record":
-    {{py}} python -m evals.run --setup default --mode {{mode}}
-    {{py}} python -m evals.run --setup default --dataset demo --mode {{mode}} --no-judge
+    {{py}} python -m app.evals.run --setup default --mode {{mode}}
+    {{py}} python -m app.evals.run --setup default --dataset demo --mode {{mode}} --no-judge
 
 # One eval setup: just eval default | sonnet | haiku | openrouter-openai | openrouter-gemini | rules
 eval setup="default" mode="record":
-    {{py}} python -m evals.run --setup {{setup}} --mode {{mode}}
+    {{py}} python -m app.evals.run --setup {{setup}} --mode {{mode}}
 
 # Smoke subset (12 emails), replay/fake, no key needed — what CI runs
 eval-smoke:
-    {{py}} python -m evals.run --setup default --subset smoke --mode replay --lexical --no-judge --out-dir /tmp/support-triage-evals --fail-on-safety-miss
+    {{py}} python -m app.evals.run --setup default --subset smoke --mode replay --lexical --no-judge --out-dir /tmp/support-triage-evals --fail-on-safety-miss
 
 # Every setup in sequence (record mode: only missing cassettes cost money; re-runs are free)
 eval-all mode="record":
-    {{py}} python -m evals.run --setup all --mode {{mode}}
+    {{py}} python -m app.evals.run --setup all --mode {{mode}}
 
 # Screenshots + README GIF with Playwright (stack must be up, demo mode on)
 media:

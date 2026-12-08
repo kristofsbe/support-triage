@@ -4,11 +4,11 @@ from uuid import UUID
 
 from app.crm.jsonfile import JsonCrm
 from app.domain.models import Category, Classification, Extracted, Priority
+from app.engine import MemoryStepStore, TaskContext, Workflow
 from app.llm.gateway import FixtureBook
 from app.mail.smtp import outbox_key
-from app.workflow import MemoryStepStore, TaskContext, Workflow
-from app.workflows.triage.deps import MemorySink, TriageDeps
-from app.workflows.triage.schema import TRIAGE_SCHEMA
+from app.triage.deps import MemorySink, TriageDeps
+from app.triage.schema import TRIAGE_SCHEMA
 from tests.conftest import make_payload
 
 
@@ -273,7 +273,7 @@ async def test_reassigned_category_reaches_crm(deps: TriageDeps, crm: JsonCrm) -
 
 async def test_untrusted_output_never_auto_sends(deps: TriageDeps, crm: JsonCrm) -> None:
     """A heuristic fake (replay cache miss) — or synthetic fixtures outside demo mode — goes to review."""
-    from app.workflows.triage.nodes.reply import output_trusted
+    from app.domain.policy import output_trusted
 
     assert not output_trusted(["fake_fallback", "replay"], demo_mode=True)
     assert not output_trusted(["fixture", "fixture"], demo_mode=False)

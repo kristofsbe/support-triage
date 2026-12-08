@@ -12,9 +12,9 @@ from app.api.auth import require_auth
 from app.core.settings import get_settings
 from app.crm.jsonfile import JsonCrm
 from app.domain.models import Category, Priority
-from app.labels import FIELD_NAMES, MUST_NOT_VOCABULARY, ExpectedLabels, LabelStore
+from app.evals.labels import FIELD_NAMES, MUST_NOT_VOCABULARY, ExpectedLabels, LabelStore
 
-router = APIRouter(prefix="/v1/labels", tags=["labels"], dependencies=[Depends(require_auth)])
+router = APIRouter(prefix="/v1/evals/labels", tags=["labels"], dependencies=[Depends(require_auth)])
 
 
 class Prediction(BaseModel):

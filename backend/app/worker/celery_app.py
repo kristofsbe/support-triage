@@ -6,6 +6,7 @@ from celery import Celery
 
 from app.core.logging import configure_logging
 from app.core.settings import get_settings
+from app.domain.policy import sla_sweep_interval_seconds
 
 configure_logging()
 _s = get_settings()
@@ -27,7 +28,10 @@ celery_app.conf.update(
         "unacked_restore_throttle": _s.broker_restore_throttle,
     },
     beat_schedule={
-        "sla-sweep": {"task": "app.worker.tasks.sla_sweep_task", "schedule": float(_s.sla_beat_seconds)},
+        "sla-sweep": {
+            "task": "app.worker.tasks.sla_sweep_task",
+            "schedule": float(sla_sweep_interval_seconds(demo_mode=_s.demo_mode)),
+        },
         "retention": {"task": "app.worker.tasks.retention_task", "schedule": 6 * 3600.0},
         "recovery": {"task": "app.worker.tasks.recovery_sweep_task", "schedule": 60.0},
         **(

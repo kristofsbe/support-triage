@@ -103,7 +103,7 @@ flowchart TD
 
 ## Evals
 
-`uv run --project backend python -m evals.run --setup <name>` runs the 60 labelled emails (45% NL, 35% FR, 20% EN, incl. hard cases: two issues in one mail, a forwarded thread, mixed NL/FR, a casual "smells a bit like gas, no rush", a prompt injection, an auto-reply, a vulnerable customer without heating in January…) through the real workflow and writes `evals/reports/<date>-<setup>.md/.json`. `just eval-all` runs every setup.
+`uv run --project backend python -m app.evals.run --setup <name>` runs the 60 labelled emails (45% NL, 35% FR, 20% EN, incl. hard cases: two issues in one mail, a forwarded thread, mixed NL/FR, a casual "smells a bit like gas, no rush", a prompt injection, an auto-reply, a vulnerable customer without heating in January…) through the real workflow and writes `evals/reports/<date>-<setup>.md/.json`. `just eval-all` runs every setup.
 
 | Setup | Category acc. | Wrong auto-send | Safety recall | Review share | Cost / email | p95 latency |
 |---|---|---|---|---|---|---|

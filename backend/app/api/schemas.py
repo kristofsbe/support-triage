@@ -159,25 +159,21 @@ class MetricsOut(BaseModel):
     escalated: int
 
 
-class SettingsOut(BaseModel):
+class PolicyOut(BaseModel):
     auto_send_threshold: float
     auto_send_categories: list[Category]
-    all_categories: list[Category]
+    repeat_contact_days: int
+    sla_review_seconds: int
+    sla_urgent_seconds: int
     demo_mode: bool
     llm_mode: str
     crm_backend: str
-    sla_review_seconds: int
-    sla_urgent_seconds: int
     pii_masking: bool
     retention_days: int
     classify_model: str
     reply_model: str
     auth_enabled: bool
-
-
-class SettingsUpdate(BaseModel):
-    auto_send_threshold: float = Field(ge=0, le=1)
-    auto_send_categories: list[Category]
+    label_editing: bool
 
 
 class EvalReportSummary(BaseModel):

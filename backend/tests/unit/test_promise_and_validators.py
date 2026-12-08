@@ -2,7 +2,7 @@ import pytest
 
 from app.domain.models import DraftReply
 from app.domain.promise_check import check_promises, mentions_ai
-from app.workflows.triage.nodes.reply import make_validator
+from app.triage.nodes.reply import make_validator
 
 
 @pytest.mark.parametrize(

@@ -11,11 +11,10 @@ os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
 
 from app.core.settings import Settings
 from app.crm.jsonfile import JsonCrm
-from app.domain.decide import DecisionConfig
 from app.kb.search import MemoryKbSearch
 from app.llm.gateway import FixtureBook, LlmGateway
 from app.mail.smtp import MemoryMailer
-from app.workflows.triage.deps import MemorySink, TriageDeps
+from app.triage.deps import MemorySink, TriageDeps
 
 
 @pytest.fixture(scope="session")
@@ -44,7 +43,6 @@ def deps(settings, kb, crm) -> TriageDeps:
         llm=LlmGateway(settings, mode="fake", fixtures=FixtureBook()),
         mailer=MemoryMailer(),
         sink=MemorySink(),
-        decision=DecisionConfig(),
     )
 
 

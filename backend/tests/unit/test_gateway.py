@@ -8,12 +8,12 @@ from pydantic_ai.models.test import TestModel
 
 from app.core.settings import Settings
 from app.domain.models import Category, Classification, DraftReply, Extracted, Priority
+from app.engine import stable_hash
 from app.llm.cassettes import CassetteStore, cassette_key
 from app.llm.gateway import FixtureBook, LlmCall, LlmGateway, PermanentLlmError
 from app.llm.pricing import cost_usd
 from app.llm.prompts import load_prompt
-from app.workflow import stable_hash
-from app.workflows.triage.paths import PROMPTS_DIR
+from app.triage.paths import PROMPTS_DIR
 
 
 def classification(**kw: object) -> Classification:

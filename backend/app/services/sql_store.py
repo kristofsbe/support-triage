@@ -12,9 +12,9 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.logging import get_logger
 from app.core.tables import AiCallRow, TicketRow, TicketStepRow
+from app.engine.workflow import StepRecord
 from app.llm.gateway import LlmResult
 from app.services.events import publish_event
-from app.workflow.engine import StepRecord
 
 log = get_logger(__name__)
 

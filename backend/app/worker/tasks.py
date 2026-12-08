@@ -20,11 +20,12 @@ from app.core.db import make_engine
 from app.core.logging import get_logger
 from app.core.settings import REPO_ROOT, get_settings
 from app.core.tables import InboundEventRow, TicketRow
+from app.domain.policy import sla_seconds
+from app.engine.workflow import StepFailed
 from app.llm.gateway import PermanentLlmError, TransientLlmError
 from app.services.runner import TicketLocked, run_ticket
 from app.services.sql_store import SqlSink
 from app.worker.celery_app import celery_app
-from app.workflow.engine import StepFailed
 
 log = get_logger(__name__)
 
@@ -117,7 +118,9 @@ async def _mark_failed(engine: AsyncEngine, ticket_id: str, error: str) -> None:
         t.pending_decision = None
         if t.status != "escalated":
             t.status = "failed"
-            t.sla_due_at = datetime.now(UTC) + timedelta(seconds=get_settings().sla_urgent_seconds)
+            t.sla_due_at = datetime.now(UTC) + timedelta(
+                seconds=sla_seconds("urgent", demo_mode=get_settings().demo_mode)
+            )
         await s.commit()
     await SqlSink(sm).publish("ticket.failed", UUID(ticket_id), {})
 

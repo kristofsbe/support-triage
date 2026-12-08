@@ -173,14 +173,7 @@ class OutboundEmailRow(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
-class SettingRow(Base):
-    __tablename__ = "app_settings"
-    key: Mapped[str] = mapped_column(String(64), primary_key=True)
-    value: Mapped[dict[str, Any]] = mapped_column(JSONB)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
-
-
-# ---- CRM (MemoryCrm, seeded from data/crm) ---------------------------------------------------
+# ---- CRM (PostgresCrm, seeded from data/crm) ---------------------------------------------------
 
 
 class CrmContactRow(Base):

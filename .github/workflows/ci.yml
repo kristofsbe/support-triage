@@ -27,7 +27,7 @@ jobs:
         working-directory: .
         env:
           LLM_MODE: replay
-        run: uv run --project backend python -m evals.run --setup default --subset smoke --mode replay --lexical --no-judge --out-dir /tmp/evals --fail-on-safety-miss
+        run: uv run --project backend python -m app.evals.run --setup default --subset smoke --mode replay --lexical --no-judge --out-dir /tmp/evals --fail-on-safety-miss
 
   integration:
     runs-on: ubuntu-latest

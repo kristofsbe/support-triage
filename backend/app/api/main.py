@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import events, health, labels, misc, tickets
+from app.api import auth, demo, evals, events, health, kb, labels, metrics, policy, stream, tickets
 from app.api.auth import check_auth_config
 from app.core.db import dispose_engine
 from app.core.logging import configure_logging
@@ -41,9 +41,8 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(events.router)
     app.include_router(tickets.router)
-    app.include_router(misc.router)
-    app.include_router(labels.router)
-    app.include_router(misc.public)
+    for module in (kb, metrics, policy, evals, labels, demo, stream, auth):
+        app.include_router(module.router)
     return app
 
 

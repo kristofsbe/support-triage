@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.settings import Settings
 from app.core.tables import TicketRow
 from app.domain.models import Priority, bump_priority
+from app.domain.policy import sla_seconds
 
 REVIEW_STATUSES = ("awaiting_review", "escalated")
 
@@ -37,9 +38,7 @@ async def sla_sweep(session: AsyncSession, settings: Settings, now: datetime) ->
         t.escalated = True
         t.escalation_level = (t.escalation_level or 0) + 1
         t.escalated_at = now
-        window = (
-            settings.sla_urgent_seconds if new_priority == Priority.urgent else settings.sla_review_seconds
-        )
+        window = sla_seconds(new_priority, demo_mode=settings.demo_mode)
         t.sla_due_at = now + timedelta(seconds=window)
         escalated.append(str(t.id))
     await session.commit()

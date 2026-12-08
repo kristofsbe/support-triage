@@ -12,10 +12,7 @@ from enum import StrEnum
 from pydantic import BaseModel, Field
 
 from app.domain.models import Category, Route
-
-DEFAULT_AUTO_SEND_CATEGORIES: frozenset[str] = frozenset(
-    {Category.general_question, Category.maintenance_booking, Category.invoice_billing}
-)
+from app.domain.policy import AUTO_SEND_CATEGORIES, AUTO_SEND_THRESHOLD
 
 
 class Reason(StrEnum):
@@ -63,8 +60,10 @@ class DecisionInput(BaseModel):
 
 
 class DecisionConfig(BaseModel):
-    auto_send_categories: frozenset[str] = DEFAULT_AUTO_SEND_CATEGORIES
-    threshold: float = Field(default=0.85, ge=0, le=1)
+    """Defaults come from domain/policy.py; evals vary the threshold to draw the threshold curve."""
+
+    auto_send_categories: frozenset[str] = AUTO_SEND_CATEGORIES
+    threshold: float = Field(default=AUTO_SEND_THRESHOLD, ge=0, le=1)
 
 
 class Decision(BaseModel):

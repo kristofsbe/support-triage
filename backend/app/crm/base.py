@@ -1,4 +1,4 @@
-"""CrmClient protocol. Adapters: MemoryCrm (Postgres crm_* tables, default), JsonCrm (files, for evals),
+"""CrmClient protocol. Adapters: PostgresCrm (Postgres crm_* tables, default), JsonCrm (files, for evals),
 SalesforceCrm and DataverseCrm (REST; fixture-tested, not verified against a live org)."""
 
 from __future__ import annotations

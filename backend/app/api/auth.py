@@ -6,8 +6,9 @@ import hashlib
 import hmac
 import time
 
-from fastapi import HTTPException, Request, status
+from fastapi import APIRouter, HTTPException, Request, Response, status
 
+from app.api.schemas import LoginRequest, MeResponse
 from app.core.settings import get_settings
 
 COOKIE = "triage_session"
@@ -76,3 +77,36 @@ async def require_auth(request: Request) -> None:
     if valid_token(request.cookies.get(COOKIE)):
         return
     raise HTTPException(status.HTTP_401_UNAUTHORIZED, "login required")
+
+
+# ---- routes (public) ----
+router = APIRouter(prefix="/v1/auth", tags=["auth"])
+
+
+@router.post("/login", response_model=MeResponse)
+async def login(body: LoginRequest, response: Response) -> MeResponse:
+    if not auth_enabled():
+        return MeResponse(authenticated=True, auth_enabled=False)
+    if not check_password(body.password):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "wrong password")
+    response.set_cookie(
+        COOKIE,
+        make_token(),
+        max_age=MAX_AGE,
+        httponly=True,
+        samesite="lax",
+        secure=get_settings().env == "prod",
+    )
+    return MeResponse(authenticated=True, auth_enabled=True)
+
+
+@router.post("/logout", response_model=MeResponse)
+async def logout(response: Response) -> MeResponse:
+    response.delete_cookie(COOKIE)
+    return MeResponse(authenticated=False, auth_enabled=auth_enabled())
+
+
+@router.get("/me", response_model=MeResponse)
+async def me(request: Request) -> MeResponse:
+    ok = (not auth_enabled()) or valid_token(request.cookies.get(COOKIE))
+    return MeResponse(authenticated=ok, auth_enabled=auth_enabled())

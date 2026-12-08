@@ -14,7 +14,7 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-from app.workflow.engine import stable_hash
+from app.engine.workflow import stable_hash
 
 
 def cassette_key(model: str, prompt_name: str, prompt_version: str, input_hash: str) -> str:
