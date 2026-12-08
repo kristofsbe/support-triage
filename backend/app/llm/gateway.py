@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import os
 import time
+from datetime import UTC, datetime
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -338,6 +339,8 @@ class LlmGateway:
                 attempts=res.attempts,
                 validation_errors=res.validation_errors,
                 synthetic=synthetic,
+                # synthetic cassettes are rebuilt from fixtures; a fixed timestamp keeps rebuilds diff-free
+                **({"recorded_at": datetime(2026, 12, 8, tzinfo=UTC)} if synthetic else {}),
             ),
         )
 

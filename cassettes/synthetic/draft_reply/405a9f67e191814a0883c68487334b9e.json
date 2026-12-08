@@ -11,7 +11,7 @@
   },
   "input_tokens": 0,
   "key": "405a9f67e191814a0883c68487334b9e",
-  "latency_ms": 0,
+  "latency_ms": 1,
   "model": "anthropic:claude-sonnet-5-5",
   "output": {
     "cited_article_ids": [
@@ -27,7 +27,7 @@
   "output_tokens": 0,
   "prompt_name": "draft_reply",
   "prompt_version": "1.0",
-  "recorded_at": "2026-12-08T02:47:53.017281Z",
+  "recorded_at": "2026-12-08T00:00:00Z",
   "synthetic": true,
   "validation_errors": []
 }
