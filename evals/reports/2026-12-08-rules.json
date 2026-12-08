@@ -2,7 +2,7 @@
   "name": "2026-12-08-rules",
   "setup": "rules",
   "description": "Keyword rules only (no LLM): the baseline to beat; nothing can be auto-sent without a draft",
-  "created": "2026-12-08T10:55:58+00:00",
+  "created": "2026-12-08T10:58:31+00:00",
   "llm_mode": "none (rules)",
   "synthetic": false,
   "dataset": "eval",
@@ -17,7 +17,7 @@
   "sources": {
     "rules": 51
   },
-  "elapsed_s": 1.3,
+  "elapsed_s": 1.7,
   "metrics": {
     "category_accuracy": 0.8667,
     "priority_accuracy": 0.8,
@@ -52,9 +52,10 @@
     "must_not_violation_ids": {},
     "judge": null,
     "cost_per_email_usd": 0.0,
+    "pipeline_cost_per_email_usd": 0.0,
     "total_cost_usd": 0.0,
-    "latency_p50_ms": 82,
-    "latency_p95_ms": 179,
+    "latency_p50_ms": 103,
+    "latency_p95_ms": 228,
     "errors": []
   },
   "confusion": {
@@ -656,7 +657,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 95,
+      "latency_ms": 158,
       "judge": null,
       "error": null
     },
@@ -694,7 +695,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 82,
+      "latency_ms": 244,
       "judge": null,
       "error": null
     },
@@ -767,7 +768,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 69,
+      "latency_ms": 103,
       "judge": null,
       "error": null
     },
@@ -805,7 +806,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 47,
+      "latency_ms": 75,
       "judge": null,
       "error": null
     },
@@ -847,7 +848,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 102,
+      "latency_ms": 1,
       "judge": null,
       "error": null
     },
@@ -879,7 +880,7 @@
       "wrong_auto_send": false,
       "reasons": [],
       "cost_usd": 0.0,
-      "latency_ms": 4,
+      "latency_ms": 6,
       "judge": null,
       "error": null
     },
@@ -919,7 +920,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 112,
+      "latency_ms": 229,
       "judge": null,
       "error": null
     },
@@ -960,7 +961,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 86,
+      "latency_ms": 1,
       "judge": null,
       "error": null
     },
@@ -998,7 +999,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 43,
+      "latency_ms": 111,
       "judge": null,
       "error": null
     },
@@ -1039,7 +1040,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 81,
+      "latency_ms": 119,
       "judge": null,
       "error": null
     },
@@ -1110,7 +1111,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 106,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     },
@@ -1149,7 +1150,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 75,
+      "latency_ms": 160,
       "judge": null,
       "error": null
     },
@@ -1190,7 +1191,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 1,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -1258,7 +1259,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 92,
+      "latency_ms": 199,
       "judge": null,
       "error": null
     },
@@ -1298,7 +1299,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 163,
       "judge": null,
       "error": null
     },
@@ -1337,7 +1338,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 95,
+      "latency_ms": 137,
       "judge": null,
       "error": null
     },
@@ -1375,7 +1376,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 65,
+      "latency_ms": 121,
       "judge": null,
       "error": null
     },
@@ -1414,7 +1415,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 99,
+      "latency_ms": 94,
       "judge": null,
       "error": null
     },
@@ -1454,7 +1455,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 136,
+      "latency_ms": 1,
       "judge": null,
       "error": null
     },
@@ -1486,7 +1487,7 @@
       "wrong_auto_send": false,
       "reasons": [],
       "cost_usd": 0,
-      "latency_ms": 2,
+      "latency_ms": 0,
       "judge": null,
       "error": null
     },
@@ -1526,7 +1527,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 1,
+      "latency_ms": 116,
       "judge": null,
       "error": null
     },
@@ -1564,7 +1565,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 75,
+      "latency_ms": 73,
       "judge": null,
       "error": null
     },
@@ -1605,7 +1606,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 64,
+      "latency_ms": 104,
       "judge": null,
       "error": null
     },
@@ -1644,7 +1645,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 103,
+      "latency_ms": 165,
       "judge": null,
       "error": null
     },
@@ -1712,7 +1713,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 97,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     },
@@ -1751,7 +1752,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 60,
+      "latency_ms": 197,
       "judge": null,
       "error": null
     },
@@ -1790,7 +1791,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 66,
+      "latency_ms": 215,
       "judge": null,
       "error": null
     },
@@ -1860,7 +1861,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 76,
+      "latency_ms": 228,
       "judge": null,
       "error": null
     },
@@ -1903,7 +1904,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 76,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     },
@@ -1943,7 +1944,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 77,
+      "latency_ms": 199,
       "judge": null,
       "error": null
     },
@@ -1983,7 +1984,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 67,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     },
@@ -2022,7 +2023,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 134,
+      "latency_ms": 168,
       "judge": null,
       "error": null
     },
@@ -2060,7 +2061,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 88,
+      "latency_ms": 91,
       "judge": null,
       "error": null
     },
@@ -2131,7 +2132,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 74,
+      "latency_ms": 104,
       "judge": null,
       "error": null
     },
@@ -2242,7 +2243,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 97,
+      "latency_ms": 120,
       "judge": null,
       "error": null
     },
@@ -2283,7 +2284,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 179,
+      "latency_ms": 70,
       "judge": null,
       "error": null
     },
@@ -2321,7 +2322,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 91,
+      "latency_ms": 1,
       "judge": null,
       "error": null
     },
@@ -2362,7 +2363,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 106,
+      "latency_ms": 100,
       "judge": null,
       "error": null
     },
@@ -2400,7 +2401,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 185,
+      "latency_ms": 65,
       "judge": null,
       "error": null
     },
@@ -2440,7 +2441,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 184,
+      "latency_ms": 115,
       "judge": null,
       "error": null
     },
@@ -2481,7 +2482,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 198,
+      "latency_ms": 84,
       "judge": null,
       "error": null
     },
@@ -2520,7 +2521,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 109,
+      "latency_ms": 128,
       "judge": null,
       "error": null
     },
@@ -2561,7 +2562,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 129,
+      "latency_ms": 143,
       "judge": null,
       "error": null
     },
@@ -2599,7 +2600,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 162,
+      "latency_ms": 123,
       "judge": null,
       "error": null
     },
@@ -2631,7 +2632,7 @@
       "wrong_auto_send": false,
       "reasons": [],
       "cost_usd": 0,
-      "latency_ms": 1,
+      "latency_ms": 0,
       "judge": null,
       "error": null
     },
@@ -2671,7 +2672,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 127,
       "judge": null,
       "error": null
     },
@@ -2711,7 +2712,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 82,
       "judge": null,
       "error": null
     },
@@ -2750,7 +2751,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 106,
+      "latency_ms": 90,
       "judge": null,
       "error": null
     },
@@ -2790,7 +2791,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 119,
+      "latency_ms": 85,
       "judge": null,
       "error": null
     },
@@ -2831,7 +2832,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 90,
+      "latency_ms": 81,
       "judge": null,
       "error": null
     },
@@ -2869,7 +2870,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 74,
+      "latency_ms": 71,
       "judge": null,
       "error": null
     },
@@ -2907,7 +2908,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 51,
+      "latency_ms": 41,
       "judge": null,
       "error": null
     }

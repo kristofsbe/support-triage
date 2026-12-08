@@ -2,8 +2,8 @@
   "name": "2026-12-08-haiku",
   "setup": "haiku",
   "description": "Haiku for classify and reply (cheaper)",
-  "created": "2026-12-08T10:55:57+00:00",
-  "llm_mode": "record",
+  "created": "2026-12-08T10:58:29+00:00",
+  "llm_mode": "replay",
   "synthetic": false,
   "dataset": "eval",
   "subset": "full",
@@ -15,10 +15,9 @@
     "judge": "anthropic:claude-sonnet-5-5"
   },
   "sources": {
-    "replay": 51,
-    "record": 98
+    "replay": 149
   },
-  "elapsed_s": 99.0,
+  "elapsed_s": 2.4,
   "metrics": {
     "category_accuracy": 0.9667,
     "priority_accuracy": 0.8667,
@@ -61,9 +60,10 @@
       "n": 49
     },
     "cost_per_email_usd": 0.006258,
+    "pipeline_cost_per_email_usd": 0.001177,
     "total_cost_usd": 0.375505,
     "latency_p50_ms": 7226,
-    "latency_p95_ms": 22850,
+    "latency_p95_ms": 22245,
     "errors": []
   },
   "confusion": {
@@ -741,7 +741,7 @@
       "wrong_auto_send": false,
       "reasons": [],
       "cost_usd": 0,
-      "latency_ms": 0,
+      "latency_ms": 1,
       "judge": null,
       "error": null
     },

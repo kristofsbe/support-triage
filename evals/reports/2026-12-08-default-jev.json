@@ -2,8 +2,8 @@
   "name": "2026-12-08-default-jev",
   "setup": "default-jev",
   "description": "Haiku classify + Sonnet reply; gate 4 on Jev's probability that the category is right",
-  "created": "2026-12-08T10:54:18+00:00",
-  "llm_mode": "record",
+  "created": "2026-12-08T10:58:26+00:00",
+  "llm_mode": "replay",
   "synthetic": false,
   "dataset": "eval",
   "subset": "full",
@@ -15,10 +15,9 @@
     "judge": "anthropic:claude-sonnet-5-5"
   },
   "sources": {
-    "replay": 149,
-    "record": 25
+    "replay": 174
   },
-  "elapsed_s": 3.1,
+  "elapsed_s": 2.1,
   "metrics": {
     "category_accuracy": 0.9667,
     "priority_accuracy": 0.8667,
@@ -63,6 +62,7 @@
       "n": 49
     },
     "cost_per_email_usd": 0.01929,
+    "pipeline_cost_per_email_usd": 0.01428,
     "total_cost_usd": 1.157374,
     "latency_p50_ms": 8798,
     "latency_p95_ms": 25533,
