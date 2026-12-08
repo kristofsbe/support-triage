@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "input_hash": "cd9a76a1d96663a50c22f75c35d5b12aad5a38c1748aaf4a51e3b0a7404bdb13",
+  "input_preview": {
+    "body": "Beste,\n\nKan ik mijn facturen ook via domiciliëring laten betalen? Wat moet ik daarvoor doen?\n\nVriendelijke groeten,\nEls Van den Broeck",
+    "category": "invoice_billing",
+    "contact": "CUST-0002",
+    "language": "nl",
+    "subject": "Betalen via domiciliëring"
+  },
+  "input_tokens": 0,
+  "key": "d9b36287b6f2f85041e9c07625d1e025",
+  "latency_ms": 0,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-006"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Direct-debit setup is fully described in the invoicing article.",
+    "reply": "Beste Els,\n\nBedankt voor uw vraag. Ja, u kunt uw facturen zeker via domiciliëring laten betalen. Met een SEPA-domiciliëring wordt het bedrag van elke factuur automatisch van uw rekening gehaald, zodat u er zelf niet meer aan hoeft te denken.\n\nU kunt een domiciliëring aanvragen via het klantenportaal of door een e-mail te sturen naar support@calora.example. Op dezelfde manier kunt u ze later ook weer stopzetten.\n\nZolang de domiciliëring nog niet actief is, betaalt u openstaande facturen gewoon via overschrijving. Gebruik daarbij altijd de gestructureerde mededeling die op de factuur staat, zodat uw betaling automatisch aan de juiste factuur wordt gekoppeld. Onze facturen zijn betaalbaar binnen 30 dagen na factuurdatum.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 0,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T02:47:52.985630Z",
+  "synthetic": true,
+  "validation_errors": []
+}

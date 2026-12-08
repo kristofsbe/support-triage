@@ -23,17 +23,17 @@ _RULES: list[tuple[SafetyKind, str, re.Pattern[str]]] = [
         "gas",
         "nl",
         re.compile(
-            r"\b(?:ruik|ruiken|rieken|riekt|ruikt|stinkt|stinken|meur|smelt)\s+"
+            r"\b(?:ruik|ruiken|rieken|riekt|ruikt|stinkt|stinken|meurt|meur|smelt)\s+"
             + _W
-            + r"{0,3}(?:naar\s+)?gas\b"
+            + r"{0,7}(?:naar\s+)?gas\b"
         ),
     ),
     ("gas", "nl", re.compile(r"\bgas\s+" + _W + r"{0,2}(?:ruiken|rieken|ruik)\b")),
     ("gas", "fr", re.compile(r"\b(?:odeur|odeurs|relent)\s+(?:de\s+|d')?" + _W + r"{0,2}gaz\b")),
-    ("gas", "fr", re.compile(r"\b(?:sent|sens|sentir|sentons|sentait)\s+" + _W + r"{0,3}gaz\b")),
+    ("gas", "fr", re.compile(r"\b(?:sent|sens|sentir|sentons|sentait)\s+" + _W + r"{0,6}gaz\b")),
     ("gas", "fr", re.compile(r"\bfuite\s+(?:de\s+)?gaz\b")),
     ("gas", "en", re.compile(r"\bgas\s+(?:smell|leak|odou?r)\w*")),
-    ("gas", "en", re.compile(r"\bsmell\w*\s+" + _W + r"{0,3}(?:of|like)\s+(?:\w+\s+)?gas\b")),
+    ("gas", "en", re.compile(r"\bsmell\w*\s+" + _W + r"{0,6}(?:of|like)\s+(?:\w+\s+)?gas\b")),
     ("gas", "en", re.compile(r"\bsmell\w*\s+gas\b")),
     # --- carbon monoxide
     ("co", "nl", re.compile(r"\bkoolmonoxide\w*|\bco[\s-]?(?:alarm|melder|detector|meter)\w*")),

@@ -1,0 +1,45 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "input_hash": "b46fb5edac0a87d8a264c86ca22d51dd3afa695b48b428666e2edb778ab093f8",
+  "input_preview": {
+    "attachments": "[]",
+    "body": "Goeiemiddag,\n\nWat is eigenlijk het verschil tussen jullie basic en premium contract? We hebben nu basic voor de garage.\n\nPatrick Van Hecke\nGarage Van Hecke",
+    "from": "patrick@garagevanhecke.example",
+    "subject": "Basic of premium?"
+  },
+  "input_tokens": 0,
+  "key": "8f0410c79c6efad2896aab90b14327e5",
+  "latency_ms": 0,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "general_question",
+    "confidence": 0.92,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": "Garage Van Hecke",
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Patrick Van Hecke",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [],
+    "needs_human": false,
+    "priority": "low",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Business customer (Garage Van Hecke), currently on a basic contract, asks what the difference is between the basic and premium maintenance contracts."
+  },
+  "output_tokens": 0,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T02:47:52.994326Z",
+  "synthetic": true,
+  "validation_errors": []
+}

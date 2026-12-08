@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "input_hash": "41ee33f3bc2fafdf525e7bfb0c1c67bf2f3f596713247ac93f6d6ca7730c06dd",
+  "input_preview": {
+    "body": "Dag,\n\nHoe kan ik het jaarlijkse onderhoud van mijn hybride warmtepomp en de ketel inplannen?\n\nGroeten,\nJonas Desmet",
+    "category": "maintenance_booking",
+    "contact": "CUST-0033",
+    "language": "nl",
+    "subject": "Onderhoud inplannen"
+  },
+  "input_tokens": 0,
+  "key": "52991d2397ac26ea8ac60993a9e1ed1f",
+  "latency_ms": 0,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-002"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Standard booking question, fully answered from the maintenance booking article.",
+    "reply": "Beste Jonas,\n\nBedankt voor uw vraag. De jaarlijkse onderhoudsbeurt is inbegrepen in uw Basic-contract. U kunt ze op drie manieren aanvragen: via het klantenportaal (kies \"Onderhoud aanvragen\" en geef uw voorkeursdagen of beperkingen door), per e-mail naar support@calora.example met uw naam, adres en contractnummer (CTR-…), of telefonisch tijdens de kantooruren, van maandag tot vrijdag van 08:00 tot 17:30. Vermeld zeker dat het om zowel uw hybride warmtepomp als uw cv-ketel gaat.\n\nOnze planningsdienst stelt de onderhoudsrondes per regio samen. Een bezoek wordt doorgaans binnen 4 tot 8 weken na uw aanvraag ingepland, en u ontvangt de definitieve datum en het tijdsvenster per sms. Past dat moment niet, dan kunt u gewoon op de sms antwoorden.\n\nNa het bezoek ontvangt u een onderhoudsattest. Bewaar dat goed: u hebt het nodig bij een eventuele garantieaanvraag.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 0,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T02:47:52.951370Z",
+  "synthetic": true,
+  "validation_errors": []
+}

@@ -1,0 +1,49 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "input_hash": "5dc6ac136b69b0156dd0c266f23626581dbc7fb5919ebf7236e433be02fe0c60",
+  "input_preview": {
+    "attachments": "[]",
+    "body": "Hi,\n\nEvery now and then our heat pump shows E05 for a few minutes and then carries on heating as normal. It has happened three times this week. Should someone have a look?\n\nThanks,\nEmma Clarke",
+    "from": "emma.clarke@mail.example",
+    "subject": "Heat pump showing E05 now and then"
+  },
+  "input_tokens": 0,
+  "key": "b48b01b0f6a1da5fe6b4f5b2a2c2c4af",
+  "latency_ms": 0,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.82,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": "E05",
+      "invoice_number": null,
+      "model": null,
+      "name": "Emma Clarke",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "en",
+    "missing_info": [
+      "heat pump model",
+      "serial number",
+      "when the error tends to appear"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer's heat pump intermittently shows error E05 for a few minutes and then resumes heating normally; it has happened three times this week. She asks whether a technician should take a look."
+  },
+  "output_tokens": 0,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T02:47:52.939187Z",
+  "synthetic": true,
+  "validation_errors": []
+}

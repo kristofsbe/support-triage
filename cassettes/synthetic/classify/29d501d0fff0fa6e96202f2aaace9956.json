@@ -1,0 +1,48 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "input_hash": "06a3780d954e8610f6c9e31948fcf7e6ca0ecc11ced67bb3e545a0cddbdd8f8d",
+  "input_preview": {
+    "attachments": "[]",
+    "body": "Goedendag,\n\nWij bouwen een nieuwe woning in Lochristi (oplevering voorjaar 2027) en zoeken een installateur voor een lucht-water warmtepomp met ventilatie systeem D. Kunnen jullie een offerte maken? D",
+    "from": "lies.dewulf@postbus.example",
+    "subject": "Offerte warmtepomp nieuwbouw"
+  },
+  "input_tokens": 0,
+  "key": "29d501d0fff0fa6e96202f2aaace9956",
+  "latency_ms": 0,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "quote_request",
+    "confidence": 0.95,
+    "extracted": {
+      "address": "Lochristi",
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Lies Dewulf",
+      "phone": "0473 62 18 90",
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "full address of the building site",
+      "approximate living area"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Prospective customer is building a new home in Lochristi (handover spring 2027) and asks for a quote for an air-to-water heat pump with system D ventilation. She offers to send the building plans."
+  },
+  "output_tokens": 0,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T02:47:53.002767Z",
+  "synthetic": true,
+  "validation_errors": []
+}

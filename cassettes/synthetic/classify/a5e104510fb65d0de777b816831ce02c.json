@@ -1,0 +1,45 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "input_hash": "53ec6fcc9ba04802ec612abef6c6d752439eab64ade0b854b92df221b95cbb22",
+  "input_preview": {
+    "attachments": "[]",
+    "body": "Bonjour,\n\nNous allons déménager au printemps. Comment se passe le transfert de notre contrat d'entretien ? Le nouveau propriétaire peut-il le reprendre ?\n\nMerci,\nSophie Delvaux",
+    "from": "sophie.delvaux@courrier.example",
+    "subject": "Déménagement"
+  },
+  "input_tokens": 0,
+  "key": "a5e104510fb65d0de777b816831ce02c",
+  "latency_ms": 0,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "general_question",
+    "confidence": 0.91,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Sophie Delvaux",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer is moving house in the spring and asks how the transfer of her maintenance contract works. She wants to know whether the new owner can take it over."
+  },
+  "output_tokens": 0,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T02:47:53.008536Z",
+  "synthetic": true,
+  "validation_errors": []
+}

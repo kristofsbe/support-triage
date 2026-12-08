@@ -2,7 +2,8 @@
 
 Modes (`LLM_MODE`):
 - `live`   – call the model through PydanticAI.
-- `record` – call the model and write a cassette.
+- `record` – call the model and write a cassette (cassettes that already exist in the record set are
+             replayed, so re-running a record pass only pays for new inputs; `force_record` re-records).
 - `replay` – read the cassette for (model, prompt version, input hash); on a miss fall back to `fake`
              (logged, source=`fake_fallback`) unless `strict_replay` is set.
 - `fake`   – deterministic output: a hand-written synthetic fixture for known demo emails, otherwise
@@ -37,7 +38,7 @@ os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
 
 log = get_logger(__name__)
 
-Source = Literal["live", "record", "replay", "fake", "fake_fallback", "fixture"]
+Source = Literal["live", "record", "replay", "replay_synthetic", "fake", "fake_fallback", "fixture"]
 
 
 class TransientLlmError(Exception):
@@ -123,6 +124,7 @@ class LlmGateway:
         record_set: str = "recorded",
         fake_record_set: str | None = None,
         strict_replay: bool = False,
+        force_record: bool = False,
     ) -> None:
         self.settings = settings
         self.mode: LlmMode = mode or settings.llm_mode
@@ -136,6 +138,7 @@ class LlmGateway:
         self.record_set = record_set
         self.fake_record_set = fake_record_set
         self.strict_replay = strict_replay
+        self.force_record = force_record
         self.calls: list[LlmResult[Any]] = []
 
     # ------------------------------------------------------------------ public
@@ -155,6 +158,12 @@ class LlmGateway:
                 self._write(self.fake_record_set, call, res, synthetic=True)
         elif self.mode == "replay":
             res = self._replay(call, base) or self._miss(call, base)
+        elif (
+            self.mode == "record"
+            and not self.force_record
+            and (cached := self._replay(call, base, sets=[self.record_set]))
+        ):
+            res = cached  # record mode only calls the model for cassettes that don't exist yet
         else:  # live / record
             res = await self._live(call, base)
             if self.mode == "record":
@@ -193,16 +202,19 @@ class LlmGateway:
             **base,
         )
 
-    def _replay[T: BaseModel](self, call: LlmCall[T], base: dict[str, Any]) -> LlmResult[T] | None:
-        found = self.store.get(call.prompt.name, base["cassette_key"])
+    def _replay[T: BaseModel](
+        self, call: LlmCall[T], base: dict[str, Any], sets: list[str] | None = None
+    ) -> LlmResult[T] | None:
+        store = CassetteStore(self.store.root, sets) if sets else self.store
+        found = store.get(call.prompt.name, base["cassette_key"])
         if found is None:
             return None
-        _, c = found
+        set_name, c = found
         output = call.output_type.model_validate(c.output)
         errors = call.validator(output) if call.validator else c.validation_errors
         return LlmResult(
             output=output,
-            source="replay",
+            source="replay_synthetic" if (c.synthetic or set_name == "synthetic") else "replay",
             input_tokens=c.input_tokens,
             output_tokens=c.output_tokens,
             cost_usd=c.cost_usd,

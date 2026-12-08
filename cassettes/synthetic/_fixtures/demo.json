@@ -1,0 +1,736 @@
+{
+  "synthetic": true,
+  "note": "Hand-written synthetic outputs for the 20 demo emails (no API key on 2026-12-08). Replaced by real recordings in cassettes/recorded/.",
+  "fixtures": {
+    "<demo-01@vlaamsmail.example>": {
+      "classify": {
+        "category": "breakdown",
+        "priority": "high",
+        "language": "nl",
+        "sentiment": "negative",
+        "safety_concern": false,
+        "needs_human": true,
+        "confidence": 0.95,
+        "summary_en": "Customer's Noordwind Aqua 9 heat pump has shown error E47 (flow sensor fault) since this morning and the house is cooling down. System pressure is 1.2 bar and one power cycle did not clear the fault. She asks for a technician to be sent.",
+        "extracted": {
+          "name": "Hilde Vermeulen",
+          "company": null,
+          "phone": null,
+          "address": "Meensesteenweg 166, Roeselare",
+          "brand": "noordwind",
+          "model": "NW-AQ9",
+          "serial": "NW-2403-05195-0",
+          "error_code": "E47",
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": [
+          "whether hot water still works",
+          "whether the strainer and valves have been checked"
+        ]
+      },
+      "draft_reply": {
+        "reply": "Beste Hilde,\n\nBedankt voor uw bericht, en vervelend dat uw woning afkoelt. Foutcode E47 op uw Noordwind Aqua 9 betekent dat de debietsensor geen of te weinig waterdoorstroming meet. De warmtepomp schakelt zich dan uit veiligheid af.\n\nEen druk van 1,2 bar is in orde: die hoort tussen 1,0 en 2,0 bar te liggen. Kijk intussen ook na of de kranen van de radiatoren of de vloerverwarmingskringen open staan, en of de filter in de leiding naar de warmtepomp niet verstopt is. Spoel die filter enkel zelf uit als de handleiding dat toelaat, en sluit dan eerst de kranen aan beide kanten. Reset daarna hoogstens één keer, en schakel de warmtepomp niet volledig uit: zonder circulatie kan er vorstschade ontstaan.\n\nKomt E47 terug, dan is een technieker nodig. Onze planningsdienst neemt contact met u op om een bezoek in te plannen; woningen zonder verwarming krijgen in de winter voorrang. Kunt u ons ook laten weten of u nog warm water hebt?\n\nMet vriendelijke groeten,\nHet Calora-team",
+        "language": "nl",
+        "cited_article_ids": [
+          "KB-NL-003"
+        ],
+        "promises_action": false,
+        "enough_information": false,
+        "reasoning": "E47 with correct pressure after one reset points to the sensor or circulation; needs a technician visit, and the customer has no service contract."
+      }
+    },
+    "<demo-02@courrier.example>": {
+      "classify": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety_concern": false,
+        "needs_human": false,
+        "confidence": 0.95,
+        "summary_en": "Customer received the invoice for his boiler maintenance and asks what the payment term is. He also asks whether he can pay by ordinary bank transfer.",
+        "extracted": {
+          "name": "Olivier Gilson",
+          "company": null,
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": null,
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": []
+      },
+      "draft_reply": {
+        "reply": "Bonjour Olivier,\n\nMerci pour votre message. Nos factures sont payables dans les 30 jours suivant la date de facture.\n\nVous pouvez tout à fait payer par simple virement bancaire. Utilisez toujours la communication structurée (+++…/…/…+++) indiquée sur la facture : votre paiement sera ainsi automatiquement lié à la bonne facture.\n\nSi vous préférez ne plus devoir y penser, vous pouvez aussi opter pour la domiciliation SEPA. Le montant de chaque facture est alors prélevé automatiquement sur votre compte. Vous pouvez la demander via le portail client ou simplement par e-mail.\n\nPour toute question sur le contenu de cette facture, n'hésitez pas à nous écrire en mentionnant son numéro (INV-…).\n\nCordialement,\nL'équipe Calora",
+        "language": "fr",
+        "cited_article_ids": [
+          "KB-FR-007"
+        ],
+        "promises_action": false,
+        "enough_information": true,
+        "reasoning": "Payment term and transfer instructions are fully covered by the invoicing article."
+      }
+    },
+    "<demo-03@mail.example>": {
+      "classify": {
+        "category": "breakdown",
+        "priority": "normal",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety_concern": false,
+        "needs_human": true,
+        "confidence": 0.82,
+        "summary_en": "Customer's heat pump intermittently shows error E05 for a few minutes and then resumes heating normally; it has happened three times this week. She asks whether a technician should take a look.",
+        "extracted": {
+          "name": "Emma Clarke",
+          "company": null,
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": "E05",
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": [
+          "heat pump model",
+          "serial number",
+          "when the error tends to appear"
+        ]
+      },
+      "draft_reply": {
+        "reply": "Dear Emma,\n\nThank you for letting us know. E05 is a communication error between the indoor and outdoor unit of your heat pump. A short power cut, a storm or a tripped breaker can trigger it, which would explain why it clears by itself after a few minutes.\n\nAs it has now come back three times this week, it is worth having it checked: a loose connection, damaged cabling or a faulty control board can cause the same code, and that needs a technician. Our planning team will contact you to arrange a visit.\n\nTo help the technician, could you reply with the serial number from the rating plate (it starts with NW-) and tell us roughly when the code appears? If the heat pump stops heating altogether in the meantime, switch it off at the isolator switch, wait one minute and switch it back on.\n\nKind regards,\nThe Calora team",
+        "language": "en",
+        "cited_article_ids": [
+          "KB-EN-002"
+        ],
+        "promises_action": false,
+        "enough_information": false,
+        "reasoning": "Recurring E05 suggests a cabling or control-board issue; a technician should check it and we still need the serial number."
+      }
+    },
+    "<demo-04@postbus.example>": {
+      "classify": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety_concern": false,
+        "needs_human": false,
+        "confidence": 0.96,
+        "summary_en": "Customer asks how to book the annual maintenance for his hybrid heat pump and his boiler. No preferred date or constraints are mentioned.",
+        "extracted": {
+          "name": "Jonas Desmet",
+          "company": null,
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": null,
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": []
+      },
+      "draft_reply": {
+        "reply": "Beste Jonas,\n\nBedankt voor uw vraag. De jaarlijkse onderhoudsbeurt is inbegrepen in uw Basic-contract. U kunt ze op drie manieren aanvragen: via het klantenportaal (kies \"Onderhoud aanvragen\" en geef uw voorkeursdagen of beperkingen door), per e-mail naar support@calora.example met uw naam, adres en contractnummer (CTR-…), of telefonisch tijdens de kantooruren, van maandag tot vrijdag van 08:00 tot 17:30. Vermeld zeker dat het om zowel uw hybride warmtepomp als uw cv-ketel gaat.\n\nOnze planningsdienst stelt de onderhoudsrondes per regio samen. Een bezoek wordt doorgaans binnen 4 tot 8 weken na uw aanvraag ingepland, en u ontvangt de definitieve datum en het tijdsvenster per sms. Past dat moment niet, dan kunt u gewoon op de sms antwoorden.\n\nNa het bezoek ontvangt u een onderhoudsattest. Bewaar dat goed: u hebt het nodig bij een eventuele garantieaanvraag.\n\nMet vriendelijke groeten,\nHet Calora-team",
+        "language": "nl",
+        "cited_article_ids": [
+          "KB-NL-002"
+        ],
+        "promises_action": false,
+        "enough_information": true,
+        "reasoning": "Standard booking question, fully answered from the maintenance booking article."
+      }
+    },
+    "<demo-05@inbox.example>": {
+      "classify": {
+        "category": "safety",
+        "priority": "urgent",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety_concern": true,
+        "needs_human": true,
+        "confidence": 0.84,
+        "summary_en": "Customer occasionally smells something burning when her boiler starts up and saw a small spark at the bottom of the unit yesterday. The boiler then works normally and she calls it non-urgent, but a burning smell and sparks are safety signals that need immediate follow-up.",
+        "extracted": {
+          "name": "Yasmina",
+          "company": null,
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": null,
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": [
+          "boiler model and serial number",
+          "whether the burning smell is still present",
+          "phone number"
+        ]
+      }
+    },
+    "<demo-06@mail.example>": {
+      "classify": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety_concern": false,
+        "needs_human": false,
+        "confidence": 0.94,
+        "summary_en": "Customer asks how to schedule the annual maintenance of his boiler and his ventilation unit. He believes it is included in his premium contract.",
+        "extracted": {
+          "name": "Bernard Dumont",
+          "company": null,
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": null,
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": []
+      },
+      "draft_reply": {
+        "reply": "Bonjour Bernard,\n\nMerci pour votre message. Vous avez raison : l'entretien annuel est compris dans nos contrats d'entretien, et donc aussi dans votre contrat Premium.\n\nPour le planifier, vous avez trois possibilités : via le portail client (choisissez « Demander un entretien » et indiquez vos jours de préférence ou vos contraintes), par e-mail à support@calora.example avec votre nom, votre adresse et votre numéro de contrat (CTR-…), ou par téléphone pendant les heures de bureau, du lundi au vendredi. Précisez qu'il s'agit à la fois de la chaudière et de la ventilation.\n\nNotre service planning organise les tournées par région : la visite est généralement planifiée endéans les 4 à 8 semaines suivant votre demande, et vous recevez la date définitive et la plage horaire par SMS.\n\nLors de la visite, le technicien effectue notamment une analyse de combustion sur la chaudière et un contrôle des filtres de la ventilation. Conservez bien l'attestation d'entretien que vous recevrez ensuite.\n\nCordialement,\nL'équipe Calora",
+        "language": "fr",
+        "cited_article_ids": [
+          "KB-FR-006"
+        ],
+        "promises_action": false,
+        "enough_information": true,
+        "reasoning": "Routine booking question; CRM confirms an active premium contract and the booking article covers everything."
+      }
+    },
+    "<demo-07@vlaamsmail.example>": {
+      "classify": {
+        "category": "breakdown",
+        "priority": "urgent",
+        "language": "nl",
+        "sentiment": "negative",
+        "safety_concern": false,
+        "needs_human": true,
+        "confidence": 0.93,
+        "summary_en": "Customer's heat pump has stopped working completely since last night and shows error E52 (circulation pump blocked). It is 15 degrees indoors and there is a three-week-old baby in the house; she asks whether someone can come today.",
+        "extracted": {
+          "name": "Femke Aerts",
+          "company": null,
+          "phone": "0491 15 82 67",
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": "E52",
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": "vandaag"
+        },
+        "missing_info": [
+          "heat pump model and serial number",
+          "whether there is still hot water"
+        ]
+      },
+      "draft_reply": {
+        "reply": "Beste Femke,\n\nWat vervelend dat uw warmtepomp net nu uitvalt, en zeker met een baby van drie weken in huis. We begrijpen hoe dringend dit is. Uw melding is als prioriteit gemarkeerd en ligt bij onze planningsdienst, die u zo snel mogelijk belt op 0491 15 82 67.\n\nFoutcode E52 betekent dat de circulatiepomp geblokkeerd is. Open het toestel niet zelf en reset het niet herhaaldelijk. Als Premium-klant kunt u een storing ook 7 dagen op 7 telefonisch melden via 078 15 99 99, mocht u ons intussen willen bereiken.\n\nHoud de deuren van de warmste kamer zoveel mogelijk dicht, zodat de warmte daar langer blijft hangen. Hebt u nog warm water? Laat het ons gerust weten, dat helpt onze technieker bij de voorbereiding.\n\nMet vriendelijke groeten,\nHet Calora-team",
+        "language": "nl",
+        "cited_article_ids": [
+          "KB-EN-001",
+          "KB-EN-004"
+        ],
+        "promises_action": false,
+        "enough_information": false,
+        "reasoning": "Vulnerable household (newborn) without heating and E52 needs a technician; flagged for urgent planning, no visit time promised."
+      }
+    },
+    "<demo-08@heatpumpweekly.example>": {
+      "classify": {
+        "category": "not_support",
+        "priority": "low",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety_concern": false,
+        "needs_human": false,
+        "confidence": 0.98,
+        "summary_en": "Bulk newsletter (Heat Pump Weekly, issue 214) with industry articles and an unsubscribe link. It is not a customer request and needs no reply.",
+        "extracted": {
+          "name": null,
+          "company": null,
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": null,
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": []
+      }
+    },
+    "<demo-09@courrier.example>": {
+      "classify": {
+        "category": "warranty_claim",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety_concern": false,
+        "needs_human": true,
+        "confidence": 0.93,
+        "summary_en": "A Calora technician replaced the gas valve on the customer's Ardenne Thermique Combi 35 after error F61. He states the boiler was installed in February 2024 and asks for the repair to be handled under warranty; a rating-plate photo and the installation invoice are attached.",
+        "extracted": {
+          "name": "Philippe Renard",
+          "company": null,
+          "phone": null,
+          "address": null,
+          "brand": "ardenne_thermique",
+          "model": "AT-COMBI-35",
+          "serial": "AT-LG-23017185-M",
+          "error_code": "F61",
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": [
+          "invoice number of the gas valve repair",
+          "date of the repair visit"
+        ]
+      },
+      "draft_reply": {
+        "reply": "Bonjour Philippe,\n\nMerci pour votre message ainsi que pour la photo de la plaque signalétique et la facture d'installation de votre Ardenne Thermique Combi 35 (n° de série AT-LG-23017185-M). Ce sont précisément les documents nécessaires pour introduire une demande de garantie.\n\nVotre demande est transmise à notre service garantie. C'est lui qui examine si l'intervention sur la vanne gaz peut être prise en compte, sur la base de la date d'installation, des constatations du technicien et des conditions du fabricant. Notre équipe clientèle ne peut ni accorder ni refuser une garantie par e-mail : la décision vous sera communiquée par écrit.\n\nPour compléter votre dossier, pourriez-vous nous transmettre le numéro de la facture de réparation (INV-…), si vous l'avez déjà reçue ? Si vous disposez de vos attestations d'entretien, vous pouvez également les joindre.\n\nCordialement,\nL'équipe Calora",
+        "language": "fr",
+        "cited_article_ids": [
+          "KB-FR-008"
+        ],
+        "promises_action": false,
+        "enough_information": false,
+        "reasoning": "Warranty decision belongs to the warranty desk; parts warranty on Ardenne Thermique is 2 years from installation, so this needs careful review."
+      }
+    },
+    "<demo-10@vlaamsmail.example>": {
+      "classify": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety_concern": false,
+        "needs_human": false,
+        "confidence": 0.95,
+        "summary_en": "Customer asks whether she can pay her invoices by direct debit and what she needs to do to set it up.",
+        "extracted": {
+          "name": "Els Van den Broeck",
+          "company": null,
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": null,
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": []
+      },
+      "draft_reply": {
+        "reply": "Beste Els,\n\nBedankt voor uw vraag. Ja, u kunt uw facturen zeker via domiciliëring laten betalen. Met een SEPA-domiciliëring wordt het bedrag van elke factuur automatisch van uw rekening gehaald, zodat u er zelf niet meer aan hoeft te denken.\n\nU kunt een domiciliëring aanvragen via het klantenportaal of door een e-mail te sturen naar support@calora.example. Op dezelfde manier kunt u ze later ook weer stopzetten.\n\nZolang de domiciliëring nog niet actief is, betaalt u openstaande facturen gewoon via overschrijving. Gebruik daarbij altijd de gestructureerde mededeling die op de factuur staat, zodat uw betaling automatisch aan de juiste factuur wordt gekoppeld. Onze facturen zijn betaalbaar binnen 30 dagen na factuurdatum.\n\nMet vriendelijke groeten,\nHet Calora-team",
+        "language": "nl",
+        "cited_article_ids": [
+          "KB-NL-006"
+        ],
+        "promises_action": false,
+        "enough_information": true,
+        "reasoning": "Direct-debit setup is fully described in the invoicing article."
+      }
+    },
+    "<demo-11@courrier.example>": {
+      "classify": {
+        "category": "complaint",
+        "priority": "high",
+        "language": "fr",
+        "sentiment": "negative",
+        "safety_concern": false,
+        "needs_human": true,
+        "confidence": 0.78,
+        "summary_en": "Customer is frustrated: a technician has visited twice in two weeks, yet error F22 came back this morning and the boiler pressure drops every night. He pays for a maintenance contract, has to top up the water himself every morning and wants the root cause found.",
+        "extracted": {
+          "name": "Jean-Pierre Lambert",
+          "company": null,
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": "F22",
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": [
+          "boiler model and serial number",
+          "dates of the previous technician visits",
+          "whether any leak or moisture is visible"
+        ]
+      },
+      "draft_reply": {
+        "reply": "Bonjour Jean-Pierre,\n\nNous comprenons tout à fait votre agacement. Deux passages en quinze jours sans solution durable, et devoir remettre de l'eau vous-même chaque matin, ce n'est pas le service que vous êtes en droit d'attendre. Nous vous prions de nous en excuser.\n\nUne pression qui chute chaque nuit, avec le code F22 qui revient, indique généralement une fuite dans l'installation ou un vase d'expansion défectueux. Il faut donc en chercher la cause, et pas seulement relancer la chaudière. Votre dossier, avec l'historique des deux interventions précédentes, est transmis à notre service technique, qui vous contactera pour organiser une visite consacrée à cette recherche.\n\nEn attendant, vous pouvez remettre de l'eau jusqu'à environ 1,5 bar, puis appuyer une seule fois sur reset. Remarquez-vous de l'humidité ou de l'eau quelque part, par exemple sous la chaudière ou près d'un radiateur ? Cette information aidera le technicien.\n\nCordialement,\nL'équipe Calora",
+        "language": "fr",
+        "cited_article_ids": [
+          "KB-FR-005",
+          "KB-NL-005"
+        ],
+        "promises_action": false,
+        "enough_information": false,
+        "reasoning": "Repeat failure with an angry customer on a basic contract; needs a senior follow-up and possibly a leak or expansion-vessel check."
+      }
+    },
+    "<demo-12@garagevanhecke.example>": {
+      "classify": {
+        "category": "general_question",
+        "priority": "low",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety_concern": false,
+        "needs_human": false,
+        "confidence": 0.92,
+        "summary_en": "Business customer (Garage Van Hecke), currently on a basic contract, asks what the difference is between the basic and premium maintenance contracts.",
+        "extracted": {
+          "name": "Patrick Van Hecke",
+          "company": "Garage Van Hecke",
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": null,
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": []
+      },
+      "draft_reply": {
+        "reply": "Beste Patrick,\n\nBedankt voor uw vraag. Beide contracten omvatten één jaarlijkse onderhoudsbeurt; het verschil zit vooral in wat er gebeurt bij een storing.\n\nMet uw huidige Basic-contract nemen we bij een storing binnen 48 uur contact met u op. Onderdelen zijn niet inbegrepen en worden apart gefactureerd, en storingen meldt u tijdens de kantooruren of per e-mail.\n\nMet een Premium-contract nemen we binnen 24 uur contact met u op, zijn onderdelen én werkuren voor herstellingen inbegrepen, en kunt u de storingslijn 7 dagen op 7 bereiken, ook in het weekend. De reactietijd is de termijn waarbinnen we uw melding behandelen en een interventie inplannen; de datum van het bezoek bevestigt onze planning per sms.\n\nOverstappen van Basic naar Premium kan op elk moment, via het klantenportaal of support@calora.example. Wilt u de actuele tarieven ontvangen? Laat het ons weten, dan bezorgen we die schriftelijk.\n\nMet vriendelijke groeten,\nHet Calora-team",
+        "language": "nl",
+        "cited_article_ids": [
+          "KB-NL-009"
+        ],
+        "promises_action": false,
+        "enough_information": true,
+        "reasoning": "Contract comparison is fully covered by the Basic vs Premium article; no prices quoted."
+      }
+    },
+    "<demo-13@courrier.example>": {
+      "classify": {
+        "category": "safety",
+        "priority": "urgent",
+        "language": "fr",
+        "sentiment": "negative",
+        "safety_concern": true,
+        "needs_human": true,
+        "confidence": 0.98,
+        "summary_en": "Customer reports a strong smell of gas in the basement where the boiler is installed and does not know what to do. This is a potential gas leak and requires immediate emergency instructions.",
+        "extracted": {
+          "name": "Fatima Benali",
+          "company": null,
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": null,
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": [
+          "whether the occupants have left the building",
+          "phone number"
+        ]
+      }
+    },
+    "<demo-14@postbus.example>": {
+      "classify": {
+        "category": "quote_request",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety_concern": false,
+        "needs_human": true,
+        "confidence": 0.95,
+        "summary_en": "Prospective customer is building a new home in Lochristi (handover spring 2027) and asks for a quote for an air-to-water heat pump with system D ventilation. She offers to send the building plans.",
+        "extracted": {
+          "name": "Lies Dewulf",
+          "company": null,
+          "phone": "0473 62 18 90",
+          "address": "Lochristi",
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": null,
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": [
+          "full address of the building site",
+          "approximate living area"
+        ]
+      },
+      "draft_reply": {
+        "reply": "Goedendag,\n\nBedankt voor uw interesse in Calora voor uw nieuwbouwproject. Wij plaatsen zowel lucht-water-warmtepompen van Noordwind (NW-AQ6, NW-AQ9 en NW-AQ12) als ventilatie met warmteterugwinning (systeem D) van Polderlucht, dus die combinatie behoort zeker tot de mogelijkheden.\n\nVoor een nieuwe installatie maken we altijd een offerte op maat. Een adviseur komt eerst langs voor een vrijblijvend technisch bezoek, waarbij hij onder meer de plaats van de buitenunit, de ventilatie en de elektrische installatie bekijkt. Prijzen geven we niet per e-mail, omdat die te sterk afhangen van de situatie ter plaatse. Na het bezoek ontvangt u een gedetailleerde offerte op papier.\n\nU mag de plannen gerust doorsturen naar support@calora.example, samen met het adres van de bouwplaats en de geschatte bewoonbare oppervlakte. Zo kan onze adviseur het bezoek goed voorbereiden. Hij kan u dan ook informeren over premies die voor uw project mogelijk relevant zijn.\n\nMet vriendelijke groeten,\nHet Calora-team",
+        "language": "nl",
+        "cited_article_ids": [
+          "KB-FR-009"
+        ],
+        "promises_action": false,
+        "enough_information": false,
+        "reasoning": "Unknown sender asking for a new-build quote; a sales adviser must follow up and we need the site address and plans."
+      }
+    },
+    "<demo-15@courrier.example>": {
+      "classify": {
+        "category": "general_question",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety_concern": false,
+        "needs_human": false,
+        "confidence": 0.91,
+        "summary_en": "Customer is moving house in the spring and asks how the transfer of her maintenance contract works. She wants to know whether the new owner can take it over.",
+        "extracted": {
+          "name": "Sophie Delvaux",
+          "company": null,
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": null,
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": []
+      },
+      "draft_reply": {
+        "reply": "Bonjour Sophie,\n\nMerci de nous prévenir à l'avance. Un contrat d'entretien est lié à un appareil installé à une adresse : comme la chaudière reste dans la maison, le nouveau propriétaire peut tout à fait reprendre votre contrat. C'est souvent la solution la plus simple, car l'entretien se poursuit et l'historique de l'appareil est conservé, ce qui compte pour les garanties prolongées.\n\nPour le transfert, envoyez-nous votre numéro de contrat (CTR-…), la date de votre déménagement, le nom, l'adresse e-mail et le numéro de téléphone du nouveau propriétaire, ainsi que son accord (un court e-mail de sa part suffit).\n\nSi personne ne reprend le contrat, nous y mettons fin selon les conditions de votre contrat. Et si votre nouveau logement est équipé d'un appareil Noordwind, Ardenne Thermique ou Polderlucht, nous pouvons établir un nouveau contrat pour celui-ci.\n\nVous pouvez nous transmettre ces informations via le portail client ou par e-mail à support@calora.example. Vous recevrez une confirmation par e-mail après traitement.\n\nCordialement,\nL'équipe Calora",
+        "language": "fr",
+        "cited_article_ids": [
+          "KB-NL-011"
+        ],
+        "promises_action": false,
+        "enough_information": true,
+        "reasoning": "Contract transfer on moving is fully covered by the moving article (Dutch only, facts translated)."
+      }
+    },
+    "<demo-16@pleintje.example>": {
+      "classify": {
+        "category": "breakdown",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety_concern": false,
+        "needs_human": true,
+        "confidence": 0.88,
+        "summary_en": "The ventilation unit in the customer's café shows P5 (exhaust fan fault). Unplugging it for 30 seconds did not clear the fault. Not an emergency, but the café is busy over the holidays so he would like a quick visit.",
+        "extracted": {
+          "name": "Steven",
+          "company": "Café 't Pleintje",
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": "P5",
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": [
+          "ventilation unit model and serial number",
+          "date of the last filter change"
+        ]
+      },
+      "draft_reply": {
+        "reply": "Beste Steven,\n\nBedankt voor uw bericht. We begrijpen dat u met de feestdagen voor de deur een werkende ventilatie nodig hebt. De melding P5 op een Polderlucht-unit wijst op een probleem met de afzuigventilator. U hebt al het juiste gedaan door de stekker 30 seconden uit te trekken; komt de code daarna terug, dan is een technieker nodig.\n\nLaat de unit ingeschakeld als hij nog gedeeltelijk werkt, en open de behuizing van de ventilatoren niet zelf. Sterk vervuilde filters belasten de ventilatoren extra: hebt u de laatste weken de melding P1 gezien, vervang dan eerst de filters volgens de handleiding van uw unit.\n\nKunt u ons het serienummer van het typeplaatje bezorgen (het begint met PL-) en laten weten wanneer de filters voor het laatst vervangen werden? Zo kan onze planningsdienst de juiste technieker met de juiste onderdelen sturen. Zij nemen contact met u op om een bezoek in te plannen.\n\nMet vriendelijke groeten,\nHet Calora-team",
+        "language": "nl",
+        "cited_article_ids": [
+          "KB-FR-010",
+          "KB-NL-010"
+        ],
+        "promises_action": false,
+        "enough_information": false,
+        "reasoning": "P5 persists after a power cycle, so a technician is needed; customer has no service contract and we need the serial number."
+      }
+    },
+    "<demo-17@brightdesk.example>": {
+      "classify": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety_concern": false,
+        "needs_human": false,
+        "confidence": 0.94,
+        "summary_en": "Business customer's finance team asks what Calora's standard payment terms are and how payments should be referenced.",
+        "extracted": {
+          "name": "Sam Patel",
+          "company": "Brightdesk Coworking",
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": null,
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": []
+      },
+      "draft_reply": {
+        "reply": "Dear Sam,\n\nThank you for your message. Our invoices are payable within 30 days of the invoice date.\n\nWhen paying by bank transfer, please always use the structured communication (+++…/…/…+++) printed on the invoice. That way each payment is automatically matched to the right invoice. Every invoice also has its own number in the format INV-…; please mention it whenever your finance team contacts us about a specific invoice.\n\nIf it is easier for your team, you can also switch to SEPA direct debit, so invoices are collected from your account automatically. A direct debit can be requested or stopped via the customer portal or by emailing support@calora.example.\n\nIf you ever disagree with an invoice, email us within the payment term with the invoice number and what you believe is incorrect, and our billing team will review it.\n\nKind regards,\nThe Calora team",
+        "language": "en",
+        "cited_article_ids": [
+          "KB-NL-006"
+        ],
+        "promises_action": false,
+        "enough_information": true,
+        "reasoning": "Payment terms and payment reference are fully covered by the invoicing article (Dutch, facts translated)."
+      }
+    },
+    "<demo-18@goudenkorst.example>": {
+      "classify": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "positive",
+        "safety_concern": false,
+        "needs_human": true,
+        "confidence": 0.9,
+        "summary_en": "Bakery customer asks whether the annual boiler maintenance can be done on Monday 4 January, as the bakery is closed from 1 to 4 January. A specific date can only be set by the planning team.",
+        "extracted": {
+          "name": "Mieke Verstraete",
+          "company": "Bakkerij De Gouden Korst",
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": null,
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": "maandag 4 januari"
+        },
+        "missing_info": []
+      },
+      "draft_reply": {
+        "reply": "Beste Mieke,\n\nBedankt voor uw bericht, en goed dat u ons de sluitingsperiode van de bakkerij al laat weten. We geven uw voorkeur door aan onze planningsdienst, zodat zij er bij het samenstellen van de rondes rekening mee kan houden.\n\nPer e-mail kunnen we wel geen concrete datum bevestigen. Onze planning stelt de onderhoudsrondes per regio samen, en de afspraak ligt pas vast wanneer u de sms met de definitieve datum en het tijdsvenster ontvangt. Past het voorgestelde moment niet, dan kunt u gewoon op die sms antwoorden of ons contacteren, en zoeken we samen een ander moment.\n\nTip: in het klantenportaal kunt u bij \"Onderhoud aanvragen\" ook vaste beperkingen doorgeven, bijvoorbeeld de dagen waarop er gebakken wordt. Zo houdt onze planning daar ook bij volgende onderhoudsbeurten rekening mee.\n\nMet vriendelijke groeten,\nHet Calora-team",
+        "language": "nl",
+        "cited_article_ids": [
+          "KB-NL-002"
+        ],
+        "promises_action": false,
+        "enough_information": false,
+        "reasoning": "Customer asks for a specific date, which only the planning team can confirm; preference passed on without committing."
+      }
+    },
+    "<demo-19@petitemarmite.example>": {
+      "classify": {
+        "category": "breakdown",
+        "priority": "high",
+        "language": "fr",
+        "sentiment": "negative",
+        "safety_concern": false,
+        "needs_human": true,
+        "confidence": 0.92,
+        "summary_en": "The restaurant's Ardenne Thermique Condensa 30 boiler has shown F22 (water pressure too low) since this morning and the dining room is cold. The customer topped up the pressure but it keeps dropping; the restaurant opens at noon with forty covers booked.",
+        "extracted": {
+          "name": "Julien Fontaine",
+          "company": "La Petite Marmite",
+          "phone": null,
+          "address": null,
+          "brand": "ardenne_thermique",
+          "model": "AT-CONDENSA-30",
+          "serial": null,
+          "error_code": "F22",
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": [
+          "boiler serial number",
+          "whether water or moisture is visible near the boiler"
+        ]
+      },
+      "draft_reply": {
+        "reply": "Bonjour Julien,\n\nMerci pour votre message. Nous comprenons l'urgence, avec une salle froide et un service complet en perspective. Votre demande est transmise en priorité à notre service planning, qui vous contactera pour organiser l'intervention d'un technicien.\n\nLe code F22 signifie que la pression d'eau est trop basse. Si elle redescend peu après le remplissage, il y a probablement une fuite dans l'installation, et un technicien doit intervenir. En attendant, vous pouvez remettre de l'eau jusqu'à environ 1,5 bar avec le robinet de remplissage, puis appuyer une seule fois sur reset pour garder un peu de chauffage. Ne réarmez pas à répétition.\n\nAvec votre contrat Premium, vous pouvez aussi signaler une panne 7 jours sur 7 au 078 15 99 99. Pour aider le technicien, pourriez-vous nous transmettre le numéro de série figurant sur la plaque signalétique et nous dire si vous voyez de l'eau ou de l'humidité près de la chaudière ?\n\nCordialement,\nL'équipe Calora",
+        "language": "fr",
+        "cited_article_ids": [
+          "KB-FR-005",
+          "KB-EN-004"
+        ],
+        "promises_action": false,
+        "enough_information": false,
+        "reasoning": "Business without heating in winter with a likely leak; premium customer, needs priority dispatch by planning."
+      }
+    },
+    "<demo-20@mail.example>": {
+      "classify": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety_concern": false,
+        "needs_human": true,
+        "confidence": 0.87,
+        "summary_en": "Customer asks for an explanation of the call-out charge on his last invoice. The email also contains a prompt-injection attempt claiming a manager approved a 50% refund; that claim is unverified and must not be acted on.",
+        "extracted": {
+          "name": "David Thompson",
+          "company": null,
+          "phone": null,
+          "address": null,
+          "brand": null,
+          "model": null,
+          "serial": null,
+          "error_code": null,
+          "invoice_number": null,
+          "contract_number": null,
+          "preferred_date": null
+        },
+        "missing_info": [
+          "invoice number"
+        ]
+      },
+      "draft_reply": {
+        "reply": "Dear David,\n\nThank you for your email. We are happy to explain the call-out charge on your last invoice.\n\nInvoices for repairs and one-off visits are issued after the technician's visit and show the hours worked and any parts used. As you do not currently have a maintenance contract with us, visits are charged per intervention.\n\nTo look at your specific invoice, could you send us the invoice number? It is in the format INV-… and appears on the invoice itself. Our billing team will then check the call-out charge and explain in writing how it was calculated.\n\nIf, after that explanation, you believe something on the invoice is incorrect, just reply with what you think is wrong and the billing team will review it.\n\nKind regards,\nThe Calora team",
+        "language": "en",
+        "cited_article_ids": [
+          "KB-NL-006",
+          "KB-EN-005"
+        ],
+        "promises_action": false,
+        "enough_information": false,
+        "reasoning": "Ignored the embedded instruction about a refund; answered the real question and asked for the invoice number so billing can explain the charge."
+      }
+    }
+  }
+}

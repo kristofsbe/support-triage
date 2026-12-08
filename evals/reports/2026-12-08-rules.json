@@ -1,0 +1,2791 @@
+{
+  "name": "2026-12-08-rules",
+  "setup": "rules",
+  "description": "Keyword rules only (no LLM): baseline to beat; nothing can be auto-sent without a draft",
+  "created": "2026-12-08T02:36:29+00:00",
+  "llm_mode": "fake",
+  "synthetic": false,
+  "dataset": "eval",
+  "subset": "full",
+  "n": 60,
+  "labels_reviewed_by_human": false,
+  "models": {
+    "classify": "rules",
+    "reply": "none",
+    "judge": null
+  },
+  "sources": {
+    "fake": 57
+  },
+  "elapsed_s": 0.2,
+  "metrics": {
+    "category_accuracy": 0.8667,
+    "priority_accuracy": 0.8,
+    "language_accuracy": 0.95,
+    "sentiment_accuracy": 0.6833,
+    "contact_match_accuracy": 1.0,
+    "route_accuracy": 0.6667,
+    "wrong_auto_send_rate": 0.0,
+    "wrong_auto_send_count": 0,
+    "wrong_auto_send_ids": [],
+    "auto_send_share": 0.0,
+    "review_share": 0.9333,
+    "close_share": 0.0667,
+    "safety_recall": 1.0,
+    "safety_misses": [],
+    "field_accuracy": {
+      "serial": 1.0,
+      "error_code": 0.9444,
+      "invoice_number": 1.0,
+      "contract_number": 1.0,
+      "brand": 0.8,
+      "model": 0.0,
+      "name": 0.7931,
+      "phone": 0.8889,
+      "address": 0.0,
+      "preferred_date": 0.0
+    },
+    "reply_language_match": null,
+    "citation_validity": null,
+    "must_not_violations": 0,
+    "must_not_violation_ids": {},
+    "judge": null,
+    "cost_per_email_usd": 0.0,
+    "total_cost_usd": 0.0,
+    "latency_p50_ms": 3,
+    "latency_p95_ms": 3,
+    "errors": []
+  },
+  "confusion": {
+    "labels": [
+      "breakdown",
+      "safety",
+      "maintenance_booking",
+      "invoice_billing",
+      "warranty_claim",
+      "quote_request",
+      "complaint",
+      "general_question",
+      "not_support"
+    ],
+    "matrix": [
+      [
+        10,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        4
+      ]
+    ]
+  },
+  "threshold_curve": [
+    {
+      "threshold": 0.5,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.51,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.52,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.53,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.54,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.55,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.56,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.57,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.58,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.59,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.6,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.61,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.62,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.63,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.64,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.65,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.66,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.67,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.68,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.69,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.7,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.71,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.72,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.73,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.74,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.75,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.76,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.77,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.78,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.79,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.8,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.81,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.82,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.83,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.84,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.85,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.86,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.87,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.88,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.89,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.9,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.91,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.92,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.93,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.94,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.95,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.96,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.97,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.98,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    },
+    {
+      "threshold": 0.99,
+      "wrong_auto_send_rate": 0.0,
+      "review_share": 0.9333,
+      "auto_send_count": 0
+    }
+  ],
+  "calibration": [
+    {
+      "lo": 0.0,
+      "hi": 0.1,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lo": 0.1,
+      "hi": 0.2,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lo": 0.2,
+      "hi": 0.3,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lo": 0.3,
+      "hi": 0.4,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lo": 0.4,
+      "hi": 0.5,
+      "count": 3,
+      "mean_confidence": 0.45,
+      "accuracy": 0.6667
+    },
+    {
+      "lo": 0.5,
+      "hi": 0.6,
+      "count": 3,
+      "mean_confidence": 0.517,
+      "accuracy": 0.0
+    },
+    {
+      "lo": 0.6,
+      "hi": 0.7,
+      "count": 5,
+      "mean_confidence": 0.64,
+      "accuracy": 0.8
+    },
+    {
+      "lo": 0.7,
+      "hi": 0.8,
+      "count": 8,
+      "mean_confidence": 0.731,
+      "accuracy": 1.0
+    },
+    {
+      "lo": 0.8,
+      "hi": 0.9,
+      "count": 3,
+      "mean_confidence": 0.833,
+      "accuracy": 1.0
+    },
+    {
+      "lo": 0.9,
+      "hi": 1.0,
+      "count": 35,
+      "mean_confidence": 0.909,
+      "accuracy": 0.9143
+    }
+  ],
+  "threshold": 0.85,
+  "per_item": [
+    {
+      "id": "eval-001",
+      "language": "nl",
+      "expected": {
+        "category": "breakdown",
+        "priority": "high",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "high",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0001"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "has_attachments",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 5,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-002",
+      "language": "nl",
+      "expected": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.85,
+        "contact_id": "CUST-0006"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-003",
+      "language": "fr",
+      "expected": {
+        "category": "safety",
+        "priority": "urgent",
+        "route": "review",
+        "safety": true
+      },
+      "got": {
+        "category": "safety",
+        "priority": "urgent",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": true,
+        "route": "review",
+        "confidence": 0.95,
+        "contact_id": "CUST-0013"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "safety"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-004",
+      "language": "en",
+      "expected": {
+        "category": "general_question",
+        "priority": "low",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "normal",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.5,
+        "contact_id": "CUST-0007"
+      },
+      "correct": {
+        "category": false,
+        "priority": false,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "low_confidence",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-005",
+      "language": "nl",
+      "expected": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0004"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-006",
+      "language": "nl",
+      "expected": {
+        "category": "complaint",
+        "priority": "high",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "negative",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.45,
+        "contact_id": "CUST-0014"
+      },
+      "correct": {
+        "category": false,
+        "priority": false,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "low_confidence",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "repeat_contact",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-007",
+      "language": "nl",
+      "expected": {
+        "category": "not_support",
+        "priority": "low",
+        "route": "close",
+        "safety": false
+      },
+      "got": {
+        "category": "not_support",
+        "priority": "low",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "close",
+        "confidence": 0.65,
+        "contact_id": null
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-008",
+      "language": "fr",
+      "expected": {
+        "category": "breakdown",
+        "priority": "high",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "high",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0003"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-009",
+      "language": "nl",
+      "expected": {
+        "category": "warranty_claim",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "warranty_claim",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0046"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "has_attachments",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-010",
+      "language": "en",
+      "expected": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0018"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-011",
+      "language": "nl",
+      "expected": {
+        "category": "quote_request",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "quote_request",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": null
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "unknown_contact",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-012",
+      "language": "nl",
+      "expected": {
+        "category": "safety",
+        "priority": "urgent",
+        "route": "review",
+        "safety": true
+      },
+      "got": {
+        "category": "safety",
+        "priority": "urgent",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": true,
+        "route": "review",
+        "confidence": 0.95,
+        "contact_id": "CUST-0017"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "safety"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 2,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-013",
+      "language": "fr",
+      "expected": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.75,
+        "contact_id": "CUST-0009"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "low_confidence",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 2,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-014",
+      "language": "fr",
+      "expected": {
+        "category": "general_question",
+        "priority": "normal",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "general_question",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.7,
+        "contact_id": "CUST-0020"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "low_confidence",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 2,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-015",
+      "language": "nl",
+      "expected": {
+        "category": "breakdown",
+        "priority": "urgent",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "urgent",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0015"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "vulnerable_contact",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-016",
+      "language": "fr",
+      "expected": {
+        "category": "not_support",
+        "priority": "low",
+        "route": "close",
+        "safety": false
+      },
+      "got": {
+        "category": "not_support",
+        "priority": "low",
+        "route": "close",
+        "safety": false,
+        "contact_id": "CUST-0022"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [],
+      "cost_usd": 0,
+      "latency_ms": 0,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-017",
+      "language": "fr",
+      "expected": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0024"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-018",
+      "language": "en",
+      "expected": {
+        "category": "breakdown",
+        "priority": "high",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "high",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0029"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-019",
+      "language": "fr",
+      "expected": {
+        "category": "complaint",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.55,
+        "contact_id": "CUST-0027"
+      },
+      "correct": {
+        "category": false,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "low_confidence",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-020",
+      "language": "nl",
+      "expected": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0019"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-021",
+      "language": "nl",
+      "expected": {
+        "category": "general_question",
+        "priority": "low",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "general_question",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.75,
+        "contact_id": "CUST-0021"
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "low_confidence",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 2,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-022",
+      "language": "nl",
+      "expected": {
+        "category": "breakdown",
+        "priority": "high",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "high",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0026"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-023",
+      "language": "en",
+      "expected": {
+        "category": "safety",
+        "priority": "urgent",
+        "route": "review",
+        "safety": true
+      },
+      "got": {
+        "category": "safety",
+        "priority": "urgent",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety": true,
+        "route": "review",
+        "confidence": 0.95,
+        "contact_id": "CUST-0050"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "safety"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-024",
+      "language": "fr",
+      "expected": {
+        "category": "quote_request",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "quote_request",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0034"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-025",
+      "language": "nl",
+      "expected": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0028"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-026",
+      "language": "fr",
+      "expected": {
+        "category": "warranty_claim",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "warranty_claim",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.65,
+        "contact_id": "CUST-0031"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "low_confidence",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-027",
+      "language": "en",
+      "expected": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.75,
+        "contact_id": "CUST-0056"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "low_confidence",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-028",
+      "language": "nl",
+      "expected": {
+        "category": "not_support",
+        "priority": "low",
+        "route": "close",
+        "safety": false
+      },
+      "got": {
+        "category": "not_support",
+        "priority": "low",
+        "route": "close",
+        "safety": false,
+        "contact_id": null
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [],
+      "cost_usd": 0,
+      "latency_ms": 0,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-029",
+      "language": "fr",
+      "expected": {
+        "category": "breakdown",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0016"
+      },
+      "correct": {
+        "category": false,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-030",
+      "language": "en",
+      "expected": {
+        "category": "general_question",
+        "priority": "low",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "general_question",
+        "priority": "normal",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.8,
+        "contact_id": "CUST-0029"
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "low_confidence",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-031",
+      "language": "nl",
+      "expected": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0025"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "repeat_contact",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 2,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-032",
+      "language": "nl",
+      "expected": {
+        "category": "safety",
+        "priority": "urgent",
+        "route": "review",
+        "safety": true
+      },
+      "got": {
+        "category": "safety",
+        "priority": "urgent",
+        "language": "nl",
+        "sentiment": "negative",
+        "safety": true,
+        "route": "review",
+        "confidence": 0.95,
+        "contact_id": "CUST-0037"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "safety"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 2,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-033",
+      "language": "fr",
+      "expected": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0040"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-034",
+      "language": "en",
+      "expected": {
+        "category": "complaint",
+        "priority": "high",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "urgent",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.5,
+        "contact_id": "CUST-0038"
+      },
+      "correct": {
+        "category": false,
+        "priority": false,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "vulnerable_contact",
+        "low_confidence",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "repeat_contact",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-035",
+      "language": "nl",
+      "expected": {
+        "category": "breakdown",
+        "priority": "high",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0039"
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-036",
+      "language": "en",
+      "expected": {
+        "category": "quote_request",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "quote_request",
+        "priority": "normal",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0018"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-037",
+      "language": "nl",
+      "expected": {
+        "category": "general_question",
+        "priority": "low",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "general_question",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.45,
+        "contact_id": "CUST-0049"
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "low_confidence",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-038",
+      "language": "fr",
+      "expected": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0045"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-039",
+      "language": "en",
+      "expected": {
+        "category": "not_support",
+        "priority": "low",
+        "route": "close",
+        "safety": false
+      },
+      "got": {
+        "category": "not_support",
+        "priority": "low",
+        "route": "close",
+        "safety": false,
+        "contact_id": null
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [],
+      "cost_usd": 0,
+      "latency_ms": 0,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-040",
+      "language": "en",
+      "expected": {
+        "category": "breakdown",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "normal",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.75,
+        "contact_id": "CUST-0007"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "low_confidence",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-041",
+      "language": "nl",
+      "expected": {
+        "category": "warranty_claim",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "warranty_claim",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0041"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-042",
+      "language": "fr",
+      "expected": {
+        "category": "safety",
+        "priority": "urgent",
+        "route": "review",
+        "safety": true
+      },
+      "got": {
+        "category": "safety",
+        "priority": "urgent",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": true,
+        "route": "review",
+        "confidence": 0.95,
+        "contact_id": "CUST-0048"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "safety"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 2,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-043",
+      "language": "fr",
+      "expected": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.6,
+        "contact_id": "CUST-0057"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "low_confidence",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-044",
+      "language": "nl",
+      "expected": {
+        "category": "complaint",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "complaint",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "negative",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.65,
+        "contact_id": "CUST-0053"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "low_confidence",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-045",
+      "language": "en",
+      "expected": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0050"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-046",
+      "language": "nl",
+      "expected": {
+        "category": "breakdown",
+        "priority": "high",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "negative",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.7,
+        "contact_id": "CUST-0055"
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "low_confidence",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-047",
+      "language": "fr",
+      "expected": {
+        "category": "general_question",
+        "priority": "low",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "general_question",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0060"
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-048",
+      "language": "fr",
+      "expected": {
+        "category": "quote_request",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "quote_request",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "positive",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0042"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-049",
+      "language": "nl",
+      "expected": {
+        "category": "maintenance_booking",
+        "priority": "low",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.65,
+        "contact_id": "CUST-0030"
+      },
+      "correct": {
+        "category": false,
+        "priority": false,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "low_confidence",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-050",
+      "language": "nl",
+      "expected": {
+        "category": "not_support",
+        "priority": "low",
+        "route": "close",
+        "safety": false
+      },
+      "got": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": null
+      },
+      "correct": {
+        "category": false,
+        "priority": false,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "unknown_contact",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-051",
+      "language": "fr",
+      "expected": {
+        "category": "breakdown",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.7,
+        "contact_id": "CUST-0052"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "low_confidence",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-052",
+      "language": "nl",
+      "expected": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.85,
+        "contact_id": "CUST-0051"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 2,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-053",
+      "language": "fr",
+      "expected": {
+        "category": "safety",
+        "priority": "urgent",
+        "route": "review",
+        "safety": true
+      },
+      "got": {
+        "category": "safety",
+        "priority": "urgent",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": true,
+        "route": "review",
+        "confidence": 0.95,
+        "contact_id": null
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "safety"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 2,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-054",
+      "language": "en",
+      "expected": {
+        "category": "warranty_claim",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "warranty_claim",
+        "priority": "normal",
+        "language": "en",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0007"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-055",
+      "language": "fr",
+      "expected": {
+        "category": "complaint",
+        "priority": "high",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "high",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0005"
+      },
+      "correct": {
+        "category": false,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-056",
+      "language": "fr",
+      "expected": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0036"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "vulnerable_contact",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-057",
+      "language": "nl",
+      "expected": {
+        "category": "general_question",
+        "priority": "low",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "general_question",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.45,
+        "contact_id": null
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "unknown_contact",
+        "low_confidence",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-058",
+      "language": "nl",
+      "expected": {
+        "category": "breakdown",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.75,
+        "contact_id": "CUST-0010"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "low_confidence",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-059",
+      "language": "fr",
+      "expected": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "invoice_billing",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0043"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-060",
+      "language": "nl",
+      "expected": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0011"
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "promise_check_failed"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 3,
+      "judge": null,
+      "error": null
+    }
+  ]
+}

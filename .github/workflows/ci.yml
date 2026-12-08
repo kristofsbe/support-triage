@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv python install 3.13
+      - run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Type check (pyright strict on app/)
+        run: uv run pyright
+      - name: Unit + property tests
+        run: uv run pytest -q
+      - name: Eval smoke (12 emails, replay mode, no API key)
+        working-directory: .
+        env:
+          LLM_MODE: replay
+        run: uv run --project backend python -m evals.run --setup default --subset smoke --mode replay --lexical --no-judge --out-dir /tmp/evals --fail-on-safety-miss
+
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg17
+        env:
+          POSTGRES_USER: triage
+          POSTGRES_PASSWORD: triage
+          POSTGRES_DB: triage
+        ports: ["5441:5432"]
+        options: --health-cmd "pg_isready -U triage" --health-interval 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6391:6379"]
+      mailpit:
+        image: axllent/mailpit:v1.34
+        ports: ["8125:8025", "1125:1025"]
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      LLM_MODE: fake
+      DEMO_MODE: "true"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv python install 3.13
+      - run: uv sync --frozen
+      - run: uv run alembic upgrade head
+      - run: uv run python -m app.cli seed
+      - run: uv run pytest -q -m integration tests/integration
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

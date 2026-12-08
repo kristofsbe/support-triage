@@ -1,0 +1,48 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "input_hash": "a2c98592e22aa4b4d66ea081b6bdef69a299c107d171a13129aa33f8f8d3814f",
+  "input_preview": {
+    "attachments": "[]",
+    "body": "Goedemorgen,\n\nOnze warmtepomp (Noordwind Aqua 9, serienummer NW-2403-05195-0) staat sinds vanochtend op E47 en het huis koelt af. De druk staat op 1,2 bar. Ik heb hem één keer uit en aan gezet, maar d",
+    "from": "hilde.vermeulen@vlaamsmail.example",
+    "subject": "Geen verwarming - E47"
+  },
+  "input_tokens": 0,
+  "key": "4c3f7a8a56faa2d433b31884527dd6ef",
+  "latency_ms": 0,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.95,
+    "extracted": {
+      "address": "Meensesteenweg 166, Roeselare",
+      "brand": "noordwind",
+      "company": null,
+      "contract_number": null,
+      "error_code": "E47",
+      "invoice_number": null,
+      "model": "NW-AQ9",
+      "name": "Hilde Vermeulen",
+      "phone": null,
+      "preferred_date": null,
+      "serial": "NW-2403-05195-0"
+    },
+    "language": "nl",
+    "missing_info": [
+      "whether hot water still works",
+      "whether the strainer and valves have been checked"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Customer's Noordwind Aqua 9 heat pump has shown error E47 (flow sensor fault) since this morning and the house is cooling down. System pressure is 1.2 bar and one power cycle did not clear the fault. She asks for a technician to be sent."
+  },
+  "output_tokens": 0,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T02:47:52.922413Z",
+  "synthetic": true,
+  "validation_errors": []
+}

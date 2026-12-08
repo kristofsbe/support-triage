@@ -1,0 +1,48 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "input_hash": "6ed3ef73541878a745a059ab173a74fab70e26666baaf7e7d8dbdaec99485eeb",
+  "input_preview": {
+    "attachments": "[]",
+    "body": "Dag,\n\nDe ventilatie in het café staat op P5. Stekker 30 seconden uitgetrokken, maar de fout komt terug. Het is niet dringend dringend, maar met de feestdagen zit het hier vol, dus liefst snel.\n\nSteven",
+    "from": "steven@pleintje.example",
+    "subject": "Ventilatie café P5"
+  },
+  "input_tokens": 0,
+  "key": "f3625e6301c78c5ff285591c7f42027c",
+  "latency_ms": 0,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.88,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": "Café 't Pleintje",
+      "contract_number": null,
+      "error_code": "P5",
+      "invoice_number": null,
+      "model": null,
+      "name": "Steven",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "ventilation unit model and serial number",
+      "date of the last filter change"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "The ventilation unit in the customer's café shows P5 (exhaust fan fault). Unplugging it for 30 seconds did not clear the fault. Not an emergency, but the café is busy over the holidays so he would like a quick visit."
+  },
+  "output_tokens": 0,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T02:47:53.014261Z",
+  "synthetic": true,
+  "validation_errors": []
+}

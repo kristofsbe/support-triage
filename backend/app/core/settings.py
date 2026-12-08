@@ -27,6 +27,11 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+asyncpg://triage:triage@localhost:5441/triage"
     redis_url: str = "redis://localhost:6391/0"
+    celery_queue: str = "triage"
+    broker_visibility_timeout: int = 600
+    broker_restore_interval: int = 10
+    broker_restore_throttle: int = 10
+    crash_after_node: str | None = None  # fault injection for the crash-recovery test only
 
     # Mail
     smtp_host: str = "localhost"

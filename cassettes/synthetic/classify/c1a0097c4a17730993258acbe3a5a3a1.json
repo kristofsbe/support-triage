@@ -1,0 +1,45 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "input_hash": "8282ee4bffdc0cc8f0cf6e74d4bfe7fcb1cde28165e88fae1ae31e8e108f00a6",
+  "input_preview": {
+    "attachments": "[]",
+    "body": "Hallo,\n\nWij zijn met de bakkerij gesloten van 1 tot en met 4 januari. Kan het onderhoud van de ketel op maandag 4 januari gebeuren? Dan zijn we niet aan het bakken.\n\nGroetjes,\nMieke Verstraete\nBakkeri",
+    "from": "mieke@goudenkorst.example",
+    "subject": "Onderhoud op 4 januari?"
+  },
+  "input_tokens": 0,
+  "key": "c1a0097c4a17730993258acbe3a5a3a1",
+  "latency_ms": 0,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "maintenance_booking",
+    "confidence": 0.9,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": "Bakkerij De Gouden Korst",
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Mieke Verstraete",
+      "phone": null,
+      "preferred_date": "maandag 4 januari",
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "positive",
+    "summary_en": "Bakery customer asks whether the annual boiler maintenance can be done on Monday 4 January, as the bakery is closed from 1 to 4 January. A specific date can only be set by the planning team."
+  },
+  "output_tokens": 0,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T02:47:53.025481Z",
+  "synthetic": true,
+  "validation_errors": []
+}

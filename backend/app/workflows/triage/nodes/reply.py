@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import Any, ClassVar, Literal
 
 from pydantic import BaseModel
 from pydantic_ai import RunContext, Tool
 
 from app.domain.decide import DecisionInput, decide
-from app.domain.models import DraftReply, ReplyLanguage
+from app.domain.models import DraftReply, ReplyLanguage, Route
 from app.domain.promise_check import check_promises, mentions_ai
 from app.kb.search import KbSearcher
 from app.llm.gateway import LlmCall, LlmResult
@@ -42,7 +42,7 @@ class RetrieveNode(Node[TriageDeps]):
         x = c.raw.extracted
         terms = [e.subject, c.raw.summary_en, x.error_code or "", x.model or "", x.brand or ""]
         query = " ".join(t for t in terms if t).strip()
-        hits = await deps.kb.search(query, limit=4)
+        hits = await deps.kb.search(query, limit=3)
         return RetrieveOut(query=query, hits=hits)
 
 
@@ -219,4 +219,5 @@ class DecideNode(RouterNode[TriageDeps]):
             reasons=[r.value for r in decision.reasons],
             hints=[h.value for h in decision.hints],
         )
-        return DecideOut(route=decision.route.value, decision=decision, threshold=deps.decision.threshold)  # type: ignore[arg-type]
+        route: Literal["auto_send", "review"] = "auto_send" if decision.route == Route.auto_send else "review"
+        return DecideOut(route=route, decision=decision, threshold=deps.decision.threshold, inputs=x)

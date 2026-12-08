@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.domain.decide import Decision
+from app.domain.decide import Decision, DecisionInput
 from app.domain.models import Category, Classification, CrmContext, DraftReply, Priority
 from app.kb.search import KbHit
 
@@ -112,6 +112,7 @@ class DecideOut(BaseModel):
     route: Literal["auto_send", "review"]
     decision: Decision
     threshold: float
+    inputs: DecisionInput
 
 
 class ReviewOut(BaseModel):

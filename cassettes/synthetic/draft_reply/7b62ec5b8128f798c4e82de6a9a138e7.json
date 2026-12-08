@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "input_hash": "282a3edb50945fdd3da0230e66b71a8ddbb6d5d79a197bde759fb21025cbcf76",
+  "input_preview": {
+    "body": "Bonjour,\n\nComment puis-je planifier l'entretien annuel de ma chaudière et de la ventilation ? C'est compris dans mon contrat premium, si je ne me trompe pas.\n\nBien à vous,\nBernard Dumont",
+    "category": "maintenance_booking",
+    "contact": "CUST-0054",
+    "language": "fr",
+    "subject": "Entretien annuel chaudière et ventilation"
+  },
+  "input_tokens": 0,
+  "key": "7b62ec5b8128f798c4e82de6a9a138e7",
+  "latency_ms": 0,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-006"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Routine booking question; CRM confirms an active premium contract and the booking article covers everything.",
+    "reply": "Bonjour Bernard,\n\nMerci pour votre message. Vous avez raison : l'entretien annuel est compris dans nos contrats d'entretien, et donc aussi dans votre contrat Premium.\n\nPour le planifier, vous avez trois possibilités : via le portail client (choisissez « Demander un entretien » et indiquez vos jours de préférence ou vos contraintes), par e-mail à support@calora.example avec votre nom, votre adresse et votre numéro de contrat (CTR-…), ou par téléphone pendant les heures de bureau, du lundi au vendredi. Précisez qu'il s'agit à la fois de la chaudière et de la ventilation.\n\nNotre service planning organise les tournées par région : la visite est généralement planifiée endéans les 4 à 8 semaines suivant votre demande, et vous recevez la date définitive et la plage horaire par SMS.\n\nLors de la visite, le technicien effectue notamment une analyse de combustion sur la chaudière et un contrôle des filtres de la ventilation. Conservez bien l'attestation d'entretien que vous recevrez ensuite.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 0,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T02:47:52.963204Z",
+  "synthetic": true,
+  "validation_errors": []
+}

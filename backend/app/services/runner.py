@@ -21,7 +21,7 @@ from app.llm.gateway import LlmGateway
 from app.mail.smtp import SmtpMailer
 from app.services.settings_store import load_triage_settings, to_decision_config
 from app.services.sql_store import SqlSink, SqlStepStore
-from app.workflow.engine import TaskContext, Workflow, WorkflowResult
+from app.workflow.engine import StepRecord, TaskContext, Workflow, WorkflowResult
 from app.workflows.triage.deps import TriageDeps
 from app.workflows.triage.schema import TRIAGE_SCHEMA
 
@@ -30,6 +30,28 @@ log = get_logger(__name__)
 
 class TicketLocked(Exception):
     """Another worker is running this ticket right now."""
+
+
+class CrashingStepStore(SqlStepStore):
+    """Fault injection for the crash-recovery integration test (CRASH_AFTER_NODE). After the named node is
+    persisted, the whole worker (pool child and parent) is SIGKILLed — once, guarded by a marker file."""
+
+    def __init__(self, sm: async_sessionmaker[AsyncSession], node: str) -> None:
+        super().__init__(sm)
+        self.node = node
+
+    async def save(self, run_id: str, record: StepRecord) -> None:
+        await super().save(run_id, record)
+        import os
+        import signal
+        from pathlib import Path
+
+        marker = Path(f"/tmp/support-triage-crash-{run_id}")  # noqa: S108 - test-only fault injection
+        if record.node == self.node and record.status == "completed" and not marker.exists():  # noqa: ASYNC240
+            marker.write_text("crashed")  # noqa: ASYNC240
+            log.warning("fault_injection.crash", node=self.node, run_id=run_id)
+            os.kill(os.getppid(), signal.SIGKILL)
+            os._exit(137)
 
 
 def make_crm(settings: Settings, sm: async_sessionmaker[AsyncSession]) -> CrmClient:
@@ -102,9 +124,14 @@ async def run_ticket(engine: AsyncEngine, ticket_id: str, *, gateway: LlmGateway
             ctx = TaskContext(
                 run_id=ticket_id, payload=payload, meta={"human_decision": decision} if decision else {}
             )
+            store = (
+                CrashingStepStore(sm, settings.crash_after_node)
+                if settings.crash_after_node
+                else SqlStepStore(sm)
+            )
             wf = Workflow(
                 TRIAGE_SCHEMA,
-                SqlStepStore(sm),
+                store,
                 span_factory=lambda name: span(name, trace_id=trace_id),
             )
             t0 = time.perf_counter()

@@ -1,0 +1,48 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "input_hash": "4e60fbe4257e6bdd7aee8fa91255fbeee372ce5c24204132209dc22e4031d03c",
+  "input_preview": {
+    "attachments": "[]",
+    "body": "Bonjour,\n\nLa chaudière de la salle (Ardenne Thermique Condensa 30) affiche F22 depuis ce matin et la salle est froide. J'ai remis de la pression mais elle redescend. Nous ouvrons à midi avec quarante ",
+    "from": "julien.fontaine@petitemarmite.example",
+    "subject": "Plus de chauffage au restaurant"
+  },
+  "input_tokens": 0,
+  "key": "a97477b4c4562f52527b7db2d6d35c70",
+  "latency_ms": 0,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.92,
+    "extracted": {
+      "address": null,
+      "brand": "ardenne_thermique",
+      "company": "La Petite Marmite",
+      "contract_number": null,
+      "error_code": "F22",
+      "invoice_number": null,
+      "model": "AT-CONDENSA-30",
+      "name": "Julien Fontaine",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "boiler serial number",
+      "whether water or moisture is visible near the boiler"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "The restaurant's Ardenne Thermique Condensa 30 boiler has shown F22 (water pressure too low) since this morning and the dining room is cold. The customer topped up the pressure but it keeps dropping; the restaurant opens at noon with forty covers booked."
+  },
+  "output_tokens": 0,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T02:47:53.030986Z",
+  "synthetic": true,
+  "validation_errors": []
+}

@@ -57,7 +57,7 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ASYNC", "S", "PTH"]
 ignore = ["S101", "S311", "RUF001", "RUF002", "RUF003", "S608", "E501"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S", "PTH"]
+"tests/**" = ["S", "PTH", "ASYNC"]
 
 [tool.pyright]
 include = ["app"]

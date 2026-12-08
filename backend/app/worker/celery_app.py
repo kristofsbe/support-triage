@@ -15,12 +15,17 @@ celery_app.conf.update(
     task_acks_late=True,  # a killed worker's task is redelivered → crash recovery
     task_reject_on_worker_lost=True,
     worker_prefetch_multiplier=1,
-    task_default_queue="triage",
+    task_default_queue=_s.celery_queue,
     task_serializer="json",
     result_serializer="json",
     accept_content=["json"],
     result_expires=3600,
-    broker_transport_options={"visibility_timeout": 600},
+    # unacked tasks of a dead worker come back after the visibility timeout (crash recovery)
+    broker_transport_options={
+        "visibility_timeout": _s.broker_visibility_timeout,
+        "unacked_restore_interval": _s.broker_restore_interval,
+        "unacked_restore_throttle": _s.broker_restore_throttle,
+    },
     beat_schedule={
         "sla-sweep": {"task": "app.worker.tasks.sla_sweep_task", "schedule": float(_s.sla_beat_seconds)},
         "retention": {"task": "app.worker.tasks.retention_task", "schedule": 6 * 3600.0},
