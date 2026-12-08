@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EvalsRouteImport } from './routes/evals'
 import { Route as KbRouteImport } from './routes/kb'
+import { Route as LabelsRouteImport } from './routes/labels'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TicketsIdRouteImport } from './routes/tickets.$id'
@@ -29,6 +30,11 @@ const EvalsRoute = EvalsRouteImport.update({
 const KbRoute = KbRouteImport.update({
   id: '/kb',
   path: '/kb',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabelsRoute = LabelsRouteImport.update({
+  id: '/labels',
+  path: '/labels',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReviewRoute = ReviewRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/evals': typeof EvalsRoute
   '/kb': typeof KbRoute
+  '/labels': typeof LabelsRoute
   '/review': typeof ReviewRoute
   '/settings': typeof SettingsRoute
   '/tickets/$id': typeof TicketsIdRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/evals': typeof EvalsRoute
   '/kb': typeof KbRoute
+  '/labels': typeof LabelsRoute
   '/review': typeof ReviewRoute
   '/settings': typeof SettingsRoute
   '/tickets/$id': typeof TicketsIdRoute
@@ -68,20 +76,36 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/evals': typeof EvalsRoute
   '/kb': typeof KbRoute
+  '/labels': typeof LabelsRoute
   '/review': typeof ReviewRoute
   '/settings': typeof SettingsRoute
   '/tickets/$id': typeof TicketsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/evals' | '/kb' | '/review' | '/settings' | '/tickets/$id'
+  fullPaths:
+    | '/'
+    | '/evals'
+    | '/kb'
+    | '/labels'
+    | '/review'
+    | '/settings'
+    | '/tickets/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/evals' | '/kb' | '/review' | '/settings' | '/tickets/$id'
+  to:
+    | '/'
+    | '/evals'
+    | '/kb'
+    | '/labels'
+    | '/review'
+    | '/settings'
+    | '/tickets/$id'
   id:
     | '__root__'
     | '/'
     | '/evals'
     | '/kb'
+    | '/labels'
     | '/review'
     | '/settings'
     | '/tickets/$id'
@@ -91,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EvalsRoute: typeof EvalsRoute
   KbRoute: typeof KbRoute
+  LabelsRoute: typeof LabelsRoute
   ReviewRoute: typeof ReviewRoute
   SettingsRoute: typeof SettingsRoute
   TicketsIdRoute: typeof TicketsIdRoute
@@ -117,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/kb'
       fullPath: '/kb'
       preLoaderRoute: typeof KbRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/labels': {
+      id: '/labels'
+      path: '/labels'
+      fullPath: '/labels'
+      preLoaderRoute: typeof LabelsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/review': {
@@ -147,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EvalsRoute: EvalsRoute,
   KbRoute: KbRoute,
+  LabelsRoute: LabelsRoute,
   ReviewRoute: ReviewRoute,
   SettingsRoute: SettingsRoute,
   TicketsIdRoute: TicketsIdRoute,

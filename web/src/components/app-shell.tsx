@@ -11,6 +11,7 @@ import {
 	Play,
 	Settings,
 	Sun,
+	Tags,
 	Thermometer,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -35,6 +36,7 @@ const NAV = [
 	{ to: "/review", label: "Review", icon: ListChecks },
 	{ to: "/kb", label: "Knowledge base", icon: BookOpen },
 	{ to: "/evals", label: "Evals", icon: FlaskConical },
+	{ to: "/labels", label: "Labels", icon: Tags },
 	{ to: "/settings", label: "Settings", icon: Settings },
 ] as const;
 
@@ -44,6 +46,7 @@ const TITLES: [RegExp, string][] = [
 	[/^\/tickets\//, "Ticket"],
 	[/^\/kb/, "Knowledge base"],
 	[/^\/evals/, "Evals"],
+	[/^\/labels/, "Eval labels"],
 	[/^\/settings/, "Settings"],
 ];
 
