@@ -1,8 +1,6 @@
 # support-triage — common commands. `just` lists them.
 set dotenv-load := false
-export COMPOSE_IGNORE_ORPHANS := "true"
 
-obs := "-f docker-compose.yml -f docker-compose.observability.yml"
 py := "uv run --project backend"
 
 default:
@@ -30,12 +28,8 @@ up:
 up-infra:
     docker compose up -d postgres redis mailpit
 
-# Self-hosted Langfuse on http://localhost:3101 (admin@calora.example / calora-local-admin)
-up-obs:
-    docker compose {{obs}} up -d langfuse-web langfuse-worker
-
 down:
-    docker compose {{obs}} down
+    docker compose down
 
 logs service="worker":
     docker compose logs -f {{service}}

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-KEYS = ("ANTHROPIC_API_KEY", "OPENROUTER_API_KEY")
+KEYS = ("ANTHROPIC_API_KEY", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY")
 
 
 def parse(path: Path) -> dict[str, str]:
@@ -25,7 +25,7 @@ def merge_env(src: str, dst: str) -> int:
     shared = parse(s)
     if not shared:
         print(
-            f"no keys found in {s} (create it with ANTHROPIC_API_KEY=... and optionally OPENROUTER_API_KEY=...)"
+            f"no keys found in {s} (create it with ANTHROPIC_API_KEY=...; optionally LANGFUSE_PUBLIC_KEY/LANGFUSE_SECRET_KEY)"
         )
         return 0
     lines = d.read_text(encoding="utf-8").splitlines() if d.exists() else []

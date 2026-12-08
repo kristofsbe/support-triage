@@ -43,22 +43,6 @@ async def check_anthropic(s: Settings) -> Check:
         return Check("anthropic key", FAIL, f"network error: {type(exc).__name__}")
 
 
-async def check_openrouter(s: Settings) -> Check:
-    if s.openrouter_api_key is None or not s.openrouter_api_key.get_secret_value():
-        return Check(
-            "openrouter key", WARN, "not set — setups openrouter-openai/-gemini are skipped (optional)"
-        )
-    try:
-        async with httpx.AsyncClient(timeout=15) as c:
-            r = await c.get(
-                "https://openrouter.ai/api/v1/key",
-                headers={"Authorization": f"Bearer {s.openrouter_api_key.get_secret_value()}"},
-            )
-        return Check("openrouter key", OK if r.status_code == 200 else FAIL, f"HTTP {r.status_code}")
-    except httpx.HTTPError as exc:
-        return Check("openrouter key", FAIL, f"network error: {type(exc).__name__}")
-
-
 async def check_db(s: Settings) -> list[Check]:
     from sqlalchemy import text
 
@@ -113,7 +97,9 @@ async def check_http(name: str, url: str, required: bool = True) -> Check:
 
 def check_langfuse(s: Settings) -> Check:
     if not (s.langfuse_public_key and s.langfuse_secret_key):
-        return Check("langfuse", WARN, "LANGFUSE_* keys not set — tracing disabled")
+        return Check(
+            "langfuse", OK, "no LANGFUSE_* keys: tracing off (optional; Langfuse Cloud keys enable it)"
+        )
     try:
         from langfuse import Langfuse
 
@@ -124,7 +110,7 @@ def check_langfuse(s: Settings) -> Check:
         ).auth_check()
         return Check("langfuse", OK if ok else FAIL, f"{s.langfuse_host} auth_check={ok}")
     except Exception as exc:
-        return Check("langfuse", WARN, f"{s.langfuse_host}: {type(exc).__name__} (run `just up-obs`)")
+        return Check("langfuse", WARN, f"{s.langfuse_host}: {type(exc).__name__}")
 
 
 def check_cassettes(s: Settings) -> list[Check]:
@@ -177,15 +163,12 @@ def cost_estimate() -> Check:
     from app.llm.pricing import cost_usd
 
     classify_h = cost_usd("claude-haiku-5-5", 3000, 700)
-    classify_s = cost_usd("claude-sonnet-5-5", 3000, 700)
     reply_s = cost_usd("claude-sonnet-5-5", 7000, 900)
     reply_h = cost_usd("claude-haiku-5-5", 7000, 900)
     judge = cost_usd("claude-sonnet-5-5", 2500, 300)
     per = {
         "default": classify_h + reply_s + judge,
-        "sonnet": classify_s + reply_s + judge,
         "haiku": classify_h + reply_h + judge,
-        "openrouter x2": 2 * (cost_usd("openai/gpt-6.1-terra", 3000, 700) + reply_s + judge),
     }
     total = 60 * sum(per.values()) + 20 * (classify_h + reply_s)
     parts = ", ".join(f"{k} ≈ ${60 * v:.2f}" for k, v in per.items())
@@ -217,7 +200,7 @@ async def run_doctor() -> int:
             str(env_file) if env_file.exists() else "missing — run `just env`",
         )
     )
-    checks += [await check_anthropic(s), await check_openrouter(s)]
+    checks.append(await check_anthropic(s))
     checks += await check_db(s)
     checks.append(await check_redis(s))
     checks.append(await check_http("mailpit", f"{s.mailpit_api_url}/api/v1/info"))

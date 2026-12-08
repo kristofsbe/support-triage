@@ -1,4 +1,5 @@
-"""Langfuse tracing (OTel based). No-op when LANGFUSE_* keys are not configured.
+"""Optional Langfuse tracing (OTel based): enabled by Langfuse Cloud project keys (LANGFUSE_PUBLIC_KEY /
+LANGFUSE_SECRET_KEY); a no-op without them.
 
 Every ticket gets a deterministic trace id derived from the ticket id, so the UI can link to the trace
 before it is flushed, and a resumed workflow lands in the same trace.
@@ -48,8 +49,13 @@ def trace_id_for(ticket_id: str) -> str:
 def trace_url(trace_id: str | None) -> str | None:
     if not trace_id:
         return None
-    s = get_settings()
-    return f"{s.langfuse_ui_url}/project/{s.langfuse_project_id}/traces/{trace_id}"
+    client = langfuse_client()
+    if client is None:
+        return None
+    try:
+        return str(client.get_trace_url(trace_id=trace_id))
+    except Exception:  # tracing must never break the API
+        return None
 
 
 @contextlib.contextmanager

@@ -39,16 +39,10 @@ class Settings(BaseSettings):
     support_address: str = "support@calora.example"
     support_name: str = "Calora Services"
     mailpit_api_url: str = "http://localhost:8125"
-    imap_enabled: bool = False
-    imap_host: str = "localhost"
-    imap_port: int = 993
-    imap_user: str = ""
-    imap_password: SecretStr = SecretStr("")
 
     # LLM
     llm_mode: LlmMode = "fake"
     anthropic_api_key: SecretStr | None = None
-    openrouter_api_key: SecretStr | None = None
     classify_model: str = "anthropic:claude-haiku-5-5"
     reply_model: str = "anthropic:claude-sonnet-5-5"
     judge_model: str = "anthropic:claude-sonnet-5-5"
@@ -81,12 +75,10 @@ class Settings(BaseSettings):
     embedding_dim: int = 384
     fastembed_cache_dir: Path = REPO_ROOT / ".cache" / "fastembed"
 
-    # Tracing
+    # Tracing (optional): set Langfuse Cloud project keys to enable; nothing is traced without them
     langfuse_public_key: str | None = None
     langfuse_secret_key: SecretStr | None = None
-    langfuse_host: str = "http://localhost:3101"
-    langfuse_ui_url: str = "http://localhost:3101"
-    langfuse_project_id: str = "calora-triage"
+    langfuse_host: str = "https://cloud.langfuse.com"
 
     # Label review (dev only): editing evals/dataset through the API
     label_editing: bool = False

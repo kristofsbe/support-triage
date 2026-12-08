@@ -14,15 +14,12 @@ x-backend: &backend
     SMTP_HOST: mailpit
     SMTP_PORT: "1025"
     MAILPIT_API_URL: http://mailpit:8025
-    LANGFUSE_HOST: ${LANGFUSE_HOST_INTERNAL:-http://host.docker.internal:3101}
     LLM_MODE: ${LLM_MODE:-replay}
     DEMO_MODE: ${DEMO_MODE:-true}
     FASTEMBED_CACHE_DIR: /cache/fastembed
     LOG_JSON: "true"
     ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
     SESSION_SECRET: ${SESSION_SECRET:-}
-  extra_hosts:
-    - "host.docker.internal:host-gateway"
   volumes:
     - fastembed-cache:/cache/fastembed
   depends_on:

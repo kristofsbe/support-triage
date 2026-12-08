@@ -34,11 +34,6 @@ celery_app.conf.update(
         },
         "retention": {"task": "app.worker.tasks.retention_task", "schedule": 6 * 3600.0},
         "recovery": {"task": "app.worker.tasks.recovery_sweep_task", "schedule": 60.0},
-        **(
-            {"imap-poll": {"task": "app.worker.tasks.imap_poll_task", "schedule": 30.0}}
-            if _s.imap_enabled
-            else {}
-        ),
     },
     timezone="UTC",
 )

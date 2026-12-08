@@ -225,8 +225,6 @@ async def run(
     tag: str | None,
 ) -> dict[str, Any]:
     settings = get_settings()
-    if setup.needs_openrouter and mode in ("live", "record") and not settings.openrouter_api_key:
-        raise SystemExit(f"setup {setup.name} needs OPENROUTER_API_KEY")
     eff_mode: LlmMode = "fake" if setup.rules_only else mode
     gateway = LlmGateway(
         settings,
@@ -358,9 +356,6 @@ def main(argv: list[str] | None = None) -> int:
     total = 0.0
     for n in names:
         setup = SETUPS[n]
-        if setup.needs_openrouter and not get_settings().openrouter_api_key and mode in ("live", "record"):
-            print(f"[{n}] skipped: OPENROUTER_API_KEY not set")
-            continue
         report = asyncio.run(
             run(
                 setup,

@@ -366,21 +366,6 @@ class LlmGateway:
                 api_key=key.get_secret_value(), max_retries=0, timeout=self.settings.llm_timeout_s
             )
             return AnthropicModel(name, provider=AnthropicProvider(anthropic_client=client))
-        if provider == "openrouter":
-            from openai import AsyncOpenAI
-            from pydantic_ai.models.openai import OpenAIChatModel
-            from pydantic_ai.providers.openrouter import OpenRouterProvider
-
-            key = self.settings.openrouter_api_key
-            if key is None:
-                raise PermanentLlmError("OPENROUTER_API_KEY is not set")
-            client = AsyncOpenAI(
-                api_key=key.get_secret_value(),
-                base_url="https://openrouter.ai/api/v1",
-                max_retries=0,
-                timeout=self.settings.llm_timeout_s,
-            )
-            return OpenAIChatModel(name, provider=OpenRouterProvider(openai_client=client))
         if provider == "test":
             from pydantic_ai.models.test import TestModel
 
