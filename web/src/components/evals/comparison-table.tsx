@@ -105,7 +105,23 @@ export function ComparisonTable({
 						>
 							<td className="py-2 pr-3 pl-4">
 								<div className="flex flex-wrap items-center gap-2">
-									<span className="text-[13px] font-medium">{r.setup}</span>
+									{onSelect ? (
+										// Real button so rows can be selected from the keyboard.
+										<button
+											type="button"
+											onClick={(e) => {
+												e.stopPropagation();
+												onSelect(r.name);
+											}}
+											aria-pressed={selected === r.name}
+											data-testid="comparison-select"
+											className="rounded-sm text-left text-[13px] font-medium hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+										>
+											{r.setup}
+										</button>
+									) : (
+										<span className="text-[13px] font-medium">{r.setup}</span>
+									)}
 									{r.synthetic && <SyntheticBadge />}
 								</div>
 								<div className="text-[11px] text-muted-foreground">

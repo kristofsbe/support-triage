@@ -221,7 +221,7 @@
           "tickets"
         ],
         "summary": "Review Queue",
-        "description": "Tickets waiting for a human, most at-risk first: soonest SLA deadline, then priority.",
+        "description": "Tickets waiting for a human (incl. failed ones), most at-risk first: soonest SLA deadline, then priority.",
         "operationId": "review_queue_v1_review_get",
         "responses": {
           "200": {
@@ -362,6 +362,50 @@
             }
           }
         },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tickets/{ticket_id}/retry": {
+      "post": {
+        "tags": [
+          "tickets"
+        ],
+        "summary": "Retry Ticket",
+        "description": "Re-run a failed ticket (e.g. after an outage). Completed nodes are skipped.",
+        "operationId": "retry_ticket_v1_tickets__ticket_id__retry_post",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Ticket Id"
+            }
+          }
+        ],
         "responses": {
           "202": {
             "description": "Successful Response",
@@ -673,7 +717,7 @@
             "required": false,
             "schema": {
               "type": "number",
-              "default": 2,
+              "default": 2.0,
               "title": "Interval S"
             }
           }
@@ -708,7 +752,7 @@
           "stream"
         ],
         "summary": "Stream",
-        "description": "Live ticket events (Redis pub/sub → SSE). The web app invalidates its queries on each event.",
+        "description": "Live ticket events (Redis pub/sub \u2192 SSE). The web app invalidates its queries on each event.",
         "operationId": "stream_v1_stream_get",
         "responses": {
           "200": {
@@ -1745,8 +1789,8 @@
         "properties": {
           "auto_send_threshold": {
             "type": "number",
-            "maximum": 1,
-            "minimum": 0,
+            "maximum": 1.0,
+            "minimum": 0.0,
             "title": "Auto Send Threshold"
           },
           "auto_send_categories": {
@@ -1987,7 +2031,7 @@
           "cost_usd": {
             "type": "number",
             "title": "Cost Usd",
-            "default": 0
+            "default": 0.0
           },
           "reasons": {
             "items": {
@@ -2422,7 +2466,7 @@
           "cost_usd": {
             "type": "number",
             "title": "Cost Usd",
-            "default": 0
+            "default": 0.0
           },
           "reasons": {
             "items": {

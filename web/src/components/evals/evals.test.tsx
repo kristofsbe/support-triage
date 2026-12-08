@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
 import type { EvalReport } from "#/api/types";
 import sample from "#/test/fixtures/sample-eval-report.json";
 import { CalibrationChart } from "./calibration-chart";
@@ -29,6 +30,17 @@ describe("ComparisonTable", () => {
 		expect(within(row).getByText("93.3%")).toBeInTheDocument();
 		expect(within(row).getByText("$0.0040")).toBeInTheDocument();
 		expect(within(row).getByText("2.1 s")).toBeInTheDocument();
+	});
+});
+
+describe("ComparisonTable keyboard", () => {
+	it("selects a row from a focusable button", async () => {
+		const onSelect = vi.fn();
+		render(<ComparisonTable reports={[report]} onSelect={onSelect} />);
+		const btn = screen.getByRole("button", { name: "SAMPLE" });
+		btn.focus();
+		await userEvent.keyboard("{Enter}");
+		expect(onSelect).toHaveBeenCalledWith(report.name);
 	});
 });
 

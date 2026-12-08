@@ -7,11 +7,13 @@ import { ApiError } from "#/api/client";
 import { keys, reassign, settingsQuery, ticketQuery } from "#/api/queries";
 import { CATEGORIES, type Category, PRIORITIES, type Priority, type TicketDetail } from "#/api/types";
 import { CategoryBadge, Flags, PriorityIndicator, SlaTimer, StatusChip } from "#/components/badges";
+import { ErrorBanner } from "#/components/error-banner";
 import { KbArticleSheet } from "#/components/kb-article-sheet";
 import { AiPanel } from "#/components/ticket/ai-panel";
 import { CrmCard } from "#/components/ticket/crm-card";
 import { DraftEditor } from "#/components/ticket/draft-editor";
 import { EmailPanel } from "#/components/ticket/email-panel";
+import { FailedBanner } from "#/components/ticket/failed-banner";
 import { AiCalls, HumanActions, OutboundEmails, WorkflowTimeline } from "#/components/ticket/timeline";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "#/components/ui/select";
 import { Skeleton } from "#/components/ui/skeleton";
@@ -76,11 +78,18 @@ function ReassignControls({ ticket }: { ticket: TicketDetail }) {
 
 function TicketPage() {
 	const { id } = Route.useParams();
+	// Keyed by id so per-ticket state (pending decision, open article) never leaks into the next ticket.
+	return <TicketView key={id} id={id} />;
+}
+
+function TicketView({ id }: { id: string }) {
 	const [pending, setPending] = useState(false);
 	const {
 		data: t,
 		isPending,
 		error,
+		refetch,
+		isFetching,
 	} = useQuery({
 		...ticketQuery(id),
 		// While triage runs or a decision is being processed, poll as a safety net next to SSE.
@@ -109,10 +118,17 @@ function TicketPage() {
 				</div>
 			</div>
 		);
-	if (error || !t)
+	if (error instanceof ApiError && error.status === 404)
+		return <div className="p-10 text-center text-sm text-muted-foreground">Ticket not found.</div>;
+	if (!t)
 		return (
-			<div className="p-10 text-center text-sm text-muted-foreground">
-				{error instanceof ApiError && error.status === 404 ? "Ticket not found." : `Error: ${error?.message}`}
+			<div className="mx-auto max-w-2xl p-10">
+				<ErrorBanner
+					title="Could not load this ticket"
+					error={error}
+					onRetry={() => void refetch()}
+					retrying={isFetching}
+				/>
 			</div>
 		);
 
@@ -136,10 +152,14 @@ function TicketPage() {
 					{(reviewable || t.status === "processing") && <ReassignControls ticket={t} />}
 				</div>
 			</div>
-			{t.error && (
-				<div className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300">
-					{t.error}
-				</div>
+			{t.status === "failed" ? (
+				<FailedBanner ticket={t} />
+			) : (
+				t.error && (
+					<div className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300">
+						{t.error}
+					</div>
+				)
 			)}
 			<div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
 				<div className="space-y-4 lg:sticky lg:top-0">

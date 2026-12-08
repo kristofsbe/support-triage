@@ -27,6 +27,7 @@ import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
 import { Skeleton } from "#/components/ui/skeleton";
 import { useNow } from "#/hooks/use-now";
+import { useUrlSearchInput } from "#/hooks/use-url-search-input";
 import { formatMs, formatPct, formatUsd, relativeTime } from "#/lib/format";
 import { cn } from "#/lib/utils";
 
@@ -205,17 +206,10 @@ function InboxPage() {
 	const navigate = useNavigate({ from: "/" });
 	const { data, isPending, error, isFetching } = useQuery(ticketsQuery(search));
 	const [sorting, setSorting] = useState<SortingState>([]);
-	const [q, setQ] = useState(search.q ?? "");
+	const [q, setQ] = useUrlSearchInput(search.q ?? "", (v) =>
+		navigate({ search: (s) => ({ ...s, q: v || undefined }), replace: true }),
+	);
 	const fresh = useFreshIds(data?.items);
-
-	// Debounce the search box into the URL.
-	useEffect(() => {
-		const t = window.setTimeout(() => {
-			if ((search.q ?? "") !== q)
-				void navigate({ search: (s) => ({ ...s, q: q || undefined }), replace: true });
-		}, 250);
-		return () => window.clearTimeout(t);
-	}, [q, search.q, navigate]);
 
 	const table = useTable({
 		features,
@@ -277,10 +271,7 @@ function InboxPage() {
 						variant="ghost"
 						size="sm"
 						className="h-8 text-muted-foreground"
-						onClick={() => {
-							setQ("");
-							void navigate({ search: {} });
-						}}
+						onClick={() => void navigate({ search: {} })}
 					>
 						<X className="size-3.5" /> Reset
 					</Button>

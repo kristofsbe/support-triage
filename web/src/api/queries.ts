@@ -14,6 +14,8 @@ export interface TicketFilters {
 export const keys = {
 	tickets: ["tickets"] as const,
 	review: ["review"] as const,
+	/** Prefix of every ticket-detail query. */
+	ticketAll: ["ticket"] as const,
 	ticket: (id: string) => ["ticket", id] as const,
 	metrics: ["metrics"] as const,
 	settings: ["settings"] as const,
@@ -125,6 +127,9 @@ export const decide = (id: string, body: Omit<DecisionRequest, "actor">) =>
 			body: { ...body, actor: WEB_ACTOR },
 		}),
 	);
+
+export const retryTicket = (id: string) =>
+	unwrap(api.POST("/v1/tickets/{ticket_id}/retry", { params: { path: { ticket_id: id } } }));
 
 export const reassign = (id: string, body: { category?: Category; priority?: Priority }) =>
 	unwrap(

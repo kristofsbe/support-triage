@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { keys, saveSettings, settingsQuery } from "#/api/queries";
 import type { Category, SettingsOut } from "#/api/types";
 import { CategoryBadge } from "#/components/badges";
+import { ErrorBanner } from "#/components/error-banner";
 import { KV, Section } from "#/components/section";
 import { Button } from "#/components/ui/button";
 import { Checkbox } from "#/components/ui/checkbox";
@@ -164,7 +165,18 @@ function RoutingForm({ settings }: { settings: SettingsOut }) {
 }
 
 function SettingsPage() {
-	const { data: s, isPending } = useQuery(settingsQuery());
+	const { data: s, isPending, error, refetch, isFetching } = useQuery(settingsQuery());
+	if (!s && error)
+		return (
+			<div className="mx-auto max-w-4xl p-5">
+				<ErrorBanner
+					title="Could not load settings"
+					error={error}
+					onRetry={() => void refetch()}
+					retrying={isFetching}
+				/>
+			</div>
+		);
 	if (isPending || !s)
 		return (
 			<div className="mx-auto max-w-4xl space-y-4 p-5">

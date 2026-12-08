@@ -4,6 +4,7 @@ import { FlaskConical } from "lucide-react";
 import { useState } from "react";
 import { evalReportQuery, evalReportsQuery } from "#/api/queries";
 import type { EvalReport } from "#/api/types";
+import { ErrorBanner } from "#/components/error-banner";
 import { ComparisonTable } from "#/components/evals/comparison-table";
 import { ReportDetail } from "#/components/evals/report-detail";
 import { Section } from "#/components/section";
@@ -45,13 +46,36 @@ function EvalsPage() {
 			</div>
 		);
 	if (list.error)
-		return <p className="p-5 text-sm text-destructive">Could not load reports: {list.error.message}</p>;
+		return (
+			<div className="p-5">
+				<ErrorBanner
+					title="Could not load eval reports"
+					error={list.error}
+					onRetry={() => void list.refetch()}
+					retrying={list.isFetching}
+				/>
+			</div>
+		);
 	if (!list.data.length) return <EmptyState />;
+
+	const failed = list.data.filter((_, i) => details[i]?.error);
+	const firstError = details.find((d) => d.error)?.error;
 
 	return (
 		<div className="mx-auto max-w-[1600px] space-y-5 p-5" data-testid="evals-page">
 			<Section title="Model comparison" bodyClassName="p-0">
-				{reports.length < list.data.length && <Skeleton className="m-3 h-10" />}
+				{failed.length > 0 && (
+					<ErrorBanner
+						className="m-3"
+						title={`Could not load ${failed.length === 1 ? "report" : "reports"} ${failed.map((r) => r.name).join(", ")}`}
+						error={firstError}
+						onRetry={() => {
+							for (const d of details) if (d.error) void d.refetch();
+						}}
+						retrying={details.some((d) => d.error && d.isFetching)}
+					/>
+				)}
+				{details.some((d) => d.isPending && !d.error) && <Skeleton className="m-3 h-10" />}
 				<ComparisonTable reports={reports} selected={current?.name} onSelect={setSelected} />
 			</Section>
 			{current && <ReportDetail report={current} all={reports} />}

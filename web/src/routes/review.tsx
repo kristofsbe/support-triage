@@ -1,9 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { CheckCircle2, ExternalLink, ShieldAlert } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { reviewQuery, settingsQuery, ticketQuery } from "#/api/queries";
-import type { TicketSummary } from "#/api/types";
+import { toast } from "sonner";
+import { keys, reviewQuery, settingsQuery, ticketQuery } from "#/api/queries";
+import type { TicketDetail, TicketSummary } from "#/api/types";
 import {
 	CategoryBadge,
 	ConfidenceBar,
@@ -14,12 +15,15 @@ import {
 	SlaTimer,
 	StatusChip,
 } from "#/components/badges";
+import { ErrorBanner } from "#/components/error-banner";
 import { KbArticleSheet } from "#/components/kb-article-sheet";
 import { Section } from "#/components/section";
-import { DraftEditor } from "#/components/ticket/draft-editor";
+import { DraftEditor, type DraftEditorHandle } from "#/components/ticket/draft-editor";
+import { FailedBanner } from "#/components/ticket/failed-banner";
 import { Skeleton } from "#/components/ui/skeleton";
 import { type DecisionAction, useDecision } from "#/hooks/use-decision";
 import { formatDateTime } from "#/lib/format";
+import { decisionBlock, overlayOpen, reviewCommand } from "#/lib/review-shortcuts";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/review")({ component: ReviewPage });
@@ -33,14 +37,6 @@ const SHORTCUTS: [string, string][] = [
 	["↵", "open ticket"],
 	["esc", "leave editor"],
 ];
-
-function isTyping(el: EventTarget | null) {
-	const e = el as HTMLElement | null;
-	return (
-		!!e &&
-		(e.tagName === "INPUT" || e.tagName === "TEXTAREA" || e.tagName === "SELECT" || e.isContentEditable)
-	);
-}
 
 function QueueItem({ t, selected, onSelect }: { t: TicketSummary; selected: boolean; onSelect: () => void }) {
 	const ref = useRef<HTMLButtonElement>(null);
@@ -74,7 +70,7 @@ function QueueItem({ t, selected, onSelect }: { t: TicketSummary; selected: bool
 			<div className="mt-1.5 flex items-center gap-2">
 				<CategoryBadge category={t.category} />
 				<PriorityIndicator priority={t.priority} />
-				{t.status === "escalated" && <StatusChip status={t.status} />}
+				{(t.status === "escalated" || t.status === "failed") && <StatusChip status={t.status} />}
 			</div>
 		</button>
 	);
@@ -85,15 +81,28 @@ function Preview({
 	onDecide,
 	busy,
 	textareaRef,
+	handleRef,
 }: {
 	id: string;
 	onDecide: (action: DecisionAction, reply?: string) => void;
 	busy: boolean;
 	textareaRef: React.RefObject<HTMLTextAreaElement | null>;
+	handleRef: React.RefObject<DraftEditorHandle | null>;
 }) {
-	const { data: t } = useQuery(ticketQuery(id));
+	const { data: t, error, refetch, isFetching } = useQuery(ticketQuery(id));
 	const { data: settings } = useQuery(settingsQuery());
 	const [article, setArticle] = useState<string | null>(null);
+	if (!t && error)
+		return (
+			<div className="p-5">
+				<ErrorBanner
+					title="Could not load this ticket"
+					error={error}
+					onRetry={() => void refetch()}
+					retrying={isFetching}
+				/>
+			</div>
+		);
 	if (!t)
 		return (
 			<div className="space-y-3 p-5">
@@ -123,6 +132,7 @@ function Preview({
 					Open ticket <ExternalLink className="size-3" />
 				</Link>
 			</div>
+			{t.status === "failed" && <FailedBanner ticket={t} />}
 			<Section title="Why it needs a human" bodyClassName="space-y-2.5">
 				<ReasonChips reasons={t.reasons ?? []} hints={t.hints} />
 				<div className="flex items-center gap-3">
@@ -147,6 +157,7 @@ function Preview({
 				onOpenArticle={setArticle}
 				onDecide={onDecide}
 				textareaRef={textareaRef}
+				handleRef={handleRef}
 			/>
 			<KbArticleSheet articleId={article} onClose={() => setArticle(null)} />
 		</div>
@@ -155,12 +166,14 @@ function Preview({
 
 function ReviewPage() {
 	const navigate = useNavigate();
-	const { data, isPending } = useQuery(reviewQuery());
+	const qc = useQueryClient();
+	const { data, isPending, error, refetch, isFetching } = useQuery(reviewQuery());
 	// Hide decided tickets immediately; the server drops them once the worker has resumed the workflow.
 	const [decided, setDecided] = useState<Set<string>>(new Set());
 	const items = useMemo(() => (data?.items ?? []).filter((t) => !decided.has(t.id)), [data, decided]);
 	const [selectedId, setSelectedId] = useState<string | null>(null);
 	const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+	const editorRef = useRef<DraftEditorHandle | null>(null);
 	const decision = useDecision();
 
 	const index = Math.max(
@@ -198,40 +211,48 @@ function ReviewPage() {
 		);
 	};
 
+	/** Keyboard decisions go through the same gates as the buttons in the draft editor. */
+	const actFromKeyboard = (action: "approve" | "reject") => {
+		if (!selected || decision.isPending) return;
+		const detail = qc.getQueryData<TicketDetail>(keys.ticket(selected.id));
+		const blocked = decisionBlock(action, detail, { edited: editorRef.current?.isEdited() ?? false });
+		if (blocked) {
+			toast.warning(blocked, { id: "review-shortcut-blocked" });
+			return;
+		}
+		act(selected, action);
+	};
+
 	useEffect(() => {
 		const onKey = (e: KeyboardEvent) => {
-			if (e.metaKey || e.ctrlKey || e.altKey) return;
-			if (isTyping(e.target)) {
-				if (e.key === "Escape") (e.target as HTMLElement).blur();
-				return;
-			}
+			const command = reviewCommand(e, { overlayOpen: overlayOpen() });
+			if (!command) return;
 			const move = (d: number) => {
 				const next = items[Math.min(items.length - 1, Math.max(0, index + d))];
 				if (next) setSelectedId(next.id);
 			};
-			switch (e.key) {
-				case "j":
-				case "ArrowDown":
+			switch (command) {
+				case "blur":
+					(e.target as HTMLElement).blur();
+					return;
+				case "next":
 					move(1);
 					break;
-				case "k":
-				case "ArrowUp":
+				case "prev":
 					move(-1);
 					break;
-				case "a":
-					act(selected, "approve");
+				case "approve":
+					actFromKeyboard("approve");
 					break;
-				case "r":
-					act(selected, "reject");
+				case "reject":
+					actFromKeyboard("reject");
 					break;
-				case "e":
+				case "edit":
 					textareaRef.current?.focus();
 					break;
-				case "Enter":
+				case "open":
 					if (selected) void navigate({ to: "/tickets/$id", params: { id: selected.id } });
 					break;
-				default:
-					return;
 			}
 			e.preventDefault();
 		};
@@ -249,6 +270,15 @@ function ReviewPage() {
 					</span>
 				</div>
 				<div className="min-h-0 flex-1 overflow-y-auto" data-testid="review-list">
+					{error && (
+						<ErrorBanner
+							className="m-3"
+							title="Could not load the review queue"
+							error={error}
+							onRetry={() => void refetch()}
+							retrying={isFetching}
+						/>
+					)}
 					{isPending &&
 						Array.from({ length: 6 }, (_, i) => (
 							// biome-ignore lint/suspicious/noArrayIndexKey: skeleton rows
@@ -262,7 +292,7 @@ function ReviewPage() {
 							onSelect={() => setSelectedId(t.id)}
 						/>
 					))}
-					{!isPending && items.length === 0 && (
+					{!isPending && !error && items.length === 0 && (
 						<div className="flex flex-col items-center gap-2 px-6 py-20 text-center text-muted-foreground">
 							<CheckCircle2 className="size-8 text-emerald-500/70" />
 							<p className="text-sm font-medium text-foreground">Queue is empty</p>
@@ -285,10 +315,12 @@ function ReviewPage() {
 						id={selected.id}
 						busy={decision.isPending}
 						textareaRef={textareaRef}
+						handleRef={editorRef}
 						onDecide={(action, reply) => act(selected, action, reply)}
 					/>
 				) : (
-					!isPending && (
+					!isPending &&
+					!error && (
 						<div className="grid h-full place-items-center text-sm text-muted-foreground">
 							Nothing selected
 						</div>

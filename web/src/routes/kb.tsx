@@ -1,14 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Search, Sparkles, Type } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { kbArticlesQuery, kbSearchQuery } from "#/api/queries";
 import type { KbHit } from "#/api/types";
 import { LanguagePill } from "#/components/badges";
+import { ErrorBanner } from "#/components/error-banner";
 import { KbArticleSheet } from "#/components/kb-article-sheet";
 import { stripMarkdown } from "#/components/markdown";
 import { Input } from "#/components/ui/input";
 import { Skeleton } from "#/components/ui/skeleton";
+import { useUrlSearchInput } from "#/hooks/use-url-search-input";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/kb")({
@@ -122,18 +124,15 @@ function HitRow({
 function KbPage() {
 	const search = Route.useSearch();
 	const navigate = useNavigate({ from: "/kb" });
-	const [q, setQ] = useState(search.q ?? "");
+	const [q, setQ] = useUrlSearchInput(
+		search.q ?? "",
+		(v) => navigate({ search: { q: v || undefined }, replace: true }),
+		300,
+	);
 	const [article, setArticle] = useState<string | null>(null);
 	const [lang, setLang] = useState<string | null>(null);
 	const articles = useQuery(kbArticlesQuery());
 	const hits = useQuery(kbSearchQuery(search.q ?? ""));
-
-	useEffect(() => {
-		const t = window.setTimeout(() => {
-			if ((search.q ?? "") !== q) void navigate({ search: { q: q || undefined }, replace: true });
-		}, 300);
-		return () => window.clearTimeout(t);
-	}, [q, search.q, navigate]);
 
 	const searching = (search.q ?? "").trim().length > 1;
 	const maxScore = Math.max(0, ...(hits.data ?? []).map((h) => h.score));
@@ -173,7 +172,7 @@ function KbPage() {
 					<div data-testid="kb-results">
 						<div className="flex items-center gap-4 border-b bg-muted/30 px-5 py-2 text-[11px] text-muted-foreground">
 							<span>
-								{hits.data?.length ?? 0} results for{" "}
+								{hits.data && !hits.error ? `${hits.data.length} results for ` : "Searching for "}
 								<span className="font-medium text-foreground">“{search.q}”</span>
 							</span>
 							<span className="ml-auto inline-flex items-center gap-1.5">
@@ -186,22 +185,37 @@ function KbPage() {
 								<span className="size-2 rounded-full bg-emerald-500" /> full-text (ts_rank_cd)
 							</span>
 						</div>
-						{hits.isPending && <Skeleton className="m-5 h-20" />}
-						{hits.data?.map((h) => (
-							<HitRow
-								key={h.article_id}
-								hit={h}
-								maxScore={maxScore}
-								maxText={maxText}
-								onOpen={() => setArticle(h.article_id)}
+						{hits.error ? (
+							<ErrorBanner
+								className="m-5"
+								title="Search failed"
+								error={hits.error}
+								onRetry={() => void hits.refetch()}
+								retrying={hits.isFetching}
 							/>
-						))}
-						{hits.data?.length === 0 && <p className="p-5 text-sm text-muted-foreground">No matches.</p>}
+						) : (
+							hits.isPending && <Skeleton className="m-5 h-20" />
+						)}
+						{!hits.error &&
+							hits.data?.map((h) => (
+								<HitRow
+									key={h.article_id}
+									hit={h}
+									maxScore={maxScore}
+									maxText={maxText}
+									onOpen={() => setArticle(h.article_id)}
+								/>
+							))}
+						{!hits.error && hits.data?.length === 0 && (
+							<p className="p-5 text-sm text-muted-foreground">No matches.</p>
+						)}
 					</div>
 				) : (
 					<div>
 						<div className="flex items-center gap-2 px-5 py-2.5">
-							<span className="text-xs text-muted-foreground">{list.length} articles</span>
+							<span className="text-xs text-muted-foreground">
+								{articles.data ? `${list.length} articles` : ""}
+							</span>
 							<div className="ml-auto flex gap-1">
 								{[null, "nl", "fr", "en"].map((l) => (
 									<button
@@ -232,13 +246,26 @@ function KbPage() {
 									<tr
 										key={a.id}
 										onClick={() => setArticle(a.id)}
-										className="h-10 cursor-pointer border-b border-border/60 hover:bg-accent/50"
+										data-testid="kb-article-row"
+										className="h-10 cursor-pointer border-b border-border/60 hover:bg-accent/50 focus-within:bg-accent/50"
 									>
 										<td className="px-5 font-mono text-xs text-muted-foreground">{a.id}</td>
 										<td>
 											<LanguagePill language={a.lang} />
 										</td>
-										<td className="text-[13px]">{a.title}</td>
+										<td className="text-[13px]">
+											{/* Real button so the row is reachable and operable by keyboard. */}
+											<button
+												type="button"
+												onClick={(e) => {
+													e.stopPropagation();
+													setArticle(a.id);
+												}}
+												className="rounded-sm text-left hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+											>
+												{a.title}
+											</button>
+										</td>
 										<td className="px-5">
 											<div className="flex flex-wrap gap-1">
 												{a.tags.slice(0, 5).map((t) => (
@@ -255,7 +282,17 @@ function KbPage() {
 								))}
 							</tbody>
 						</table>
-						{articles.isPending && <Skeleton className="m-5 h-40" />}
+						{articles.error ? (
+							<ErrorBanner
+								className="m-5"
+								title="Could not load knowledge-base articles"
+								error={articles.error}
+								onRetry={() => void articles.refetch()}
+								retrying={articles.isFetching}
+							/>
+						) : (
+							articles.isPending && <Skeleton className="m-5 h-40" />
+						)}
 					</div>
 				)}
 			</div>

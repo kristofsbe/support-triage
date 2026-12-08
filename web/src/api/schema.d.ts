@@ -64,7 +64,7 @@ export interface paths {
         };
         /**
          * Review Queue
-         * @description Tickets waiting for a human, most at-risk first: soonest SLA deadline, then priority.
+         * @description Tickets waiting for a human (incl. failed ones), most at-risk first: soonest SLA deadline, then priority.
          */
         get: operations["review_queue_v1_review_get"];
         put?: never;
@@ -110,6 +110,26 @@ export interface paths {
          * @description Approve (send the AI draft), edit (send an edited reply) or reject (no reply). Enqueues a resume.
          */
         post: operations["decide_ticket_v1_tickets__ticket_id__decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/tickets/{ticket_id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Retry Ticket
+         * @description Re-run a failed ticket (e.g. after an outage). Completed nodes are skipped.
+         */
+        post: operations["retry_ticket_v1_tickets__ticket_id__retry_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1106,6 +1126,37 @@ export interface operations {
                 "application/json": components["schemas"]["DecisionRequest"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DecisionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    retry_ticket_v1_tickets__ticket_id__retry_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             202: {

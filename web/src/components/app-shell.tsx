@@ -1,10 +1,11 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
 	BookOpen,
 	FlaskConical,
 	Inbox,
 	ListChecks,
+	LogOut,
 	Monitor,
 	Moon,
 	Play,
@@ -14,7 +15,8 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { toast } from "sonner";
-import { playDemo, reviewQuery, settingsQuery } from "#/api/queries";
+import { keys, logout, meQuery, playDemo, reviewQuery, settingsQuery } from "#/api/queries";
+import type { MeResponse } from "#/api/types";
 import { Button } from "#/components/ui/button";
 import {
 	DropdownMenu,
@@ -97,6 +99,40 @@ function ThemeToggle() {
 				</DropdownMenuRadioGroup>
 			</DropdownMenuContent>
 		</DropdownMenu>
+	);
+}
+
+function SignOutButton() {
+	const qc = useQueryClient();
+	const { data: me } = useQuery(meQuery());
+	const m = useMutation({
+		mutationFn: logout,
+		onSuccess: () => {
+			// Drop cached data from the session, then flip the gate to the login page.
+			qc.removeQueries({ predicate: (q) => q.queryKey[0] !== keys.me[0] });
+			qc.setQueryData<MeResponse>(keys.me, (prev) => ({ auth_enabled: true, ...prev, authenticated: false }));
+			void qc.invalidateQueries({ queryKey: keys.me });
+		},
+		onError: (e) => toast.error("Sign out failed", { description: e.message }),
+	});
+	if (!me?.auth_enabled) return null;
+	return (
+		<Tooltip>
+			<TooltipTrigger asChild>
+				<Button
+					variant="ghost"
+					size="icon"
+					className="size-8"
+					aria-label="Sign out"
+					onClick={() => m.mutate()}
+					disabled={m.isPending}
+					data-testid="sign-out"
+				>
+					<LogOut className="size-4" />
+				</Button>
+			</TooltipTrigger>
+			<TooltipContent>Sign out</TooltipContent>
+		</Tooltip>
 	);
 }
 
@@ -191,7 +227,10 @@ export function AppShell({ children }: { children: ReactNode }) {
 				</nav>
 				<div className="mt-auto flex items-center justify-between border-t border-sidebar-border px-3 py-2">
 					<LiveDot />
-					<ThemeToggle />
+					<div className="flex items-center">
+						<SignOutButton />
+						<ThemeToggle />
+					</div>
 				</div>
 			</aside>
 			<div className="flex min-w-0 flex-1 flex-col">

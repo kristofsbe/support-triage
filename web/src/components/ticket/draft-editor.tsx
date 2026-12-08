@@ -1,6 +1,6 @@
 import { useForm } from "@tanstack/react-form";
 import { BookOpen, Check, PenLine, Send, X } from "lucide-react";
-import type { Ref } from "react";
+import { type Ref, useImperativeHandle } from "react";
 import type { TicketDetail } from "#/api/types";
 import { Section } from "#/components/section";
 import { Button } from "#/components/ui/button";
@@ -30,6 +30,14 @@ export function CitationChips({ ids, onOpen }: { ids: string[]; onOpen: (id: str
 	);
 }
 
+/** Imperative view of the editor for keyboard shortcuts on the review page. */
+export interface DraftEditorHandle {
+	/** The reply differs from the AI draft (approving would silently send the original). */
+	isEdited: () => boolean;
+}
+
+const isEditedReply = (reply: string, draft: string) => reply.trim() !== "" && reply !== draft;
+
 export function DraftEditor({
 	ticket,
 	onDecide,
@@ -37,6 +45,7 @@ export function DraftEditor({
 	busy,
 	pending,
 	textareaRef,
+	handleRef,
 	compact,
 }: {
 	ticket: TicketDetail;
@@ -46,6 +55,7 @@ export function DraftEditor({
 	/** A decision was submitted and the worker hasn't finished yet. */
 	pending?: boolean;
 	textareaRef?: Ref<HTMLTextAreaElement>;
+	handleRef?: Ref<DraftEditorHandle>;
 	compact?: boolean;
 }) {
 	const reviewable = REVIEWABLE.has(ticket.status) && !pending;
@@ -54,6 +64,10 @@ export function DraftEditor({
 		defaultValues: { reply: ticket.final_reply ?? draft },
 		onSubmit: ({ value }) => onDecide("edit", value.reply),
 	});
+	useImperativeHandle(handleRef, () => ({ isEdited: () => isEditedReply(form.state.values.reply, draft) }), [
+		form,
+		draft,
+	]);
 
 	if (!reviewable && !pending) {
 		const sent = ticket.final_reply;
@@ -137,7 +151,7 @@ export function DraftEditor({
 				) : (
 					<form.Subscribe selector={(s) => s.values.reply}>
 						{(reply) => {
-							const edited = reply.trim() !== "" && reply !== draft;
+							const edited = isEditedReply(reply, draft);
 							return (
 								<div className="flex flex-wrap items-center gap-2">
 									<Button

@@ -46,14 +46,17 @@ export function LiveUpdatesProvider({
 		let disposed = false;
 		const pending = new Set<string>();
 
-		const flush = () => {
+		/** `all`: after a (re)connect we may have missed events for any ticket, so refresh every detail view. */
+		const flush = (all = false) => {
+			window.clearTimeout(flushTimer);
 			flushTimer = undefined;
 			const ids = [...pending];
 			pending.clear();
 			void qc.invalidateQueries({ queryKey: keys.tickets });
 			void qc.invalidateQueries({ queryKey: keys.review });
 			void qc.invalidateQueries({ queryKey: keys.metrics });
-			for (const id of ids) void qc.invalidateQueries({ queryKey: keys.ticket(id) });
+			if (all) void qc.invalidateQueries({ queryKey: keys.ticketAll });
+			else for (const id of ids) void qc.invalidateQueries({ queryKey: keys.ticket(id) });
 		};
 
 		const connect = () => {
@@ -64,7 +67,7 @@ export function LiveUpdatesProvider({
 				retry = 0;
 				setStatus("live");
 				// We may have missed events while disconnected.
-				flush();
+				flush(true);
 			});
 			es.addEventListener("open", () => setStatus("live"));
 			es.addEventListener("ticket", (e) => {

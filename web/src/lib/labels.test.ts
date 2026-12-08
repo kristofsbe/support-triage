@@ -25,12 +25,16 @@ describe("reason codes", () => {
 			"has_attachments",
 			"repeat_contact",
 			"promise_check_failed",
+			"untrusted_model_output",
+			"model_only_not_support",
 		];
 		for (const g of gates) {
 			expect(REASON_LABELS[g], g).toBeDefined();
 			expect(reasonDescription(g)).not.toBe("");
 		}
 		expect(reasonLabel("vulnerable_contact")).toBe("Vulnerable customer");
+		expect(reasonLabel("untrusted_model_output")).toBe("Untrusted model output");
+		expect(reasonLabel("model_only_not_support")).toBe("Model says not support");
 	});
 	it("humanizes unknown codes instead of failing", () => {
 		expect(reasonLabel("some_new_gate")).toBe("Some new gate");

@@ -35,6 +35,16 @@ export const REASON_LABELS: Record<string, { label: string; description: string 
 		label: "Promise check failed",
 		description: "Second-pass check found an unsupported promise in the draft.",
 	},
+	untrusted_model_output: {
+		label: "Untrusted model output",
+		description:
+			"Produced by the heuristic fake LLM or synthetic fixtures outside demo mode; never auto-sent.",
+	},
+	model_only_not_support: {
+		label: "Model says not support",
+		description:
+			"Only the model judged this not a support email (known sender or low confidence); a human confirms before closing.",
+	},
 	safety_urgent: { label: "Safety → urgent", description: "Safety issues are always urgent." },
 	vulnerable_breakdown_urgent: {
 		label: "Vulnerable + breakdown → urgent",
