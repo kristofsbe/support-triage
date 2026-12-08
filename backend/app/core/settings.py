@@ -69,7 +69,11 @@ class Settings(BaseSettings):
     salesforce_client_id: str = ""
     salesforce_client_secret: SecretStr = SecretStr("")
     salesforce_api_version: str = "v68.0"
+    # optional: only needed when the org has more than one API-only integration user
+    salesforce_integration_username: str = ""
     dataverse_url: str = ""
+    # safety check: live setup/verify scripts refuse to write unless the connected environment has this name
+    dataverse_env_name: str = ""
     dataverse_tenant_id: str = ""
     dataverse_client_id: str = ""
     dataverse_client_secret: SecretStr = SecretStr("")

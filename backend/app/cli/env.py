@@ -4,7 +4,22 @@ from __future__ import annotations
 
 from pathlib import Path
 
-KEYS = ("ANTHROPIC_API_KEY", "TYPESAFE_API_KEY", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY")
+KEYS = (
+    "ANTHROPIC_API_KEY",
+    "TYPESAFE_API_KEY",
+    "LANGFUSE_PUBLIC_KEY",
+    "LANGFUSE_SECRET_KEY",
+    # live CRMs (shared conventions with the other demos: ECA `ai-demos`, Entra app `ai-demos-crm`)
+    "SALESFORCE_INSTANCE_URL",
+    "SALESFORCE_CLIENT_ID",
+    "SALESFORCE_CLIENT_SECRET",
+    "SALESFORCE_INTEGRATION_USERNAME",
+    "DATAVERSE_URL",
+    "DATAVERSE_ENV_NAME",
+    "DATAVERSE_TENANT_ID",
+    "DATAVERSE_CLIENT_ID",
+    "DATAVERSE_CLIENT_SECRET",
+)
 
 
 def parse(path: Path) -> dict[str, str]:
