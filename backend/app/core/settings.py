@@ -99,6 +99,12 @@ class Settings(BaseSettings):
     langfuse_ui_url: str = "http://localhost:3101"
     langfuse_project_id: str = "calora-triage"
 
+    # Label review (dev only): editing evals/dataset through the API
+    label_editing: bool = False
+    label_reviewer: str | None = None  # defaults to the OS user name
+    eval_dataset_dir: Path = REPO_ROOT / "evals" / "dataset"
+    eval_reports_dir: Path = REPO_ROOT / "evals" / "reports"
+
     # Web / auth
     admin_password: SecretStr | None = None
     session_secret: SecretStr = SecretStr("dev-only-change-me")

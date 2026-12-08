@@ -23,3 +23,5 @@ web/blob-report/
 # Local caches
 .cache/
 *.log
+.labels.lock
+evals/dataset/*.tmp
