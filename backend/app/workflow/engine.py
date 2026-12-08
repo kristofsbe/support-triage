@@ -245,9 +245,16 @@ class Workflow[D]:
         started = datetime.now(UTC)
         t0 = time.perf_counter()
         ihash = node.input_hash(ctx)
+        result: BaseModel | None = None
         try:
+            parked: Park | None = None
             with self.span_factory(node.name):
-                result = await node.run(ctx, deps)
+                try:
+                    result = await node.run(ctx, deps)
+                except Park as p:  # parking is not an error: keep it out of the span's error status
+                    parked = p
+            if parked is not None:
+                raise parked
         except Park as park:
             out = park.output.model_dump(mode="json") if park.output is not None else {"reason": park.reason}
             await self.store.save(
@@ -262,6 +269,7 @@ class Workflow[D]:
             )
             log.warning("workflow.node_failed", run_id=ctx.run_id, node=node.name, error=repr(exc)[:500])
             raise StepFailed(node.name, exc) from exc
+        assert result is not None
         output = result.model_dump(mode="json")
         ctx.outputs[node.name] = output
         await self.store.save(
