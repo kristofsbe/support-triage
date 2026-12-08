@@ -335,12 +335,15 @@ class LlmGateway:
                 input_tokens=res.input_tokens,
                 output_tokens=res.output_tokens,
                 cost_usd=res.cost_usd,
-                latency_ms=res.latency_ms,
                 attempts=res.attempts,
                 validation_errors=res.validation_errors,
                 synthetic=synthetic,
                 # synthetic cassettes are rebuilt from fixtures; a fixed timestamp keeps rebuilds diff-free
-                **({"recorded_at": datetime(2026, 12, 8, tzinfo=UTC)} if synthetic else {}),
+                **(
+                    {"recorded_at": datetime(2026, 12, 8, tzinfo=UTC), "latency_ms": 0}
+                    if synthetic
+                    else {"latency_ms": res.latency_ms}
+                ),
             ),
         )
 

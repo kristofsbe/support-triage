@@ -11,7 +11,7 @@
   },
   "input_tokens": 0,
   "key": "405a9f67e191814a0883c68487334b9e",
-  "latency_ms": 1,
+  "latency_ms": 0,
   "model": "anthropic:claude-sonnet-5-5",
   "output": {
     "cited_article_ids": [
