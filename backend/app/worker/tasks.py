@@ -169,3 +169,36 @@ def schedule_demo(interval_s: float = 2.0, run_tag: str | None = None) -> int:
         e.setdefault("headers", {})["X-Demo-Fixture"] = f"<{mid}>"
         ingest_demo_email.apply_async(args=[e], countdown=i * interval_s)
     return len(emails)
+
+
+@celery_app.task(name="app.worker.tasks.imap_poll_task")
+def imap_poll_task() -> int:
+    """Poll the support mailbox (only when IMAP_ENABLED=true). Ingest first, then flag as seen."""
+    s = get_settings()
+    if not s.imap_enabled:
+        return 0
+    from app.mail.imap_poller import connect, fetch_unseen, mark_seen
+    from app.services.ingest import ingest_email
+
+    client = connect(s.imap_host, s.imap_port, s.imap_user, s.imap_password.get_secret_value())
+    try:
+        messages = fetch_unseen(client)
+
+        async def body(engine: AsyncEngine) -> list[str]:
+            sm = async_sessionmaker(engine, expire_on_commit=False)
+            created: list[str] = []
+            for _, em in messages:
+                async with sm() as session:
+                    res = await ingest_email(session, em, source="imap")
+                if res.created:
+                    created.append(str(res.ticket_id))
+            return created
+
+        created = _run(body)
+        for tid in created:
+            triage_ticket.delay(tid)
+        for uid, _ in messages:
+            mark_seen(client, uid)
+        return len(created)
+    finally:
+        client.logout()

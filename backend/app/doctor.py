@@ -133,7 +133,8 @@ def check_cassettes(s: Settings) -> list[Check]:
     from app.llm.cassettes import CassetteStore
 
     store = CassetteStore(s.cassette_dir, s.cassette_sets)
-    rec, syn = store.count("recorded"), store.count("synthetic")
+    rec = store.count("recorded")
+    syn = sum(1 for p in (s.cassette_dir / "synthetic").rglob("*.json") if "_fixtures" not in p.parts)
     fixtures = s.cassette_dir / "synthetic" / "_fixtures"
     out = [
         Check(

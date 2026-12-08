@@ -29,6 +29,11 @@ celery_app.conf.update(
     beat_schedule={
         "sla-sweep": {"task": "app.worker.tasks.sla_sweep_task", "schedule": float(_s.sla_beat_seconds)},
         "retention": {"task": "app.worker.tasks.retention_task", "schedule": 6 * 3600.0},
+        **(
+            {"imap-poll": {"task": "app.worker.tasks.imap_poll_task", "schedule": 30.0}}
+            if _s.imap_enabled
+            else {}
+        ),
     },
     timezone="UTC",
 )
