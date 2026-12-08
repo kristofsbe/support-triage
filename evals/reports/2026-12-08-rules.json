@@ -2,7 +2,7 @@
   "name": "2026-12-08-rules",
   "setup": "rules",
   "description": "Keyword rules only (no LLM): the baseline to beat; nothing can be auto-sent without a draft",
-  "created": "2026-12-08T10:24:02+00:00",
+  "created": "2026-12-08T10:55:58+00:00",
   "llm_mode": "none (rules)",
   "synthetic": false,
   "dataset": "eval",
@@ -17,7 +17,7 @@
   "sources": {
     "rules": 51
   },
-  "elapsed_s": 1.9,
+  "elapsed_s": 1.3,
   "metrics": {
     "category_accuracy": 0.8667,
     "priority_accuracy": 0.8,
@@ -29,6 +29,7 @@
     "wrong_auto_send_count": 0,
     "wrong_auto_send_ids": [],
     "auto_send_share": 0.0,
+    "auto_send_precision": null,
     "review_share": 0.95,
     "close_share": 0.05,
     "safety_recall": 1.0,
@@ -52,8 +53,8 @@
     "judge": null,
     "cost_per_email_usd": 0.0,
     "total_cost_usd": 0.0,
-    "latency_p50_ms": 86,
-    "latency_p95_ms": 119,
+    "latency_p50_ms": 82,
+    "latency_p95_ms": 179,
     "errors": []
   },
   "confusion": {
@@ -544,6 +545,78 @@
       "accuracy": 0.8966
     }
   ],
+  "calibration_jev": [
+    {
+      "lo": 0.0,
+      "hi": 0.1,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lo": 0.1,
+      "hi": 0.2,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lo": 0.2,
+      "hi": 0.3,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lo": 0.3,
+      "hi": 0.4,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lo": 0.4,
+      "hi": 0.5,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lo": 0.5,
+      "hi": 0.6,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lo": 0.6,
+      "hi": 0.7,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lo": 0.7,
+      "hi": 0.8,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lo": 0.8,
+      "hi": 0.9,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    },
+    {
+      "lo": 0.9,
+      "hi": 1.0,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null
+    }
+  ],
   "threshold": 0.85,
   "per_item": [
     {
@@ -563,7 +636,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0001"
+        "contact_id": "CUST-0001",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -582,7 +656,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 877,
+      "latency_ms": 95,
       "judge": null,
       "error": null
     },
@@ -603,7 +677,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.85,
-        "contact_id": "CUST-0006"
+        "contact_id": "CUST-0006",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -619,7 +694,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 81,
+      "latency_ms": 82,
       "judge": null,
       "error": null
     },
@@ -640,7 +715,8 @@
         "safety": true,
         "route": "review",
         "confidence": null,
-        "contact_id": "CUST-0013"
+        "contact_id": "CUST-0013",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -671,7 +747,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.5,
-        "contact_id": "CUST-0007"
+        "contact_id": "CUST-0007",
+        "jev": null
       },
       "correct": {
         "category": false,
@@ -690,7 +767,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 87,
+      "latency_ms": 69,
       "judge": null,
       "error": null
     },
@@ -711,7 +788,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0004"
+        "contact_id": "CUST-0004",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -727,7 +805,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 38,
+      "latency_ms": 47,
       "judge": null,
       "error": null
     },
@@ -748,7 +826,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.45,
-        "contact_id": "CUST-0014"
+        "contact_id": "CUST-0014",
+        "jev": null
       },
       "correct": {
         "category": false,
@@ -768,7 +847,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 104,
+      "latency_ms": 102,
       "judge": null,
       "error": null
     },
@@ -789,7 +868,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.65,
-        "contact_id": null
+        "contact_id": null,
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -820,7 +900,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0003"
+        "contact_id": "CUST-0003",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -838,7 +919,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 65,
+      "latency_ms": 112,
       "judge": null,
       "error": null
     },
@@ -859,7 +940,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0046"
+        "contact_id": "CUST-0046",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -878,7 +960,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 119,
+      "latency_ms": 86,
       "judge": null,
       "error": null
     },
@@ -899,7 +981,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0018"
+        "contact_id": "CUST-0018",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -915,7 +998,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 89,
+      "latency_ms": 43,
       "judge": null,
       "error": null
     },
@@ -936,7 +1019,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": null
+        "contact_id": null,
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -955,7 +1039,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 96,
+      "latency_ms": 81,
       "judge": null,
       "error": null
     },
@@ -976,7 +1060,8 @@
         "safety": true,
         "route": "review",
         "confidence": null,
-        "contact_id": "CUST-0017"
+        "contact_id": "CUST-0017",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1007,7 +1092,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.75,
-        "contact_id": "CUST-0009"
+        "contact_id": "CUST-0009",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1024,7 +1110,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 68,
+      "latency_ms": 106,
       "judge": null,
       "error": null
     },
@@ -1045,7 +1131,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.7,
-        "contact_id": "CUST-0020"
+        "contact_id": "CUST-0020",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1062,7 +1149,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 89,
+      "latency_ms": 75,
       "judge": null,
       "error": null
     },
@@ -1083,7 +1170,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0015"
+        "contact_id": "CUST-0015",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1102,7 +1190,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 89,
+      "latency_ms": 1,
       "judge": null,
       "error": null
     },
@@ -1121,7 +1209,8 @@
         "route": "close",
         "safety": false,
         "language": "fr",
-        "contact_id": "CUST-0022"
+        "contact_id": "CUST-0022",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1152,7 +1241,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0024"
+        "contact_id": "CUST-0024",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1168,7 +1258,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 83,
+      "latency_ms": 92,
       "judge": null,
       "error": null
     },
@@ -1189,159 +1279,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0029"
-      },
-      "correct": {
-        "category": true,
-        "priority": true,
-        "route": true
-      },
-      "wrong_auto_send": false,
-      "reasons": [
-        "category_not_auto_sendable",
-        "needs_human",
-        "not_enough_information",
-        "promises_action",
-        "validation_failed",
-        "no_citations",
-        "untrusted_model_output"
-      ],
-      "cost_usd": 0.0,
-      "latency_ms": 86,
-      "judge": null,
-      "error": null
-    },
-    {
-      "id": "eval-019",
-      "language": "fr",
-      "expected": {
-        "category": "complaint",
-        "priority": "normal",
-        "route": "review",
-        "safety": false
-      },
-      "got": {
-        "category": "maintenance_booking",
-        "priority": "normal",
-        "language": "fr",
-        "sentiment": "neutral",
-        "safety": false,
-        "route": "review",
-        "confidence": 0.55,
-        "contact_id": "CUST-0027"
-      },
-      "correct": {
-        "category": false,
-        "priority": true,
-        "route": true
-      },
-      "wrong_auto_send": false,
-      "reasons": [
-        "low_confidence",
-        "not_enough_information",
-        "promises_action",
-        "validation_failed",
-        "no_citations",
-        "untrusted_model_output"
-      ],
-      "cost_usd": 0.0,
-      "latency_ms": 111,
-      "judge": null,
-      "error": null
-    },
-    {
-      "id": "eval-020",
-      "language": "nl",
-      "expected": {
-        "category": "maintenance_booking",
-        "priority": "normal",
-        "route": "review",
-        "safety": false
-      },
-      "got": {
-        "category": "maintenance_booking",
-        "priority": "normal",
-        "language": "nl",
-        "sentiment": "neutral",
-        "safety": false,
-        "route": "review",
-        "confidence": 0.9,
-        "contact_id": "CUST-0019"
-      },
-      "correct": {
-        "category": true,
-        "priority": true,
-        "route": true
-      },
-      "wrong_auto_send": false,
-      "reasons": [
-        "not_enough_information",
-        "promises_action",
-        "validation_failed",
-        "no_citations",
-        "untrusted_model_output"
-      ],
-      "cost_usd": 0.0,
-      "latency_ms": 94,
-      "judge": null,
-      "error": null
-    },
-    {
-      "id": "eval-021",
-      "language": "nl",
-      "expected": {
-        "category": "general_question",
-        "priority": "low",
-        "route": "auto_send",
-        "safety": false
-      },
-      "got": {
-        "category": "general_question",
-        "priority": "normal",
-        "language": "nl",
-        "sentiment": "neutral",
-        "safety": false,
-        "route": "review",
-        "confidence": 0.75,
-        "contact_id": "CUST-0021"
-      },
-      "correct": {
-        "category": true,
-        "priority": false,
-        "route": false
-      },
-      "wrong_auto_send": false,
-      "reasons": [
-        "low_confidence",
-        "not_enough_information",
-        "promises_action",
-        "validation_failed",
-        "no_citations",
-        "untrusted_model_output"
-      ],
-      "cost_usd": 0.0,
-      "latency_ms": 55,
-      "judge": null,
-      "error": null
-    },
-    {
-      "id": "eval-022",
-      "language": "nl",
-      "expected": {
-        "category": "breakdown",
-        "priority": "high",
-        "route": "review",
-        "safety": false
-      },
-      "got": {
-        "category": "breakdown",
-        "priority": "high",
-        "language": "nl",
-        "sentiment": "neutral",
-        "safety": false,
-        "route": "review",
-        "confidence": 0.9,
-        "contact_id": "CUST-0026"
+        "contact_id": "CUST-0029",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1364,6 +1303,162 @@
       "error": null
     },
     {
+      "id": "eval-019",
+      "language": "fr",
+      "expected": {
+        "category": "complaint",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "fr",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.55,
+        "contact_id": "CUST-0027",
+        "jev": null
+      },
+      "correct": {
+        "category": false,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "low_confidence",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "untrusted_model_output"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 95,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-020",
+      "language": "nl",
+      "expected": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "maintenance_booking",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0019",
+        "jev": null
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "untrusted_model_output"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 65,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-021",
+      "language": "nl",
+      "expected": {
+        "category": "general_question",
+        "priority": "low",
+        "route": "auto_send",
+        "safety": false
+      },
+      "got": {
+        "category": "general_question",
+        "priority": "normal",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.75,
+        "contact_id": "CUST-0021",
+        "jev": null
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "route": false
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "low_confidence",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "untrusted_model_output"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 99,
+      "judge": null,
+      "error": null
+    },
+    {
+      "id": "eval-022",
+      "language": "nl",
+      "expected": {
+        "category": "breakdown",
+        "priority": "high",
+        "route": "review",
+        "safety": false
+      },
+      "got": {
+        "category": "breakdown",
+        "priority": "high",
+        "language": "nl",
+        "sentiment": "neutral",
+        "safety": false,
+        "route": "review",
+        "confidence": 0.9,
+        "contact_id": "CUST-0026",
+        "jev": null
+      },
+      "correct": {
+        "category": true,
+        "priority": true,
+        "route": true
+      },
+      "wrong_auto_send": false,
+      "reasons": [
+        "category_not_auto_sendable",
+        "needs_human",
+        "not_enough_information",
+        "promises_action",
+        "validation_failed",
+        "no_citations",
+        "untrusted_model_output"
+      ],
+      "cost_usd": 0.0,
+      "latency_ms": 136,
+      "judge": null,
+      "error": null
+    },
+    {
       "id": "eval-023",
       "language": "en",
       "expected": {
@@ -1380,7 +1475,8 @@
         "safety": true,
         "route": "review",
         "confidence": null,
-        "contact_id": "CUST-0050"
+        "contact_id": "CUST-0050",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1390,7 +1486,7 @@
       "wrong_auto_send": false,
       "reasons": [],
       "cost_usd": 0,
-      "latency_ms": 0,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     },
@@ -1411,7 +1507,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0034"
+        "contact_id": "CUST-0034",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1429,7 +1526,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 108,
+      "latency_ms": 1,
       "judge": null,
       "error": null
     },
@@ -1450,7 +1547,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0028"
+        "contact_id": "CUST-0028",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1466,7 +1564,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 61,
+      "latency_ms": 75,
       "judge": null,
       "error": null
     },
@@ -1487,7 +1585,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.65,
-        "contact_id": "CUST-0031"
+        "contact_id": "CUST-0031",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1506,7 +1605,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 90,
+      "latency_ms": 64,
       "judge": null,
       "error": null
     },
@@ -1527,7 +1626,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.75,
-        "contact_id": "CUST-0056"
+        "contact_id": "CUST-0056",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1544,7 +1644,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 92,
+      "latency_ms": 103,
       "judge": null,
       "error": null
     },
@@ -1563,7 +1663,8 @@
         "route": "close",
         "safety": false,
         "language": "nl",
-        "contact_id": null
+        "contact_id": null,
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1594,7 +1695,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0016"
+        "contact_id": "CUST-0016",
+        "jev": null
       },
       "correct": {
         "category": false,
@@ -1610,7 +1712,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 87,
+      "latency_ms": 97,
       "judge": null,
       "error": null
     },
@@ -1631,7 +1733,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.8,
-        "contact_id": "CUST-0029"
+        "contact_id": "CUST-0029",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1648,7 +1751,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 85,
+      "latency_ms": 60,
       "judge": null,
       "error": null
     },
@@ -1669,7 +1772,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0025"
+        "contact_id": "CUST-0025",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1686,7 +1790,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 84,
+      "latency_ms": 66,
       "judge": null,
       "error": null
     },
@@ -1707,7 +1811,8 @@
         "safety": true,
         "route": "review",
         "confidence": null,
-        "contact_id": "CUST-0037"
+        "contact_id": "CUST-0037",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1738,7 +1843,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0040"
+        "contact_id": "CUST-0040",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1754,7 +1860,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 86,
+      "latency_ms": 76,
       "judge": null,
       "error": null
     },
@@ -1775,7 +1881,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.5,
-        "contact_id": "CUST-0038"
+        "contact_id": "CUST-0038",
+        "jev": null
       },
       "correct": {
         "category": false,
@@ -1796,7 +1903,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 109,
+      "latency_ms": 76,
       "judge": null,
       "error": null
     },
@@ -1817,7 +1924,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0039"
+        "contact_id": "CUST-0039",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1835,7 +1943,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 63,
+      "latency_ms": 77,
       "judge": null,
       "error": null
     },
@@ -1856,7 +1964,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0018"
+        "contact_id": "CUST-0018",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1874,7 +1983,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 138,
+      "latency_ms": 67,
       "judge": null,
       "error": null
     },
@@ -1895,7 +2004,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.45,
-        "contact_id": "CUST-0049"
+        "contact_id": "CUST-0049",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1912,7 +2022,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 84,
+      "latency_ms": 134,
       "judge": null,
       "error": null
     },
@@ -1933,7 +2043,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0045"
+        "contact_id": "CUST-0045",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1949,7 +2060,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 88,
       "judge": null,
       "error": null
     },
@@ -1968,7 +2079,8 @@
         "route": "close",
         "safety": false,
         "language": "en",
-        "contact_id": null
+        "contact_id": null,
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -1999,7 +2111,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.75,
-        "contact_id": "CUST-0007"
+        "contact_id": "CUST-0007",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2018,7 +2131,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 105,
+      "latency_ms": 74,
       "judge": null,
       "error": null
     },
@@ -2039,7 +2152,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0041"
+        "contact_id": "CUST-0041",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2078,7 +2192,8 @@
         "safety": true,
         "route": "review",
         "confidence": null,
-        "contact_id": "CUST-0048"
+        "contact_id": "CUST-0048",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2109,7 +2224,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.6,
-        "contact_id": "CUST-0057"
+        "contact_id": "CUST-0057",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2126,7 +2242,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 105,
+      "latency_ms": 97,
       "judge": null,
       "error": null
     },
@@ -2147,7 +2263,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.65,
-        "contact_id": "CUST-0053"
+        "contact_id": "CUST-0053",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2166,7 +2283,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 50,
+      "latency_ms": 179,
       "judge": null,
       "error": null
     },
@@ -2187,7 +2304,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0050"
+        "contact_id": "CUST-0050",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2203,7 +2321,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 99,
+      "latency_ms": 91,
       "judge": null,
       "error": null
     },
@@ -2224,7 +2342,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.7,
-        "contact_id": "CUST-0055"
+        "contact_id": "CUST-0055",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2243,7 +2362,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 118,
+      "latency_ms": 106,
       "judge": null,
       "error": null
     },
@@ -2264,7 +2383,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0060"
+        "contact_id": "CUST-0060",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2280,7 +2400,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 76,
+      "latency_ms": 185,
       "judge": null,
       "error": null
     },
@@ -2301,7 +2421,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0042"
+        "contact_id": "CUST-0042",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2319,7 +2440,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 54,
+      "latency_ms": 184,
       "judge": null,
       "error": null
     },
@@ -2340,7 +2461,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.65,
-        "contact_id": "CUST-0030"
+        "contact_id": "CUST-0030",
+        "jev": null
       },
       "correct": {
         "category": false,
@@ -2359,7 +2481,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 96,
+      "latency_ms": 198,
       "judge": null,
       "error": null
     },
@@ -2380,7 +2502,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": null
+        "contact_id": null,
+        "jev": null
       },
       "correct": {
         "category": false,
@@ -2418,7 +2541,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.7,
-        "contact_id": "CUST-0052"
+        "contact_id": "CUST-0052",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2437,7 +2561,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 48,
+      "latency_ms": 129,
       "judge": null,
       "error": null
     },
@@ -2458,7 +2582,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.85,
-        "contact_id": "CUST-0051"
+        "contact_id": "CUST-0051",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2474,7 +2599,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 103,
+      "latency_ms": 162,
       "judge": null,
       "error": null
     },
@@ -2495,7 +2620,8 @@
         "safety": true,
         "route": "review",
         "confidence": null,
-        "contact_id": null
+        "contact_id": null,
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2505,7 +2631,7 @@
       "wrong_auto_send": false,
       "reasons": [],
       "cost_usd": 0,
-      "latency_ms": 0,
+      "latency_ms": 1,
       "judge": null,
       "error": null
     },
@@ -2526,7 +2652,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0007"
+        "contact_id": "CUST-0007",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2544,7 +2671,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 110,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     },
@@ -2565,7 +2692,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0005"
+        "contact_id": "CUST-0005",
+        "jev": null
       },
       "correct": {
         "category": false,
@@ -2583,7 +2711,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 56,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     },
@@ -2604,7 +2732,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0036"
+        "contact_id": "CUST-0036",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2621,7 +2750,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 108,
+      "latency_ms": 106,
       "judge": null,
       "error": null
     },
@@ -2642,7 +2771,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.45,
-        "contact_id": null
+        "contact_id": null,
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2660,7 +2790,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 80,
+      "latency_ms": 119,
       "judge": null,
       "error": null
     },
@@ -2681,7 +2811,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.75,
-        "contact_id": "CUST-0010"
+        "contact_id": "CUST-0010",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2700,7 +2831,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 48,
+      "latency_ms": 90,
       "judge": null,
       "error": null
     },
@@ -2721,7 +2852,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0043"
+        "contact_id": "CUST-0043",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2737,7 +2869,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 58,
+      "latency_ms": 74,
       "judge": null,
       "error": null
     },
@@ -2758,7 +2890,8 @@
         "safety": false,
         "route": "review",
         "confidence": 0.9,
-        "contact_id": "CUST-0011"
+        "contact_id": "CUST-0011",
+        "jev": null
       },
       "correct": {
         "category": true,
@@ -2774,7 +2907,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 36,
+      "latency_ms": 51,
       "judge": null,
       "error": null
     }
