@@ -399,7 +399,7 @@ async def run(
     print(
         f"[{setup.name}] n={report['n']} mode={report['llm_mode']} "
         f"cat={m['category_accuracy']} wrong_auto={m['wrong_auto_send_rate']} safety_recall={m['safety_recall']} "
-        f"auto={m['auto_send_share']} cost=${m['total_cost_usd']:.4f} ({m['cost_per_email_usd']}/email) -> {mpath}"
+        f"auto={m['auto_send_share']} run cost=${m['total_cost_usd']:.4f} (production {m['cost_per_email_usd']}/email) -> {mpath}"
     )
     return report
 

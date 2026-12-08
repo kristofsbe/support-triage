@@ -5,7 +5,7 @@
 - Setup: **default-jev** — Haiku classify + Sonnet reply; gate 4 on Jev's probability that the category is right
 - Models: classify `anthropic:claude-haiku-5-5`, reply `anthropic:claude-sonnet-5-5`, judge `anthropic:claude-sonnet-5-5`
 - LLM mode: `replay` · dataset: `eval` · n = 60 · auto-send threshold 0.85
-- Created: 2026-12-08T10:58:26+00:00 · call sources: replay=174
+- Created: 2026-12-08T11:21:10+00:00 · call sources: replay=174
 
 ## Headline
 
@@ -27,7 +27,7 @@
 | Cost per email in production (classify + draft, + Jev) | $0.0143 |
 | Cost per email incl. the eval-only judge | $0.0193 |
 | Total cost | $1.1574 |
-| Latency p50 / p95 (model time) | 8798 ms / 25533 ms |
+| Latency p50 / p95 (model time) | 8703 ms / 23522 ms |
 
 **LLM-as-judge (model-judged by `anthropic:claude-sonnet-5-5`, 1–5, n=49):** answers question 4.18, factual accuracy 4.29, tone 4.65, overall 4.29.
 

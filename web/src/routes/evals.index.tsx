@@ -48,7 +48,8 @@ function EvalsPage() {
 	});
 	const reports = details.map((d) => d.data).filter((r): r is EvalReport => !!r);
 	const [selected, setSelected] = useState<string | undefined>();
-	const current = reports.find((r) => r.name === selected) ?? reports[0];
+	const current =
+		reports.find((r) => r.name === selected) ?? reports.find((r) => r.setup === "default") ?? reports[0];
 
 	if (list.isPending)
 		return (
