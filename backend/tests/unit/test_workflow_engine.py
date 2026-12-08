@@ -162,3 +162,20 @@ async def test_usage_is_recorded_per_step() -> None:
     await wf.run(TaskContext(run_id="r", payload={}), Deps())
     rec = (await store.load("r"))["costly"]
     assert rec.cost_usd == 0.01 and rec.input_tokens == 100 and rec.attempts == 2
+
+
+async def test_reset_from_forgets_node_and_everything_downstream() -> None:
+    store, deps = MemoryStepStore(), Deps()
+    wf = Workflow(schema(), store)
+    await wf.run(TaskContext(run_id="r", payload={}, meta={"approved": True}), deps)
+    assert set(await store.load("r")) == {"start", "branch", "even", "gate", "end"}
+    dropped = await wf.reset_from("r", "gate")
+    assert dropped == {"gate", "end"}
+    assert set(await store.load("r")) == {"start", "branch", "even"}
+    deps.calls.clear()
+    await wf.run(TaskContext(run_id="r", payload={}, meta={"approved": True}), deps)
+    assert deps.calls == ["gate", "end"]
+
+
+def test_downstream_follows_router_routes() -> None:
+    assert schema().downstream("branch") == {"branch", "even", "odd", "gate", "end"}

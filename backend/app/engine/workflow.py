@@ -88,6 +88,8 @@ class StepStore(Protocol):
 
     async def save(self, run_id: str, record: StepRecord) -> None: ...
 
+    async def delete(self, run_id: str, nodes: set[str]) -> None: ...
+
 
 class MemoryStepStore:
     """In-memory store for tests and evals."""
@@ -100,6 +102,10 @@ class MemoryStepStore:
 
     async def save(self, run_id: str, record: StepRecord) -> None:
         self.runs.setdefault(run_id, {})[record.node] = record
+
+    async def delete(self, run_id: str, nodes: set[str]) -> None:
+        for n in nodes:
+            self.runs.get(run_id, {}).pop(n, None)
 
 
 @dataclass
@@ -173,6 +179,22 @@ class WorkflowSchema:
         if self.start not in self.nodes:
             raise ValueError("unknown start node")
 
+    def successors(self, name: str) -> set[str]:
+        node = self.nodes[name]
+        targets = node.routes.values() if isinstance(node, RouterNode) else [self.edges[name]]
+        return {t for t in targets if t is not None}
+
+    def downstream(self, name: str) -> set[str]:
+        """`name` and every node reachable from it."""
+        seen: set[str] = set()
+        todo = [name]
+        while todo:
+            n = todo.pop()
+            if n not in seen:
+                seen.add(n)
+                todo.extend(self.successors(n))
+        return seen
+
     def next_of(self, name: str, output: Mapping[str, Any]) -> str | None:
         node = self.nodes[name]
         if isinstance(node, RouterNode):
@@ -212,6 +234,13 @@ class Workflow[D]:
         self.store = store
         self.max_steps = max_steps
         self.span_factory = span_factory or (lambda _name: contextlib.nullcontext())
+
+    async def reset_from(self, run_id: str, node: str) -> set[str]:
+        """Forget the persisted steps of `node` and everything downstream of it, so the next run re-executes
+        them (e.g. a new human decision must replace an earlier one that failed before anything was sent)."""
+        nodes = self.schema.downstream(node)
+        await self.store.delete(run_id, nodes)
+        return nodes
 
     async def run(self, ctx: TaskContext, deps: D) -> WorkflowResult:
         existing = await self.store.load(ctx.run_id)

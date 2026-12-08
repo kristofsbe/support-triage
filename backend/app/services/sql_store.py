@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import func, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -83,6 +83,15 @@ class SqlStepStore:
         await publish_event(
             "ticket.step", {"ticket_id": run_id, "node": record.node, "status": record.status}
         )
+
+    async def delete(self, run_id: str, nodes: set[str]) -> None:
+        async with self.sm() as s:
+            await s.execute(
+                delete(TicketStepRow).where(
+                    TicketStepRow.ticket_id == UUID(run_id), TicketStepRow.node.in_(nodes)
+                )
+            )
+            await s.commit()
 
 
 class SqlSink:

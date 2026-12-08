@@ -4,7 +4,7 @@ from typing import Annotated, Any
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import Select, String, case, cast, delete, func, or_, select, update
+from sqlalchemy import Select, String, case, cast, func, or_, select, update
 
 from app.api.auth import require_auth
 from app.api.deps import Session, enqueue_triage
@@ -20,8 +20,12 @@ from app.api.schemas import (
     TicketList,
     TicketSummary,
 )
+from app.core.db import get_sessionmaker
 from app.core.tables import AiCallRow, HumanActionRow, OutboundEmailRow, TicketRow, TicketStepRow
 from app.core.tracing import trace_url
+from app.engine import Workflow
+from app.services.sql_store import SqlStepStore
+from app.triage.schema import TRIAGE_SCHEMA
 
 router = APIRouter(prefix="/v1", tags=["tickets"], dependencies=[Depends(require_auth)])
 
@@ -216,14 +220,6 @@ async def decide_ticket(ticket_id: UUID, body: DecisionRequest, session: Session
     if claimed is None:
         await session.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, "a decision is already being processed")
-    # A decision after an earlier one failed downstream: drop the earlier, unfinished review/crm_write steps
-    # so the resume uses *this* decision and not a stale persisted one (nothing was sent: status is reviewable).
-    await session.execute(
-        delete(TicketStepRow).where(
-            TicketStepRow.ticket_id == t.id,
-            TicketStepRow.node.in_(("review", "crm_write", "send_reply", "close")),
-        )
-    )
     before = {"draft_reply": t.draft_reply, "status": t.status}
     after = {"final_reply": decision["reply"], "action": action}
     session.add(
@@ -237,6 +233,9 @@ async def decide_ticket(ticket_id: UUID, body: DecisionRequest, session: Session
         )
     )
     await session.commit()
+    # A new decision replaces any earlier one that failed downstream before anything was sent: the engine
+    # forgets the review step and everything after it, so the resume runs with *this* decision.
+    await Workflow(TRIAGE_SCHEMA, SqlStepStore(get_sessionmaker())).reset_from(str(t.id), "review")
     enqueue_triage(str(t.id))
     return DecisionResponse(ticket_id=t.id, queued=True, status=t.status)
 
