@@ -1,0 +1,28 @@
+{
+  "@odata.context": "https://calora.crm4.dynamics.com/api/data/v9.2/$metadata#contacts(contactid,firstname,lastname,emailaddress1,telephone1,mobilephone,cal_preferredlanguage,cal_vulnerable,cal_vulnerablenote,address1_line1,address1_postalcode,address1_city,address1_stateorprovince,_parentcustomerid_value,parentcustomerid_account(accountid,name,cal_accounttype,cal_customersince))",
+  "value": [
+    {
+      "@odata.etag": "W/\"4810231\"",
+      "contactid": "6f1b2c3d-0003-4a5b-8c9d-00000000c003",
+      "firstname": "Jean-Pierre",
+      "lastname": "Lambert",
+      "emailaddress1": "jp.lambert@courrier.example",
+      "telephone1": null,
+      "mobilephone": "+32 476 58 20 13",
+      "cal_preferredlanguage": "fr",
+      "cal_vulnerable": false,
+      "cal_vulnerablenote": null,
+      "address1_line1": "Rue du Bailli 61",
+      "address1_postalcode": "1050",
+      "address1_city": "Ixelles",
+      "address1_stateorprovince": "Brussels",
+      "_parentcustomerid_value": "9a8b7c6d-0003-4e5f-a1b2-00000000a003",
+      "parentcustomerid_account": {
+        "accountid": "9a8b7c6d-0003-4e5f-a1b2-00000000a003",
+        "name": "Lambert Consulting SRL",
+        "cal_accounttype": "business",
+        "cal_customersince": "2018-09-03"
+      }
+    }
+  ]
+}

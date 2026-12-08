@@ -1,0 +1,28 @@
+{
+  "totalSize": 1,
+  "done": true,
+  "records": [
+    {
+      "attributes": {"type": "Contact", "url": "/services/data/v64.0/sobjects/Contact/0037Q00000JanPeAAA"},
+      "Id": "0037Q00000JanPeAAA",
+      "FirstName": "Jan",
+      "LastName": "Peeters",
+      "Email": "jan.peeters@inbox.example",
+      "Phone": "+32 475 12 34 56",
+      "Preferred_Language__c": "nl",
+      "Vulnerable__c": true,
+      "Vulnerable_Note__c": "Elderly resident, no heating backup",
+      "MailingStreet": "Kerkstraat 12",
+      "MailingPostalCode": "9000",
+      "MailingCity": "Gent",
+      "MailingState": "Flanders",
+      "AccountId": "0017Q00000AccPeAAA",
+      "Account": {
+        "attributes": {"type": "Account", "url": "/services/data/v64.0/sobjects/Account/0017Q00000AccPeAAA"},
+        "Name": "Familie Peeters",
+        "Type": "Residential",
+        "Customer_Since__c": "2021-04-25"
+      }
+    }
+  ]
+}

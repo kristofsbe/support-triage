@@ -1,0 +1,5 @@
+{
+  "@odata.context": "https://calora.crm4.dynamics.com/api/data/v9.2/$metadata#incidents(incidentid)/$entity",
+  "@odata.etag": "W/\"4811000\"",
+  "incidentid": "bbbb0001-0000-4d4d-8e8e-0000000000b1"
+}

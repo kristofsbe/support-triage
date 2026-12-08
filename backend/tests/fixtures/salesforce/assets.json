@@ -1,0 +1,28 @@
+{
+  "totalSize": 2,
+  "done": true,
+  "records": [
+    {
+      "attributes": {"type": "Asset", "url": "/services/data/v64.0/sobjects/Asset/02i7Q00000AstNwAAA"},
+      "Id": "02i7Q00000AstNwAAA",
+      "AccountId": "0017Q00000AccPeAAA",
+      "Name": "Noordwind Aqua 9",
+      "SerialNumber": "NW-2114-00387-6",
+      "InstallDate": "2021-05-17",
+      "Status": "Installed",
+      "Brand__c": "noordwind",
+      "Product2": {"attributes": {"type": "Product2"}, "ProductCode": "NW-AQ9", "Name": "Noordwind Aqua 9"}
+    },
+    {
+      "attributes": {"type": "Asset", "url": "/services/data/v64.0/sobjects/Asset/02i7Q00000AstPlAAA"},
+      "Id": "02i7Q00000AstPlAAA",
+      "AccountId": "0017Q00000AccPeAAA",
+      "Name": "Polderlucht D300",
+      "SerialNumber": "PL-2021-002022-6",
+      "InstallDate": "2021-05-17",
+      "Status": "Obsolete",
+      "Brand__c": "polderlucht",
+      "Product2": null
+    }
+  ]
+}

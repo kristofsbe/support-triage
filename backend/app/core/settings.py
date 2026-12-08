@@ -74,7 +74,7 @@ class Settings(BaseSettings):
     salesforce_instance_url: str = ""
     salesforce_client_id: str = ""
     salesforce_client_secret: SecretStr = SecretStr("")
-    salesforce_api_version: str = "v64.0"
+    salesforce_api_version: str = "v68.0"
     dataverse_url: str = ""
     dataverse_tenant_id: str = ""
     dataverse_client_id: str = ""

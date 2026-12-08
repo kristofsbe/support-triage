@@ -1,0 +1,28 @@
+{
+  "totalSize": 2,
+  "done": true,
+  "records": [
+    {
+      "attributes": {"type": "ServiceContract"},
+      "Id": "8107Q00000CtrOldAAA",
+      "AccountId": "0017Q00000AccPeAAA",
+      "StartDate": "2021-01-01",
+      "EndDate": "2023-12-31",
+      "Status": "Expired",
+      "Contract_Type__c": "Basic",
+      "Annual_Service__c": true,
+      "Response_Time_Hours__c": 48
+    },
+    {
+      "attributes": {"type": "ServiceContract"},
+      "Id": "8107Q00000CtrNewAAA",
+      "AccountId": "0017Q00000AccPeAAA",
+      "StartDate": "2024-01-01",
+      "EndDate": "2026-12-31",
+      "Status": "Active",
+      "Contract_Type__c": "Premium",
+      "Annual_Service__c": true,
+      "Response_Time_Hours__c": 24.0
+    }
+  ]
+}

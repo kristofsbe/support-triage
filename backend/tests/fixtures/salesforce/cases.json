@@ -1,0 +1,30 @@
+{
+  "totalSize": 2,
+  "done": true,
+  "records": [
+    {
+      "attributes": {"type": "Case"},
+      "Id": "5007Q00000CasOpAAA",
+      "ContactId": "0037Q00000JanPeAAA",
+      "AccountId": "0017Q00000AccPeAAA",
+      "CreatedDate": "2026-12-01T08:30:00.000+0000",
+      "Subject": "Warmtepomp geeft foutcode E07",
+      "Type": "Problem",
+      "AI_Category__c": "breakdown",
+      "AI_Summary__c": "Heat pump shows E07; customer asks for a technician.",
+      "IsClosed": false
+    },
+    {
+      "attributes": {"type": "Case"},
+      "Id": "5007Q00000CasClAAA",
+      "ContactId": "0037Q00000JanPeAAA",
+      "AccountId": "0017Q00000AccPeAAA",
+      "CreatedDate": "2025-03-14T13:00:00.000+0000",
+      "Subject": "Onderhoud inplannen",
+      "Type": "Question",
+      "AI_Category__c": null,
+      "AI_Summary__c": null,
+      "IsClosed": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "@odata.context": "https://calora.crm4.dynamics.com/api/data/v9.2/$metadata#cal_servicecontracts",
+  "value": [
+    {
+      "cal_servicecontractid": "c0c0c0c0-0003-4b4b-8a8a-0000000c7003",
+      "cal_contracttype": "basic",
+      "cal_startdate": "2022-01-01",
+      "cal_enddate": "2027-12-31",
+      "cal_annualservice": true,
+      "cal_responsetimehours": 48,
+      "statecode": 0,
+      "_cal_account_value": "9a8b7c6d-0003-4e5f-a1b2-00000000a003"
+    }
+  ]
+}
