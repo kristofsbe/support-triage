@@ -1,0 +1,215 @@
+{
+	"name": "sample-report",
+	"setup": "SAMPLE",
+	"description": "Sample data for component tests only \u2014 not a real run",
+	"created": "2026-12-01T00:00:00Z",
+	"llm_mode": "fake",
+	"synthetic": true,
+	"subset": "smoke",
+	"n": 60,
+	"labels_reviewed_by_human": false,
+	"models": {
+		"classify": "sample:classifier",
+		"reply": "sample:writer",
+		"judge": "sample:judge"
+	},
+	"threshold": 0.85,
+	"metrics": {
+		"category_accuracy": 0.933,
+		"priority_accuracy": 0.8,
+		"language_accuracy": 1.0,
+		"sentiment_accuracy": 0.7,
+		"contact_match_accuracy": 1.0,
+		"route_accuracy": 0.85,
+		"wrong_auto_send_rate": 0.0,
+		"wrong_auto_send_count": 0,
+		"auto_send_share": 0.3,
+		"review_share": 0.62,
+		"close_share": 0.08,
+		"safety_recall": 1.0,
+		"safety_misses": [],
+		"field_accuracy": {
+			"serial": 0.9,
+			"error_code": 1.0,
+			"invoice_number": 1.0,
+			"contract_number": 1.0,
+			"brand": 0.8,
+			"model": 0.8,
+			"name": 0.7,
+			"phone": 0.9
+		},
+		"reply_language_match": 0.98,
+		"citation_validity": 1.0,
+		"must_not_violations": 0,
+		"judge": null,
+		"cost_per_email_usd": 0.004,
+		"total_cost_usd": 0.24,
+		"latency_p50_ms": 2100,
+		"latency_p95_ms": 5200
+	},
+	"confusion": {
+		"labels": [
+			"breakdown",
+			"safety",
+			"maintenance_booking",
+			"invoice_billing",
+			"warranty_claim",
+			"quote_request",
+			"complaint",
+			"general_question",
+			"not_support"
+		],
+		"matrix": [
+			[11, 0, 0, 1, 0, 0, 0, 0, 0],
+			[0, 6, 0, 0, 0, 0, 0, 0, 0],
+			[0, 0, 7, 0, 0, 1, 0, 0, 0],
+			[0, 0, 0, 7, 0, 0, 1, 0, 0],
+			[0, 0, 0, 0, 5, 0, 0, 0, 0],
+			[0, 0, 0, 0, 0, 5, 0, 0, 0],
+			[0, 0, 0, 0, 0, 0, 6, 0, 0],
+			[0, 1, 0, 0, 0, 0, 0, 6, 0],
+			[0, 0, 0, 0, 0, 0, 0, 0, 3]
+		]
+	},
+	"threshold_curve": [
+		{
+			"threshold": 0.5,
+			"wrong_auto_send_rate": 0.06,
+			"review_share": 0.45,
+			"auto_send_count": 30
+		},
+		{
+			"threshold": 0.55,
+			"wrong_auto_send_rate": 0.052,
+			"review_share": 0.495,
+			"auto_send_count": 27
+		},
+		{
+			"threshold": 0.6,
+			"wrong_auto_send_rate": 0.045,
+			"review_share": 0.54,
+			"auto_send_count": 25
+		},
+		{
+			"threshold": 0.65,
+			"wrong_auto_send_rate": 0.037,
+			"review_share": 0.585,
+			"auto_send_count": 22
+		},
+		{
+			"threshold": 0.7,
+			"wrong_auto_send_rate": 0.03,
+			"review_share": 0.63,
+			"auto_send_count": 19
+		},
+		{
+			"threshold": 0.75,
+			"wrong_auto_send_rate": 0.023,
+			"review_share": 0.675,
+			"auto_send_count": 16
+		},
+		{
+			"threshold": 0.8,
+			"wrong_auto_send_rate": 0.015,
+			"review_share": 0.72,
+			"auto_send_count": 14
+		},
+		{
+			"threshold": 0.85,
+			"wrong_auto_send_rate": 0.008,
+			"review_share": 0.765,
+			"auto_send_count": 11
+		},
+		{
+			"threshold": 0.9,
+			"wrong_auto_send_rate": 0.0,
+			"review_share": 0.81,
+			"auto_send_count": 8
+		},
+		{
+			"threshold": 0.95,
+			"wrong_auto_send_rate": 0.0,
+			"review_share": 0.855,
+			"auto_send_count": 6
+		},
+		{
+			"threshold": 0.99,
+			"wrong_auto_send_rate": 0.0,
+			"review_share": 0.891,
+			"auto_send_count": 4
+		}
+	],
+	"calibration": [
+		{
+			"lo": 0.0,
+			"hi": 0.1,
+			"count": 0,
+			"mean_confidence": null,
+			"accuracy": null
+		},
+		{
+			"lo": 0.1,
+			"hi": 0.2,
+			"count": 0,
+			"mean_confidence": null,
+			"accuracy": null
+		},
+		{
+			"lo": 0.2,
+			"hi": 0.3,
+			"count": 0,
+			"mean_confidence": null,
+			"accuracy": null
+		},
+		{
+			"lo": 0.3,
+			"hi": 0.4,
+			"count": 0,
+			"mean_confidence": null,
+			"accuracy": null
+		},
+		{
+			"lo": 0.4,
+			"hi": 0.5,
+			"count": 2,
+			"mean_confidence": 0.46,
+			"accuracy": 0.35
+		},
+		{
+			"lo": 0.5,
+			"hi": 0.6,
+			"count": 4,
+			"mean_confidence": 0.56,
+			"accuracy": 0.48
+		},
+		{
+			"lo": 0.6,
+			"hi": 0.7,
+			"count": 6,
+			"mean_confidence": 0.66,
+			"accuracy": 0.61
+		},
+		{
+			"lo": 0.7,
+			"hi": 0.8,
+			"count": 10,
+			"mean_confidence": 0.76,
+			"accuracy": 0.74
+		},
+		{
+			"lo": 0.8,
+			"hi": 0.9,
+			"count": 18,
+			"mean_confidence": 0.86,
+			"accuracy": 0.87
+		},
+		{
+			"lo": 0.9,
+			"hi": 1.0,
+			"count": 20,
+			"mean_confidence": 0.96,
+			"accuracy": 1.0
+		}
+	],
+	"per_item": []
+}

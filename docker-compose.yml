@@ -100,11 +100,8 @@ services:
       context: .
       dockerfile: docker/web.Dockerfile
     image: support-triage-web:dev
-    environment:
-      API_URL: http://api:8100
-      PUBLIC_API_URL: http://localhost:8100
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
-      LANGFUSE_UI_URL: http://localhost:3101
+      args:
+        VITE_API_URL: http://localhost:8100  # the browser talks to the API directly
     ports:
       - "127.0.0.1:3100:3100"
     depends_on:

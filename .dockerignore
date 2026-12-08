@@ -1,0 +1,16 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+.git
+.cache
+.env
+.env.*
+web/.output
+web/.tanstack
+web/.nitro
+web/test-results
+web/playwright-report
+web/media-tmp
+media
