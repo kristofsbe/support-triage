@@ -1,0 +1,144 @@
+# Architecture
+
+## The triage workflow
+
+```mermaid
+flowchart TD
+    IN["Email<br/>(POST /v1/events/email · seed CLI)"] --> API["FastAPI<br/>store event, idempotent on Message-ID"]
+    API -->|enqueue| W["Celery worker<br/>runs the triage workflow"]
+    API --- PG[("Postgres + pgvector")]
+    W --- PG
+    subgraph WF["Workflow 'triage' — each node's output persisted in ticket_steps"]
+        G[Guard<br/>own mail · auto-reply · bounce · bulk] -->|stop| CL[Close]
+        G --> N[Normalise<br/>quotes · signature · HTML · language hint]
+        N --> S{Safety rules<br/>NL/FR/EN, raw + normalised}
+        S -->|hit: no CRM or model call| ST[Safety template] --> E[Escalate] --> RV
+        S --> C[CRM lookup]
+        C --> K["Classify<br/>(Haiku)"]
+        K --> R{Router}
+        R -->|model says safety| ST
+        R -->|model says not_support| RV
+        R -->|default| RT[Retrieve<br/>hybrid KB search] --> D["Draft reply<br/>(Sonnet)"] --> DC{Decide<br/>pure function}
+        DC -->|review| RV[Review<br/>workflow parks here]
+        DC -->|auto_send| CW[CRM write] --> SR[Send reply]
+        RV -->|approve / edit| CW
+        RV -->|reject| CW2[CRM write] --> CL
+    end
+    W --> WF
+    SR -->|SMTP| MP[Mailpit]
+    UI["Web UI (TanStack Start)"] -->|decision| API
+    API -->|enqueue resume| W
+    B[Celery beat] -->|SLA sweep · recovery sweep · retention| PG
+    W -.->|Redis pub/sub → SSE| UI
+    W -.->|OTel, optional| LF[Langfuse Cloud]
+```
+
+Code map: the DAG is declared in `backend/app/triage/schema.py`; nodes live in `backend/app/triage/nodes/`;
+the engine in `backend/app/engine/`; every business rule in `backend/app/domain/`.
+
+## The model proposes, code decides
+
+`backend/app/domain/decide.py` is a pure function, unit- and property-tested (Hypothesis). A reply is
+auto-sent only if **all** nine gates pass; otherwise it goes to the review queue with one reason code per
+failing gate. Thresholds and windows come from `backend/app/domain/policy.py`.
+
+| # | Gate | Reason code |
+|---|---|---|
+| 1 | category is one of the auto-send categories (general question, maintenance booking, invoice) | `category_not_auto_sendable` |
+| 2 | not safety — by rules **or** model | `safety` |
+| 3 | sender matched in the CRM and not flagged vulnerable | `unknown_contact`, `vulnerable_contact` |
+| 4 | self-reported confidence ≥ the threshold (0.85, tuned from the eval threshold curve) | `low_confidence` |
+| 5 | model says no human needed, enough information, no promise | `needs_human`, `not_enough_information`, `promises_action` |
+| 6 | output validators passed (language, citations exist, no AI mention, no price/date/refund/warranty promise — a deterministic NL/FR/EN check) and ≥ 1 citation | `validation_failed`, `no_citations` |
+| 7 | no attachments | `has_attachments` |
+| 8 | no other open ticket from this contact in the last 7 days | `repeat_contact` |
+| 9 | real model output — not the heuristic fake used on a replay cache miss, nor synthetic fixtures outside demo mode | `untrusted_model_output` |
+
+Checked properties: never auto-sends when safety is flagged; never to an unknown contact; adding a failing
+gate never turns `review` into `auto_send`; reason codes are exactly the failing gates.
+
+Nothing disappears without a human: only the deterministic guard closes mail (own mail, auto-replies,
+bounces, bulk mail). When the model says `not_support` (spam, sales), the email goes to low-priority review.
+
+## Design decisions
+
+- **Own workflow engine** (`backend/app/engine/`, ~400 lines): `Workflow`, `Node`, `AgentNode`, `RouterNode`,
+  `TaskContext`, a schema that declares the DAG. The vocabulary is inspired by Datalumina's GenAI Launchpad;
+  the code is original. Every node's output is persisted, so a re-run skips completed nodes — that is how
+  idempotency, crash recovery and resume work. `Workflow.reset_from(node)` forgets a node and everything
+  downstream (used when a new human decision replaces one that failed before anything was sent).
+- **Parking for review.** Celery has no durable waits. The workflow stops at the `review` node with its
+  context persisted; the decision endpoint enqueues a resume, which re-runs the workflow, skips every completed
+  node and continues from `review`. Deliberately the simple option — the companion demo _claim-intake_ solves
+  the same problem with a durable workflow engine.
+- **Safety first, literally.** When the deterministic rules fire, the fixed template goes out and the ticket
+  escalates *before* the CRM lookup and the model call, so neither an outage nor a model error can delay it.
+  The rules read the raw body too (a gas mention in a PS under the signature isn't lost), and negations are
+  scoped to their clause ("pas de chauffage et fuite de gaz" is a gas leak).
+- **One retrieval path.** `RetrieveNode` runs hybrid search — pgvector cosine (local multilingual
+  embeddings via fastembed, no API) + Postgres full-text (`simple` config, so `E47` and `NW-AQ9` match
+  exactly), merged with reciprocal rank fusion — and the draft is written from exactly those articles. Evals
+  use the same Postgres retrieval.
+- **Policy is code.** `domain/policy.py` holds every knob that decides what the system may do on its own. It
+  is deliberately not runtime-editable: a threshold that drives automatic replies to customers should change
+  through a reviewed pull request, measured by the evals.
+- **Retries live in one place.** The Celery task retries transient errors (rate limits, overload, timeouts,
+  Redis/SMTP hiccups) with exponential backoff and jitter. The model clients run with `max_retries=0`; the only
+  retry inside the LLM layer is the single output-validator retry (`ModelRetry`), a quality retry. A
+  permanently failed ticket lands in the review queue with its error and a Retry button; a beat sweep
+  re-enqueues tickets stranded in `processing`.
+- **Idempotency.** One ticket per `Message-ID` (unique constraint + `ON CONFLICT`); CRM cases are upserted on
+  an external id derived from the Message-ID; outbound mail goes through an outbox keyed per Message-ID and
+  kind. A Postgres advisory lock stops two workers from running the same ticket; decisions claim the ticket
+  atomically. Delivery is at-least-once in one narrow window (the process dies after the SMTP server accepted
+  the message but before the outbox row is marked sent); the outbound Message-ID is deterministic, so a
+  duplicate is recognisable downstream.
+- **Crash recovery is tested for real:** the integration suite SIGKILLs the whole worker right after the CRM
+  write, starts a new one, and asserts one ticket, one CRM case and one email.
+- **LLM gateway** (`backend/app/llm/gateway.py`): PydanticAI with structured output.
+  `LLM_MODE=live | record | replay | fake`. Cassettes are keyed by (model, prompt name + version, hash of the
+  inputs), so changing a prompt version invalidates its recordings; record mode only pays for missing ones.
+
+## Operations
+
+- **SLA**: review items untouched for 4 h, urgent ones for 15 min, get priority +1 and a flag (Celery beat).
+  `DEMO_MODE=true` shortens that to 2 min / 30 s.
+- **Tracing (optional)**: set Langfuse Cloud project keys (`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`) and
+  every ticket gets one trace (deterministic id from the ticket id, so a resumed workflow lands in the same
+  trace) with a span per node and PydanticAI's GenAI spans for the model calls. Without keys, nothing is traced.
+- **Audit**: `ai_calls` stores model, prompt version, input hash, output, tokens, cost and latency for every
+  call; `human_actions` stores every approve/edit/reject/reassign with a diff against the AI output.
+- **Privacy**: everything except the model API runs in your own infrastructure (Postgres, Redis, local
+  embeddings). For production, use an EU-resident model endpoint (e.g. Claude on AWS Bedrock or Google Vertex
+  AI in an EU region) under the provider's DPA. A beat task deletes closed and sent tickets after
+  `RETENTION_DAYS` (365). `PII_MASKING=true` replaces phone numbers and IBANs before text reaches the model.
+
+## CRM integration
+
+`CrmClient` is a protocol with three adapters: `PostgresCrm` (the `crm_*` tables seeded from `data/crm/`, the
+default), `SalesforceCrm` (REST + OAuth 2.0 client credentials via an External Client App) and `DataverseCrm`
+(Web API + MSAL client credentials, application user). The live adapters are tested against handwritten
+fixtures with respx; **they have not been verified against a live org yet**.
+
+| Field | Salesforce Case | Dataverse incident |
+|---|---|---|
+| Category | `AI_Category__c` | `cal_aicategory` |
+| Priority | `Priority` | `prioritycode` |
+| Summary | `AI_Summary__c` | `cal_aisummary` |
+| Draft reply | `AI_Suggested_Reply__c` | `cal_aisuggestedreply` |
+| Confidence | `AI_Confidence__c` | `cal_aiconfidence` |
+| AI status | `AI_Status__c` (Suggested/Sent/Edited/Rejected/Escalated) | `cal_aistatus` |
+| Idempotency | `External_Ref__c` (external ID) | `cal_externalref` (alternate key) |
+| Contact | `ContactId` / `AccountId` | `customerid` |
+
+## What I'd do in production
+
+- Replace parking-by-re-run with a durable workflow engine once there are multi-day waits or many human steps.
+- Calibrate confidence (e.g. a small logistic model on logged features) instead of trusting self-reported
+  confidence; tune the threshold per category from the curve.
+- Close the loop: turn `human_actions` diffs into new eval cases every week; alert when the wrong-auto-send
+  rate or the review share drifts.
+- Shadow mode first: "suggest only" for a few weeks, compared with what agents did, before enabling auto-send
+  per category.
+- Prompt caching for the system prompt and KB context; batch the judge runs.
+- Attachments: OCR/vision for type-plate photos and a real hand-off API to the claim-intake service.
