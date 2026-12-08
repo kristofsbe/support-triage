@@ -33,7 +33,6 @@ Case priority mapping (``PRIORITY_MAP``): low→Low, normal→Medium, high→Hig
 Case.Priority picklist has no "Critical", and adding one means redeploying the whole standard value set in an
 org shared with other demos, so urgent maps to High (as on Dataverse); ``AI_Status__c = Escalated`` and the
 SLA timer still mark urgency.
-accepts it either way, but reports would show an inactive value).
 
 upsert_case does ``PATCH /sobjects/Case/External_Ref__c/{external_ref}`` (upsert by external ID), so a
 re-run updates the same Case instead of creating a second one. 201 → created; 200 (body with
