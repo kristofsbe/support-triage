@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import timedelta
-from typing import ClassVar
+from typing import Any, ClassVar
 
 from pydantic import BaseModel
 
@@ -18,13 +18,12 @@ from app.triage.deps import TriageDeps
 from app.triage.nodes._common import email, reply_language, ticket_id
 from app.triage.nodes.classify import ClassifyNode
 from app.triage.nodes.intake import CrmLookupNode, GuardNode, SafetyRuleNode
-from app.triage.nodes.reply import DecideNode, DraftReplyNode
+from app.triage.nodes.reply import DraftReplyNode
 from app.triage.outputs import (
     ClassifyOut,
     CloseOut,
     CrmLookupOut,
     CrmWriteOut,
-    DecideOut,
     DraftOut,
     EscalateOut,
     GuardOut,
@@ -133,8 +132,7 @@ class EscalateNode(Node[TriageDeps]):
             )
         )
         now = deps.clock()
-        fields: dict[str, object] = {
-            "status": TicketStatus.escalated.value,
+        fields: dict[str, Any] = {
             "category": Category.safety.value,
             "priority": Priority.urgent.value,
             "safety": True,
@@ -156,8 +154,7 @@ class EscalateNode(Node[TriageDeps]):
                 "account_id": contact.account_id if contact else None,
                 "crm_context": crm.model_dump(mode="json"),
             }
-        await deps.sink.update_ticket(tid, **fields)
-        await deps.sink.publish("ticket.escalated", tid, {"reason": "safety"})
+        await deps.sink.set_status(tid, TicketStatus.escalated, **fields)
         return EscalateOut(
             case_ref=ref.case_id,
             language=language,
@@ -185,17 +182,16 @@ class ReviewNode(RouterNode[TriageDeps]):
                 raise Park("awaiting human review")
             f = facts(ctx)
             window = sla_seconds(f.priority, demo_mode=deps.settings.demo_mode)
-            fields: dict[str, object] = {"sla_due_at": deps.clock() + timedelta(seconds=window)}
-            if not ctx.has(EscalateNode):
-                fields["status"] = TicketStatus.awaiting_review.value
+            fields: dict[str, Any] = {"sla_due_at": deps.clock() + timedelta(seconds=window)}
             if not ctx.has("decide") and not ctx.has(EscalateNode):  # the model said not_support
                 fields |= {
                     "route": "review",
                     "reasons": [Reason.model_only_not_support.value],
                     "priority": Priority.low.value,
                 }
-            await deps.sink.update_ticket(tid, **fields)
-            await deps.sink.publish("ticket.awaiting_review", tid, {})
+            # a safety ticket stays `escalated`; everything else waits as `awaiting_review`
+            status = TicketStatus.escalated if ctx.has(EscalateNode) else TicketStatus.awaiting_review
+            await deps.sink.set_status(tid, status, **fields)
             raise Park("awaiting human review")
         action = str(decision["action"])
         route = "reject" if action == "reject" else "send"
@@ -274,32 +270,25 @@ class SendReplyNode(Node[TriageDeps]):
             )
         )
         status = TicketStatus.sent if review else TicketStatus.auto_sent
-        await deps.sink.update_ticket(
-            ticket_id(ctx), status=status.value, final_reply=body, reply_sent_at=deps.clock(), sla_due_at=None
+        await deps.sink.set_status(
+            ticket_id(ctx), status, final_reply=body, reply_sent_at=deps.clock(), sla_due_at=None
         )
-        await deps.sink.publish(f"ticket.{status.value}", ticket_id(ctx), {})
         return SendReplyOut(smtp_message_id=res.smtp_message_id, sent=res.sent, status=status.value)
 
 
 class CloseNode(Node[TriageDeps]):
+    """Closes without a reply. Reached only from the deterministic guard (own mail, auto-replies, bounces,
+    bulk mail) or from a human rejecting the draft — never on the model's word."""
+
     name = "close"
 
     async def run(self, ctx: TaskContext, deps: TriageDeps) -> BaseModel:
         guard = ctx.get(GuardNode, GuardOut)
-        review = ctx.get(ReviewNode, ReviewOut)
-        decide_out = ctx.get(DecideNode, DecideOut)
+        fields: dict[str, Any] = {"sla_due_at": None}
         if guard and guard.route == "close":
             reason = f"guard:{guard.kind}"
-            await deps.sink.update_ticket(
-                ticket_id(ctx), category="not_support", priority="low", route="close"
-            )
-        elif review and review.route == "reject":
-            reason = "rejected_by_agent"
-        elif decide_out is None:
-            reason = "not_support"
-            await deps.sink.update_ticket(ticket_id(ctx), route="close")
+            fields |= {"category": "not_support", "priority": "low", "route": "close"}
         else:
-            reason = "closed"
-        await deps.sink.update_ticket(ticket_id(ctx), status=TicketStatus.closed.value, sla_due_at=None)
-        await deps.sink.publish("ticket.closed", ticket_id(ctx), {"reason": reason})
+            reason = "rejected_by_agent"
+        await deps.sink.set_status(ticket_id(ctx), TicketStatus.closed, reason=reason, **fields)
         return CloseOut(reason=reason)

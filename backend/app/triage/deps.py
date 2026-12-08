@@ -10,6 +10,7 @@ from uuid import UUID
 
 from app.core.settings import Settings
 from app.crm.base import CrmClient
+from app.domain.models import TicketStatus
 from app.kb.search import KbSearcher
 from app.llm.gateway import LlmGateway, LlmResult
 from app.mail.smtp import Mailer
@@ -27,6 +28,12 @@ class TicketSink(Protocol):
     ) -> list[str]: ...
 
     async def publish(self, event: str, ticket_id: UUID, data: dict[str, Any] | None = None) -> None: ...
+
+    async def set_status(
+        self, ticket_id: UUID, status: TicketStatus, reason: str | None = None, **fields: Any
+    ) -> None:
+        """Every status change goes through here: one update plus the matching `ticket.<status>` event."""
+        ...
 
 
 @dataclass
@@ -48,6 +55,12 @@ class MemorySink:
 
     async def publish(self, event: str, ticket_id: UUID, data: dict[str, Any] | None = None) -> None:
         self.events.append((event, ticket_id, data or {}))
+
+    async def set_status(
+        self, ticket_id: UUID, status: TicketStatus, reason: str | None = None, **fields: Any
+    ) -> None:
+        await self.update_ticket(ticket_id, status=status.value, **fields)
+        await self.publish(f"ticket.{status.value}", ticket_id, {"reason": reason} if reason else {})
 
 
 def _utcnow() -> datetime:

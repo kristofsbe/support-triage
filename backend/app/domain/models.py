@@ -46,6 +46,16 @@ Sentiment = Literal["negative", "neutral", "positive"]
 
 
 class TicketStatus(StrEnum):
+    """Ticket lifecycle:
+
+    processing ─┬─> auto_sent                  (every decide gate passed)
+                ├─> awaiting_review ─┬─> sent    (agent approved / edited)
+                │                    └─> closed  (agent rejected)
+                ├─> escalated ───────┬─> sent / closed   (safety: template sent, human follows up)
+                ├─> closed                     (guard: own mail, auto-reply, bounce, bulk mail)
+                └─> failed ──> processing      (permanent error → agent presses Retry)
+    """
+
     processing = "processing"
     auto_sent = "auto_sent"
     awaiting_review = "awaiting_review"

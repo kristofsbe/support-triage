@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.logging import get_logger
 from app.core.tables import AiCallRow, TicketRow, TicketStepRow
+from app.domain.models import TicketStatus
 from app.engine.workflow import StepRecord
 from app.llm.gateway import LlmResult
 from app.services.events import publish_event
@@ -145,6 +146,12 @@ class SqlSink:
 
     async def publish(self, event: str, ticket_id: UUID, data: dict[str, Any] | None = None) -> None:
         await publish_event(event, {"ticket_id": str(ticket_id), **(data or {})})
+
+    async def set_status(
+        self, ticket_id: UUID, status: TicketStatus, reason: str | None = None, **fields: Any
+    ) -> None:
+        await self.update_ticket(ticket_id, status=status.value, **fields)
+        await self.publish(f"ticket.{status.value}", ticket_id, {"reason": reason} if reason else {})
 
 
 async def count_tickets(sm: async_sessionmaker[AsyncSession]) -> int:
