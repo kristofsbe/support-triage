@@ -45,6 +45,7 @@ class FakeSf:
         self.users = users
         self.instance = instance
         self.deployed: list[str] = []
+        self.types: dict[str, str] = {}
 
     def __call__(self, args: list[str], cwd: Path | None) -> dict[str, Any]:
         self.calls.append(args)
@@ -52,7 +53,11 @@ class FakeSf:
             return {"result": {"instanceUrl": self.instance, "username": "admin@demo", "accessToken": "x"}}
         if args[:2] == ["sobject", "describe"]:
             obj = args[args.index("--sobject") + 1]
-            return {"result": {"fields": [{"name": n} for n in self.existing.get(obj, set())]}}
+            types = {f"{f.name}__c": sf.DESCRIBE_TYPES[f.type] for f in SF_FIELDS} | {"Email": "email"}
+            names = self.existing.get(obj, set())
+            return {
+                "result": {"fields": [{"name": n, "type": self.types.get(n, types.get(n))} for n in names]}
+            }
         if args[:2] == ["data", "query"]:
             q = args[args.index("--query") + 1]
             if "FROM PermissionSetAssignment" in q:
@@ -75,7 +80,7 @@ class FakeSf:
 
 
 def sf_settings(**kw: Any) -> Settings:
-    return Settings(salesforce_instance_url=SF_HOST, **kw)
+    return Settings(salesforce_instance_url=SF_HOST, _env_file=None, **kw)  # type: ignore[call-arg]
 
 
 def test_sf_offline_plan_contacts_nothing() -> None:
@@ -113,6 +118,14 @@ def test_sf_existing_fields_are_reused_not_redeployed_and_assignment_skipped() -
     assert "force-app/main/default/permissionsets/Calora_Triage_Admin.permissionset-meta.xml" in fake.deployed
     assert len([p for p in fake.deployed if "/fields/" in p]) == len(SF_FIELDS) - 2
     assert not any(c[:3] == ["org", "assign", "permset"] for c in fake.calls)
+
+
+def test_sf_shared_field_with_the_wrong_type_stops_setup() -> None:
+    fake = FakeSf(existing={"Contact": {"Vulnerable__c"}})
+    fake.types = {"Vulnerable__c": "string"}
+    with pytest.raises(RuntimeError, match="needs Checkbox"):
+        sf.build_setup_plan(sf_settings(), sf.SfCli(runner=fake))
+    assert not fake.writes()
 
 
 def test_sf_assigns_permset_to_the_single_integration_user() -> None:
@@ -203,7 +216,7 @@ class FakeDv:
 
 
 def dv_settings(**kw: Any) -> Settings:
-    return Settings(dataverse_url=ORG, dataverse_env_name="calora cs trial", **kw)
+    return Settings(dataverse_url=ORG, dataverse_env_name="calora cs trial", _env_file=None, **kw)  # type: ignore[call-arg]
 
 
 async def plan_with(fake: FakeDv, settings: Settings, *, execute: bool = False) -> None:
@@ -228,7 +241,7 @@ def test_dv_refuses_another_environment_before_anything_else() -> None:
 def test_dv_refuses_without_an_env_name() -> None:
     fake = FakeDv()
     with pytest.raises(SafetyError, match="DATAVERSE_ENV_NAME"):
-        asyncio.run(plan_with(fake, Settings(dataverse_url=ORG)))
+        asyncio.run(plan_with(fake, Settings(dataverse_url=ORG, _env_file=None)))  # type: ignore[call-arg]
     assert not fake.writes
 
 
@@ -262,7 +275,7 @@ def test_dv_creates_the_publisher_when_missing() -> None:
         "EntityDefinitions(LogicalName='cal_asset')/Attributes"
     )
     assert paths.index("PublishAllXml") < paths.index("roles")
-    privs = next(b for m, p, b in fake.writes if p.endswith("AddPrivilegesRole"))
+    privs = next(b for _, p, b in fake.writes if p.endswith("AddPrivilegesRole"))
     assert {x["Depth"] for x in privs["Privileges"]} == {"Global"}
     assert "systemusers(app-user)/systemuserroles_association/$ref" in paths
 

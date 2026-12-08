@@ -69,8 +69,20 @@ class SfCli:
     def query(self, soql: str) -> list[dict[str, Any]]:
         return self.run("data", "query", "--query", soql)["result"]["records"]
 
-    def field_names(self, sobject: str) -> set[str]:
-        return {f["name"] for f in self.run("sobject", "describe", "--sobject", sobject)["result"]["fields"]}
+    def field_types(self, sobject: str) -> dict[str, str]:
+        fields = self.run("sobject", "describe", "--sobject", sobject)["result"]["fields"]
+        return {f["name"]: str(f.get("type", "")) for f in fields}
+
+
+# metadata type → the type `sobject describe` reports, to catch a shared field defined differently
+DESCRIBE_TYPES = {
+    "Text": "string",
+    "Checkbox": "boolean",
+    "Date": "date",
+    "Number": "double",
+    "Picklist": "picklist",
+    "LongTextArea": "textarea",
+}
 
 
 # ---- metadata ------------------------------------------------------------------------------------------------
@@ -169,7 +181,7 @@ def build_setup_plan(settings: Settings, cli: SfCli, *, offline: bool = False) -
     """Missing fields are created, existing ones (e.g. the shared Vulnerable__c) reused; the permission set is
     deployed (create or update) and assigned to the shared integration user if it isn't already."""
     plan = Plan(f"Salesforce setup (admin alias `{cli.alias}`)")
-    existing: dict[str, set[str]] = {}
+    existing: dict[str, dict[str, str]] = {}
     admin_user = ""
     if not offline:
         if settings.salesforce_instance_url:
@@ -177,10 +189,13 @@ def build_setup_plan(settings: Settings, cli: SfCli, *, offline: bool = False) -
         admin_user = str(cli.org().get("username") or "")
         plan.add("check", f"alias `{cli.alias}` connected as {admin_user}")
         for sobject in sorted({f.sobject for f in SF_FIELDS}):
-            existing[sobject] = cli.field_names(sobject)
+            existing[sobject] = cli.field_types(sobject)
     missing: list[SfField] = []
     for f in SF_FIELDS:
-        if f"{f.name}__c" in existing.get(f.sobject, set()):
+        found = existing.get(f.sobject, {}).get(f"{f.name}__c")
+        if found is not None and found != DESCRIBE_TYPES[f.type]:
+            raise RuntimeError(f"{f.full_name} exists as {found}, support-triage needs {f.type}")
+        if found is not None:
             plan.add("reuse", f.full_name, "already exists")
         else:
             plan.add("create", f.full_name, f.type)
@@ -218,16 +233,24 @@ def build_setup_plan(settings: Settings, cli: SfCli, *, offline: bool = False) -
                 f"found {len(users)} API-only integration users; set SALESFORCE_INTEGRATION_USERNAME to pick one"
             )
         username = users[0]["Username"]
-    _assign(plan, cli, SF_PERMSET, username or None, "<the API-only integration user>")
-    _assign(plan, cli, SF_ADMIN_PERMSET, admin_user or None, f"<the `{cli.alias}` admin user>")
+    _assign(plan, cli, SF_PERMSET, username or None, "<the API-only integration user>", check=not offline)
+    _assign(
+        plan, cli, SF_ADMIN_PERMSET, admin_user or None, f"<the `{cli.alias}` admin user>", check=not offline
+    )
     return plan
 
 
-def _assign(plan: Plan, cli: SfCli, permset: str, username: str | None, placeholder: str) -> None:
-    """Assign unless already assigned (username None = offline: nothing checked)."""
-    if username and cli.query(
-        f"SELECT Id FROM PermissionSetAssignment WHERE PermissionSet.Name = '{permset}' "
-        f"AND Assignee.Username = {soql_quote(username)}"
+def _assign(
+    plan: Plan, cli: SfCli, permset: str, username: str | None, placeholder: str, *, check: bool
+) -> None:
+    """Assign unless already assigned (check=False: offline, nothing is queried)."""
+    if (
+        check
+        and username
+        and cli.query(
+            f"SELECT Id FROM PermissionSetAssignment WHERE PermissionSet.Name = '{permset}' "
+            f"AND Assignee.Username = {soql_quote(username)}"
+        )
     ):
         plan.add("skip", f"assign {permset} → {username}", "already assigned")
         return
