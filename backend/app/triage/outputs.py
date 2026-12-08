@@ -110,7 +110,6 @@ class DraftOut(BaseModel):
     draft: DraftReply | None
     validators_passed: bool
     validation_errors: list[str] = Field(default_factory=list)
-    promise_violations: list[list[str]] = Field(default_factory=list)
     expected_language: str
     llm: LlmMeta | None = None
     skipped: bool = False

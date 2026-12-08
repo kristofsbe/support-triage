@@ -18,7 +18,7 @@ from app.llm.gateway import LlmCall, LlmResult
 from app.llm.prompts import load_prompt
 from app.triage.deps import TriageDeps
 from app.triage.fake_reply import fake_reply
-from app.triage.nodes._common import email, fixture_id, subject_for_llm, ticket_id
+from app.triage.nodes._common import email, fixture_id, reply_language, subject_for_llm, ticket_id
 from app.triage.nodes.classify import ClassifyNode, llm_meta
 from app.triage.nodes.intake import CrmLookupNode, NormaliseNode
 from app.triage.outputs import (
@@ -45,14 +45,6 @@ class RetrieveNode(Node[TriageDeps]):
         query = " ".join(t for t in terms if t).strip()
         hits = await deps.kb.search(query, limit=3)
         return RetrieveOut(query=query, hits=hits)
-
-
-def expected_language(ctx: TaskContext) -> ReplyLanguage:
-    c = ctx.require(ClassifyNode, ClassifyOut)
-    if c.raw.language in ("nl", "fr", "en"):
-        return c.raw.language  # type: ignore[return-value]
-    crm = ctx.require(CrmLookupNode, CrmLookupOut)
-    return crm.context.contact.language if crm.context.contact else "en"
 
 
 def make_validator(lang: ReplyLanguage, known_ids: set[str]):
@@ -98,7 +90,7 @@ class DraftReplyNode(AgentNode[TriageDeps]):
     async def run(self, ctx: TaskContext, deps: TriageDeps) -> BaseModel:
         if deps.skip_draft:
             return DraftOut(
-                draft=None, validators_passed=False, expected_language=expected_language(ctx), skipped=True
+                draft=None, validators_passed=False, expected_language=reply_language(ctx), skipped=True
             )
         return await super().run(ctx, deps)
 
@@ -107,7 +99,7 @@ class DraftReplyNode(AgentNode[TriageDeps]):
         crm = ctx.require(CrmLookupNode, CrmLookupOut).context
         n = ctx.require(NormaliseNode, NormaliseOut)
         r = ctx.require(RetrieveNode, RetrieveOut)
-        lang = expected_language(ctx)
+        lang = reply_language(ctx)
         bodies = []
         for h in r.hits:
             art = await deps.kb.get_article(h.article_id)
@@ -167,13 +159,11 @@ class DraftReplyNode(AgentNode[TriageDeps]):
 
     async def handle(self, ctx: TaskContext, deps: TriageDeps, result: LlmResult[Any]) -> BaseModel:
         d: DraftReply = result.output
-        pc = check_promises(d.reply)
         out = DraftOut(
             draft=d,
             validators_passed=not result.validation_errors,
             validation_errors=result.validation_errors,
-            promise_violations=[list(v) for v in pc.violations],
-            expected_language=expected_language(ctx),
+            expected_language=reply_language(ctx),
             llm=llm_meta(result),
         )
         await deps.sink.update_ticket(
@@ -210,7 +200,6 @@ class DecideNode(RouterNode[TriageDeps]):
             citations=len(draft.cited_article_ids) if draft else 0,
             has_attachments=bool(e.attachments),
             open_recent_tickets=len(crm.open_recent_ids),
-            promise_check_passed=bool(draft) and not d.promise_violations,
             output_trusted=output_trusted(
                 [c.llm.source, d.llm.source if d.llm else None], demo_mode=deps.settings.demo_mode
             ),

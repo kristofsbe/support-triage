@@ -15,9 +15,9 @@ from app.domain.policy import sla_seconds
 from app.engine.workflow import Node, Park, RouterNode, TaskContext
 from app.mail.smtp import OutboundMessage, outbox_key
 from app.triage.deps import TriageDeps
-from app.triage.nodes._common import email, ticket_id
+from app.triage.nodes._common import email, reply_language, ticket_id
 from app.triage.nodes.classify import ClassifyNode
-from app.triage.nodes.intake import CrmLookupNode, GuardNode, NormaliseNode, SafetyRuleNode
+from app.triage.nodes.intake import CrmLookupNode, GuardNode, SafetyRuleNode
 from app.triage.nodes.reply import DecideNode, DraftReplyNode
 from app.triage.outputs import (
     ClassifyOut,
@@ -28,7 +28,6 @@ from app.triage.outputs import (
     DraftOut,
     EscalateOut,
     GuardOut,
-    NormaliseOut,
     ReviewOut,
     SafetyRuleOut,
     SafetyTemplateOut,
@@ -68,28 +67,6 @@ def facts(ctx: TaskContext) -> Facts:
     )
 
 
-def _reply_language(ctx: TaskContext) -> str:
-    c = ctx.get(ClassifyNode, ClassifyOut)
-    if c and c.raw.language in ("nl", "fr", "en"):
-        return c.raw.language
-    crm = ctx.get(CrmLookupNode, CrmLookupOut)
-    if crm and crm.context.contact:
-        return crm.context.contact.language
-    n = ctx.get(NormaliseNode, NormaliseOut)
-    if n and n.language_hint in ("nl", "fr", "en"):
-        return n.language_hint
-    rule = ctx.get(SafetyRuleNode, SafetyRuleOut)
-    if rule:  # very short emails ("gaslek!"): the language of the matched safety rule
-        langs = [
-            str(m["lang"])
-            for m in rule.matches
-            if not m.get("negated") and m.get("lang") in ("nl", "fr", "en")
-        ]
-        if langs:
-            return langs[0]
-    return "en"
-
-
 def _subject(ctx: TaskContext) -> str:
     s = email(ctx).subject.strip() or "(no subject)"
     return s if s.lower().startswith(("re:", "antw:", "réf:", "ref:")) else f"Re: {s}"
@@ -102,7 +79,7 @@ class SafetyTemplateNode(Node[TriageDeps]):
 
     async def run(self, ctx: TaskContext, deps: TriageDeps) -> BaseModel:
         e = email(ctx)
-        lang = _reply_language(ctx)
+        lang = reply_language(ctx)
         subject, body = safety_message(lang)
         res = await deps.mailer.send(
             OutboundMessage(
@@ -139,7 +116,7 @@ class EscalateNode(Node[TriageDeps]):
         else:
             kinds = ", ".join(rule.kinds) if rule else "safety"
             summary = f"Safety keywords detected ({kinds}). Fixed safety template sent; escalated without a model call."
-        language = _reply_language(ctx)
+        language = reply_language(ctx)
         contact = crm.contact
         ref = await deps.crm.upsert_case(
             CaseFields(

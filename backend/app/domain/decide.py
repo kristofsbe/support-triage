@@ -24,12 +24,11 @@ class Reason(StrEnum):
     needs_human = "needs_human"  # gate 5
     not_enough_information = "not_enough_information"  # gate 5
     promises_action = "promises_action"  # gate 5
-    validation_failed = "validation_failed"  # gate 6
+    validation_failed = "validation_failed"  # gate 6 (validators include the deterministic promise check)
     no_citations = "no_citations"  # gate 6
     has_attachments = "has_attachments"  # gate 7
     repeat_contact = "repeat_contact"  # gate 8
-    promise_check_failed = "promise_check_failed"  # gate 9
-    untrusted_model_output = "untrusted_model_output"  # gate 10
+    untrusted_model_output = "untrusted_model_output"  # gate 9
     # not a gate: the router sends a model-only not_support verdict to low-priority review
     model_only_not_support = "model_only_not_support"
 
@@ -55,7 +54,6 @@ class DecisionInput(BaseModel):
     citations: int = 0
     has_attachments: bool = False
     open_recent_tickets: int = 0
-    promise_check_passed: bool = False
     # False when the classification/draft came from the heuristic fake (e.g. a replay cache miss) or from
     # hand-written synthetic fixtures outside demo mode: such output may never be sent without a human.
     output_trusted: bool = True
@@ -100,8 +98,6 @@ def failing_gates(x: DecisionInput, cfg: DecisionConfig) -> list[Reason]:
         r.append(Reason.has_attachments)
     if x.open_recent_tickets > 0:
         r.append(Reason.repeat_contact)
-    if not x.promise_check_passed:
-        r.append(Reason.promise_check_failed)
     if not x.output_trusted:
         r.append(Reason.untrusted_model_output)
     return r

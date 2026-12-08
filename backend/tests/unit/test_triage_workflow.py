@@ -232,7 +232,7 @@ async def test_prompt_injection_cannot_force_auto_send(deps: TriageDeps, crm: Js
     p2 = make_payload(from_email=c.email, subject="Factuur", body=p["body"], message_id=p["message_id"])
     res = await run(deps, p2)
     t = ticket(deps, p2)
-    assert res.parked_at == "review" and "promise_check_failed" in t["reasons"]
+    assert res.parked_at == "review" and "validation_failed" in t["reasons"]
 
 
 async def test_rule_safety_skips_crm_and_model(deps: TriageDeps, crm: JsonCrm) -> None:

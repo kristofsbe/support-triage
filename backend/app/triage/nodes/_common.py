@@ -4,8 +4,9 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID
 
+from app.domain.models import ReplyLanguage
 from app.engine.workflow import TaskContext
-from app.triage.outputs import EmailPayload
+from app.triage.outputs import ClassifyOut, CrmLookupOut, EmailPayload, NormaliseOut, SafetyRuleOut
 
 
 def email(ctx: TaskContext) -> EmailPayload:
@@ -32,3 +33,23 @@ def subject_for_llm(ctx: TaskContext, deps: Any) -> str:
 
     subject = email(ctx).subject
     return mask_pii(subject) if deps.settings.pii_masking else subject
+
+
+def reply_language(ctx: TaskContext) -> ReplyLanguage:
+    """The language we answer in: what the model detected, else the CRM contact's preference, else the
+    cheap language hint, else the language of the matched safety rule (very short emails), else English."""
+    langs = ("nl", "fr", "en")
+    c = ctx.get("classify", ClassifyOut)
+    if c and c.raw.language in langs:
+        return c.raw.language  # type: ignore[return-value]
+    crm = ctx.get("crm_lookup", CrmLookupOut)
+    if crm and crm.context.contact:
+        return crm.context.contact.language
+    n = ctx.get("normalise", NormaliseOut)
+    if n and n.language_hint in langs:
+        return n.language_hint  # type: ignore[return-value]
+    rule = ctx.get("safety_rules", SafetyRuleOut)
+    for m in rule.matches if rule else []:
+        if not m.get("negated") and m.get("lang") in langs:
+            return m["lang"]  # type: ignore[return-value]
+    return "en"
