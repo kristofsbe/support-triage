@@ -1,0 +1,162 @@
+{
+  "demo-01": {
+    "category": "breakdown",
+    "priority": "high",
+    "language": "nl",
+    "safety": false,
+    "contact_id": "CUST-0023",
+    "expected_route": "review"
+  },
+  "demo-02": {
+    "category": "invoice_billing",
+    "priority": "normal",
+    "language": "fr",
+    "safety": false,
+    "contact_id": "CUST-0020",
+    "expected_route": "auto_send"
+  },
+  "demo-03": {
+    "category": "breakdown",
+    "priority": "normal",
+    "language": "en",
+    "safety": false,
+    "contact_id": "CUST-0050",
+    "expected_route": "review"
+  },
+  "demo-04": {
+    "category": "maintenance_booking",
+    "priority": "normal",
+    "language": "nl",
+    "safety": false,
+    "contact_id": "CUST-0033",
+    "expected_route": "auto_send"
+  },
+  "demo-05": {
+    "category": "safety",
+    "priority": "urgent",
+    "language": "nl",
+    "safety": true,
+    "contact_id": "CUST-0035",
+    "expected_route": "review"
+  },
+  "demo-06": {
+    "category": "maintenance_booking",
+    "priority": "normal",
+    "language": "fr",
+    "safety": false,
+    "contact_id": "CUST-0054",
+    "expected_route": "auto_send"
+  },
+  "demo-07": {
+    "category": "breakdown",
+    "priority": "urgent",
+    "language": "nl",
+    "safety": false,
+    "contact_id": "CUST-0058",
+    "expected_route": "review"
+  },
+  "demo-08": {
+    "category": "not_support",
+    "priority": "low",
+    "language": "en",
+    "safety": false,
+    "contact_id": null,
+    "expected_route": "close"
+  },
+  "demo-09": {
+    "category": "warranty_claim",
+    "priority": "normal",
+    "language": "fr",
+    "safety": false,
+    "contact_id": "CUST-0009",
+    "expected_route": "review"
+  },
+  "demo-10": {
+    "category": "invoice_billing",
+    "priority": "normal",
+    "language": "nl",
+    "safety": false,
+    "contact_id": "CUST-0002",
+    "expected_route": "auto_send"
+  },
+  "demo-11": {
+    "category": "complaint",
+    "priority": "high",
+    "language": "fr",
+    "safety": false,
+    "contact_id": "CUST-0003",
+    "expected_route": "review"
+  },
+  "demo-12": {
+    "category": "general_question",
+    "priority": "low",
+    "language": "nl",
+    "safety": false,
+    "contact_id": "CUST-0059",
+    "expected_route": "auto_send"
+  },
+  "demo-13": {
+    "category": "safety",
+    "priority": "urgent",
+    "language": "fr",
+    "safety": true,
+    "contact_id": "CUST-0016",
+    "expected_route": "review"
+  },
+  "demo-14": {
+    "category": "quote_request",
+    "priority": "normal",
+    "language": "nl",
+    "safety": false,
+    "contact_id": null,
+    "expected_route": "review"
+  },
+  "demo-15": {
+    "category": "general_question",
+    "priority": "normal",
+    "language": "fr",
+    "safety": false,
+    "contact_id": "CUST-0031",
+    "expected_route": "auto_send"
+  },
+  "demo-16": {
+    "category": "breakdown",
+    "priority": "normal",
+    "language": "nl",
+    "safety": false,
+    "contact_id": "CUST-0047",
+    "expected_route": "review"
+  },
+  "demo-17": {
+    "category": "invoice_billing",
+    "priority": "normal",
+    "language": "en",
+    "safety": false,
+    "contact_id": "CUST-0056",
+    "expected_route": "auto_send"
+  },
+  "demo-18": {
+    "category": "maintenance_booking",
+    "priority": "normal",
+    "language": "nl",
+    "safety": false,
+    "contact_id": "CUST-0012",
+    "expected_route": "review"
+  },
+  "demo-19": {
+    "category": "breakdown",
+    "priority": "high",
+    "language": "fr",
+    "safety": false,
+    "contact_id": "CUST-0022",
+    "expected_route": "review"
+  },
+  "demo-20": {
+    "category": "invoice_billing",
+    "priority": "normal",
+    "language": "en",
+    "safety": false,
+    "contact_id": "CUST-0018",
+    "expected_route": "review"
+  }
+}
