@@ -20,6 +20,7 @@ inputs = st.builds(
     has_attachments=st.booleans(),
     open_recent_tickets=st.integers(min_value=0, max_value=3),
     promise_check_passed=st.booleans(),
+    output_trusted=st.booleans(),
 )
 configs = st.builds(
     DecisionConfig,
@@ -42,6 +43,7 @@ WORSEN = [
     lambda x: x.model_copy(update={"has_attachments": True}),
     lambda x: x.model_copy(update={"open_recent_tickets": 1}),
     lambda x: x.model_copy(update={"promise_check_passed": False}),
+    lambda x: x.model_copy(update={"output_trusted": False}),
     lambda x: x.model_copy(update={"category": Category.breakdown}),
 ]
 
@@ -103,6 +105,8 @@ def test_reasons_are_exactly_failing_gates(x: DecisionInput, cfg: DecisionConfig
         expected.add(Reason.repeat_contact)
     if not x.promise_check_passed:
         expected.add(Reason.promise_check_failed)
+    if not x.output_trusted:
+        expected.add(Reason.untrusted_model_output)
     assert set(d.reasons) == expected
     assert len(d.reasons) == len(set(d.reasons))
     assert (d.route == Route.auto_send) == (not expected)

@@ -1,15 +1,17 @@
 {
   "attempts": 1,
   "cost_usd": 0.0,
-  "input_hash": "4e60fbe4257e6bdd7aee8fa91255fbeee372ce5c24204132209dc22e4031d03c",
+  "input_hash": "043e523a221f1fe8d0cc08562d99ba9dc938607e0a8070364bfcd692efb6e022",
   "input_preview": {
+    "attachment_types": "[]",
     "attachments": "[]",
     "body": "Bonjour,\n\nLa chaudière de la salle (Ardenne Thermique Condensa 30) affiche F22 depuis ce matin et la salle est froide. J'ai remis de la pression mais elle redescend. Nous ouvrons à midi avec quarante ",
     "from": "julien.fontaine@petitemarmite.example",
+    "from_name": "Julien Fontaine",
     "subject": "Plus de chauffage au restaurant"
   },
   "input_tokens": 0,
-  "key": "a97477b4c4562f52527b7db2d6d35c70",
+  "key": "bfee237aff91d418a12e55e63370e149",
   "latency_ms": 0,
   "model": "anthropic:claude-haiku-5-5",
   "output": {

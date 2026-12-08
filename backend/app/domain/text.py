@@ -23,7 +23,6 @@ NEGATIONS = frozenset(
         "sans",
         "jamais",
         "ni",
-        "plus",
         # en
         "no",
         "not",
@@ -60,9 +59,23 @@ def tokens(text: str) -> list[str]:
     return _TOKEN.findall(text.replace("'", ""))
 
 
+_CLAUSE_BREAK = re.compile(r"[,.;:!?\n()]|\s(?:mais|maar|but|et|en|and|or|of|ou|toch|however|pourtant)\s")
+
+
 def is_negated(folded: str, start: int, end: int, window: int = 4) -> bool:
-    """True if one of the `window` tokens before the match, or a token inside it, is a negation."""
-    before = tokens(folded[:start])[-window:]
+    """True if a negation word sits in the same clause just before the match, or inside the match.
+
+    The look-back stops at clause punctuation and at conjunctions ("pas de chauffage et fuite de gaz" is
+    not a negated gas leak). French "plus" only negates after "ne"/"n'" ("en plus, ça sent le gaz" is not).
+    """
+    before_text = folded[:start]
+    breaks = list(_CLAUSE_BREAK.finditer(before_text))
+    if breaks:
+        before_text = before_text[breaks[-1].end() :]
+    before = tokens(before_text)[-window:]
     inside = tokens(folded[start:end])
-    # French "n'y a pas", "ne ... pas": the "pas" usually sits inside or right before the match
-    return any(t in NEGATIONS for t in before + inside)
+    if any(t in NEGATIONS for t in before + inside):
+        return True
+    # French "ne … plus" / "n'y a plus": "plus" negates only together with "ne"/"n'" in the same clause
+    scope = before + inside
+    return "plus" in scope and any(t in ("ne", "n", "ny") for t in before + inside[:2])

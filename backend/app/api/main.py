@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import events, health, misc, tickets
+from app.api.auth import check_auth_config
 from app.core.db import dispose_engine
 from app.core.logging import configure_logging
 from app.core.settings import get_settings
@@ -17,6 +18,7 @@ from app.core.settings import get_settings
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncGenerator[None]:
     configure_logging()
+    check_auth_config()
     yield
     await dispose_engine()
 

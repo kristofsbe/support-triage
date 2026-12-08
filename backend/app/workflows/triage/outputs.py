@@ -41,7 +41,9 @@ class NormaliseOut(BaseModel):
 
 
 class SafetyRuleOut(BaseModel):
+    route: Literal["safety", "continue"] = "continue"
     triggered: bool
+    source: str = "normalised"
     kinds: list[str] = Field(default_factory=list)
     matches: list[dict[str, object]] = Field(default_factory=list)
 
@@ -74,7 +76,7 @@ class ClassifyOut(BaseModel):
 
 
 class RouterOut(BaseModel):
-    route: Literal["close", "safety", "default"]
+    route: Literal["close", "safety", "default", "review"]
 
 
 class CloseOut(BaseModel):
@@ -91,6 +93,12 @@ class SafetyTemplateOut(BaseModel):
 class EscalateOut(BaseModel):
     case_ref: str | None
     priority: Priority = Priority.urgent
+    category: Category = Category.safety
+    language: str = "en"
+    contact_id: str | None = None
+    account_id: str | None = None
+    summary_en: str = ""
+    sources: list[str] = Field(default_factory=list)
 
 
 class RetrieveOut(BaseModel):

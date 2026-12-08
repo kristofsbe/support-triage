@@ -39,16 +39,20 @@ async def main() -> int:
         return 1
     kb, crm = MemoryKbSearch(use_vectors=False), JsonCrm()
     recs = load_dataset("demo", "full")
+    calls = []
     for rec in recs:
-        await run_item(rec, SETUPS["default"], gw, kb, crm, s, judge=False, judge_model=s.judge_model)
+        item = await run_item(rec, SETUPS["default"], gw, kb, crm, s, judge=False, judge_model=s.judge_model)
+        if item.error:
+            print(f"{rec['id']}: {item.error}")
+        calls += item.calls
     # keep only cassettes backed by a hand-written fixture (drop heuristic fakes)
-    fixture_sources = sum(1 for c in gw.calls if c.source == "fixture")
-    for c in gw.calls:
+    fixture_sources = sum(1 for c in calls if c.source == "fixture")
+    for c in calls:
         if c.source != "fixture":
             p = root / c.prompt_name / f"{c.cassette_key}.json"
             p.unlink(missing_ok=True)
     print(f"{len(recs)} demo emails, {fixture_sources} fixture-backed cassettes written to {root}")
-    missing = [c.cassette_key for c in gw.calls if c.source != "fixture"]
+    missing = [c.cassette_key for c in calls if c.source != "fixture"]
     if missing:
         print(f"warning: {len(missing)} calls had no fixture (heuristic fake used, not written)")
     return 0

@@ -1,29 +1,31 @@
 {
   "attempts": 1,
   "cost_usd": 0.0,
-  "input_hash": "b46fb5edac0a87d8a264c86ca22d51dd3afa695b48b428666e2edb778ab093f8",
+  "input_hash": "83770e4f060eb8268b85944c25d6eafc4f9b9d6e77ead0db902619e2d772fb98",
   "input_preview": {
+    "attachment_types": "[]",
     "attachments": "[]",
-    "body": "Goeiemiddag,\n\nWat is eigenlijk het verschil tussen jullie basic en premium contract? We hebben nu basic voor de garage.\n\nPatrick Van Hecke\nGarage Van Hecke",
-    "from": "patrick@garagevanhecke.example",
-    "subject": "Basic of premium?"
+    "body": "Dag,\n\nHoe kan ik het jaarlijkse onderhoud van mijn hybride warmtepomp en de ketel inplannen?\n\nGroeten,\nJonas Desmet",
+    "from": "jonas.desmet@postbus.example",
+    "from_name": "Jonas Desmet",
+    "subject": "Onderhoud inplannen"
   },
   "input_tokens": 0,
-  "key": "8f0410c79c6efad2896aab90b14327e5",
+  "key": "948db44b4c25b1b0a9b54de676ce3f2f",
   "latency_ms": 0,
   "model": "anthropic:claude-haiku-5-5",
   "output": {
-    "category": "general_question",
-    "confidence": 0.92,
+    "category": "maintenance_booking",
+    "confidence": 0.96,
     "extracted": {
       "address": null,
       "brand": null,
-      "company": "Garage Van Hecke",
+      "company": null,
       "contract_number": null,
       "error_code": null,
       "invoice_number": null,
       "model": null,
-      "name": "Patrick Van Hecke",
+      "name": "Jonas Desmet",
       "phone": null,
       "preferred_date": null,
       "serial": null
@@ -31,10 +33,10 @@
     "language": "nl",
     "missing_info": [],
     "needs_human": false,
-    "priority": "low",
+    "priority": "normal",
     "safety_concern": false,
     "sentiment": "neutral",
-    "summary_en": "Business customer (Garage Van Hecke), currently on a basic contract, asks what the difference is between the basic and premium maintenance contracts."
+    "summary_en": "Customer asks how to book the annual maintenance for his hybrid heat pump and his boiler. No preferred date or constraints are mentioned."
   },
   "output_tokens": 0,
   "prompt_name": "classify",

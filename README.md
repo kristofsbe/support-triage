@@ -41,7 +41,7 @@ For every inbound email, within seconds:
 
 ### The model proposes, code decides
 
-`backend/app/domain/decide.py` is a pure function, unit- and property-tested (Hypothesis). A reply is auto-sent only if **all** gates pass; otherwise it goes to the review queue with one reason code per failing gate:
+`backend/app/domain/decide.py` is a pure function, unit- and property-tested (Hypothesis). A reply is auto-sent only if **all** ten gates pass; otherwise it goes to the review queue with one reason code per failing gate:
 
 | # | Gate | Reason code |
 |---|---|---|
@@ -54,8 +54,9 @@ For every inbound email, within seconds:
 | 7 | no attachments | `has_attachments` |
 | 8 | no other open ticket from this contact in the last 7 days | `repeat_contact` |
 | 9 | deterministic NL/FR/EN check finds no price, date, refund or warranty promise | `promise_check_failed` |
+| 10 | the classification and draft are real model output — not the heuristic fake used on a replay cache miss, and not hand-written synthetic fixtures outside demo mode | `untrusted_model_output` |
 
-Properties checked on every run: never auto-sends when safety is flagged; never auto-sends to an unknown contact; adding a failing gate never turns `review` into `auto_send`; reason codes are exactly the failing gates.
+The model may close an email on its own only for an unknown sender and with high confidence; a known customer's email is never silently dropped on the model's word. Properties checked on every run: never auto-sends when safety is flagged; never auto-sends to an unknown contact; adding a failing gate never turns `review` into `auto_send`; reason codes are exactly the failing gates.
 
 ## Architecture
 
@@ -68,12 +69,14 @@ flowchart TD
     subgraph WF["Workflow 'triage' — each node's output persisted in ticket_steps"]
         G[Guard<br/>own mail · auto-reply · bounce · bulk] -->|stop| CL[Close]
         G --> N[Normalise<br/>quotes · signature · HTML · language hint]
-        N --> S[Safety rules<br/>NL/FR/EN keywords]
+        N --> S{Safety rules<br/>NL/FR/EN, raw + normalised}
+        S -->|hit: no CRM or model call| ST[Safety template] --> E[Escalate] --> RV
         S --> C[CRM lookup]
         C --> K["Classify<br/>(Haiku)"]
         K --> R{Router}
-        R -->|not_support| CL
-        R -->|safety| ST[Safety template] --> E[Escalate] --> RV
+        R -->|model says safety| ST
+        R -->|not_support, unknown sender, sure| CL
+        R -->|not_support, known sender or unsure| RV
         R -->|default| RT[Retrieve<br/>hybrid KB search] --> D["Draft reply<br/>(Sonnet + KB tools)"] --> DC{Decide<br/>pure function}
         DC -->|review| RV[Review<br/>workflow parks here]
         DC -->|auto_send| CW[CRM write] --> SR[Send reply]
@@ -84,15 +87,16 @@ flowchart TD
     SR -->|SMTP| MP[Mailpit]
     UI["Web UI (TanStack Start)"] -->|decision| API
     API -->|enqueue resume| W
-    B[Celery beat] -->|SLA sweep| PG
+    B[Celery beat] -->|SLA sweep · recovery sweep| PG
     W -.->|Redis pub/sub → SSE| UI
     W -.->|OTel| LF[Langfuse]
 ```
 
 - **Own workflow engine** (`backend/app/workflow/`, ~300 lines): `Workflow`, `Node`, `AgentNode`, `RouterNode`, `TaskContext`, a schema that declares the DAG. The vocabulary is inspired by Datalumina's GenAI Launchpad; the code is original. Every node's output is persisted, so a re-run skips completed nodes: that is how idempotency, crash recovery and resume work.
 - **Parking for review.** Celery has no durable waits. The workflow simply stops at the `review` node with its context persisted; the decision endpoint enqueues a `resume`, which re-runs the workflow, skips every completed node and continues from `review`. This is deliberately the simple option — the companion demo _claim-intake_ shows the same problem solved with a durable workflow engine.
-- **Retries live in one place** (NF3): Celery `autoretry` with exponential backoff on transient errors (rate limits, overload, timeouts). The model clients run with `max_retries=0`; the only retry inside the LLM layer is the single output-validator retry (`ModelRetry`), which is a quality retry, not a transport retry.
-- **Idempotency** (BR9): one ticket per `Message-ID` (unique constraint + `ON CONFLICT`); CRM cases are upserted on an external id derived from the Message-ID; outbound mail goes through an outbox keyed per ticket and kind, so a re-run never sends twice. A Postgres advisory lock stops two workers from running the same ticket.
+- **Safety first, literally.** When the deterministic rules fire, the fixed template goes out and the ticket escalates *before* the CRM lookup and the model call, so neither an outage nor a model error can delay it. The rules read the raw body too, so a gas mention in a PS under the signature isn't lost. Negations are scoped to their clause ("pas de chauffage et fuite de gaz" is a gas leak).
+- **Retries live in one place** (NF3): the Celery task retries transient errors (rate limits, overload, timeouts, Redis/SMTP hiccups) with exponential backoff and jitter. The model clients run with `max_retries=0`; the only retry inside the LLM layer is the single output-validator retry (`ModelRetry`), which is a quality retry, not a transport retry. A permanently failed ticket lands in the review queue with its error and a Retry button; a beat sweep re-enqueues tickets stranded in `processing`.
+- **Idempotency** (BR9): one ticket per `Message-ID` (unique constraint + `ON CONFLICT`); CRM cases are upserted on an external id derived from the Message-ID; outbound mail goes through an outbox keyed per Message-ID and kind, so a re-run doesn't send again. A Postgres advisory lock stops two workers from running the same ticket, and decisions claim the ticket atomically. Delivery is at-least-once in one narrow window (the process dies after the SMTP server accepted the message but before the outbox row is marked sent); the outbound Message-ID is deterministic, so a duplicate is recognisable downstream.
 - **Crash recovery** is tested for real: the integration suite SIGKILLs the whole worker right after the CRM write, starts a new one, and asserts one ticket, one CRM case and one email in Mailpit.
 - **LLM gateway** (`backend/app/llm/gateway.py`): PydanticAI with structured (native JSON-schema) output. `LLM_MODE=live | record | replay | fake`. Cassettes are keyed by (model, prompt name + version, hash of the inputs), so changing a prompt version invalidates its recordings.
 - **Hybrid retrieval**: pgvector cosine (local multilingual embeddings via fastembed, no API) + Postgres full-text (`simple` config, so `E47` and `NW-AQ9` match exactly), merged with reciprocal rank fusion. The KB page in the UI shows both ranks per hit.
@@ -150,7 +154,7 @@ Cases are upserted on the external id (a hash of the Message-ID), so re-runs nev
 | BR3 | CRM match; unknown senders flagged, never auto-replied | CrmLookupNode, gate 3 |
 | BR4 | reply in customer's language, grounded, cited, no promises, versioned tone rules | DraftReplyNode, validators, `prompts/draft_reply.j2` |
 | BR5 | safety: rules **or** model → fixed template + escalation | SafetyRuleNode, SafetyTemplateNode, EscalateNode |
-| BR6 | auto-send only when every gate passes | `domain/decide.py` |
+| BR6 | auto-send only when every gate passes | `domain/decide.py` (10 gates) |
 | BR7 | approve / edit / reject / reassign, stored with diff | `/v1/tickets/{id}/decision`, `PATCH /v1/tickets/{id}` |
 | BR8 | SLA escalation (4 h / 15 min; demo 2 min / 30 s) | `services/sla.py`, Celery beat |
 | BR9 | idempotent on Message-ID, no double reply or CRM case | unique keys, outbox, upserts, persisted steps |

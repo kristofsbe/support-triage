@@ -124,11 +124,18 @@ def _write_fixture(root: Path, message_id: str) -> None:
         extracted=Extracted(),
         missing_info=[],
     )
+    draft = {
+        "reply": "Beste Jan,\n\nOnze facturen zijn betaalbaar binnen 30 dagen, ook via domiciliëring.\n\nMet vriendelijke groeten,\nHet Calora-team",
+        "language": "nl",
+        "cited_article_ids": ["KB-NL-006"],
+        "promises_action": False,
+        "enough_information": True,
+        "reasoning": "Payment terms from KB-NL-006.",
+    }
     d = root / "synthetic" / "_fixtures"
     d.mkdir(parents=True, exist_ok=True)
-    (d / "it.json").write_text(
-        json.dumps({"fixtures": {message_id: {"classify": c.model_dump(mode="json")}}})
-    )
+    fixtures = {message_id: {"classify": c.model_dump(mode="json"), "draft_reply": draft}}
+    (d / "it.json").write_text(json.dumps({"fixtures": fixtures}))
 
 
 async def test_sla_escalation_with_fast_clock(api, db, worker_factory) -> None:  # type: ignore[no-untyped-def]

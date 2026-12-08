@@ -68,6 +68,8 @@ class ClassifyNode(AgentNode[TriageDeps]):
         system, user = prompt.render(**variables)
         cassette_input = {
             "from": e.from_email.lower(),
+            "from_name": e.from_name,
+            "attachment_types": [a["content_type"] for a in attachments],
             "subject": subject_for_llm(ctx, deps),
             "body": n.text_for_llm,
             "attachments": [a["filename"] for a in attachments],
@@ -146,12 +148,24 @@ class ClassifyNode(AgentNode[TriageDeps]):
 
 class TriageRouter(RouterNode[TriageDeps]):
     name = "triage_router"
-    routes: ClassVar = {"close": "close", "safety": "safety_template", "default": "retrieve"}
+    routes: ClassVar = {
+        "close": "close",
+        "safety": "safety_template",
+        "default": "retrieve",
+        "review": "review",
+    }
+
+    # The model alone may close mail only from unknown senders and only when it is sure; a known customer's
+    # email is never silently dropped on the model's word (a prompt injection could claim to be spam).
+    CLOSE_CONFIDENCE = 0.9
 
     async def run(self, ctx: TaskContext, deps: TriageDeps) -> BaseModel:
         c = ctx.require(ClassifyNode, ClassifyOut)
+        crm = ctx.require(CrmLookupNode, CrmLookupOut)
         if c.safety:
             return RouterOut(route="safety")
         if c.category == Category.not_support:
+            if crm.context.matched or c.raw.confidence < self.CLOSE_CONFIDENCE:
+                return RouterOut(route="review")
             return RouterOut(route="close")
         return RouterOut(route="default")

@@ -6,7 +6,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class Category(StrEnum):
@@ -82,6 +82,12 @@ class InboundEmail(BaseModel):
     headers: dict[str, str] = Field(default_factory=dict)
     received_at: datetime
     in_reply_to: str | None = None
+
+    @field_validator("message_id", "from_email", "subject", "to", "in_reply_to", "from_name", mode="before")
+    @classmethod
+    def _unfold(cls, v: object) -> object:
+        """Unfold RFC 5322 folded header values: no CR/LF inside single-line fields."""
+        return " ".join(v.split()) if isinstance(v, str) else v
 
 
 class Extracted(BaseModel):

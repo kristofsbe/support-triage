@@ -4,7 +4,7 @@ from typing import Annotated, Any
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import Select, String, case, cast, func, or_, select
+from sqlalchemy import Select, String, case, cast, delete, func, or_, select, update
 
 from app.api.auth import require_auth
 from app.api.deps import Session, enqueue_triage
@@ -26,6 +26,7 @@ from app.core.tracing import trace_url
 router = APIRouter(prefix="/v1", tags=["tickets"], dependencies=[Depends(require_auth)])
 
 REVIEW_STATUSES = ("awaiting_review", "escalated")
+QUEUE_STATUSES = (*REVIEW_STATUSES, "failed")
 PRIORITY_RANK = case({"urgent": 0, "high": 1, "normal": 2, "low": 3}, value=TicketRow.priority, else_=4)
 
 
@@ -63,8 +64,8 @@ async def list_tickets(
     priority: Annotated[list[str] | None, Query()] = None,
     language: Annotated[list[str] | None, Query()] = None,
     q: str | None = None,
-    limit: Annotated[int, Query(le=500)] = 200,
-    offset: int = 0,
+    limit: Annotated[int, Query(ge=1, le=500)] = 200,
+    offset: Annotated[int, Query(ge=0)] = 0,
 ) -> TicketList:
     stmt: Select[Any] = select(TicketRow)
     if status_:
@@ -95,12 +96,12 @@ async def list_tickets(
 
 @router.get("/review", response_model=TicketList)
 async def review_queue(session: Session) -> TicketList:
-    """Tickets waiting for a human, most at-risk first: soonest SLA deadline, then priority."""
+    """Tickets waiting for a human (incl. failed ones), most at-risk first: soonest SLA deadline, then priority."""
     rows = (
         (
             await session.execute(
                 select(TicketRow)
-                .where(TicketRow.status.in_(REVIEW_STATUSES))
+                .where(TicketRow.status.in_(QUEUE_STATUSES))
                 .order_by(TicketRow.sla_due_at.asc().nulls_last(), PRIORITY_RANK, TicketRow.received_at)
             )
         )
@@ -186,8 +187,6 @@ async def decide_ticket(ticket_id: UUID, body: DecisionRequest, session: Session
     t = await _get(session, ticket_id)
     if t.status not in REVIEW_STATUSES:
         raise HTTPException(status.HTTP_409_CONFLICT, f"ticket is {t.status}, not awaiting review")
-    if t.pending_decision:
-        raise HTTPException(status.HTTP_409_CONFLICT, "a decision is already being processed")
     reply = body.reply
     if body.action == "edit" and not (reply and reply.strip()):
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "edit needs a reply text")
@@ -201,6 +200,30 @@ async def decide_ticket(ticket_id: UUID, body: DecisionRequest, session: Session
     if action == "approve" and body.reply and body.reply != t.draft_reply:
         action = "edit"
     decision = {"action": action, "reply": reply if action != "reject" else None, "actor": body.actor}
+    # claim the ticket atomically: two concurrent decisions cannot both pass
+    claimed = (
+        await session.execute(
+            update(TicketRow)
+            .where(
+                TicketRow.id == t.id,
+                TicketRow.pending_decision.is_(None),
+                TicketRow.status.in_(REVIEW_STATUSES),
+            )
+            .values(pending_decision=decision)
+            .returning(TicketRow.id)
+        )
+    ).scalar_one_or_none()
+    if claimed is None:
+        await session.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, "a decision is already being processed")
+    # A decision after an earlier one failed downstream: drop the earlier, unfinished review/crm_write steps
+    # so the resume uses *this* decision and not a stale persisted one (nothing was sent: status is reviewable).
+    await session.execute(
+        delete(TicketStepRow).where(
+            TicketStepRow.ticket_id == t.id,
+            TicketStepRow.node.in_(("review", "crm_write", "send_reply", "close")),
+        )
+    )
     before = {"draft_reply": t.draft_reply, "status": t.status}
     after = {"final_reply": decision["reply"], "action": action}
     session.add(
@@ -213,7 +236,38 @@ async def decide_ticket(ticket_id: UUID, body: DecisionRequest, session: Session
             diff=_diff({"final_reply": t.draft_reply}, {"final_reply": decision["reply"]}),
         )
     )
-    t.pending_decision = decision
+    await session.commit()
+    enqueue_triage(str(t.id))
+    return DecisionResponse(ticket_id=t.id, queued=True, status=t.status)
+
+
+@router.post(
+    "/tickets/{ticket_id}/retry", response_model=DecisionResponse, status_code=status.HTTP_202_ACCEPTED
+)
+async def retry_ticket(ticket_id: UUID, session: Session) -> DecisionResponse:
+    """Re-run a failed ticket (e.g. after an outage). Completed nodes are skipped."""
+    t = await _get(session, ticket_id)
+    claimed = (
+        await session.execute(
+            update(TicketRow)
+            .where(TicketRow.id == t.id, TicketRow.status == "failed")
+            .values(status="processing", error=None)
+            .returning(TicketRow.id)
+        )
+    ).scalar_one_or_none()
+    if claimed is None:
+        await session.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, f"ticket is {t.status}, not failed")
+    session.add(
+        HumanActionRow(
+            ticket_id=t.id,
+            action="retry",
+            actor="agent",
+            before={"status": "failed", "error": t.error},
+            after={"status": "processing"},
+            diff={},
+        )
+    )
     await session.commit()
     enqueue_triage(str(t.id))
     return DecisionResponse(ticket_id=t.id, queued=True, status=t.status)

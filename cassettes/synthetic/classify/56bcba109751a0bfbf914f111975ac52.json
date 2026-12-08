@@ -1,15 +1,17 @@
 {
   "attempts": 1,
   "cost_usd": 0.0,
-  "input_hash": "1ba44fbb03b9df74aec0abab455e496ee0bbe346ca7123ea4d0e8527042c5f9f",
+  "input_hash": "3d1c88b8537978289b2baafd6afada9f30929f4481be5932791b9b0c7e063c39",
   "input_preview": {
+    "attachment_types": "[]",
     "attachments": "[]",
     "body": "Hallo,\n\nOnze warmtepomp doet sinds vannacht helemaal niets meer, het scherm geeft E52. Het is nu 15 graden in huis en we hebben een baby van drie weken. Kan er vandaag nog iemand komen?\n\nFemke Aerts\n0",
     "from": "femke.aerts@vlaamsmail.example",
+    "from_name": "Femke Aerts",
     "subject": "Geen verwarming en een baby van 3 weken"
   },
   "input_tokens": 0,
-  "key": "00af56b9e696cc2cb03863f87d72d26c",
+  "key": "56bcba109751a0bfbf914f111975ac52",
   "latency_ms": 0,
   "model": "anthropic:claude-haiku-5-5",
   "output": {

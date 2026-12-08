@@ -1,20 +1,22 @@
 {
   "attempts": 1,
   "cost_usd": 0.0,
-  "input_hash": "53ec6fcc9ba04802ec612abef6c6d752439eab64ade0b854b92df221b95cbb22",
+  "input_hash": "7d536cdb27d6c30d328094800c341d0246c90ef8dc821aa6650de3e450bd5bfe",
   "input_preview": {
+    "attachment_types": "[]",
     "attachments": "[]",
-    "body": "Bonjour,\n\nNous allons déménager au printemps. Comment se passe le transfert de notre contrat d'entretien ? Le nouveau propriétaire peut-il le reprendre ?\n\nMerci,\nSophie Delvaux",
-    "from": "sophie.delvaux@courrier.example",
-    "subject": "Déménagement"
+    "body": "Bonjour,\n\nComment puis-je planifier l'entretien annuel de ma chaudière et de la ventilation ? C'est compris dans mon contrat premium, si je ne me trompe pas.\n\nBien à vous,\nBernard Dumont",
+    "from": "bernard.dumont@mail.example",
+    "from_name": "Bernard Dumont",
+    "subject": "Entretien annuel chaudière et ventilation"
   },
   "input_tokens": 0,
-  "key": "a5e104510fb65d0de777b816831ce02c",
+  "key": "cc6eb7f03c0e2317583e24c0f12228e5",
   "latency_ms": 0,
   "model": "anthropic:claude-haiku-5-5",
   "output": {
-    "category": "general_question",
-    "confidence": 0.91,
+    "category": "maintenance_booking",
+    "confidence": 0.94,
     "extracted": {
       "address": null,
       "brand": null,
@@ -23,7 +25,7 @@
       "error_code": null,
       "invoice_number": null,
       "model": null,
-      "name": "Sophie Delvaux",
+      "name": "Bernard Dumont",
       "phone": null,
       "preferred_date": null,
       "serial": null
@@ -34,7 +36,7 @@
     "priority": "normal",
     "safety_concern": false,
     "sentiment": "neutral",
-    "summary_en": "Customer is moving house in the spring and asks how the transfer of her maintenance contract works. She wants to know whether the new owner can take it over."
+    "summary_en": "Customer asks how to schedule the annual maintenance of his boiler and his ventilation unit. He believes it is included in his premium contract."
   },
   "output_tokens": 0,
   "prompt_name": "classify",

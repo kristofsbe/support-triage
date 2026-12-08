@@ -39,6 +39,7 @@ def test_each_gate_blocks() -> None:
         Reason.has_attachments: good(has_attachments=True),
         Reason.repeat_contact: good(open_recent_tickets=1),
         Reason.promise_check_failed: good(promise_check_passed=False),
+        Reason.untrusted_model_output: good(output_trusted=False),
     }
     for reason, x in cases.items():
         d = decide(x)

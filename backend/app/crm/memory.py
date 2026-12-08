@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from app.core.tables import CrmAssetRow, CrmCaseRow, CrmContactRow, CrmContractRow, CrmTicketRow, utcnow
 from app.domain.models import Asset, CaseFields, CaseRef, Contact, Contract, CrmContext, CrmTicket
 
-_OPEN_STATUSES = {"Suggested", "Escalated", "Edited"}
+_OPEN_STATUSES = {"Suggested", "Escalated"}  # Sent/Edited replies went out; Rejected is closed
 
 
 class MemoryCrm:

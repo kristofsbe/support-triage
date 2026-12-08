@@ -1,15 +1,17 @@
 {
   "attempts": 1,
   "cost_usd": 0.0,
-  "input_hash": "f7670565c68e28a26de991ed4f92b8aeb88d5f9e792c3c04c8b1ed5c168aa67f",
+  "input_hash": "63f39799dd8f29ee2c55560673463f4aeaa74592165dabdcbc2ae3c6397f04b4",
   "input_preview": {
+    "attachment_types": "[]",
     "attachments": "[]",
     "body": "Madame, Monsieur,\n\nC'est la deuxième fois en quinze jours qu'un technicien passe pour ma chaudière et le code F22 est revenu ce matin. La pression chute toutes les nuits. Je commence sérieusement à pe",
     "from": "jp.lambert@courrier.example",
+    "from_name": "Jean-Pierre Lambert",
     "subject": "Encore en panne !"
   },
   "input_tokens": 0,
-  "key": "47ecd2a02dbc513bb3c3a8f1917fe51e",
+  "key": "7351e3b951232907034b2cd575c68fc1",
   "latency_ms": 0,
   "model": "anthropic:claude-haiku-5-5",
   "output": {

@@ -73,3 +73,8 @@ def test_validator_errors() -> None:
     assert any("AI" in e for e in v(draft(reply="Als AI-assistent help ik u graag verder met uw vraag.")))
     assert any("empty" in e for e in v(draft(reply="  ")))
     assert any("promise" in e for e in v(draft(reply="Beste Jan, onze technicus komt morgen om 10u langs.")))
+
+
+def test_promise_negation_does_not_cross_clauses() -> None:
+    assert not check_promises("No worries, we will refund the full amount.").passed
+    assert not check_promises("Geen probleem, we geven u een terugbetaling.").passed

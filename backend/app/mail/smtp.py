@@ -41,24 +41,36 @@ class Mailer(Protocol):
     async def send(self, msg: OutboundMessage) -> SendResult: ...
 
 
+def outbox_key(kind: str, message_id: str) -> str:
+    """Fixed-length idempotency key (a Message-ID may be up to 998 characters)."""
+    import hashlib
+
+    return f"{kind}:{hashlib.sha256(message_id.strip().encode()).hexdigest()}"
+
+
 def smtp_message_id(key: str, domain: str) -> str:
     import hashlib
 
     return f"<{hashlib.sha256(key.encode()).hexdigest()[:24]}@{domain}>"
 
 
+def _header(value: str) -> str:
+    """Header values may not contain CR/LF (folded inbound subjects would make EmailMessage raise)."""
+    return " ".join(value.split())
+
+
 def build_email(msg: OutboundMessage, settings: Settings, message_id: str) -> EmailMessage:
     em = EmailMessage()
     em["From"] = formataddr((settings.support_name, settings.support_address))
-    em["To"] = msg.to_email
-    em["Subject"] = msg.subject
+    em["To"] = _header(msg.to_email)
+    em["Subject"] = _header(msg.subject)
     em["Date"] = formatdate(localtime=False)
     em["Message-ID"] = message_id
     em["Auto-Submitted"] = "auto-generated" if msg.kind == "safety" else "auto-replied"
     em["X-Calora-Ticket"] = str(msg.ticket_id)
     if msg.in_reply_to:
-        em["In-Reply-To"] = msg.in_reply_to
-        em["References"] = msg.in_reply_to
+        em["In-Reply-To"] = _header(msg.in_reply_to)
+        em["References"] = _header(msg.in_reply_to)
     em.set_content(msg.body)
     return em
 

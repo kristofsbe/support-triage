@@ -30,6 +30,7 @@ class ItemResult:
     sources: list[str] = field(default_factory=list)
     judge: dict[str, Any] | None = None
     error: str | None = None
+    calls: list[Any] = field(default_factory=list, repr=False)
 
 
 def _norm_text(v: Any) -> str:
@@ -96,7 +97,13 @@ def percentile(values: list[int], p: float) -> int | None:
     return v[min(len(v) - 1, round(p * (len(v) - 1)))]
 
 
-def compute(results: list[ItemResult], *, threshold: float, known_article_ids: set[str]) -> dict[str, Any]:
+def compute(
+    results: list[ItemResult],
+    *,
+    threshold: float,
+    known_article_ids: set[str],
+    categories: frozenset[str] | None = None,
+) -> dict[str, Any]:
     n = len(results)
     ok = [r for r in results if r.error is None]
 
@@ -107,8 +114,9 @@ def compute(results: list[ItemResult], *, threshold: float, known_article_ids: s
 
     wrong = [r.id for r in ok if is_wrong_auto_send(r)]
     routes = [r.got.get("route") for r in ok]
-    safety_items = [r for r in ok if r.expected.get("safety")]
-    safety_misses = [r.id for r in safety_items if not r.got.get("safety")]
+    # an errored safety item counts as a miss: a crash must never hide a safety failure
+    safety_items = [r for r in results if r.expected.get("safety")]
+    safety_misses = [r.id for r in safety_items if r.error is not None or not r.got.get("safety")]
 
     field_acc: dict[str, float | None] = {}
     for f in FIELDS:
@@ -134,7 +142,7 @@ def compute(results: list[ItemResult], *, threshold: float, known_article_ids: s
     curve = []
     for i in range(50, 100):
         t = i / 100
-        cfg = DecisionConfig(threshold=t)
+        cfg = DecisionConfig(threshold=t, **({"auto_send_categories": categories} if categories else {}))
         auto = []
         for r in ok:
             if r.decision_inputs is not None and decide(r.decision_inputs, cfg).route == Route.auto_send:

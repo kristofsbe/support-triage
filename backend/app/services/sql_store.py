@@ -126,7 +126,7 @@ class SqlSink:
                     select(TicketRow.number).where(
                         TicketRow.contact_id == contact_id,
                         TicketRow.id != exclude,
-                        TicketRow.status.in_(("awaiting_review", "escalated")),
+                        TicketRow.status.in_(("processing", "awaiting_review", "escalated", "failed")),
                         TicketRow.received_at >= before - timedelta(days=days),
                         TicketRow.received_at <= before,
                     )

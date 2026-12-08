@@ -5,10 +5,13 @@ from __future__ import annotations
 
 import asyncio
 import json
+import random
+import smtplib
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+from redis.exceptions import RedisError
 from sqlalchemy import delete, select
 from sqlalchemy.exc import DBAPIError, OperationalError
 from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker
@@ -25,7 +28,28 @@ from app.workflow.engine import StepFailed
 
 log = get_logger(__name__)
 
-TRANSIENT = (TransientLlmError, TicketLocked, OperationalError, ConnectionError, TimeoutError)
+TRANSIENT = (
+    TransientLlmError,
+    OperationalError,
+    ConnectionError,
+    TimeoutError,
+    RedisError,
+    smtplib.SMTPServerDisconnected,
+    smtplib.SMTPConnectError,
+)
+
+
+def is_transient(exc: BaseException) -> bool:
+    if isinstance(exc, smtplib.SMTPResponseException):
+        return 400 <= exc.smtp_code < 500  # 421/451 greylisting etc.
+    if isinstance(exc, DBAPIError) and exc.connection_invalidated:
+        return True
+    return isinstance(exc, TRANSIENT)
+
+
+def backoff(retries: int) -> float:
+    """Exponential backoff with jitter: ~5 s, 10 s, 20 s, 40 s, 80 s (capped at 300 s)."""
+    return min(300.0, 5.0 * 2**retries) * random.uniform(0.8, 1.2)
 
 
 def _run[T](fn: Callable[[AsyncEngine], Awaitable[T]]) -> T:
@@ -48,28 +72,26 @@ def ping() -> str:
     return "pong"
 
 
-@celery_app.task(
-    bind=True,
-    name="app.worker.tasks.triage_ticket",
-    max_retries=5,
-    retry_backoff=True,
-    retry_backoff_max=300,
-    retry_jitter=True,
-)
+@celery_app.task(bind=True, name="app.worker.tasks.triage_ticket", max_retries=6)
 def triage_ticket(self: Any, ticket_id: str) -> dict[str, Any]:
-    """Runs (or resumes) the triage workflow. Completed nodes are skipped, so redelivery is safe."""
+    """Runs (or resumes) the triage workflow. Completed nodes are skipped, so redelivery is safe.
+
+    Retries live here (NF3): transient errors retry with exponential backoff; a ticket another worker is
+    running (advisory lock held) is retried quickly and never marked failed — the lock holder owns it."""
     try:
         out = _run(lambda engine: run_ticket(engine, ticket_id))
     except Exception as exc:
         cause = _unwrap(exc)
-        if isinstance(cause, TRANSIENT) or (isinstance(cause, DBAPIError) and cause.connection_invalidated):
+        if isinstance(cause, TicketLocked):
+            raise self.retry(exc=cause, countdown=2 + random.random() * 2, max_retries=200) from cause
+        if is_transient(cause):
             log.warning(
                 "task.retry", ticket_id=ticket_id, error=repr(cause)[:300], retries=self.request.retries
             )
             if self.request.retries >= self.max_retries:
                 _run(lambda engine: _mark_failed(engine, ticket_id, repr(cause)))
                 raise
-            raise self.retry(exc=cause, countdown=None) from cause
+            raise self.retry(exc=cause, countdown=backoff(self.request.retries)) from cause
         log.error(
             "task.failed",
             ticket_id=ticket_id,
@@ -82,11 +104,57 @@ def triage_ticket(self: Any, ticket_id: str) -> dict[str, Any]:
 
 
 async def _mark_failed(engine: AsyncEngine, ticket_id: str, error: str) -> None:
+    """A permanently failed ticket lands in the review queue (status failed) instead of disappearing.
+    A safety ticket keeps its escalated status: the template went out, a human must still act."""
     from uuid import UUID
 
-    sink = SqlSink(async_sessionmaker(engine))
-    await sink.update_ticket(UUID(ticket_id), status="failed", error=error[:2000])
-    await sink.publish("ticket.failed", UUID(ticket_id), {})
+    sm = async_sessionmaker(engine)
+    async with sm() as s:
+        t = (await s.execute(select(TicketRow).where(TicketRow.id == UUID(ticket_id)))).scalar_one_or_none()
+        if t is None:
+            return
+        t.error = error[:2000]
+        t.pending_decision = None
+        if t.status != "escalated":
+            t.status = "failed"
+            t.sla_due_at = datetime.now(UTC) + timedelta(seconds=get_settings().sla_urgent_seconds)
+        await s.commit()
+    await SqlSink(sm).publish("ticket.failed", UUID(ticket_id), {})
+
+
+@celery_app.task(name="app.worker.tasks.recovery_sweep_task")
+def recovery_sweep_task() -> list[str]:
+    """Re-enqueue tickets that look stranded: still `processing` after a few minutes (e.g. the enqueue was
+    lost after the ingest committed), or with a human decision that was never consumed. Safe to over-fire:
+    completed nodes are skipped and the advisory lock prevents concurrent runs."""
+
+    async def body(engine: AsyncEngine) -> list[str]:
+        now = datetime.now(UTC)
+        sm = async_sessionmaker(engine)
+        async with sm() as s:
+            rows = (
+                await s.execute(
+                    select(TicketRow.id).where(
+                        (
+                            (TicketRow.status == "processing")
+                            & (TicketRow.updated_at < now - timedelta(minutes=3))
+                        )
+                        | (
+                            TicketRow.pending_decision.is_not(None)
+                            & TicketRow.status.in_(("awaiting_review", "escalated"))
+                            & (TicketRow.updated_at < now - timedelta(minutes=2))
+                        )
+                    )
+                )
+            ).scalars()
+            return [str(r) for r in rows]
+
+    ids = _run(body)
+    for tid in ids:
+        triage_ticket.delay(tid)
+    if ids:
+        log.warning("recovery.requeued", count=len(ids))
+    return ids
 
 
 @celery_app.task(name="app.worker.tasks.sla_sweep_task")
@@ -147,6 +215,7 @@ def ingest_demo_email(raw: dict[str, Any]) -> str:
             from app.services.events import publish_event
 
             await publish_event("ticket.created", {"ticket_id": str(res.ticket_id)})
+        if res.created or res.status == "processing":
             triage_ticket.delay(str(res.ticket_id))
         return str(res.ticket_id)
 
@@ -187,21 +256,27 @@ def imap_poll_task() -> int:
     try:
         messages = fetch_unseen(client)
 
-        async def body(engine: AsyncEngine) -> list[str]:
+        async def body(engine: AsyncEngine) -> list[tuple[str, str]]:
             sm = async_sessionmaker(engine, expire_on_commit=False)
-            created: list[str] = []
-            for _, em in messages:
-                async with sm() as session:
-                    res = await ingest_email(session, em, source="imap")
-                if res.created:
-                    created.append(str(res.ticket_id))
-            return created
+            ingested: list[tuple[str, str]] = []
+            for uid, em in messages:
+                try:
+                    async with sm() as session:
+                        res = await ingest_email(session, em, source="imap")
+                except Exception as exc:  # one bad message must not block the mailbox
+                    log.error("imap.ingest_failed", uid=uid, error=repr(exc)[:300])
+                    continue
+                if res.created or res.status == "processing":
+                    ingested.append((uid, str(res.ticket_id)))
+                else:
+                    ingested.append((uid, ""))
+            return ingested
 
-        created = _run(body)
-        for tid in created:
-            triage_ticket.delay(tid)
-        for uid, _ in messages:
+        ingested = _run(body)
+        for uid, tid in ingested:
+            if tid:
+                triage_ticket.delay(tid)
             mark_seen(client, uid)
-        return len(created)
+        return sum(1 for _, tid in ingested if tid)
     finally:
         client.logout()

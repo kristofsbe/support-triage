@@ -9,7 +9,7 @@ from pydantic import BaseModel
 from app.crm.base import open_recent
 from app.domain.guard import check_guard
 from app.domain.safety_rules import check_safety
-from app.mail.parse import language_hint, mask_pii, normalise_email
+from app.mail.parse import html_to_text, language_hint, mask_pii, normalise_email
 from app.workflow.engine import Node, RouterNode, TaskContext, stable_hash
 from app.workflows.triage.deps import TriageDeps
 from app.workflows.triage.nodes._common import email, received_at, ticket_id
@@ -61,15 +61,31 @@ class NormaliseNode(Node[TriageDeps]):
         return out
 
 
-class SafetyRuleNode(Node[TriageDeps]):
+class SafetyRuleNode(RouterNode[TriageDeps]):
+    """Deterministic NL/FR/EN safety rules. A hit goes straight to the safety template and escalation —
+    before the CRM lookup and the model call, so neither can delay or block it (BR5).
+
+    The rules run on the normalised text and on the raw body (+ HTML as text), so a gas mention in a PS
+    below the signature or below quoted history is not lost."""
+
     name = "safety_rules"
+    routes: ClassVar = {"safety": "safety_template", "continue": "crm_lookup"}
 
     async def run(self, ctx: TaskContext, deps: TriageDeps) -> BaseModel:
+        e = email(ctx)
         n = ctx.require(NormaliseNode, NormaliseOut)
-        r = check_safety(f"{email(ctx).subject}\n{n.text}")
+        r = check_safety(f"{e.subject}\n{n.text}")
+        source = "normalised"
+        if not r.triggered:
+            raw = "\n".join(x for x in (e.subject, e.body, html_to_text(e.html) if e.html else "") if x)
+            raw_r = check_safety(raw)
+            if raw_r.triggered:
+                r, source = raw_r, "raw"
         return SafetyRuleOut(
+            route="safety" if r.triggered else "continue",
             triggered=r.triggered,
             kinds=r.kinds,
+            source=source,
             matches=[
                 {"kind": m.kind, "term": m.term, "lang": m.lang, "negated": m.negated} for m in r.matches
             ],

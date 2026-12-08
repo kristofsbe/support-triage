@@ -1,15 +1,17 @@
 {
   "attempts": 1,
   "cost_usd": 0.0,
-  "input_hash": "8282ee4bffdc0cc8f0cf6e74d4bfe7fcb1cde28165e88fae1ae31e8e108f00a6",
+  "input_hash": "c9772ffb9ff8f418808fec8785d36cb35c3266a02c5393b3b189679f158a6c92",
   "input_preview": {
+    "attachment_types": "[]",
     "attachments": "[]",
     "body": "Hallo,\n\nWij zijn met de bakkerij gesloten van 1 tot en met 4 januari. Kan het onderhoud van de ketel op maandag 4 januari gebeuren? Dan zijn we niet aan het bakken.\n\nGroetjes,\nMieke Verstraete\nBakkeri",
     "from": "mieke@goudenkorst.example",
+    "from_name": "Mieke Verstraete",
     "subject": "Onderhoud op 4 januari?"
   },
   "input_tokens": 0,
-  "key": "c1a0097c4a17730993258acbe3a5a3a1",
+  "key": "49bf42d9ee36cd39c6074a25f9870e4c",
   "latency_ms": 0,
   "model": "anthropic:claude-haiku-5-5",
   "output": {

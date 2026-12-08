@@ -117,3 +117,41 @@ def test_guard() -> None:
         ).kind
         == "none"
     )
+
+
+def test_mask_pii_lowercase_iban_and_international_phone() -> None:
+    out = mask_pii("iban be68 5390 0754 7034, bel +33 6 12 34 56 78 of 0031 6 12345678")
+    assert "be68" not in out and "+33" not in out and "0031" not in out
+
+
+def test_inbound_email_unfolds_headers() -> None:
+    from datetime import UTC, datetime
+
+    from app.domain.models import InboundEmail
+
+    e = InboundEmail(
+        message_id="<a@b>",
+        from_email="x@y.example",
+        subject="Urgent gas smell\r\n in the basement",
+        received_at=datetime.now(UTC),
+    )
+    assert e.subject == "Urgent gas smell in the basement"
+
+
+def test_outbound_headers_never_contain_newlines() -> None:
+    from uuid import uuid4
+
+    from app.core.settings import Settings
+    from app.mail.smtp import OutboundMessage, build_email
+
+    msg = OutboundMessage(
+        ticket_id=uuid4(),
+        idempotency_key="k",
+        kind="safety",
+        to_email="a@b.example",
+        subject="Re: a\r\n b",
+        body="x",
+        in_reply_to="<m@x>\n",
+    )
+    em = build_email(msg, Settings(_env_file=None), "<id@calora.example>")  # type: ignore[call-arg]
+    assert em["Subject"] == "Re: a b"

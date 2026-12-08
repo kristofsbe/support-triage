@@ -33,7 +33,7 @@ from app.llm.gateway import FixtureBook, LlmGateway  # noqa: E402
 from app.mail.smtp import MemoryMailer  # noqa: E402
 from app.workflow import MemoryStepStore, TaskContext, Workflow  # noqa: E402
 from app.workflows.triage.deps import MemorySink, TriageDeps  # noqa: E402
-from app.workflows.triage.outputs import ClassifyOut, CrmLookupOut, DecideOut, DraftOut, GuardOut  # noqa: E402
+from app.workflows.triage.outputs import ClassifyOut, CrmLookupOut, DecideOut, DraftOut, EscalateOut, GuardOut  # noqa: E402
 from app.workflows.triage.schema import TRIAGE_SCHEMA  # noqa: E402
 from evals.judge import judge_reply  # noqa: E402
 from evals.metrics import ItemResult, compute  # noqa: E402
@@ -83,8 +83,19 @@ def payload_from(rec: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-async def run_item(rec: dict[str, Any], setup: Setup, gateway: LlmGateway, kb: MemoryKbSearch, crm: JsonCrm,
+async def run_item(rec: dict[str, Any], setup: Setup, shared: LlmGateway, kb: MemoryKbSearch, crm: JsonCrm,
                    settings: Settings, judge: bool, judge_model: str) -> ItemResult:
+    # one gateway per item (sharing cassettes and fixtures) so concurrent items don't mix up their calls
+    gateway = LlmGateway(
+        settings,
+        mode=shared.mode,
+        store=shared.store,
+        fixtures=shared.fixtures,
+        model_factory=shared.model_factory,
+        record_set=shared.record_set,
+        fake_record_set=shared.fake_record_set,
+        strict_replay=shared.strict_replay,
+    )
     payload = payload_from(rec)
     deps = TriageDeps(
         settings=settings, crm=crm, kb=kb, llm=gateway, mailer=MemoryMailer(), sink=MemorySink(),
@@ -95,16 +106,16 @@ async def run_item(rec: dict[str, Any], setup: Setup, gateway: LlmGateway, kb: M
     )
     store = MemoryStepStore()
     ctx = TaskContext(run_id=payload["ticket_id"], payload=payload)
-    first_call = len(gateway.calls)
     t0 = time.perf_counter()
     exp = rec["expected"]
     try:
         await Workflow(TRIAGE_SCHEMA, store).run(ctx, deps)
     except Exception as exc:  # recorded per item; the run continues
         log.warning("eval.item_failed", id=rec["id"], error=repr(exc)[:300])
-        return ItemResult(rec["id"], rec["input"].get("language", exp.get("language", "?")), exp, {}, {}, None, None, [], 0.0, 0, error=repr(exc)[:500])
+        cost = sum(x.cost_usd for x in gateway.calls)
+        return ItemResult(rec["id"], exp.get("language", "?"), exp, {}, {}, None, None, [], cost, 0, error=repr(exc)[:500])
     wall_ms = int((time.perf_counter() - t0) * 1000)
-    calls = gateway.calls[first_call:]
+    calls = gateway.calls
     guard = ctx.get("guard", GuardOut)
     c = ctx.get("classify", ClassifyOut)
     crm_out = ctx.get("crm_lookup", CrmLookupOut)
@@ -115,15 +126,20 @@ async def run_item(rec: dict[str, Any], setup: Setup, gateway: LlmGateway, kb: M
 
         lang = language_hint(f"{payload['subject']}\n{normalise(payload['body'])}")
         got: dict[str, Any] = {"category": "not_support", "priority": "low", "route": "close", "safety": False, "language": lang}
+    elif c is None:
+        # safety fast path: the rules fired, the template went out and the ticket escalated without a model call
+        esc = ctx.get("escalate", EscalateOut)
+        assert esc is not None, "workflow ended without classify or escalate"
+        got = {"category": "safety", "priority": "urgent", "language": esc.language, "sentiment": None, "safety": True, "route": "review", "confidence": None}
     else:
-        assert c is not None
-        route = "review" if c.safety else ("close" if c.category.value == "not_support" else (dec.route if dec else "review"))
+        router = ctx.outputs.get("triage_router", {}).get("route")
+        route = "review" if c.safety else ("close" if router == "close" else (dec.route if dec else "review"))
         got = {
             "category": c.category.value, "priority": c.priority.value, "language": c.raw.language,
             "sentiment": c.raw.sentiment, "safety": c.safety, "route": route, "confidence": c.raw.confidence,
         }
     got["contact_id"] = crm_out.context.contact.id if crm_out and crm_out.context.contact else None
-    if guard and guard.route == "close":
+    if crm_out is None:
         # the guard runs before CRM lookup; resolve the contact for the contact-match metric
         lookup = await crm.lookup(payload["from_email"])
         got["contact_id"] = lookup.contact.id if lookup.contact else None
@@ -152,6 +168,7 @@ async def run_item(rec: dict[str, Any], setup: Setup, gateway: LlmGateway, kb: M
         latency_ms=model_ms or wall_ms,
         sources=[x.source for x in calls],
         judge=judge_out,
+        calls=list(calls),
     )
 
 
@@ -180,7 +197,12 @@ async def run(setup: Setup, *, subset: str, dataset: str, mode: LlmMode, strict:
     results = await asyncio.gather(*(one(r) for r in recs))
     elapsed = time.perf_counter() - started
     known = await kb.article_ids()
-    computed = compute(list(results), threshold=settings.auto_send_threshold, known_article_ids=known)
+    computed = compute(
+        list(results),
+        threshold=settings.auto_send_threshold,
+        known_article_ids=known,
+        categories=frozenset(settings.auto_send_categories),
+    )
     sources = Counter(("rules" if setup.rules_only else s) for r in results for s in r.sources)
     synthetic = (not setup.rules_only) and (eff_mode == "fake" or any(s in ("fake", "fixture", "fake_fallback", "replay_synthetic") for s in sources))
     meta = json.loads(META.read_text(encoding="utf-8")) if META.exists() else {}
@@ -245,7 +267,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--lexical", action="store_true", help="lexical-only KB index (no embedding model download)")
     p.add_argument("--out-dir", type=Path, default=REPORTS)
     p.add_argument("--tag", default=None)
-    p.add_argument("--fail-on-safety-miss", action="store_true", help="exit 1 if safety recall < 100% (CI)")
+    p.add_argument("--fail-on-safety-miss", action="store_true", help="exit 1 if safety recall < 100%% or any item errored (CI)")
     args = p.parse_args(argv)
     mode: LlmMode = args.mode or get_settings().llm_mode
     names = [s for s in SETUPS if s != "rules"] + ["rules"] if args.setup == "all" else [args.setup]
@@ -262,6 +284,9 @@ def main(argv: list[str] | None = None) -> int:
         total += report["metrics"]["total_cost_usd"] or 0.0
         if args.fail_on_safety_miss and (report["metrics"]["safety_recall"] or 0) < 1.0:
             print(f"[{n}] SAFETY MISS: {report['metrics']['safety_misses']}")
+            exit_code = 1
+        if args.fail_on_safety_miss and report["metrics"]["errors"]:
+            print(f"[{n}] ERRORED ITEMS: {report['metrics']['errors']}")
             exit_code = 1
     print(f"total cost: ${total:.4f}")
     return exit_code

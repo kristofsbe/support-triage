@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import timedelta
 from typing import ClassVar
 
@@ -9,13 +10,13 @@ from pydantic import BaseModel
 
 from app.crm.base import external_ref_for
 from app.domain.decide import Hint
-from app.domain.models import CaseFields, Priority, TicketStatus
-from app.mail.smtp import OutboundMessage
+from app.domain.models import CaseFields, Category, Priority, TicketStatus
+from app.mail.smtp import OutboundMessage, outbox_key
 from app.workflow.engine import Node, Park, RouterNode, TaskContext
 from app.workflows.triage.deps import TriageDeps
 from app.workflows.triage.nodes._common import email, ticket_id
 from app.workflows.triage.nodes.classify import ClassifyNode
-from app.workflows.triage.nodes.intake import CrmLookupNode, GuardNode
+from app.workflows.triage.nodes.intake import CrmLookupNode, GuardNode, NormaliseNode, SafetyRuleNode
 from app.workflows.triage.nodes.reply import DecideNode, DraftReplyNode
 from app.workflows.triage.outputs import (
     ClassifyOut,
@@ -26,11 +27,44 @@ from app.workflows.triage.outputs import (
     DraftOut,
     EscalateOut,
     GuardOut,
+    NormaliseOut,
     ReviewOut,
+    SafetyRuleOut,
     SafetyTemplateOut,
     SendReplyOut,
 )
 from app.workflows.triage.templates import safety_message
+
+
+@dataclass(frozen=True)
+class Facts:
+    """What we know about the ticket, from whichever path produced it (classify, or the safety fast path),
+    with the agent's reassignment (ticket row) taking precedence for category/priority."""
+
+    category: str
+    priority: str
+    summary: str | None
+    confidence: float | None
+    contact_id: str | None
+    account_id: str | None
+
+
+def facts(ctx: TaskContext) -> Facts:
+    c = ctx.get(ClassifyNode, ClassifyOut)
+    esc = ctx.get(EscalateNode, EscalateOut)
+    crm = ctx.get(CrmLookupNode, CrmLookupOut)
+    overrides: dict[str, str] = ctx.meta.get("overrides") or {}
+    contact = crm.context.contact if crm else None
+    category = c.category.value if c else (esc.category.value if esc else "safety")
+    priority = c.priority.value if c else Priority.urgent.value
+    return Facts(
+        category=overrides.get("category") or category,
+        priority=overrides.get("priority") or priority,
+        summary=c.raw.summary_en if c else (esc.summary_en if esc else None),
+        confidence=c.raw.confidence if c else None,
+        contact_id=contact.id if contact else (esc.contact_id if esc else None),
+        account_id=contact.account_id if contact else (esc.account_id if esc else None),
+    )
 
 
 def _reply_language(ctx: TaskContext) -> str:
@@ -40,6 +74,18 @@ def _reply_language(ctx: TaskContext) -> str:
     crm = ctx.get(CrmLookupNode, CrmLookupOut)
     if crm and crm.context.contact:
         return crm.context.contact.language
+    n = ctx.get(NormaliseNode, NormaliseOut)
+    if n and n.language_hint in ("nl", "fr", "en"):
+        return n.language_hint
+    rule = ctx.get(SafetyRuleNode, SafetyRuleOut)
+    if rule:  # very short emails ("gaslek!"): the language of the matched safety rule
+        langs = [
+            str(m["lang"])
+            for m in rule.matches
+            if not m.get("negated") and m.get("lang") in ("nl", "fr", "en")
+        ]
+        if langs:
+            return langs[0]
     return "en"
 
 
@@ -60,7 +106,7 @@ class SafetyTemplateNode(Node[TriageDeps]):
         res = await deps.mailer.send(
             OutboundMessage(
                 ticket_id=ticket_id(ctx),
-                idempotency_key=f"safety:{e.message_id}",
+                idempotency_key=outbox_key("safety", e.message_id),
                 kind="safety",
                 to_email=e.from_email,
                 subject=f"{subject} – {_subject(ctx)}",
@@ -74,41 +120,73 @@ class SafetyTemplateNode(Node[TriageDeps]):
 
 
 class EscalateNode(Node[TriageDeps]):
+    """Marks the ticket escalated/urgent and writes the CRM case. Works on both safety paths: after the
+    model flagged safety (classify output available) or straight from the rules (no model call made)."""
+
     name = "escalate"
 
     async def run(self, ctx: TaskContext, deps: TriageDeps) -> BaseModel:
         e = email(ctx)
-        c = ctx.require(ClassifyNode, ClassifyOut)
-        crm = ctx.require(CrmLookupNode, CrmLookupOut).context
+        tid = ticket_id(ctx)
+        c = ctx.get(ClassifyNode, ClassifyOut)
+        crm_out = ctx.get(CrmLookupNode, CrmLookupOut)
+        crm = crm_out.context if crm_out else await deps.crm.lookup(e.from_email)
+        rule = ctx.get(SafetyRuleNode, SafetyRuleOut)
+        sources: list[str] = c.safety_sources if c else ["rules"]
+        if c:
+            summary = c.raw.summary_en
+        else:
+            kinds = ", ".join(rule.kinds) if rule else "safety"
+            summary = f"Safety keywords detected ({kinds}). Fixed safety template sent; escalated without a model call."
+        language = _reply_language(ctx)
+        contact = crm.contact
         ref = await deps.crm.upsert_case(
             CaseFields(
                 external_ref=external_ref_for(e.message_id),
                 subject=e.subject,
-                category=c.category.value,
+                category=Category.safety.value,
                 priority=Priority.urgent.value,
-                summary=c.raw.summary_en,
+                summary=summary,
                 suggested_reply=None,
-                confidence=c.raw.confidence,
+                confidence=c.raw.confidence if c else None,
                 ai_status="Escalated",
-                contact_id=crm.contact.id if crm.contact else None,
-                account_id=crm.contact.account_id if crm.contact else None,
+                contact_id=contact.id if contact else None,
+                account_id=contact.account_id if contact else None,
             )
         )
         now = deps.clock()
-        await deps.sink.update_ticket(
-            ticket_id(ctx),
-            status=TicketStatus.escalated.value,
-            priority=Priority.urgent.value,
-            route="safety",
-            reasons=["safety"],
-            hints=[Hint.safety_template_sent.value],
-            escalated=True,
-            escalated_at=now,
-            crm_case_ref=ref.case_id,
-            sla_due_at=now + timedelta(seconds=deps.settings.sla_urgent_seconds),
+        fields: dict[str, object] = {
+            "status": TicketStatus.escalated.value,
+            "category": Category.safety.value,
+            "priority": Priority.urgent.value,
+            "safety": True,
+            "safety_sources": sources,
+            "route": "safety",
+            "reasons": ["safety"],
+            "hints": [Hint.safety_template_sent.value],
+            "escalated": True,
+            "escalated_at": now,
+            "crm_case_ref": ref.case_id,
+            "sla_due_at": now + timedelta(seconds=deps.settings.sla_urgent_seconds),
+        }
+        if c is None:
+            fields |= {
+                "language": language,
+                "summary_en": summary,
+                "contact_id": contact.id if contact else None,
+                "account_id": contact.account_id if contact else None,
+                "crm_context": crm.model_dump(mode="json"),
+            }
+        await deps.sink.update_ticket(tid, **fields)
+        await deps.sink.publish("ticket.escalated", tid, {"reason": "safety"})
+        return EscalateOut(
+            case_ref=ref.case_id,
+            language=language,
+            contact_id=contact.id if contact else None,
+            account_id=contact.account_id if contact else None,
+            summary_en=summary,
+            sources=sources,
         )
-        await deps.sink.publish("ticket.escalated", ticket_id(ctx), {"reason": "safety"})
-        return EscalateOut(case_ref=ref.case_id)
 
 
 class ReviewNode(RouterNode[TriageDeps]):
@@ -123,12 +201,18 @@ class ReviewNode(RouterNode[TriageDeps]):
         decision = ctx.meta.get("human_decision")
         tid = ticket_id(ctx)
         if not decision:
-            c = ctx.require(ClassifyNode, ClassifyOut)
-            urgent = c.priority == Priority.urgent
+            if ctx.meta.get("already_parked"):
+                # a re-run of a parked ticket must not reset its SLA deadline or escalation state
+                raise Park("awaiting human review")
+            f = facts(ctx)
+            urgent = f.priority == Priority.urgent.value
             window = deps.settings.sla_urgent_seconds if urgent else deps.settings.sla_review_seconds
             fields: dict[str, object] = {"sla_due_at": deps.clock() + timedelta(seconds=window)}
-            if not c.safety:
+            if not ctx.has(EscalateNode):
                 fields["status"] = TicketStatus.awaiting_review.value
+            if not ctx.has("decide") and not ctx.has(EscalateNode):
+                fields["route"] = "review"
+                fields["reasons"] = ["model_only_not_support"]
             await deps.sink.update_ticket(tid, **fields)
             await deps.sink.publish("ticket.awaiting_review", tid, {})
             raise Park("awaiting human review")
@@ -148,8 +232,7 @@ class CrmWriteNode(RouterNode[TriageDeps]):
 
     async def run(self, ctx: TaskContext, deps: TriageDeps) -> BaseModel:
         e = email(ctx)
-        c = ctx.require(ClassifyNode, ClassifyOut)
-        crm = ctx.require(CrmLookupNode, CrmLookupOut).context
+        f = facts(ctx)
         draft = ctx.get(DraftReplyNode, DraftOut)
         review = ctx.get(ReviewNode, ReviewOut)
         reply = draft.draft.reply if draft and draft.draft else None
@@ -166,14 +249,14 @@ class CrmWriteNode(RouterNode[TriageDeps]):
         fields = CaseFields(
             external_ref=external_ref_for(e.message_id),
             subject=e.subject,
-            category=c.category.value,
-            priority=c.priority.value,
-            summary=c.raw.summary_en,
+            category=f.category,
+            priority=f.priority,
+            summary=f.summary,
             suggested_reply=reply,
-            confidence=c.raw.confidence,
+            confidence=f.confidence,
             ai_status=status,  # type: ignore[arg-type]
-            contact_id=crm.contact.id if crm.contact else None,
-            account_id=crm.contact.account_id if crm.contact else None,
+            contact_id=f.contact_id,
+            account_id=f.account_id,
         )
         ref = await deps.crm.upsert_case(fields)
         await deps.sink.update_ticket(ticket_id(ctx), crm_case_ref=ref.case_id)
@@ -201,7 +284,7 @@ class SendReplyNode(Node[TriageDeps]):
         res = await deps.mailer.send(
             OutboundMessage(
                 ticket_id=ticket_id(ctx),
-                idempotency_key=f"reply:{e.message_id}",
+                idempotency_key=outbox_key("reply", e.message_id),
                 kind="reply",
                 to_email=e.from_email,
                 subject=_subject(ctx),

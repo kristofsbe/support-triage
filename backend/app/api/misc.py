@@ -5,10 +5,10 @@ from __future__ import annotations
 import asyncio
 import json
 from collections.abc import AsyncIterator
-from typing import Any
+from typing import Annotated, Any
 
 import redis.asyncio as aioredis
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 from sqlalchemy import func, select
 
@@ -54,8 +54,8 @@ async def kb_article(article_id: str) -> KbArticleOut:
 
 
 @router.get("/kb/search", response_model=list[KbHit], tags=["kb"])
-async def kb_search(q: str, limit: int = 8) -> list[KbHit]:
-    return await PgKbSearch(get_sessionmaker()).search(q, limit=min(limit, 20))
+async def kb_search(q: str, limit: Annotated[int, Query(ge=1, le=20)] = 8) -> list[KbHit]:
+    return await PgKbSearch(get_sessionmaker()).search(q, limit=limit)
 
 
 # ---------------------------------------------------------------- metrics

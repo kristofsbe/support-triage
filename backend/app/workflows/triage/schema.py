@@ -39,7 +39,6 @@ TRIAGE_SCHEMA = WorkflowSchema(
     nodes={n.name: n for n in _NODES},
     edges={
         "normalise": "safety_rules",
-        "safety_rules": "crm_lookup",
         "crm_lookup": "classify",
         "classify": "triage_router",
         "safety_template": "escalate",

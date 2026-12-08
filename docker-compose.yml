@@ -19,6 +19,8 @@ x-backend: &backend
     DEMO_MODE: ${DEMO_MODE:-true}
     FASTEMBED_CACHE_DIR: /cache/fastembed
     LOG_JSON: "true"
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    SESSION_SECRET: ${SESSION_SECRET:-}
   extra_hosts:
     - "host.docker.internal:host-gateway"
   volumes:

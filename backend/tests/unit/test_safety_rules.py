@@ -50,3 +50,31 @@ def test_negated_match_is_reported_but_not_triggering() -> None:
     r = check_safety("geen gaslucht")
     assert not r.triggered
     assert any(m.negated for m in r.matches)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Pas de chauffage et fuite de gaz.",
+        "En plus, ça sent le gaz.",
+        "De plus, odeur de gaz dans la cave.",
+        "No idea why, smells like gas in the hallway.",
+        "Geen idee, gaslucht in de kelder.",
+        "Geen warm water maar wel een gaslucht bij de ketel.",
+    ],
+)
+def test_negation_does_not_cross_clauses(text: str) -> None:
+    assert check_safety(text).triggered, text
+
+
+def test_ne_plus_still_negates() -> None:
+    assert not check_safety("Ça ne sent plus le gaz depuis hier").triggered
+
+
+def test_water_rule_keeps_looking_after_negated_pair() -> None:
+    assert check_safety(
+        "Geen lekkage bij het stopcontact, maar het water druppelt op de zekeringkast."
+    ).triggered
+    assert check_safety(
+        "No water leak near the plug earlier, now water is dripping onto the fuse box."
+    ).triggered

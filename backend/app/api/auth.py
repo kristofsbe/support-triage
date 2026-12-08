@@ -19,9 +19,33 @@ def auth_enabled() -> bool:
     return bool(pw and pw.get_secret_value())
 
 
+WEAK_SECRETS = frozenset({"", "dev-only-change-me", "change-me", "changeme", "secret"})
+
+
+class WeakSessionSecret(RuntimeError):
+    pass
+
+
+def check_auth_config() -> None:
+    """Refuse to run with auth on and a default/short session secret (cookies could be forged)."""
+    s = get_settings()
+    if auth_enabled():
+        secret = s.session_secret.get_secret_value()
+        if secret in WEAK_SECRETS or len(secret) < 32:
+            raise WeakSessionSecret(
+                "ADMIN_PASSWORD is set but SESSION_SECRET is a default or shorter than 32 characters"
+            )
+
+
+def _key() -> bytes:
+    """Signing key = session secret + a hash of the admin password, so changing the password logs everyone out."""
+    s = get_settings()
+    pw = s.admin_password.get_secret_value() if s.admin_password else ""
+    return s.session_secret.get_secret_value().encode() + hashlib.sha256(pw.encode()).digest()
+
+
 def _sign(payload: str) -> str:
-    key = get_settings().session_secret.get_secret_value().encode()
-    return hmac.new(key, payload.encode(), hashlib.sha256).hexdigest()
+    return hmac.new(_key(), payload.encode(), hashlib.sha256).hexdigest()
 
 
 def make_token(now: float | None = None) -> str:
@@ -35,7 +59,10 @@ def valid_token(token: str | None, now: float | None = None) -> bool:
     exp, sig = token.split(".", 1)
     if not hmac.compare_digest(sig, _sign(exp)):
         return False
-    return exp.isdigit() and int(exp) > (now or time.time())
+    if not exp.isdigit():
+        return False
+    t = now or time.time()
+    return t < int(exp) <= t + MAX_AGE + 60
 
 
 def check_password(pw: str) -> bool:

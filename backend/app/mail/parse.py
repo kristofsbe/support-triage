@@ -278,8 +278,11 @@ def language_hint(text: str) -> str:
 
 # ---- PII masking (BR12) -----------------------------------------------------------------------
 
-_IBAN = re.compile(r"\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,4})?\b")
-_PHONE = re.compile(r"(?<![\w-])(?:\+32|0032|0)[\s./-]?(?:\d[\s./-]?){8,9}(?![\w-])")
+_IBAN = re.compile(r"\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,4})?\b", re.IGNORECASE)
+# Belgian numbers (0… / +32 / 0032) and international E.164-style numbers (+33, +31, +49, …)
+_PHONE = re.compile(
+    r"(?<![\w-])(?:(?:\+32|0032|0)[\s./-]?(?:\d[\s./-]?){8,9}|(?:\+|00)[1-9]\d{0,2}[\s./-]?(?:\d[\s./-]?){6,12}\d)(?![\w-])"
+)
 
 
 def mask_pii(text: str) -> str:

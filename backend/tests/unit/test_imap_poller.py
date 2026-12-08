@@ -34,15 +34,16 @@ class FakeImap:
     def select(self, mailbox: str = "INBOX") -> tuple[str, list[bytes | None]]:
         return "OK", [str(len(self.messages)).encode()]
 
-    def search(self, charset: str | None, *criteria: str) -> tuple[str, list[bytes]]:
-        return "OK", [" ".join(k for k in self.messages if k not in self.seen).encode()]
-
-    def fetch(self, message_set: str, message_parts: str) -> tuple[str, list[object]]:
-        return "OK", [(f"{message_set} (BODY[] {{1}}".encode(), self.messages[message_set]), b")"]
-
-    def store(self, message_set: str, command: str, flags: str) -> tuple[str, list[bytes | None]]:
-        self.seen.add(message_set)
-        return "OK", [None]
+    def uid(self, command: str, *args: object) -> tuple[str, list[object]]:
+        if command == "SEARCH":
+            return "OK", [" ".join(k for k in self.messages if k not in self.seen).encode()]
+        if command == "FETCH":
+            uid = str(args[0])
+            return "OK", [(f"{uid} (UID {uid} BODY[] {{1}}".encode(), self.messages[uid]), b")"]
+        if command == "STORE":
+            self.seen.add(str(args[0]))
+            return "OK", [None]
+        raise AssertionError(command)
 
 
 def test_fetch_unseen_and_mark_seen() -> None:
@@ -52,3 +53,9 @@ def test_fetch_unseen_and_mark_seen() -> None:
     assert {e.message_id for _, e in got} == {"<abc123@courrier.example>", "<def456@courrier.example>"}
     mark_seen(client, "1")
     assert [uid for uid, _ in fetch_unseen(client)] == ["2"]
+
+
+def test_unknown_charset_and_missing_message_id() -> None:
+    raw = b"From: a@b.example\r\nSubject: x\r\nContent-Type: text/plain; charset=x-unknown-9\r\n\r\nHallo"
+    e1, e2 = parse_message(raw), parse_message(raw)
+    assert e1.body == "Hallo" and e1.message_id == e2.message_id and e1.message_id.startswith("<imap-")

@@ -1,15 +1,17 @@
 {
   "attempts": 1,
   "cost_usd": 0.0,
-  "input_hash": "bc0d753e7620a59f5cbda941d90ec2f4b3216dce5b3f9153d45aacbc05a4e4ce",
+  "input_hash": "47e98498a492d16b4beb98d13d63e7221bfe9238c555768581e2dfc7b52188ad",
   "input_preview": {
+    "attachment_types": "['image/jpeg', 'application/pdf']",
     "attachments": "['plaque_signaletique.jpg', 'facture_installation_2024.pdf']",
     "body": "Bonjour,\n\nVotre technicien a remplacé la vanne gaz de ma chaudière (Ardenne Thermique Combi 35, n° de série AT-LG-23017185-M) suite à un code F61. La chaudière a été installée en février 2024, elle es",
     "from": "philippe.renard@courrier.example",
+    "from_name": "Philippe Renard",
     "subject": "Demande de garantie - vanne gaz"
   },
   "input_tokens": 0,
-  "key": "eb41c6a3b55797910c6efb72318ad9d6",
+  "key": "2f98288ece8e6a0fe677c26613b1f729",
   "latency_ms": 0,
   "model": "anthropic:claude-haiku-5-5",
   "output": {

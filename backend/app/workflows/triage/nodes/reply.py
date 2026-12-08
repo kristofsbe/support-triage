@@ -184,6 +184,19 @@ class DraftReplyNode(AgentNode[TriageDeps]):
         return out
 
 
+UNTRUSTED_SOURCES = frozenset({"fake", "fake_fallback"})
+SYNTHETIC_SOURCES = frozenset({"fixture", "replay_synthetic"})
+
+
+def output_trusted(sources: list[str | None], demo_mode: bool) -> bool:
+    """Real model output (live/record/replay of a recording) is trusted. The heuristic fake never is;
+    hand-written synthetic fixtures only in demo mode."""
+    present = {s for s in sources if s}
+    if present & UNTRUSTED_SOURCES:
+        return False
+    return demo_mode or not (present & SYNTHETIC_SOURCES)
+
+
 class DecideNode(RouterNode[TriageDeps]):
     name = "decide"
     routes: ClassVar = {"auto_send": "crm_write", "review": "review"}
@@ -210,6 +223,9 @@ class DecideNode(RouterNode[TriageDeps]):
             has_attachments=bool(e.attachments),
             open_recent_tickets=len(crm.open_recent_ids),
             promise_check_passed=bool(draft) and not d.promise_violations,
+            output_trusted=output_trusted(
+                [c.llm.source, d.llm.source if d.llm else None], deps.settings.demo_mode
+            ),
         )
         decision = decide(x, deps.decision)
         await deps.sink.update_ticket(

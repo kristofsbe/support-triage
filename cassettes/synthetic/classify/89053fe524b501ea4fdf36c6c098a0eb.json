@@ -1,15 +1,17 @@
 {
   "attempts": 1,
   "cost_usd": 0.0,
-  "input_hash": "6ed3ef73541878a745a059ab173a74fab70e26666baaf7e7d8dbdaec99485eeb",
+  "input_hash": "7e0714c9ae3df61094ea4b45b199b316d69e1590346d28b7726682bdffb30090",
   "input_preview": {
+    "attachment_types": "[]",
     "attachments": "[]",
     "body": "Dag,\n\nDe ventilatie in het café staat op P5. Stekker 30 seconden uitgetrokken, maar de fout komt terug. Het is niet dringend dringend, maar met de feestdagen zit het hier vol, dus liefst snel.\n\nSteven",
     "from": "steven@pleintje.example",
+    "from_name": "Steven Mortier",
     "subject": "Ventilatie café P5"
   },
   "input_tokens": 0,
-  "key": "f3625e6301c78c5ff285591c7f42027c",
+  "key": "89053fe524b501ea4fdf36c6c098a0eb",
   "latency_ms": 0,
   "model": "anthropic:claude-haiku-5-5",
   "output": {

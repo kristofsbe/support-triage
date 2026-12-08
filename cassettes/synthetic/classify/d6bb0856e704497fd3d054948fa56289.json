@@ -1,15 +1,17 @@
 {
   "attempts": 1,
   "cost_usd": 0.0,
-  "input_hash": "a2c98592e22aa4b4d66ea081b6bdef69a299c107d171a13129aa33f8f8d3814f",
+  "input_hash": "daa3358ff82a87da388d01d40647f7f598facc2941963e828be0bf1d2947a654",
   "input_preview": {
+    "attachment_types": "[]",
     "attachments": "[]",
     "body": "Goedemorgen,\n\nOnze warmtepomp (Noordwind Aqua 9, serienummer NW-2403-05195-0) staat sinds vanochtend op E47 en het huis koelt af. De druk staat op 1,2 bar. Ik heb hem één keer uit en aan gezet, maar d",
     "from": "hilde.vermeulen@vlaamsmail.example",
+    "from_name": "Hilde Vermeulen",
     "subject": "Geen verwarming - E47"
   },
   "input_tokens": 0,
-  "key": "4c3f7a8a56faa2d433b31884527dd6ef",
+  "key": "d6bb0856e704497fd3d054948fa56289",
   "latency_ms": 0,
   "model": "anthropic:claude-haiku-5-5",
   "output": {

@@ -110,14 +110,19 @@ def check_safety(text: str) -> SafetyResult:
                 continue
             neg = is_negated(folded, m.start(), m.end())
             matches.append(SafetyMatch(kind, lang, m.group(0), neg))
-    # water near electrics: a water word and an electrical word within ~60 characters
+    # water near electrics: a water word and an electrical word within ~60 characters. Keep looking after a
+    # negated pair ("geen lekkage bij het stopcontact, maar water druppelt op de zekeringkast").
     for w in _WATER.finditer(folded):
         lo, hi = max(0, w.start() - 60), min(len(folded), w.end() + 60)
-        e = _ELECTRIC.search(folded, lo, hi)
-        if e:
+        found = False
+        for e in _ELECTRIC.finditer(folded, lo, hi):
             s, t = min(w.start(), e.start()), max(w.end(), e.end())
             neg = is_negated(folded, s, t, window=3)
             matches.append(SafetyMatch("water_electrics", "any", folded[s:t], neg))
+            if not neg:
+                found = True
+                break
+        if found:
             break
     triggered = any(not m.negated for m in matches)
     return SafetyResult(triggered, matches)

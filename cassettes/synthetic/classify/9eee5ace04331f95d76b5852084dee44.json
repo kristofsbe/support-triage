@@ -1,40 +1,42 @@
 {
   "attempts": 1,
   "cost_usd": 0.0,
-  "input_hash": "9eb0a442b80d2ab5e6650311c60db2c92e9466efab17b317a16ec8426ace295e",
+  "input_hash": "2a4f10c55c7e9534e2d19ba0991ca6250bcc13a1bbe7c6776bd887cb67d5826a",
   "input_preview": {
+    "attachment_types": "[]",
     "attachments": "[]",
-    "body": "Hi,\n\nOur finance team asks what your standard payment terms are and how we should reference payments. Could you let us know?\n\nBest,\nSam Patel\nBrightdesk Coworking",
-    "from": "sam.patel@brightdesk.example",
-    "subject": "Invoice payment terms"
+    "body": "Beste,\n\nKan ik mijn facturen ook via domiciliëring laten betalen? Wat moet ik daarvoor doen?\n\nVriendelijke groeten,\nEls Van den Broeck",
+    "from": "els.vandenbroeck@vlaamsmail.example",
+    "from_name": "Els Van den Broeck",
+    "subject": "Betalen via domiciliëring"
   },
   "input_tokens": 0,
-  "key": "7cc064da113a46df7291773172b1b4c6",
+  "key": "9eee5ace04331f95d76b5852084dee44",
   "latency_ms": 0,
   "model": "anthropic:claude-haiku-5-5",
   "output": {
     "category": "invoice_billing",
-    "confidence": 0.94,
+    "confidence": 0.95,
     "extracted": {
       "address": null,
       "brand": null,
-      "company": "Brightdesk Coworking",
+      "company": null,
       "contract_number": null,
       "error_code": null,
       "invoice_number": null,
       "model": null,
-      "name": "Sam Patel",
+      "name": "Els Van den Broeck",
       "phone": null,
       "preferred_date": null,
       "serial": null
     },
-    "language": "en",
+    "language": "nl",
     "missing_info": [],
     "needs_human": false,
     "priority": "normal",
     "safety_concern": false,
     "sentiment": "neutral",
-    "summary_en": "Business customer's finance team asks what Calora's standard payment terms are and how payments should be referenced."
+    "summary_en": "Customer asks whether she can pay her invoices by direct debit and what she needs to do to set it up."
   },
   "output_tokens": 0,
   "prompt_name": "classify",

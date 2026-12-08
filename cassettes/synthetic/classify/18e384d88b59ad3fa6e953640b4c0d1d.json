@@ -1,20 +1,22 @@
 {
   "attempts": 1,
   "cost_usd": 0.0,
-  "input_hash": "66de903d7004fa9b0af9e40569599df059ff71ead454fc1562e952ab5525fcd2",
+  "input_hash": "d956475faa9a001487449e42cd1afd84eb50668f20f2effefd7942e5767e1f82",
   "input_preview": {
+    "attachment_types": "[]",
     "attachments": "[]",
-    "body": "Dag,\n\nHoe kan ik het jaarlijkse onderhoud van mijn hybride warmtepomp en de ketel inplannen?\n\nGroeten,\nJonas Desmet",
-    "from": "jonas.desmet@postbus.example",
-    "subject": "Onderhoud inplannen"
+    "body": "Bonjour,\n\nJ'ai bien reçu votre facture pour l'entretien de la chaudière. Quel est le délai de paiement, et puis-je payer par simple virement ?\n\nMerci,\nOlivier Gilson",
+    "from": "olivier.gilson@courrier.example",
+    "from_name": "Olivier Gilson",
+    "subject": "Délai de paiement facture"
   },
   "input_tokens": 0,
-  "key": "77694526c42e643bb4f36b5b1fd63ffb",
+  "key": "18e384d88b59ad3fa6e953640b4c0d1d",
   "latency_ms": 0,
   "model": "anthropic:claude-haiku-5-5",
   "output": {
-    "category": "maintenance_booking",
-    "confidence": 0.96,
+    "category": "invoice_billing",
+    "confidence": 0.95,
     "extracted": {
       "address": null,
       "brand": null,
@@ -23,18 +25,18 @@
       "error_code": null,
       "invoice_number": null,
       "model": null,
-      "name": "Jonas Desmet",
+      "name": "Olivier Gilson",
       "phone": null,
       "preferred_date": null,
       "serial": null
     },
-    "language": "nl",
+    "language": "fr",
     "missing_info": [],
     "needs_human": false,
     "priority": "normal",
     "safety_concern": false,
     "sentiment": "neutral",
-    "summary_en": "Customer asks how to book the annual maintenance for his hybrid heat pump and his boiler. No preferred date or constraints are mentioned."
+    "summary_en": "Customer received the invoice for his boiler maintenance and asks what the payment term is. He also asks whether he can pay by ordinary bank transfer."
   },
   "output_tokens": 0,
   "prompt_name": "classify",

@@ -138,6 +138,12 @@ async def run_ticket(engine: AsyncEngine, ticket_id: str, *, gateway: LlmGateway
             with span("triage" if not decision else "resume", trace_id=trace_id, ticket_id=ticket_id):
                 result = await wf.run(ctx, deps)
             latency = int((time.perf_counter() - t0) * 1000)
+            if decision and result.status == "completed":
+                async with sm() as s:
+                    await s.execute(
+                        update(TicketRow).where(TicketRow.id == tid).values(pending_decision=None)
+                    )
+                    await s.commit()
             if not decision:
                 async with sm() as s:
                     await s.execute(
