@@ -34,9 +34,9 @@ Option-set mappings
     prioritycode (standard incident choice; ``PRIORITY_CODES``): low→3 (Low), normal→2 (Normal),
     high→1 (High), urgent→1 (High — the standard choice has no Urgent; urgency is also visible through
     cal_aistatus = Escalated). caseorigincode = 2 (Email).
-    cal_aistatus (local choice, default publisher prefix 10000): Suggested=100000000, Sent=100000001,
-    Edited=100000002, Rejected=100000003, Escalated=100000004. If the publisher uses another prefix,
-    override ``AI_STATUS_CODES``.
+    cal_aistatus (local choice, publisher ``calora`` with option value prefix 10000; ``just crm-setup dataverse``
+    sets these values explicitly): Suggested=100000000, Sent=100000001, Edited=100000002, Rejected=100000003,
+    Escalated=100000004.
 
 upsert_case does ``PATCH /api/data/v9.2/incidents(cal_externalref='{ref}')`` without If-Match /
 If-None-Match, which Dataverse treats as an upsert on the alternate key, so a re-run updates the same

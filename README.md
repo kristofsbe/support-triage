@@ -93,7 +93,8 @@ Stack: Python 3.13, FastAPI, Celery + Redis, Postgres + pgvector, PydanticAI (Cl
 TanStack Start. Optional tracing with Langfuse Cloud keys.
 
 Commands (`just --list`): `just up`, `just seed`, `just play-demo`, `just test`, `just test-int`, `just e2e`,
-`just lint`, `just doctor`, `just record`, `just eval-all`, `just labels`, `just media`.
+`just lint`, `just doctor`, `just record`, `just eval-all`, `just labels`, `just media`,
+`just crm-setup` / `just crm-verify` (live Salesforce or Dataverse, see [architecture](docs/architecture.md#live-setup-and-verification)).
 Ports: web 3100 · API 8100 (`/docs`) · Postgres 5441 · Redis 6391 · Mailpit 8125.
 
 Everything in this repo — company, people, brands, error codes, emails — is invented. MIT licensed.

@@ -118,7 +118,7 @@ bounces, bulk mail). When the model says `not_support` (spam, sales), the email 
 `CrmClient` is a protocol with three adapters: `PostgresCrm` (the `crm_*` tables seeded from `data/crm/`, the
 default), `SalesforceCrm` (REST + OAuth 2.0 client credentials via an External Client App) and `DataverseCrm`
 (Web API + MSAL client credentials, application user). The live adapters are tested against handwritten
-fixtures with respx; **they have not been verified against a live org yet**.
+fixtures with respx; **they have not been verified against a live org yet** (scripts below).
 
 | Field | Salesforce Case | Dataverse incident |
 |---|---|---|
@@ -130,6 +130,39 @@ fixtures with respx; **they have not been verified against a live org yet**.
 | AI status | `AI_Status__c` (Suggested/Sent/Edited/Rejected/Escalated) | `cal_aistatus` |
 | Idempotency | `External_Ref__c` (external ID) | `cal_externalref` (alternate key) |
 | Contact | `ContactId` / `AccountId` | `customerid` |
+| Priority mapping | low/normal/high → Low/Medium/High; urgent → High (the standard picklist has no Critical; `AI_Status__c` = Escalated marks it) | `prioritycode` 3/2/1/1 |
+
+### Live setup and verification
+
+The demo orgs are shared with the other Calora demos, so the scripts follow the shared conventions:
+Salesforce runs as one integration user behind the External Client App `ai-demos` (metadata goes through the
+admin alias `demo`); Dataverse runs as the application user of the Entra app `ai-demos-crm`, with the shared
+publisher *Calora (demo)* (`calora`, prefix `cal`, option values from 10000). Shared components (the publisher,
+`Vulnerable__c` / `cal_vulnerable` on Contact) are reused when present, never redeployed.
+
+```bash
+just crm-setup salesforce|dataverse --offline   # print the plan, contact nothing
+just crm-setup salesforce|dataverse --dry-run   # read the org, print what exists and what would be created
+just crm-setup salesforce|dataverse             # create what is missing (idempotent)
+just crm-verify salesforce|dataverse            # seed tagged records, check the adapter + one workflow run
+just crm-verify salesforce|dataverse --cleanup  # delete the tagged records
+```
+
+- **Salesforce:** missing fields and two permission sets are deployed with `sf` (alias `demo`):
+  *Calora Triage Integration* (the integration user: read Account/Contact/Asset/Product2/ServiceContract, create
+  and edit Cases, no delete) and *Calora Triage Admin* (the admin user: edit access to the new fields, needed to
+  seed verify records because metadata-deployed fields are invisible to every profile). The scripts refuse to run
+  when `SALESFORCE_INSTANCE_URL` and the `demo` alias point at different orgs.
+- **Dataverse:** solution `CaloraTriage` with the columns above, the tables `cal_asset` / `cal_servicecontract`
+  (lookup `cal_account`), the alternate key on `cal_externalref` and the role *Calora Triage Integration*
+  (organisation-wide read on contacts, accounts and the two tables; read/create/write incidents). Every run first
+  checks that the environment's display name equals `DATAVERSE_ENV_NAME` and stops otherwise. Setup, seeding and
+  cleanup need System Customizer on the application user; the checks after it is removed run with exactly the
+  production role.
+- **Verify** runs as the integration identity through the real adapters: lookup by email (incl. an apostrophe
+  in the address), an unknown sender, an idempotent case upsert (same id, one record), and one safety email
+  through the real workflow (rules fast path, no model call) that must leave one escalated case. All records are
+  tagged `calora-verify`.
 
 ## What I'd do in production
 
