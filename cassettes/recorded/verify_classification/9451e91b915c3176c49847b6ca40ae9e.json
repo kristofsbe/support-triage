@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6586000000000003e-05,
+  "input_hash": "4a0360fea2961d5de3da1a8fe442e83efcebed434c7619b26b177488e6a55c62",
+  "input_preview": {
+    "body": "Bonjour,\n\nJ'ai bien reçu votre facture pour l'entretien de la chaudière. Quel est le délai de paiement, et puis-je payer par simple virement ?\n\nMerci,\nOlivier Gilson",
+    "category": "invoice_billing",
+    "subject": "Délai de paiement facture"
+  },
+  "input_tokens": 633,
+  "key": "9451e91b915c3176c49847b6ca40ae9e",
+  "latency_ms": 196,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.99
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T11:00:17.332126Z",
+  "synthetic": false,
+  "validation_errors": []
+}

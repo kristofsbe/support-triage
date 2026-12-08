@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6838e-05,
+  "input_hash": "c2ad725d13a68314a17cfdff942dc8ff9f88ec6c2dc008c451108899c4f7a188",
+  "input_preview": {
+    "body": "Bonjour,\n\nComment puis-je planifier l'entretien annuel de ma chaudière et de la ventilation ? C'est compris dans mon contrat premium, si je ne me trompe pas.\n\nBien à vous,\nBernard Dumont",
+    "category": "maintenance_booking",
+    "subject": "Entretien annuel chaudière et ventilation"
+  },
+  "input_tokens": 639,
+  "key": "57a016079aa50353e91a8f372f99ab2e",
+  "latency_ms": 189,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.97
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T11:00:17.434141Z",
+  "synthetic": false,
+  "validation_errors": []
+}

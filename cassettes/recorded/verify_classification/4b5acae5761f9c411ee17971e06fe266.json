@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.7552000000000003e-05,
+  "input_hash": "89ef689c94aa85b5ca64c98cab794480d78392368d4f7d6cf625d1d3040d1156",
+  "input_preview": {
+    "body": "Hallo,\n\nWij zijn met de bakkerij gesloten van 1 tot en met 4 januari. Kan het onderhoud van de ketel op maandag 4 januari gebeuren? Dan zijn we niet aan het bakken.\n\nGroetjes,\nMieke Verstraete\nBakkeri",
+    "category": "maintenance_booking",
+    "subject": "Onderhoud op 4 januari?"
+  },
+  "input_tokens": 656,
+  "key": "4b5acae5761f9c411ee17971e06fe266",
+  "latency_ms": 192,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.97
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T11:00:17.908879Z",
+  "synthetic": false,
+  "validation_errors": []
+}

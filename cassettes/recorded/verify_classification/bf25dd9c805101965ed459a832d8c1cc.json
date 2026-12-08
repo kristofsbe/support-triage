@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6166e-05,
+  "input_hash": "e514414c46ee4f47521d37387dda14d7569b3e68e40dcf30801541cbf5cd7b76",
+  "input_preview": {
+    "body": "Hi,\n\nOur finance team asks what your standard payment terms are and how we should reference payments. Could you let us know?\n\nBest,\nSam Patel\nBrightdesk Coworking",
+    "category": "invoice_billing",
+    "subject": "Invoice payment terms"
+  },
+  "input_tokens": 623,
+  "key": "bf25dd9c805101965ed459a832d8c1cc",
+  "latency_ms": 239,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.95
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T11:00:17.865827Z",
+  "synthetic": false,
+  "validation_errors": []
+}

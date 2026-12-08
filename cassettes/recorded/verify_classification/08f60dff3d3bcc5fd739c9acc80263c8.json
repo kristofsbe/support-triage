@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6124000000000003e-05,
+  "input_hash": "6cdb37a90495a3cff415543fe7f51f8e3fe47833d9ebdf71355896405ab5cd67",
+  "input_preview": {
+    "body": "Goeiemiddag,\n\nWat is eigenlijk het verschil tussen jullie basic en premium contract? We hebben nu basic voor de garage.\n\nPatrick Van Hecke\nGarage Van Hecke",
+    "category": "general_question",
+    "subject": "Basic of premium?"
+  },
+  "input_tokens": 622,
+  "key": "08f60dff3d3bcc5fd739c9acc80263c8",
+  "latency_ms": 148,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.98
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T11:00:17.633633Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.646e-05,
+  "input_hash": "9d03405025679a1da2f90e493b9bd62830d29e8b5e2285025c64392d760ca252",
+  "input_preview": {
+    "body": "Beste,\n\nKan ik mijn facturen ook via domiciliëring laten betalen? Wat moet ik daarvoor doen?\n\nVriendelijke groeten,\nEls Van den Broeck",
+    "category": "invoice_billing",
+    "subject": "Betalen via domiciliëring"
+  },
+  "input_tokens": 630,
+  "key": "e6ac779ae7e981f03ba801a84e756b75",
+  "latency_ms": 232,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.98
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T11:00:17.646255Z",
+  "synthetic": false,
+  "validation_errors": []
+}

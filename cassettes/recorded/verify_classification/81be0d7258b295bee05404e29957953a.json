@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6334000000000002e-05,
+  "input_hash": "38974559fbb8d76fefdc630dc204d8f79263c4c7f76e31ae7367f2b1ad027379",
+  "input_preview": {
+    "body": "Bonjour,\n\nNous allons déménager au printemps. Comment se passe le transfert de notre contrat d'entretien ? Le nouveau propriétaire peut-il le reprendre ?\n\nMerci,\nSophie Delvaux",
+    "category": "general_question",
+    "subject": "Déménagement"
+  },
+  "input_tokens": 627,
+  "key": "81be0d7258b295bee05404e29957953a",
+  "latency_ms": 220,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.93
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T11:00:17.732111Z",
+  "synthetic": false,
+  "validation_errors": []
+}

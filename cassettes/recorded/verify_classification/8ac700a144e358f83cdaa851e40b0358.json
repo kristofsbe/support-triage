@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6208e-05,
+  "input_hash": "9345d42cf86da1232935f88603ca4e47543f352f458e99888acb67fd728a320c",
+  "input_preview": {
+    "body": "Dag,\n\nHoe kan ik het jaarlijkse onderhoud van mijn hybride warmtepomp en de ketel inplannen?\n\nGroeten,\nJonas Desmet",
+    "category": "maintenance_booking",
+    "subject": "Onderhoud inplannen"
+  },
+  "input_tokens": 624,
+  "key": "8ac700a144e358f83cdaa851e40b0358",
+  "latency_ms": 231,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.99
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T11:00:17.358516Z",
+  "synthetic": false,
+  "validation_errors": []
+}
