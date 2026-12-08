@@ -1,6 +1,6 @@
 """SalesforceCrm: CrmClient over the Salesforce REST API (httpx, OAuth 2.0 client-credentials).
 
-Not verified against a live Salesforce org; tested with respx fixtures
+Verified against the live demo org with `just crm-verify salesforce` (2026-12-08); unit-tested with respx fixtures
 (tests/unit/test_crm_salesforce.py, tests/fixtures/salesforce/*.json).
 
 Auth

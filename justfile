@@ -21,7 +21,7 @@ doctor:
 crm-setup crm *flags:
     @{{py}} python -m app.cli crm-setup {{crm}} {{flags}}
 
-# Live CRM checks: just crm-verify salesforce|dataverse [--dry-run | --offline | --cleanup]
+# Live CRM checks: just crm-verify salesforce|dataverse [--dry-run | --offline | --cleanup | --cases-only]
 crm-verify crm *flags:
     @{{py}} python -m app.cli crm-verify {{crm}} {{flags}}
 

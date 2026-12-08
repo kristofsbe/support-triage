@@ -130,6 +130,11 @@ def main(argv: list[str] | None = None) -> int:
         c.add_argument("--offline", action="store_true", help="print the plan without contacting anything")
         if name == "crm-verify":
             c.add_argument("--cleanup", action="store_true", help="delete the tagged verify records instead")
+            c.add_argument(
+                "--cases-only",
+                action="store_true",
+                help="cleanup that keeps the seed records (deletes cases only)",
+            )
     args = p.parse_args(argv)
     if args.cmd == "seed":
 
@@ -166,6 +171,7 @@ def main(argv: list[str] | None = None) -> int:
                 dry_run=args.dry_run,
                 offline=args.offline,
                 cleanup=getattr(args, "cleanup", False),
+                cases_only=getattr(args, "cases_only", False),
             )
         )
     return 0

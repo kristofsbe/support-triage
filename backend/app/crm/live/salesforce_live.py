@@ -18,8 +18,6 @@ from typing import Any
 from urllib.parse import urlparse
 from xml.sax.saxutils import escape
 
-import httpx
-
 from app.core.settings import Settings
 from app.crm.base import external_ref_for
 from app.crm.live.plan import Plan, SafetyError
@@ -81,6 +79,9 @@ class SfCli:
         fields = self.run("sobject", "describe", "--sobject", sobject)["result"]["fields"]
         return {f["name"]: str(f.get("type", "")) for f in fields}
 
+
+# objects without record sharing: the Salesforce Integration license rejects "View All" on them
+NO_VIEW_ALL = {"Product2"}
 
 # metadata type → the type `sobject describe` reports, to catch a shared field defined differently
 DESCRIBE_TYPES = {
@@ -146,7 +147,7 @@ def permset_xml() -> str:
         "<objectPermissions>"
         f"<allowCreate>{str(c).lower()}</allowCreate><allowDelete>false</allowDelete><allowEdit>{str(e).lower()}</allowEdit>"
         f"<allowRead>{str(r).lower()}</allowRead><modifyAllRecords>false</modifyAllRecords><object>{obj}</object>"
-        "<viewAllRecords>true</viewAllRecords></objectPermissions>"
+        f"<viewAllRecords>{str(obj not in NO_VIEW_ALL).lower()}</viewAllRecords></objectPermissions>"
         for obj, (r, c, e) in sorted(SF_OBJECT_ACCESS.items())
     )
     return _permset(
@@ -289,33 +290,43 @@ CONTACTS = (
 
 
 class AdminRest:
-    """REST calls as the admin user, with the access token of the `sf` alias (seeding and cleanup only)."""
+    """Records as the admin user, through the `sf` CLI (it refreshes the alias' session; `sf org display` no
+    longer hands out a usable access token). Seeding and cleanup only."""
 
     def __init__(self, cli: SfCli, api_version: str) -> None:
-        org = cli.org()
-        self.base = f"{org['instanceUrl'].rstrip('/')}/services/data/{api_version}"
-        self.headers = {"Authorization": f"Bearer {org['accessToken']}"}
+        self.cli = cli
+        self.api_version = api_version
 
     async def query(self, soql: str) -> list[dict[str, Any]]:
-        async with httpx.AsyncClient(timeout=30) as c:
-            r = await c.get(f"{self.base}/query", params={"q": soql}, headers=self.headers)
-            r.raise_for_status()
-            return r.json()["records"]
+        return self.cli.query(soql)
 
     async def find_or_create(self, sobject: str, where: str, fields: dict[str, Any]) -> str:
         found = await self.query(f"SELECT Id FROM {sobject} WHERE {where} LIMIT 1")
         if found:
             return str(found[0]["Id"])
-        async with httpx.AsyncClient(timeout=30) as c:
-            r = await c.post(f"{self.base}/sobjects/{sobject}", json=fields, headers=self.headers)
-            r.raise_for_status()
-            return str(r.json()["id"])
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(fields, f)
+        try:
+            out = self.cli.run(
+                "api",
+                "request",
+                "rest",
+                f"/services/data/{self.api_version}/sobjects/{sobject}",
+                "--method",
+                "POST",
+                "--body",
+                f"@{f.name}",
+            )["result"]
+        finally:
+            Path(f.name).unlink(missing_ok=True)  # noqa: ASYNC240 - CLI script
+        if int(out.get("statusCode", 0)) >= 300:
+            raise RuntimeError(
+                f"creating {sobject} failed: HTTP {out.get('statusCode')} {str(out.get('body'))[:300]}"
+            )
+        return str(out["body"]["id"])
 
     async def delete(self, sobject: str, record_id: str) -> None:
-        async with httpx.AsyncClient(timeout=30) as c:
-            r = await c.delete(f"{self.base}/sobjects/{sobject}/{record_id}", headers=self.headers)
-            if r.status_code not in (204, 404):
-                r.raise_for_status()
+        self.cli.run("data", "delete", "record", "--sobject", sobject, "--record-id", record_id)
 
 
 def same_org(settings: Settings, cli: SfCli) -> None:
@@ -323,11 +334,11 @@ def same_org(settings: Settings, cli: SfCli) -> None:
     admin_host = urlparse(cli.org()["instanceUrl"]).hostname
     api_host = urlparse(settings.salesforce_instance_url).hostname
     if not api_host or admin_host != api_host:
-        raise SafetyError(f"SALESFORCE_INSTANCE_URL ({api_host}) is not the `{cli.alias}` org ({admin_host})")
+        raise SafetyError(f"SALESFORCE_INSTANCE_URL is not the org of the `{cli.alias}` alias")
 
 
 def build_verify_plan(
-    settings: Settings, cli: SfCli, *, offline: bool = False, cleanup: bool = False
+    settings: Settings, cli: SfCli, *, offline: bool = False, cleanup: bool = False, cases_only: bool = False
 ) -> Plan:
     plan = Plan("Salesforce verify" + (" — cleanup" if cleanup else ""))
     if not offline:
@@ -336,13 +347,15 @@ def build_verify_plan(
     admin = None if offline else AdminRest(cli, settings.salesforce_api_version)
     refs = [f"{TAG}-0001", external_ref_for(WORKFLOW_MESSAGE_ID)]
     if cleanup:
-        for sobject, where in (
+        targets = (
             ("Case", "External_Ref__c IN (" + ", ".join(soql_quote(r) for r in refs) + ")"),
             ("ServiceContract", f"Name LIKE '%{TAG}%'"),
             ("Asset", f"Name LIKE '%{TAG}%'"),
             ("Contact", f"Email LIKE '%@{TAG}.example'"),
             ("Account", f"Name LIKE '%{TAG}%'"),
-        ):
+        )
+        # --cases-only keeps the seed records: the least-privilege verify finds them but cannot create them
+        for sobject, where in targets[:1] if cases_only else targets:
 
             async def run(sobject: str = sobject, where: str = where) -> None:
                 assert admin is not None

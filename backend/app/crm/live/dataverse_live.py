@@ -536,7 +536,9 @@ async def _find_or_create(dv: DataverseAdmin, entity_set: str, key: str, where: 
         raise
 
 
-async def build_verify_plan(settings: Settings, dv: DataverseAdmin | None, *, cleanup: bool = False) -> Plan:
+async def build_verify_plan(
+    settings: Settings, dv: DataverseAdmin | None, *, cleanup: bool = False, cases_only: bool = False
+) -> Plan:
     plan = Plan("Dataverse verify" + (" — cleanup" if cleanup else ""))
     if dv is not None:
         name = await check_environment(settings, dv)
@@ -549,13 +551,15 @@ async def build_verify_plan(settings: Settings, dv: DataverseAdmin | None, *, cl
         )
     refs = [f"{TAG}-0001", external_ref_for(WORKFLOW_MESSAGE_ID)]
     if cleanup:
-        for entity_set, key, where in (
+        targets = (
             ("incidents", "incidentid", " or ".join(f"cal_externalref eq {odata_quote(r)}" for r in refs)),
             ("cal_servicecontracts", "cal_servicecontractid", f"contains(cal_name, '{TAG}')"),
             ("cal_assets", "cal_assetid", f"contains(cal_name, '{TAG}')"),
             ("contacts", "contactid", f"endswith(emailaddress1, '@{TAG}.example')"),
             ("accounts", "accountid", f"contains(name, '{TAG}')"),
-        ):
+        )
+        # --cases-only keeps the seed records: the least-privilege verify finds them but cannot create them
+        for entity_set, key, where in targets[:1] if cases_only else targets:
 
             async def run(entity_set: str = entity_set, key: str = key, where: str = where) -> None:
                 assert dv is not None

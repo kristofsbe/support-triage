@@ -1,6 +1,6 @@
 """DataverseCrm: CrmClient over the Dataverse Web API v9.2 (httpx + msal client credentials).
 
-Not verified against a live Dataverse environment; tested with respx fixtures
+Verified against the live CS trial with `just crm-verify dataverse` (2026-12-08); unit-tested with respx fixtures
 (tests/unit/test_crm_dataverse.py, tests/fixtures/dataverse/*.json).
 
 Auth

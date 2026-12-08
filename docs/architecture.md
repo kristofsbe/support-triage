@@ -118,7 +118,7 @@ bounces, bulk mail). When the model says `not_support` (spam, sales), the email 
 `CrmClient` is a protocol with three adapters: `PostgresCrm` (the `crm_*` tables seeded from `data/crm/`, the
 default), `SalesforceCrm` (REST + OAuth 2.0 client credentials via an External Client App) and `DataverseCrm`
 (Web API + MSAL client credentials, application user). The live adapters are tested against handwritten
-fixtures with respx; **they have not been verified against a live org yet** (scripts below).
+fixtures with respx, and both passed `just crm-verify` against the live demo orgs on 2026-12-08 (scripts below).
 
 | Field | Salesforce Case | Dataverse incident |
 |---|---|---|
@@ -151,14 +151,19 @@ just crm-verify salesforce|dataverse --cleanup  # delete the tagged records
 - **Salesforce:** missing fields and two permission sets are deployed with `sf` (alias `demo`):
   *Calora Triage Integration* (the integration user: read Account/Contact/Asset/Product2/ServiceContract, create
   and edit Cases, no delete) and *Calora Triage Admin* (the admin user: edit access to the new fields, needed to
-  seed verify records because metadata-deployed fields are invisible to every profile). The scripts refuse to run
-  when `SALESFORCE_INSTANCE_URL` and the `demo` alias point at different orgs.
+  seed verify records because metadata-deployed fields are invisible to every profile). Field-level access is set
+  on the compound `MailingAddress`, and Product2 gets read without "View All" (the Salesforce Integration license
+  rejects it). Admin calls go through `sf` itself (`sf org display` no longer returns a usable token). The scripts
+  refuse to run when `SALESFORCE_INSTANCE_URL` and the `demo` alias point at different orgs.
 - **Dataverse:** solution `CaloraTriage` with the columns above, the tables `cal_asset` / `cal_servicecontract`
   (lookup `cal_account`), the alternate key on `cal_externalref` and the role *Calora Triage Integration*
   (organisation-wide read on contacts, accounts and the two tables; read/create/write incidents). Every run first
-  checks that the environment's display name equals `DATAVERSE_ENV_NAME` and stops otherwise. Setup, seeding and
-  cleanup need System Customizer on the application user; the checks after it is removed run with exactly the
-  production role.
+  checks that the environment's display name equals `DATAVERSE_ENV_NAME` and stops otherwise. Labels use the
+  organisation's base language. Tables, columns, seeding and cleanup need System Customizer on the application
+  user; creating and assigning the security role needs System Administrator (System Customizer gets a 403), so
+  that step runs once with System Administrator added temporarily. The checks after both are removed run with
+  exactly the production role; `just crm-verify dataverse --cases-only` deletes the verify cases but keeps the
+  tagged seed records that this least-privilege run needs and cannot create.
 - **Verify** runs as the integration identity through the real adapters: lookup by email (incl. an apostrophe
   in the address), an unknown sender, an idempotent case upsert (same id, one record), and one safety email
   through the real workflow (rules fast path, no model call) that must leave one escalated case. All records are

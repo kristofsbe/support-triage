@@ -1,5 +1,5 @@
 """CrmClient protocol. Adapters: PostgresCrm (Postgres crm_* tables, default), JsonCrm (files, for evals),
-SalesforceCrm and DataverseCrm (REST; fixture-tested, not verified against a live org)."""
+SalesforceCrm and DataverseCrm (REST; fixture-tested, verified live with `just crm-verify`)."""
 
 from __future__ import annotations
 

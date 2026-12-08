@@ -92,6 +92,10 @@ def test_sf_offline_plan_contacts_nothing() -> None:
     assert [s.action for s in plan.steps].count("assign") == 2
     vplan = sf.build_verify_plan(sf_settings(), sf.SfCli(runner=explode), offline=True, cleanup=True)
     assert all(s.action == "delete" for s in vplan.steps)
+    cases = sf.build_verify_plan(
+        sf_settings(), sf.SfCli(runner=explode), offline=True, cleanup=True, cases_only=True
+    )
+    assert [s.target.split()[0] for s in cases.steps] == ["Case"]
 
 
 def test_sf_dry_run_only_reads() -> None:
