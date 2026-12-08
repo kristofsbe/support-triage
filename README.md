@@ -117,6 +117,10 @@ Metrics: category / priority / language / contact-match accuracy and a confusion
 
 CI runs the 12-email smoke subset in replay mode on every push and fails on any safety miss.
 
+**Label review and error analysis.** `/labels` in the web app is a reviewer's view of the dataset. You see each email next to its labels (category, priority, language, contact match, extracted fields, expected route, `must_not`), and next to what each eval setup predicted, with disagreements highlighted. Keyboard: `j`/`k` to move, `c` to confirm.
+
+`just labels` makes it editable. Edits go back to `evals/dataset/emails.jsonl` (one line per item, so diffs stay readable), and every confirm or edit is logged with who, when and a diff in `label_history.jsonl`. `dataset_meta.json` is only marked "reviewed by a human" once every item has been. Editing is dev-only (`LABEL_EDITING=true`); everywhere else the view is read-only.
+
 ## Reliability, observability, privacy
 
 - **SLA** (BR8): review items untouched for 4 h, urgent ones for 15 min, get priority +1 and a flag (Celery beat). `DEMO_MODE=true` shortens that to 2 min / 30 s.
