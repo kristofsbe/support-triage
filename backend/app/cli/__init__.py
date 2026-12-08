@@ -118,6 +118,18 @@ def main(argv: list[str] | None = None) -> int:
     e = sub.add_parser("env", help="merge API keys from a shared env file into .env (never printed)")
     e.add_argument("src")
     e.add_argument("dst")
+    for name, help_ in (
+        ("crm-setup", "create the live CRM fields/permissions (idempotent; reuses shared components)"),
+        ("crm-verify", "seed tagged records and check the adapter + one workflow run against the live CRM"),
+    ):
+        c = sub.add_parser(name, help=help_)
+        c.add_argument("crm", choices=["salesforce", "dataverse"])
+        c.add_argument(
+            "--dry-run", action="store_true", help="print the plan; read the org but write nothing"
+        )
+        c.add_argument("--offline", action="store_true", help="print the plan without contacting anything")
+        if name == "crm-verify":
+            c.add_argument("--cleanup", action="store_true", help="delete the tagged verify records instead")
     args = p.parse_args(argv)
     if args.cmd == "seed":
 
@@ -143,4 +155,17 @@ def main(argv: list[str] | None = None) -> int:
         from app.cli.env import merge_env
 
         return merge_env(args.src, args.dst)
+    elif args.cmd in ("crm-setup", "crm-verify"):
+        from app.cli.crm_live import run
+
+        command = "setup" if args.cmd == "crm-setup" else "verify"
+        return asyncio.run(
+            run(
+                args.crm,
+                command,
+                dry_run=args.dry_run,
+                offline=args.offline,
+                cleanup=getattr(args, "cleanup", False),
+            )
+        )
     return 0

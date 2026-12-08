@@ -17,6 +17,14 @@ env:
 doctor:
     @{{py}} python -m app.cli doctor
 
+# Live CRM schema: just crm-setup salesforce|dataverse [--dry-run | --offline] (idempotent)
+crm-setup crm *flags:
+    @{{py}} python -m app.cli crm-setup {{crm}} {{flags}}
+
+# Live CRM checks: just crm-verify salesforce|dataverse [--dry-run | --offline | --cleanup]
+crm-verify crm *flags:
+    @{{py}} python -m app.cli crm-verify {{crm}} {{flags}}
+
 # --- stack -------------------------------------------------------------------------------
 
 # Whole app stack in Docker (api, worker, beat, web + Postgres, Redis, Mailpit)
@@ -107,7 +115,7 @@ record mode="record":
     {{py}} python -m app.evals.run --setup default --mode {{mode}}
     {{py}} python -m app.evals.run --setup default --dataset demo --mode {{mode}} --no-judge
 
-# One eval setup: just eval default | sonnet | haiku | openrouter-openai | openrouter-gemini | rules
+# One eval setup: just eval default | default-jev | haiku | rules
 eval setup="default" mode="record":
     {{py}} python -m app.evals.run --setup {{setup}} --mode {{mode}}
 
