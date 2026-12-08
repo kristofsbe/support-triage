@@ -11,8 +11,7 @@ Auth
     answers 401, after which it is fetched again once and the request is retried once.
 
 API version
-    ``settings.salesforce_api_version`` (default ``v64.0``). The current version in Dec 2026 is v68.0
-    (Winter '27); v64.0 still works, bump the setting when the org is upgraded and tested.
+    ``settings.salesforce_api_version`` (default ``v68.0``, Winter '27).
 
 Org schema this adapter assumes (custom fields must exist; API names as listed):
     Contact   Email, FirstName, LastName, Phone, Mailing* address, AccountId,
@@ -30,8 +29,10 @@ Org schema this adapter assumes (custom fields must exist; API names as listed):
               ``AI_Suggested_Reply__c`` (long text), ``AI_Confidence__c`` (Number(1,4), 0-1 — *not* a
               Percent field), ``AI_Status__c`` (picklist: Suggested/Sent/Edited/Rejected/Escalated).
 
-Case priority mapping (``PRIORITY_MAP``): low→Low, normal→Medium, high→High, urgent→Critical. "Critical"
-is not in the default Case.Priority picklist; add it (the standard picklist is unrestricted, so the API
+Case priority mapping (``PRIORITY_MAP``): low→Low, normal→Medium, high→High, urgent→High. The standard
+Case.Priority picklist has no "Critical", and adding one means redeploying the whole standard value set in an
+org shared with other demos, so urgent maps to High (as on Dataverse); ``AI_Status__c = Escalated`` and the
+SLA timer still mark urgency.
 accepts it either way, but reports would show an inactive value).
 
 upsert_case does ``PATCH /sobjects/Case/External_Ref__c/{external_ref}`` (upsert by external ID), so a
@@ -146,7 +147,7 @@ class SalesforceCrm:
         "low": "Low",
         "normal": "Medium",
         "high": "High",
-        "urgent": "Critical",
+        "urgent": "High",  # the standard picklist has no Critical; AI_Status__c=Escalated marks urgency
     }
     RECENT_CASES = 5
 

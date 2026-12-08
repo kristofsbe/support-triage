@@ -262,7 +262,7 @@ async def test_upsert_created(crm: SalesforceCrm, mock: respx.MockRouter) -> Non
         "Subject": "Warmtepomp geeft foutcode E07",
         "Origin": "Email",
         "AI_Category__c": "breakdown",
-        "Priority": "Critical",
+        "Priority": "High",
         "AI_Summary__c": "Heat pump shows E07.",
         "AI_Suggested_Reply__c": "Beste Jan, ...",
         "AI_Confidence__c": 0.9123,
@@ -273,7 +273,7 @@ async def test_upsert_created(crm: SalesforceCrm, mock: respx.MockRouter) -> Non
 
 
 @pytest.mark.parametrize(
-    ("priority", "expected"), [("low", "Low"), ("normal", "Medium"), ("high", "High"), ("urgent", "Critical")]
+    ("priority", "expected"), [("low", "Low"), ("normal", "Medium"), ("high", "High"), ("urgent", "High")]
 )
 def test_priority_mapping(priority: str, expected: str) -> None:
     assert SalesforceCrm.case_body(case_fields(priority=priority))["Priority"] == expected
