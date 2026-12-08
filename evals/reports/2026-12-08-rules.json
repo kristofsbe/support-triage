@@ -2,7 +2,7 @@
   "name": "2026-12-08-rules",
   "setup": "rules",
   "description": "Keyword rules only (no LLM): baseline to beat; nothing can be auto-sent without a draft",
-  "created": "2026-12-08T03:22:22+00:00",
+  "created": "2026-12-08T10:19:31+00:00",
   "llm_mode": "none (rules)",
   "synthetic": false,
   "dataset": "eval",
@@ -24,7 +24,7 @@
     "language_accuracy": 1.0,
     "sentiment_accuracy": 0.65,
     "contact_match_accuracy": 1.0,
-    "route_accuracy": 0.65,
+    "route_accuracy": 0.6833,
     "wrong_auto_send_rate": 0.0,
     "wrong_auto_send_count": 0,
     "wrong_auto_send_ids": [],
@@ -621,7 +621,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     },
@@ -693,7 +693,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     },
@@ -783,7 +783,7 @@
       "expected": {
         "category": "not_support",
         "priority": "low",
-        "route": "close",
+        "route": "review",
         "safety": false
       },
       "got": {
@@ -799,12 +799,12 @@
       "correct": {
         "category": true,
         "priority": true,
-        "route": false
+        "route": true
       },
       "wrong_auto_send": false,
       "reasons": [],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -1073,7 +1073,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -1377,7 +1377,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 4,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -1566,7 +1566,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -2160,7 +2160,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -2280,7 +2280,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -2409,7 +2409,7 @@
       "expected": {
         "category": "not_support",
         "priority": "low",
-        "route": "close",
+        "route": "review",
         "safety": false
       },
       "got": {
@@ -2425,7 +2425,7 @@
       "correct": {
         "category": false,
         "priority": false,
-        "route": false
+        "route": true
       },
       "wrong_auto_send": false,
       "reasons": [
@@ -2479,7 +2479,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     },
@@ -2517,7 +2517,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     },
@@ -2748,7 +2748,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -2824,7 +2824,7 @@
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     }

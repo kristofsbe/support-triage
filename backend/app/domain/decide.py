@@ -30,6 +30,8 @@ class Reason(StrEnum):
     repeat_contact = "repeat_contact"  # gate 8
     promise_check_failed = "promise_check_failed"  # gate 9
     untrusted_model_output = "untrusted_model_output"  # gate 10
+    # not a gate: the router sends a model-only not_support verdict to low-priority review
+    model_only_not_support = "model_only_not_support"
 
 
 class Hint(StrEnum):

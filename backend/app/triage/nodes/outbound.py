@@ -9,7 +9,7 @@ from typing import ClassVar
 from pydantic import BaseModel
 
 from app.crm.base import external_ref_for
-from app.domain.decide import Hint
+from app.domain.decide import Hint, Reason
 from app.domain.models import CaseFields, Category, Priority, TicketStatus
 from app.domain.policy import sla_seconds
 from app.engine.workflow import Node, Park, RouterNode, TaskContext
@@ -211,9 +211,12 @@ class ReviewNode(RouterNode[TriageDeps]):
             fields: dict[str, object] = {"sla_due_at": deps.clock() + timedelta(seconds=window)}
             if not ctx.has(EscalateNode):
                 fields["status"] = TicketStatus.awaiting_review.value
-            if not ctx.has("decide") and not ctx.has(EscalateNode):
-                fields["route"] = "review"
-                fields["reasons"] = ["model_only_not_support"]
+            if not ctx.has("decide") and not ctx.has(EscalateNode):  # the model said not_support
+                fields |= {
+                    "route": "review",
+                    "reasons": [Reason.model_only_not_support.value],
+                    "priority": Priority.low.value,
+                }
             await deps.sink.update_ticket(tid, **fields)
             await deps.sink.publish("ticket.awaiting_review", tid, {})
             raise Park("awaiting human review")

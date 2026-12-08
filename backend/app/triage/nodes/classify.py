@@ -147,25 +147,17 @@ class ClassifyNode(AgentNode[TriageDeps]):
 
 
 class TriageRouter(RouterNode[TriageDeps]):
-    name = "triage_router"
-    routes: ClassVar = {
-        "close": "close",
-        "safety": "safety_template",
-        "default": "retrieve",
-        "review": "review",
-    }
+    """Safety → template + escalation; everything else → a draft and the decide gates. The model never closes
+    an email on its own: a `not_support` verdict (spam, sales, ...) goes to low-priority human review, so
+    nothing disappears without a human (only the deterministic guard closes mail)."""
 
-    # The model alone may close mail only from unknown senders and only when it is sure; a known customer's
-    # email is never silently dropped on the model's word (a prompt injection could claim to be spam).
-    CLOSE_CONFIDENCE = 0.9
+    name = "triage_router"
+    routes: ClassVar = {"safety": "safety_template", "not_support": "review", "default": "retrieve"}
 
     async def run(self, ctx: TaskContext, deps: TriageDeps) -> BaseModel:
         c = ctx.require(ClassifyNode, ClassifyOut)
-        crm = ctx.require(CrmLookupNode, CrmLookupOut)
         if c.safety:
             return RouterOut(route="safety")
         if c.category == Category.not_support:
-            if crm.context.matched or c.raw.confidence < self.CLOSE_CONFIDENCE:
-                return RouterOut(route="review")
-            return RouterOut(route="close")
+            return RouterOut(route="not_support")
         return RouterOut(route="default")

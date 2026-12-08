@@ -76,7 +76,7 @@ class ClassifyOut(BaseModel):
 
 
 class RouterOut(BaseModel):
-    route: Literal["close", "safety", "default", "review"]
+    route: Literal["safety", "not_support", "default"]
 
 
 class CloseOut(BaseModel):

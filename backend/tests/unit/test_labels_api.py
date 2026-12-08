@@ -122,4 +122,6 @@ async def test_editing_off_is_read_only(client: httpx.AsyncClient, monkeypatch: 
     assert (await client.get("/v1/evals/labels")).status_code == 200
     assert (await client.post("/v1/evals/labels/eval-001/confirm")).status_code == 403
     d = (await client.get("/v1/evals/labels/eval-001")).json()
-    assert (await client.put("/v1/evals/labels/eval-001", json={"expected": d["expected"]})).status_code == 403
+    assert (
+        await client.put("/v1/evals/labels/eval-001", json={"expected": d["expected"]})
+    ).status_code == 403

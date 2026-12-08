@@ -160,8 +160,7 @@ async def run_item(
             "confidence": None,
         }
     else:
-        router = ctx.outputs.get("triage_router", {}).get("route")
-        route = "review" if c.safety else ("close" if router == "close" else (dec.route if dec else "review"))
+        route = "review" if c.safety else (dec.route if dec else "review")
         got = {
             "category": c.category.value,
             "priority": c.priority.value,
