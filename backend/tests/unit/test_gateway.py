@@ -213,3 +213,43 @@ async def test_missing_key_is_permanent(tmp_path: Path) -> None:
     gw = LlmGateway(settings(tmp_path), mode="live", fixtures=FixtureBook())
     with pytest.raises(PermanentLlmError):
         await gw.run(call())
+
+
+async def test_record_mode_only_calls_model_for_missing_cassettes(tmp_path: Path) -> None:
+    calls: list[int] = []
+    out = classification()
+
+    def fn(messages, info):  # type: ignore[no-untyped-def]
+        calls.append(1)
+        return ModelResponse(parts=[TextPart(out.model_dump_json())])
+
+    s = settings(tmp_path)
+    gw = LlmGateway(s, mode="record", fixtures=FixtureBook(), model_factory=lambda _m: FunctionModel(fn))
+    first = await gw.run(call())
+    second = await gw.run(call())
+    assert first.source == "record" and second.source == "replay" and len(calls) == 1
+    forced = LlmGateway(
+        s,
+        mode="record",
+        fixtures=FixtureBook(),
+        model_factory=lambda _m: FunctionModel(fn),
+        force_record=True,
+    )
+    await forced.run(call())
+    assert len(calls) == 2
+
+
+async def test_output_modes_build(tmp_path: Path) -> None:
+    out = classification()
+
+    def fn(messages, info):  # type: ignore[no-untyped-def]
+        if info.output_tools:
+            return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, out.model_dump(mode="json"))])
+        return ModelResponse(parts=[TextPart(out.model_dump_json())])
+
+    for mode in ("native", "tool", "prompted"):
+        s = Settings(cassette_dir=tmp_path, llm_output_mode=mode, _env_file=None)  # type: ignore[call-arg]
+        r = await LlmGateway(
+            s, mode="live", fixtures=FixtureBook(), model_factory=lambda _m: FunctionModel(fn)
+        ).run(call())
+        assert r.output.category == out.category, mode
