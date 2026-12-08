@@ -2,8 +2,8 @@
   "name": "2026-12-08-rules",
   "setup": "rules",
   "description": "Keyword rules only (no LLM): baseline to beat; nothing can be auto-sent without a draft",
-  "created": "2026-12-08T02:36:29+00:00",
-  "llm_mode": "fake",
+  "created": "2026-12-08T02:53:35+00:00",
+  "llm_mode": "none (rules)",
   "synthetic": false,
   "dataset": "eval",
   "subset": "full",
@@ -15,13 +15,13 @@
     "judge": null
   },
   "sources": {
-    "fake": 57
+    "rules": 57
   },
   "elapsed_s": 0.2,
   "metrics": {
     "category_accuracy": 0.8667,
     "priority_accuracy": 0.8,
-    "language_accuracy": 0.95,
+    "language_accuracy": 1.0,
     "sentiment_accuracy": 0.6833,
     "contact_match_accuracy": 1.0,
     "route_accuracy": 0.6667,
@@ -53,7 +53,7 @@
     "cost_per_email_usd": 0.0,
     "total_cost_usd": 0.0,
     "latency_p50_ms": 3,
-    "latency_p95_ms": 3,
+    "latency_p95_ms": 4,
     "errors": []
   },
   "confusion": {
@@ -840,7 +840,7 @@
         "promise_check_failed"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 5,
       "judge": null,
       "error": null
     },
@@ -880,7 +880,7 @@
         "promise_check_failed"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "judge": null,
       "error": null
     },
@@ -957,7 +957,7 @@
         "promise_check_failed"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "judge": null,
       "error": null
     },
@@ -1028,7 +1028,7 @@
         "promise_check_failed"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -1066,7 +1066,7 @@
         "promise_check_failed"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -1124,6 +1124,7 @@
         "priority": "low",
         "route": "close",
         "safety": false,
+        "language": "fr",
         "contact_id": "CUST-0022"
       },
       "correct": {
@@ -1323,7 +1324,7 @@
         "promise_check_failed"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -1511,7 +1512,7 @@
         "promise_check_failed"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "judge": null,
       "error": null
     },
@@ -1567,6 +1568,7 @@
         "priority": "low",
         "route": "close",
         "safety": false,
+        "language": "nl",
         "contact_id": null
       },
       "correct": {
@@ -1690,7 +1692,7 @@
         "promise_check_failed"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -1802,7 +1804,7 @@
         "promise_check_failed"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "judge": null,
       "error": null
     },
@@ -1955,7 +1957,7 @@
         "promise_check_failed"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "judge": null,
       "error": null
     },
@@ -1973,6 +1975,7 @@
         "priority": "low",
         "route": "close",
         "safety": false,
+        "language": "en",
         "contact_id": null
       },
       "correct": {
@@ -2062,7 +2065,7 @@
         "promise_check_failed"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 1,
       "judge": null,
       "error": null
     },
@@ -2095,7 +2098,7 @@
         "safety"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -2481,7 +2484,7 @@
         "promise_check_failed"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },
@@ -2514,7 +2517,7 @@
         "safety"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 3,
       "judge": null,
       "error": null
     },

@@ -15,7 +15,7 @@ from app.llm.prompts import load_prompt
 from app.workflow.agent_node import AgentNode
 from app.workflow.engine import RouterNode, TaskContext
 from app.workflows.triage.deps import TriageDeps
-from app.workflows.triage.nodes._common import email, fixture_id, received_at, ticket_id
+from app.workflows.triage.nodes._common import email, fixture_id, received_at, subject_for_llm, ticket_id
 from app.workflows.triage.nodes.intake import CrmLookupNode, NormaliseNode, SafetyRuleNode
 from app.workflows.triage.outputs import (
     ClassifyOut,
@@ -61,14 +61,14 @@ class ClassifyNode(AgentNode[TriageDeps]):
             "received_at": e.received_at,
             "from_name": e.from_name,
             "from_email": e.from_email,
-            "subject": e.subject,
+            "subject": subject_for_llm(ctx, deps),
             "attachments": attachments,
             "body": n.text_for_llm,
         }
         system, user = prompt.render(**variables)
         cassette_input = {
             "from": e.from_email.lower(),
-            "subject": e.subject,
+            "subject": subject_for_llm(ctx, deps),
             "body": n.text_for_llm,
             "attachments": [a["filename"] for a in attachments],
         }

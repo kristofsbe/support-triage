@@ -181,7 +181,7 @@ async def run(setup: Setup, *, subset: str, dataset: str, mode: LlmMode, strict:
     elapsed = time.perf_counter() - started
     known = await kb.article_ids()
     computed = compute(list(results), threshold=settings.auto_send_threshold, known_article_ids=known)
-    sources = Counter(s for r in results for s in r.sources)
+    sources = Counter(("rules" if setup.rules_only else s) for r in results for s in r.sources)
     synthetic = (not setup.rules_only) and (eff_mode == "fake" or any(s in ("fake", "fixture", "fake_fallback", "replay_synthetic") for s in sources))
     meta = json.loads(META.read_text(encoding="utf-8")) if META.exists() else {}
     date = datetime.now(UTC).strftime("%Y-%m-%d")
@@ -191,7 +191,7 @@ async def run(setup: Setup, *, subset: str, dataset: str, mode: LlmMode, strict:
         "setup": setup.name,
         "description": setup.description,
         "created": datetime.now(UTC).isoformat(timespec="seconds"),
-        "llm_mode": eff_mode,
+        "llm_mode": "none (rules)" if setup.rules_only else eff_mode,
         "synthetic": synthetic,
         "dataset": dataset,
         "subset": subset,
@@ -225,7 +225,7 @@ async def run(setup: Setup, *, subset: str, dataset: str, mode: LlmMode, strict:
     jpath, mpath = write_report(report, out_dir)
     m = report["metrics"]
     print(
-        f"[{setup.name}] n={report['n']} mode={eff_mode}{' SYNTHETIC' if synthetic else ''} "
+        f"[{setup.name}] n={report['n']} mode={report['llm_mode']}{' SYNTHETIC' if synthetic else ''} "
         f"cat={m['category_accuracy']} wrong_auto={m['wrong_auto_send_rate']} safety_recall={m['safety_recall']} "
         f"auto={m['auto_send_share']} cost=${m['total_cost_usd']:.4f} ({m['cost_per_email_usd']}/email) -> {mpath}"
     )

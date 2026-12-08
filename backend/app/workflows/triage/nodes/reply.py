@@ -17,7 +17,7 @@ from app.workflow.agent_node import AgentNode
 from app.workflow.engine import Node, RouterNode, TaskContext
 from app.workflows.triage.deps import TriageDeps
 from app.workflows.triage.fake_reply import fake_reply
-from app.workflows.triage.nodes._common import email, fixture_id, ticket_id
+from app.workflows.triage.nodes._common import email, fixture_id, subject_for_llm, ticket_id
 from app.workflows.triage.nodes.classify import ClassifyNode, llm_meta
 from app.workflows.triage.nodes.intake import CrmLookupNode, NormaliseNode
 from app.workflows.triage.outputs import (
@@ -102,7 +102,6 @@ class DraftReplyNode(AgentNode[TriageDeps]):
         return await super().run(ctx, deps)
 
     async def build_call(self, ctx: TaskContext, deps: TriageDeps) -> LlmCall[Any]:
-        e = email(ctx)
         c = ctx.require(ClassifyNode, ClassifyOut)
         crm = ctx.require(CrmLookupNode, CrmLookupOut).context
         n = ctx.require(NormaliseNode, NormaliseOut)
@@ -131,7 +130,7 @@ class DraftReplyNode(AgentNode[TriageDeps]):
             priority=c.priority.value,
             summary_en=c.raw.summary_en,
             hits=bodies,
-            subject=e.subject,
+            subject=subject_for_llm(ctx, deps),
             body=n.text_for_llm,
         )
         known = await deps.kb.article_ids()
@@ -149,7 +148,7 @@ class DraftReplyNode(AgentNode[TriageDeps]):
             system=system,
             user=user,
             cassette_input={
-                "subject": e.subject,
+                "subject": subject_for_llm(ctx, deps),
                 "body": n.text_for_llm,
                 "category": c.category.value,
                 "language": lang,
