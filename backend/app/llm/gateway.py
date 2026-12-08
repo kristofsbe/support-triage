@@ -367,7 +367,10 @@ class LlmGateway:
             if key is None:
                 raise PermanentLlmError("ANTHROPIC_API_KEY is not set (use LLM_MODE=replay or fake)")
             client = AsyncAnthropic(
-                api_key=key.get_secret_value(), max_retries=0, timeout=self.settings.llm_timeout_s
+                api_key=key.get_secret_value(),
+                base_url=self.settings.anthropic_api_url,
+                max_retries=0,
+                timeout=self.settings.llm_timeout_s,
             )
             return AnthropicModel(name, provider=AnthropicProvider(anthropic_client=client))
         if provider == "typesafe":

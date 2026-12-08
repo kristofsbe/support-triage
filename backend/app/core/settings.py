@@ -43,6 +43,8 @@ class Settings(BaseSettings):
     # LLM
     llm_mode: LlmMode = "fake"
     anthropic_api_key: SecretStr | None = None
+    # pinned (and deliberately not named ANTHROPIC_BASE_URL) so an ambient base URL from a developer tool is never used
+    anthropic_api_url: str = "https://api.anthropic.com"
     classify_model: str = "anthropic:claude-haiku-5-5"
     reply_model: str = "anthropic:claude-sonnet-5-5"
     # Jev (TypeSafe) checks the proposed category with a calibrated probability; off when no key is set

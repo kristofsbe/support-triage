@@ -304,3 +304,13 @@ async def test_typesafe_jev_returns_a_probability(tmp_path: Path) -> None:
     assert r.output.correct == pytest.approx(0.37)
     assert list(seen["questions"]) == ["correct"]  # type: ignore[call-overload]
     assert r.cost_usd == pytest.approx(1000 * 0.042 / 1_000_000)
+
+
+def test_anthropic_client_ignores_ambient_base_url(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from pydantic import SecretStr
+
+    monkeypatch.setenv("ANTHROPIC_BASE_URL", "https://proxy.invalid")
+    s = settings(tmp_path)
+    s.anthropic_api_key = SecretStr("sk-ant-test")
+    model = LlmGateway(s, mode="live", fixtures=FixtureBook())._default_model_factory("anthropic:claude-haiku-5-5")
+    assert str(model.client.base_url).startswith("https://api.anthropic.com")
