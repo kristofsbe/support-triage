@@ -1,5 +1,4 @@
 import { AlertTriangle, HeartHandshake, Paperclip } from "lucide-react";
-import type { ReactNode } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "#/components/ui/tooltip";
 import { useNow } from "#/hooks/use-now";
 import { slaState } from "#/lib/format";
@@ -210,8 +209,4 @@ export function Flags({ vulnerable, attachments }: { vulnerable?: boolean; attac
 			)}
 		</span>
 	);
-}
-
-export function Mono({ children, className }: { children: ReactNode; className?: string }) {
-	return <span className={cn("font-mono text-xs text-muted-foreground", className)}>{children}</span>;
 }

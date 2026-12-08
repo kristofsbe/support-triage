@@ -24,7 +24,6 @@ describe("reason codes", () => {
 			"no_citations",
 			"has_attachments",
 			"repeat_contact",
-			"promise_check_failed",
 			"untrusted_model_output",
 			"model_only_not_support",
 		];

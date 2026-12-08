@@ -88,5 +88,3 @@ export function formatBytes(n: number | null | undefined): string {
 	if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
 	return `${(n / 1024 / 1024).toFixed(1)} MB`;
 }
-
-export const shortId = (id: string) => id.slice(0, 8);

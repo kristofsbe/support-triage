@@ -27,14 +27,14 @@ export const REASON_LABELS: Record<string, { label: string; description: string 
 		label: "Promises an action",
 		description: "The draft commits to an action (visit, refund…) that needs a human.",
 	},
-	validation_failed: { label: "Draft failed validation", description: "Reply validators did not pass." },
+	validation_failed: {
+		label: "Draft failed validation",
+		description:
+			"Output validators failed — language, citations, AI mention, or a price/date/refund/warranty promise.",
+	},
 	no_citations: { label: "No KB citation", description: "The draft cites no knowledge-base article." },
 	has_attachments: { label: "Has attachments", description: "Attachments are reviewed by a human." },
 	repeat_contact: { label: "Repeat contact", description: "Customer has another open ticket recently." },
-	promise_check_failed: {
-		label: "Promise check failed",
-		description: "Second-pass check found an unsupported promise in the draft.",
-	},
 	untrusted_model_output: {
 		label: "Untrusted model output",
 		description:
@@ -206,9 +206,6 @@ export const nodeLabel = (n: string) => NODE_LABELS[n] ?? humanize(n);
 
 export const SETUP_LABELS: Record<string, string> = {
 	default: "Haiku classify + Sonnet reply",
-	sonnet: "Sonnet only",
 	haiku: "Haiku only",
-	"openrouter-openai": "OpenRouter · OpenAI",
-	"openrouter-gemini": "OpenRouter · Gemini",
 	rules: "Rules baseline (no LLM)",
 };

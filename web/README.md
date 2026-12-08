@@ -2,7 +2,7 @@
 
 The agent-facing UI for the Calora triage service: live inbox, review queue with keyboard shortcuts,
 ticket detail (AI analysis, CRM context, draft editor, workflow timeline), KB hybrid-search explorer,
-eval reports and routing settings.
+eval reports with label review, and the read-only routing policy.
 
 **Stack:** TanStack Start (React 19, file routes, SSR shell only), TanStack Query / Table v9 / Form,
 Tailwind CSS v4 + shadcn/ui (Recharts charts), `openapi-typescript` + `openapi-fetch`, Biome,
@@ -81,7 +81,7 @@ src/
   components/   app shell, badges, ticket/*, evals/*, shadcn ui/*
   hooks/        live updates (SSE), theme, decisions, clock
   lib/          formatting + label helpers (unit-tested)
-  routes/       / · /review · /tickets/$id · /kb · /evals · /settings
+  routes/       / · /review · /tickets/$id · /kb · /evals · /evals/labels · /policy
 e2e/            Playwright tests
 scripts/        gen-api.mjs, media.ts
 ```
