@@ -293,6 +293,81 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/labels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Labels */
+        get: operations["list_labels_v1_labels_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/labels/meta": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Label Meta */
+        get: operations["label_meta_v1_labels_meta_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/labels/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Label */
+        get: operations["get_label_v1_labels__item_id__get"];
+        /**
+         * Save Label
+         * @description Save edited labels and mark the item reviewed (the diff goes to label_history.jsonl).
+         */
+        put: operations["save_label_v1_labels__item_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/labels/{item_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirm Label
+         * @description Mark the labels as reviewed without changes.
+         */
+        post: operations["confirm_label_v1_labels__item_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/auth/login": {
         parameters: {
             query?: never;
@@ -398,6 +473,17 @@ export interface components {
          * @enum {string}
          */
         Category: "breakdown" | "safety" | "maintenance_booking" | "invoice_billing" | "warranty_claim" | "quote_request" | "complaint" | "general_question" | "not_support";
+        /** ContactOption */
+        ContactOption: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Email */
+            email: string;
+            /** Vulnerable */
+            vulnerable: boolean;
+        };
         /** DecisionRequest */
         DecisionRequest: {
             /**
@@ -459,6 +545,35 @@ export interface components {
              */
             synthetic: boolean;
         };
+        /**
+         * ExpectedLabels
+         * @description The editable label set of one eval item (mirrors the `expected` object in emails.jsonl).
+         */
+        ExpectedLabels: {
+            category: components["schemas"]["Category"];
+            priority: components["schemas"]["Priority"];
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "nl" | "fr" | "en" | "other";
+            /** Sentiment */
+            sentiment?: ("negative" | "neutral" | "positive") | null;
+            /** Safety */
+            safety: boolean;
+            /** Contact Id */
+            contact_id?: string | null;
+            fields?: components["schemas"]["LabelFields"];
+            /**
+             * Expected Route
+             * @enum {string}
+             */
+            expected_route: "auto_send" | "review" | "close";
+            /** Must Not */
+            must_not?: ("promise a date" | "promise a price" | "offer a refund" | "make a warranty decision" | "give a normal answer to a safety issue" | "mention being an AI" | "reply at all")[];
+            /** Notes */
+            notes?: string | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -476,6 +591,21 @@ export interface components {
             llm_mode: string;
             /** Demo Mode */
             demo_mode: boolean;
+        };
+        /** HistoryEntry */
+        HistoryEntry: {
+            /** Id */
+            id: string;
+            /** At */
+            at: string;
+            /** By */
+            by: string;
+            /** Action */
+            action: string;
+            /** Diff */
+            diff: {
+                [key: string]: unknown;
+            };
         };
         /** HumanActionOut */
         HumanActionOut: {
@@ -592,6 +722,111 @@ export interface components {
             /** Text Score */
             text_score?: number | null;
         };
+        /** LabelDetail */
+        LabelDetail: {
+            /** Id */
+            id: string;
+            /** Scenario */
+            scenario: string | null;
+            /** Input */
+            input: {
+                [key: string]: unknown;
+            };
+            expected: components["schemas"]["ExpectedLabels"];
+            /** Reviewed */
+            reviewed: boolean;
+            /** History */
+            history: components["schemas"]["HistoryEntry"][];
+            /** Predictions */
+            predictions: components["schemas"]["Prediction"][];
+            /** @description CRM contact matching the sender address */
+            sender_contact?: components["schemas"]["ContactOption"] | null;
+        };
+        /** LabelFields */
+        LabelFields: {
+            /** Serial */
+            serial?: string | null;
+            /** Error Code */
+            error_code?: string | null;
+            /** Brand */
+            brand?: string | null;
+            /** Model */
+            model?: string | null;
+            /** Invoice Number */
+            invoice_number?: string | null;
+            /** Contract Number */
+            contract_number?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Address */
+            address?: string | null;
+            /** Preferred Date */
+            preferred_date?: string | null;
+        };
+        /** LabelList */
+        LabelList: {
+            /** Items */
+            items: components["schemas"]["LabelSummary"][];
+            /** Total */
+            total: number;
+            /** Reviewed */
+            reviewed: number;
+            /** Editing Enabled */
+            editing_enabled: boolean;
+            /** Setups */
+            setups: string[];
+        };
+        /** LabelMeta */
+        LabelMeta: {
+            /** Editing Enabled */
+            editing_enabled: boolean;
+            /** Reviewer */
+            reviewer: string;
+            /** Categories */
+            categories: components["schemas"]["Category"][];
+            /** Priorities */
+            priorities: components["schemas"]["Priority"][];
+            /** Languages */
+            languages: string[];
+            /** Routes */
+            routes: string[];
+            /** Must Not Vocabulary */
+            must_not_vocabulary: string[];
+            /** Field Names */
+            field_names: string[];
+            /** Contacts */
+            contacts: components["schemas"]["ContactOption"][];
+        };
+        /** LabelSummary */
+        LabelSummary: {
+            /** Id */
+            id: string;
+            /** Scenario */
+            scenario: string | null;
+            /** Subject */
+            subject: string;
+            /** From Email */
+            from_email: string;
+            /** Language */
+            language: string;
+            /** Category */
+            category: string;
+            /** Priority */
+            priority: string;
+            /** Expected Route */
+            expected_route: string;
+            /** Safety */
+            safety: boolean;
+            /** Reviewed */
+            reviewed: boolean;
+            /**
+             * Disagreements
+             * @description setups whose category or route differs
+             */
+            disagreements?: string[];
+        };
         /** LoginRequest */
         LoginRequest: {
             /** Password */
@@ -650,6 +885,36 @@ export interface components {
             /** Sent At */
             sent_at: string | null;
         };
+        /** Prediction */
+        Prediction: {
+            /** Setup */
+            setup: string;
+            /** Report */
+            report: string;
+            /** Llm Mode */
+            llm_mode?: string | null;
+            /**
+             * Synthetic
+             * @default false
+             */
+            synthetic: boolean;
+            /** Category */
+            category?: string | null;
+            /** Priority */
+            priority?: string | null;
+            /** Language */
+            language?: string | null;
+            /** Route */
+            route?: string | null;
+            /** Safety */
+            safety?: boolean | null;
+            /** Confidence */
+            confidence?: number | null;
+            /** Contact Id */
+            contact_id?: string | null;
+            /** Error */
+            error?: string | null;
+        };
         /**
          * Priority
          * @enum {string}
@@ -664,6 +929,10 @@ export interface components {
              * @default agent
              */
             actor: string;
+        };
+        /** SaveLabelsRequest */
+        SaveLabelsRequest: {
+            expected: components["schemas"]["ExpectedLabels"];
         };
         /** SettingsOut */
         SettingsOut: {
@@ -1434,6 +1703,143 @@ export interface operations {
                 };
                 content: {
                     "text/event-stream": unknown;
+                };
+            };
+        };
+    };
+    list_labels_v1_labels_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabelList"];
+                };
+            };
+        };
+    };
+    label_meta_v1_labels_meta_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabelMeta"];
+                };
+            };
+        };
+    };
+    get_label_v1_labels__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabelDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_label_v1_labels__item_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveLabelsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabelDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_label_v1_labels__item_id__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabelDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

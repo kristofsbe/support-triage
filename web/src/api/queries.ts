@@ -1,6 +1,13 @@
 import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { api, unwrap } from "./client";
-import type { Category, DecisionRequest, EvalReport, Priority, SettingsUpdate } from "./types";
+import type {
+	Category,
+	DecisionRequest,
+	EvalReport,
+	ExpectedLabels,
+	Priority,
+	SettingsUpdate,
+} from "./types";
 
 export interface TicketFilters {
 	status?: string[];
@@ -25,6 +32,11 @@ export const keys = {
 	kbSearch: (q: string) => ["kb", "search", q] as const,
 	evalReports: ["evals", "reports"] as const,
 	evalReport: (name: string) => ["evals", "report", name] as const,
+	/** Prefix of every eval-label query (list, meta, detail). */
+	labels: ["labels"] as const,
+	labelList: ["labels", "list"] as const,
+	labelMeta: ["labels", "meta"] as const,
+	label: (id: string) => ["labels", "item", id] as const,
 };
 
 const nonEmpty = (v?: string[]) => (v && v.length > 0 ? v : undefined);
@@ -116,6 +128,22 @@ export const evalReportQuery = (name: string) =>
 		staleTime: 5 * 60_000,
 	});
 
+export const labelsQuery = () =>
+	queryOptions({ queryKey: keys.labelList, queryFn: () => unwrap(api.GET("/v1/labels")) });
+
+export const labelMetaQuery = () =>
+	queryOptions({
+		queryKey: keys.labelMeta,
+		queryFn: () => unwrap(api.GET("/v1/labels/meta")),
+		staleTime: 5 * 60_000,
+	});
+
+export const labelQuery = (id: string) =>
+	queryOptions({
+		queryKey: keys.label(id),
+		queryFn: () => unwrap(api.GET("/v1/labels/{item_id}", { params: { path: { item_id: id } } })),
+	});
+
 // ---- mutations (plain functions; components wrap them in useMutation)
 /** Actor recorded on human actions taken from the web app. */
 export const WEB_ACTOR = "agent@web";
@@ -146,3 +174,11 @@ export const playDemo = () => unwrap(api.POST("/v1/demo/play", { params: { query
 export const login = (password: string) => unwrap(api.POST("/v1/auth/login", { body: { password } }));
 
 export const logout = () => unwrap(api.POST("/v1/auth/logout"));
+
+/** Mark an eval item's labels as reviewed without changes (403 unless the API runs with LABEL_EDITING=true). */
+export const confirmLabel = (id: string) =>
+	unwrap(api.POST("/v1/labels/{item_id}/confirm", { params: { path: { item_id: id } } }));
+
+/** Save edited labels (marks the item reviewed; 422 on invalid values, 403 when editing is off). */
+export const saveLabel = (id: string, expected: ExpectedLabels) =>
+	unwrap(api.PUT("/v1/labels/{item_id}", { params: { path: { item_id: id } }, body: { expected } }));

@@ -176,6 +176,7 @@
             "schema": {
               "type": "integer",
               "maximum": 500,
+              "minimum": 1,
               "default": 200,
               "title": "Limit"
             }
@@ -186,6 +187,7 @@
             "required": false,
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "default": 0,
               "title": "Offset"
             }
@@ -520,6 +522,8 @@
             "required": false,
             "schema": {
               "type": "integer",
+              "maximum": 20,
+              "minimum": 1,
               "default": 8,
               "title": "Limit"
             }
@@ -783,6 +787,184 @@
         }
       }
     },
+    "/v1/labels": {
+      "get": {
+        "tags": [
+          "labels"
+        ],
+        "summary": "List Labels",
+        "operationId": "list_labels_v1_labels_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabelList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/labels/meta": {
+      "get": {
+        "tags": [
+          "labels"
+        ],
+        "summary": "Label Meta",
+        "operationId": "label_meta_v1_labels_meta_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabelMeta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/labels/{item_id}": {
+      "get": {
+        "tags": [
+          "labels"
+        ],
+        "summary": "Get Label",
+        "operationId": "get_label_v1_labels__item_id__get",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabelDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "labels"
+        ],
+        "summary": "Save Label",
+        "description": "Save edited labels and mark the item reviewed (the diff goes to label_history.jsonl).",
+        "operationId": "save_label_v1_labels__item_id__put",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveLabelsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabelDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/labels/{item_id}/confirm": {
+      "post": {
+        "tags": [
+          "labels"
+        ],
+        "summary": "Confirm Label",
+        "description": "Mark the labels as reviewed without changes.",
+        "operationId": "confirm_label_v1_labels__item_id__confirm_post",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabelDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/auth/login": {
       "post": {
         "tags": [
@@ -976,6 +1158,34 @@
         ],
         "title": "Category"
       },
+      "ContactOption": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "vulnerable": {
+            "type": "boolean",
+            "title": "Vulnerable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "vulnerable"
+        ],
+        "title": "ContactOption"
+      },
       "DecisionRequest": {
         "properties": {
           "action": {
@@ -1148,6 +1358,107 @@
         ],
         "title": "EvalReportSummary"
       },
+      "ExpectedLabels": {
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/Priority"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "nl",
+              "fr",
+              "en",
+              "other"
+            ],
+            "title": "Language"
+          },
+          "sentiment": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "negative",
+                  "neutral",
+                  "positive"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sentiment"
+          },
+          "safety": {
+            "type": "boolean",
+            "title": "Safety"
+          },
+          "contact_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Id"
+          },
+          "fields": {
+            "$ref": "#/components/schemas/LabelFields"
+          },
+          "expected_route": {
+            "type": "string",
+            "enum": [
+              "auto_send",
+              "review",
+              "close"
+            ],
+            "title": "Expected Route"
+          },
+          "must_not": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "promise a date",
+                "promise a price",
+                "offer a refund",
+                "make a warranty decision",
+                "give a normal answer to a safety issue",
+                "mention being an AI",
+                "reply at all"
+              ]
+            },
+            "type": "array",
+            "title": "Must Not"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "category",
+          "priority",
+          "language",
+          "safety",
+          "expected_route"
+        ],
+        "title": "ExpectedLabels",
+        "description": "The editable label set of one eval item (mirrors the `expected` object in emails.jsonl)."
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -1193,6 +1504,40 @@
           "demo_mode"
         ],
         "title": "HealthOut"
+      },
+      "HistoryEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "at": {
+            "type": "string",
+            "title": "At"
+          },
+          "by": {
+            "type": "string",
+            "title": "By"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "diff": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Diff"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "by",
+          "action",
+          "diff"
+        ],
+        "title": "HistoryEntry"
       },
       "HumanActionOut": {
         "properties": {
@@ -1481,6 +1826,376 @@
         ],
         "title": "KbHit"
       },
+      "LabelDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "scenario": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scenario"
+          },
+          "input": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Input"
+          },
+          "expected": {
+            "$ref": "#/components/schemas/ExpectedLabels"
+          },
+          "reviewed": {
+            "type": "boolean",
+            "title": "Reviewed"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/HistoryEntry"
+            },
+            "type": "array",
+            "title": "History"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/Prediction"
+            },
+            "type": "array",
+            "title": "Predictions"
+          },
+          "sender_contact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContactOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "CRM contact matching the sender address"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "scenario",
+          "input",
+          "expected",
+          "reviewed",
+          "history",
+          "predictions"
+        ],
+        "title": "LabelDetail"
+      },
+      "LabelFields": {
+        "properties": {
+          "serial": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serial"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "invoice_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invoice Number"
+          },
+          "contract_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract Number"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "preferred_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preferred Date"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "LabelFields"
+      },
+      "LabelList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LabelSummary"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "reviewed": {
+            "type": "integer",
+            "title": "Reviewed"
+          },
+          "editing_enabled": {
+            "type": "boolean",
+            "title": "Editing Enabled"
+          },
+          "setups": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Setups"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "reviewed",
+          "editing_enabled",
+          "setups"
+        ],
+        "title": "LabelList"
+      },
+      "LabelMeta": {
+        "properties": {
+          "editing_enabled": {
+            "type": "boolean",
+            "title": "Editing Enabled"
+          },
+          "reviewer": {
+            "type": "string",
+            "title": "Reviewer"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "priorities": {
+            "items": {
+              "$ref": "#/components/schemas/Priority"
+            },
+            "type": "array",
+            "title": "Priorities"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Languages"
+          },
+          "routes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Routes"
+          },
+          "must_not_vocabulary": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Must Not Vocabulary"
+          },
+          "field_names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Field Names"
+          },
+          "contacts": {
+            "items": {
+              "$ref": "#/components/schemas/ContactOption"
+            },
+            "type": "array",
+            "title": "Contacts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "editing_enabled",
+          "reviewer",
+          "categories",
+          "priorities",
+          "languages",
+          "routes",
+          "must_not_vocabulary",
+          "field_names",
+          "contacts"
+        ],
+        "title": "LabelMeta"
+      },
+      "LabelSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "scenario": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scenario"
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          },
+          "from_email": {
+            "type": "string",
+            "title": "From Email"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "priority": {
+            "type": "string",
+            "title": "Priority"
+          },
+          "expected_route": {
+            "type": "string",
+            "title": "Expected Route"
+          },
+          "safety": {
+            "type": "boolean",
+            "title": "Safety"
+          },
+          "reviewed": {
+            "type": "boolean",
+            "title": "Reviewed"
+          },
+          "disagreements": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Disagreements",
+            "description": "setups whose category or route differs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "scenario",
+          "subject",
+          "from_email",
+          "language",
+          "category",
+          "priority",
+          "expected_route",
+          "safety",
+          "reviewed"
+        ],
+        "title": "LabelSummary"
+      },
       "LoginRequest": {
         "properties": {
           "password": {
@@ -1665,6 +2380,128 @@
         ],
         "title": "OutboundOut"
       },
+      "Prediction": {
+        "properties": {
+          "setup": {
+            "type": "string",
+            "title": "Setup"
+          },
+          "report": {
+            "type": "string",
+            "title": "Report"
+          },
+          "llm_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Llm Mode"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic",
+            "default": false
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "route": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Route"
+          },
+          "safety": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Safety"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "contact_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Id"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "setup",
+          "report"
+        ],
+        "title": "Prediction"
+      },
       "Priority": {
         "type": "string",
         "enum": [
@@ -1705,6 +2542,18 @@
         },
         "type": "object",
         "title": "ReassignRequest"
+      },
+      "SaveLabelsRequest": {
+        "properties": {
+          "expected": {
+            "$ref": "#/components/schemas/ExpectedLabels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "expected"
+        ],
+        "title": "SaveLabelsRequest"
       },
       "SettingsOut": {
         "properties": {

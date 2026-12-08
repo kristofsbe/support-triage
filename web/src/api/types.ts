@@ -20,6 +20,27 @@ export type EvalReportSummary = S["EvalReportSummary"];
 export type MeResponse = S["MeResponse"];
 export type Category = S["Category"];
 export type Priority = S["Priority"];
+export type LabelList = S["LabelList"];
+export type LabelSummary = S["LabelSummary"];
+export type LabelDetail = S["LabelDetail"];
+export type LabelMeta = S["LabelMeta"];
+export type ExpectedLabels = S["ExpectedLabels"];
+export type LabelPrediction = S["Prediction"];
+export type LabelHistoryEntry = S["HistoryEntry"];
+export type ContactOption = S["ContactOption"];
+
+/** `LabelDetail.input` (free-form on the API side; shape of an eval email). */
+export interface LabelEmailInput {
+	message_id?: string;
+	from_email: string;
+	from_name?: string | null;
+	to?: string | null;
+	subject?: string;
+	body?: string;
+	attachments?: { filename?: string; content_type?: string; size_bytes?: number }[];
+	headers?: Record<string, string> | null;
+	received_at?: string | null;
+}
 
 export type TicketStatus =
 	| "processing"
