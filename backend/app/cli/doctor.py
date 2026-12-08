@@ -30,15 +30,28 @@ async def check_anthropic(s: Settings) -> Check:
     if s.anthropic_api_key is None or not s.anthropic_api_key.get_secret_value():
         return Check("anthropic key", WARN, "ANTHROPIC_API_KEY not set — only LLM_MODE=fake/replay will work")
     key = s.anthropic_api_key.get_secret_value()
+    models = sorted(
+        {
+            m.split(":", 1)[1]
+            for m in (s.classify_model, s.reply_model, s.judge_model)
+            if m.startswith("anthropic:")
+        }
+    )
     try:
         async with httpx.AsyncClient(timeout=15) as c:
-            r = await c.get(
-                "https://api.anthropic.com/v1/models/claude-haiku-5-5",
-                headers={"x-api-key": key, "anthropic-version": "2023-06-01"},
-            )
-        if r.status_code == 200:
-            return Check("anthropic key", OK, f"valid ({_mask(key)}); claude-haiku-5-5 reachable")
-        return Check("anthropic key", FAIL, f"HTTP {r.status_code} from the Models API ({_mask(key)})")
+            codes = {
+                m: (
+                    await c.get(
+                        f"https://api.anthropic.com/v1/models/{m}",
+                        headers={"x-api-key": key, "anthropic-version": "2023-06-01"},
+                    )
+                ).status_code
+                for m in models
+            }
+        bad = {m: code for m, code in codes.items() if code != 200}
+        if not bad:
+            return Check("anthropic key", OK, f"valid ({_mask(key)}); reachable: {', '.join(models)}")
+        return Check("anthropic key", FAIL, f"{bad} from the Models API ({_mask(key)})")
     except httpx.HTTPError as exc:
         return Check("anthropic key", FAIL, f"network error: {type(exc).__name__}")
 
