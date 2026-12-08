@@ -18,7 +18,7 @@ flowchart TD
         K --> R{Router}
         R -->|model says safety| ST
         R -->|model says not_support| RV
-        R -->|default| RT[Retrieve<br/>hybrid KB search] --> D["Draft reply<br/>(Sonnet)"] --> DC{Decide<br/>pure function}
+        R -->|default| RT[Retrieve<br/>hybrid KB search] --> D["Draft reply<br/>(Sonnet)"] --> V["Verify category<br/>(Jev, optional)"] --> DC{Decide<br/>pure function}
         DC -->|review| RV[Review<br/>workflow parks here]
         DC -->|auto_send| CW[CRM write] --> SR[Send reply]
         RV -->|approve / edit| CW
