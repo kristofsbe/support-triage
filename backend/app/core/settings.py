@@ -55,6 +55,8 @@ class Settings(BaseSettings):
     cassette_dir: Path = REPO_ROOT / "cassettes"
     cassette_sets: list[str] = Field(default_factory=lambda: ["recorded", "synthetic"])
     llm_timeout_s: float = 60.0
+    # How PydanticAI asks for structured output: native JSON-schema output (default), a tool call, or a prompt.
+    llm_output_mode: Literal["native", "tool", "prompted"] = "native"
 
     # Decide / routing
     auto_send_categories: list[str] = Field(

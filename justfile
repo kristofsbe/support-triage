@@ -108,9 +108,9 @@ synth-cassettes:
     {{py}} python scripts/build_synthetic_cassettes.py
 
 # Record real cassettes (needs ANTHROPIC_API_KEY): default setup on the eval set + the demo script
-record:
-    {{py}} python -m evals.run --setup default --mode record
-    {{py}} python -m evals.run --setup default --dataset demo --mode record --no-judge
+record mode="record":
+    {{py}} python -m evals.run --setup default --mode {{mode}}
+    {{py}} python -m evals.run --setup default --dataset demo --mode {{mode}} --no-judge
 
 # One eval setup: just eval default | sonnet | haiku | openrouter-openai | openrouter-gemini | rules
 eval setup="default" mode="record":

@@ -235,7 +235,7 @@ class LlmGateway:
 
     async def _live[T: BaseModel](self, call: LlmCall[T], base: dict[str, Any]) -> LlmResult[T]:
         import pydantic_ai
-        from pydantic_ai import Agent, ModelRetry, NativeOutput, RunContext
+        from pydantic_ai import Agent, ModelRetry, NativeOutput, PromptedOutput, RunContext, ToolOutput
         from pydantic_ai.exceptions import (
             ModelAPIError,
             ModelHTTPError,
@@ -256,9 +256,17 @@ class LlmGateway:
         )
 
         model = self.model_factory(call.model)
+        output_mode = self.settings.llm_output_mode
+        output_spec: Any = (
+            NativeOutput(call.output_type)
+            if output_mode == "native"
+            else ToolOutput(call.output_type)
+            if output_mode == "tool"
+            else PromptedOutput(call.output_type)
+        )
         agent: Agent[Any, T] = Agent(
             model,
-            output_type=NativeOutput(call.output_type),
+            output_type=output_spec,
             instructions=call.system,
             tools=list(call.tools),
             retries={"output": 1, "tools": 1},
