@@ -65,20 +65,10 @@ dev-beat:
 dev-web:
     cd web && pnpm dev
 
-# The Docker API image has its own copy of evals/, so editing runs the API locally (LABEL_EDITING=true) and
-# writes evals/dataset/ in this repo. Ctrl-C restores the Docker api container.
-
-# Label review screen at http://localhost:3100/labels (editable; Ctrl-C to stop)
+# Label review at http://localhost:3100/evals/labels with editing on (dev only; edits go to evals/dataset/)
 labels:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    restore() { docker compose start api >/dev/null 2>&1 && echo "Docker api container restarted"; }
-    if docker compose ps --status running api 2>/dev/null | grep -q api; then
-        docker compose stop api
-        trap restore EXIT
-    fi
-    echo "Label review: http://localhost:3100/labels  (API on :8100 with LABEL_EDITING=true; Ctrl-C to stop)"
-    cd backend && LABEL_EDITING=true uv run alembic upgrade head && LABEL_EDITING=true uv run uvicorn app.api.main:app --port 8100
+    LABEL_EDITING=true docker compose up -d api
+    @echo "Label review: http://localhost:3100/evals/labels  (editing on; \`docker compose up -d api\` turns it off)"
 
 # --- quality -----------------------------------------------------------------------------
 

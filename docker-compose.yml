@@ -20,8 +20,12 @@ x-backend: &backend
     LOG_JSON: "true"
     ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
     SESSION_SECRET: ${SESSION_SECRET:-}
+    LABEL_EDITING: ${LABEL_EDITING:-false}
   volumes:
     - fastembed-cache:/cache/fastembed
+    # live eval dataset + reports: new reports show up without a rebuild, and label edits (dev only,
+    # LABEL_EDITING=true) are written straight to the repo
+    - ./evals:/srv/evals
   depends_on:
     postgres:
       condition: service_healthy
