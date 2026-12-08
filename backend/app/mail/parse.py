@@ -59,7 +59,24 @@ class Normalised:
 
 
 def normalise_email(body: str, html_body: str | None = None) -> Normalised:
+    """Normalise until a fixpoint, so the result is idempotent by construction (each pass only removes)."""
     text = body if body.strip() else (html_to_text(html_body) if html_body else "")
+    first = _normalise_once(text)
+    current = first
+    for _ in range(5):
+        nxt = _normalise_once(current.text)
+        if nxt.text == current.text:
+            break
+        current = nxt
+    return Normalised(
+        current.text,
+        first.removed_quote or current.removed_quote,
+        first.removed_signature or current.removed_signature,
+        first.forwarded,
+    )
+
+
+def _normalise_once(text: str) -> Normalised:
     text = text.replace("\r\n", "\n").replace("\r", "\n").replace(" ", " ")
     lines = text.split("\n")
     out: list[str] = []

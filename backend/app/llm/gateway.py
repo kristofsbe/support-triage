@@ -221,11 +221,25 @@ class LlmGateway:
         return res
 
     async def _live[T: BaseModel](self, call: LlmCall[T], base: dict[str, Any]) -> LlmResult[T]:
+        import pydantic_ai
         from pydantic_ai import Agent, ModelRetry, NativeOutput, RunContext
         from pydantic_ai.exceptions import (
             ModelAPIError,
             ModelHTTPError,
             UnexpectedModelBehavior,
+        )
+
+        permanent_api_errors = tuple(
+            getattr(pydantic_ai, n)
+            for n in (
+                "ModelAuthenticationError",
+                "ModelFeatureUnsupportedError",
+                "ModelNotFoundError",
+                "ModelSchemaTooComplexError",
+                "ModelContextWindowExceededError",
+                "ModelRequestRejectedError",
+            )
+            if hasattr(pydantic_ai, n)
         )
 
         model = self.model_factory(call.model)
@@ -259,6 +273,8 @@ class LlmGateway:
                 model_settings=self._settings_for(call),  # pyright: ignore[reportArgumentType]
                 timeout=self.settings.llm_timeout_s,
             )
+        except permanent_api_errors as exc:
+            raise PermanentLlmError(f"{type(exc).__name__}: {exc}") from exc
         except ModelHTTPError as exc:
             if exc.status_code in (408, 409, 425, 429, 500, 502, 503, 504, 529):
                 raise TransientLlmError(f"{exc.status_code} from model API") from exc

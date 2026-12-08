@@ -177,6 +177,8 @@ def classify_by_rules(
             hits = len(pat.findall(f))
             if hits:
                 scores[cat] += w * min(hits, 3)
+    if mentions_no_heating(text):
+        scores[Category.breakdown] += 3
     safety = check_safety(text)
     if scores[Category.warranty_claim] >= 3 and has_attachments:
         scores[Category.warranty_claim] += 2

@@ -32,11 +32,15 @@ async def seed_crm() -> dict[str, int]:
         contacts = _load("customers.json")
         for c in contacts:
             await s.execute(
-                insert(CrmContactRow).values(id=c["id"], account_id=c["account_id"], email=c["email"].lower(), data=c)
+                insert(CrmContactRow).values(
+                    id=c["id"], account_id=c["account_id"], email=c["email"].lower(), data=c
+                )
             )
         assets = _load("assets.json")
         for a in assets:
-            await s.execute(insert(CrmAssetRow).values(id=a["id"], account_id=a["account_id"], serial=a["serial"], data=a))
+            await s.execute(
+                insert(CrmAssetRow).values(id=a["id"], account_id=a["account_id"], serial=a["serial"], data=a)
+            )
         contracts = _load("contracts.json")
         for c in contracts:
             await s.execute(insert(CrmContractRow).values(id=c["id"], account_id=c["account_id"], data=c))
@@ -55,7 +59,12 @@ async def seed_crm() -> dict[str, int]:
                 )
             )
         await s.commit()
-    return {"contacts": len(contacts), "assets": len(assets), "contracts": len(contracts), "tickets": len(tickets)}
+    return {
+        "contacts": len(contacts),
+        "assets": len(assets),
+        "contracts": len(contracts),
+        "tickets": len(tickets),
+    }
 
 
 async def seed_kb() -> dict[str, int]:
@@ -83,7 +92,7 @@ async def ingest_file(path: Path) -> list[str]:
     from app.worker.tasks import triage_ticket
 
     ids: list[str] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():  # noqa: ASYNC240 - CLI, tiny file
         if not line.strip():
             continue
         rec = json.loads(line)

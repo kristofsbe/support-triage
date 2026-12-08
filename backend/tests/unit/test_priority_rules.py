@@ -21,31 +21,73 @@ def test_no_heating_phrases() -> None:
 
 
 def test_safety_is_urgent() -> None:
-    r = apply_priority_rules(model_priority=Priority.low, category=Category.breakdown, safety=True, text="", received_at=SUMMER, vulnerable=False)
+    r = apply_priority_rules(
+        model_priority=Priority.low,
+        category=Category.breakdown,
+        safety=True,
+        text="",
+        received_at=SUMMER,
+        vulnerable=False,
+    )
     assert r.priority == Priority.urgent
 
 
 def test_winter_no_heating_at_least_high() -> None:
-    r = apply_priority_rules(model_priority=Priority.normal, category=Category.breakdown, safety=False, text="geen verwarming", received_at=WINTER, vulnerable=False)
+    r = apply_priority_rules(
+        model_priority=Priority.normal,
+        category=Category.breakdown,
+        safety=False,
+        text="geen verwarming",
+        received_at=WINTER,
+        vulnerable=False,
+    )
     assert r.priority == Priority.high
     assert "winter_no_heating_high" in r.reasons
 
 
 def test_summer_no_heating_unchanged() -> None:
-    r = apply_priority_rules(model_priority=Priority.normal, category=Category.breakdown, safety=False, text="geen verwarming", received_at=SUMMER, vulnerable=False)
+    r = apply_priority_rules(
+        model_priority=Priority.normal,
+        category=Category.breakdown,
+        safety=False,
+        text="geen verwarming",
+        received_at=SUMMER,
+        vulnerable=False,
+    )
     assert r.priority == Priority.normal
 
 
 def test_never_lowers_model_priority() -> None:
-    r = apply_priority_rules(model_priority=Priority.urgent, category=Category.breakdown, safety=False, text="geen verwarming", received_at=WINTER, vulnerable=False)
+    r = apply_priority_rules(
+        model_priority=Priority.urgent,
+        category=Category.breakdown,
+        safety=False,
+        text="geen verwarming",
+        received_at=WINTER,
+        vulnerable=False,
+    )
     assert r.priority == Priority.urgent
 
 
 def test_vulnerable_breakdown_urgent() -> None:
-    r = apply_priority_rules(model_priority=Priority.normal, category=Category.breakdown, safety=False, text="E47", received_at=SUMMER, vulnerable=True)
+    r = apply_priority_rules(
+        model_priority=Priority.normal,
+        category=Category.breakdown,
+        safety=False,
+        text="E47",
+        received_at=SUMMER,
+        vulnerable=True,
+    )
     assert r.priority == Priority.urgent
 
 
 def test_vulnerable_invoice_not_bumped() -> None:
-    r = apply_priority_rules(model_priority=Priority.normal, category=Category.invoice_billing, safety=False, text="factuur", received_at=WINTER, vulnerable=True)
+    r = apply_priority_rules(
+        model_priority=Priority.normal,
+        category=Category.invoice_billing,
+        safety=False,
+        text="factuur",
+        received_at=WINTER,
+        vulnerable=True,
+    )
     assert r.priority == Priority.normal
