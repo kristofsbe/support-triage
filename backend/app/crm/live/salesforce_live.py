@@ -49,10 +49,18 @@ def _sf_runner(args: list[str], cwd: Path | None) -> dict[str, Any]:
     except ValueError as exc:
         raise RuntimeError(f"sf {args[0]} {args[1] if len(args) > 1 else ''}: unreadable output") from exc
     if proc.returncode != 0 or out.get("status", 0) != 0:
-        raise RuntimeError(
-            f"sf {' '.join(args[:3])} failed: {out.get('message') or out.get('name') or proc.stderr[:300]}"
-        )
+        raise RuntimeError(f"sf {' '.join(args[:3])} failed: {sf_error(out) or proc.stderr[-300:]}")
     return out
+
+
+def sf_error(out: dict[str, Any]) -> str:
+    """The useful part of a failed `sf --json` result: deploy component failures first, then the message."""
+    result = out.get("result") or out.get("data") or {}
+    failures = (result.get("details") or {}).get("componentFailures") if isinstance(result, dict) else None
+    if isinstance(failures, dict):
+        failures = [failures]
+    parts = [f"{f.get('fullName')}: {f.get('problem')}" for f in failures or []]
+    return "; ".join(parts) or str(out.get("message") or out.get("name") or "")
 
 
 class SfCli:

@@ -7,6 +7,7 @@ Every run first checks that the connected environment's name equals `DATAVERSE_E
 
 from __future__ import annotations
 
+import re
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -33,7 +34,8 @@ from app.crm.live.schema import (
 from app.domain.models import CaseFields
 
 Record = dict[str, Any]
-LANG = 1033
+GUID = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
+LANG = 1033  # fallback; labels use the organisation's base language (DataverseAdmin.lang)
 ATTRIBUTE_TYPES = {  # DvColumn.kind → AttributeMetadata type and the AttributeType Dataverse reports back
     "string": ("StringAttributeMetadata", "String"),
     "memo": ("MemoAttributeMetadata", "Memo"),
@@ -45,16 +47,16 @@ ATTRIBUTE_TYPES = {  # DvColumn.kind → AttributeMetadata type and the Attribut
 }
 
 
-def label(text: str) -> Record:
-    return {"LocalizedLabels": [{"Label": text, "LanguageCode": LANG}]}
+def label(text: str, lang: int = LANG) -> Record:
+    return {"LocalizedLabels": [{"Label": text, "LanguageCode": lang}]}
 
 
-def column_body(c: DvColumn) -> Record:
+def column_body(c: DvColumn, lang: int = LANG) -> Record:
     odata, _ = ATTRIBUTE_TYPES[c.kind]
     body: Record = {
         "@odata.type": f"Microsoft.Dynamics.CRM.{odata}",
         "SchemaName": c.schema_name,
-        "DisplayName": label(c.label),
+        "DisplayName": label(c.label, lang),
         "RequiredLevel": {"Value": "None"},
     }
     if c.kind == "string":
@@ -65,8 +67,8 @@ def column_body(c: DvColumn) -> Record:
         body |= {
             "DefaultValue": False,
             "OptionSet": {
-                "TrueOption": {"Value": 1, "Label": label("Yes")},
-                "FalseOption": {"Value": 0, "Label": label("No")},
+                "TrueOption": {"Value": 1, "Label": label("Yes", lang)},
+                "FalseOption": {"Value": 0, "Label": label("No", lang)},
             },
         }
     elif c.kind == "date":
@@ -80,18 +82,18 @@ def column_body(c: DvColumn) -> Record:
             "@odata.type": "Microsoft.Dynamics.CRM.OptionSetMetadata",
             "IsGlobal": False,
             "OptionSetType": "Picklist",
-            "Options": [{"Value": v, "Label": label(k)} for k, v in (c.options or {}).items()],
+            "Options": [{"Value": v, "Label": label(k, lang)} for k, v in (c.options or {}).items()],
         }
     return body
 
 
-def table_body(t: DvTable) -> Record:
+def table_body(t: DvTable, lang: int = LANG) -> Record:
     return {
         "@odata.type": "Microsoft.Dynamics.CRM.EntityMetadata",
         "SchemaName": t.schema_name,
-        "DisplayName": label(t.label),
-        "DisplayCollectionName": label(t.plural),
-        "Description": label("support-triage demo data"),
+        "DisplayName": label(t.label, lang),
+        "DisplayCollectionName": label(t.plural, lang),
+        "Description": label("support-triage demo data", lang),
         "OwnershipType": "UserOwned",
         "HasActivities": False,
         "HasNotes": False,
@@ -104,13 +106,13 @@ def table_body(t: DvTable) -> Record:
                 "MaxLength": 100,
                 "FormatName": {"Value": "Text"},
                 "RequiredLevel": {"Value": "ApplicationRequired"},
-                "DisplayName": label("Name"),
+                "DisplayName": label("Name", lang),
             }
         ],
     }
 
 
-def lookup_body(entity: str, schema_name: str) -> Record:
+def lookup_body(entity: str, schema_name: str, lang: int = LANG) -> Record:
     return {
         "@odata.type": "Microsoft.Dynamics.CRM.OneToManyRelationshipMetadata",
         "SchemaName": schema_name,
@@ -130,7 +132,7 @@ def lookup_body(entity: str, schema_name: str) -> Record:
             "@odata.type": "Microsoft.Dynamics.CRM.LookupAttributeMetadata",
             "AttributeType": "Lookup",
             "SchemaName": "cal_Account",
-            "DisplayName": label("Account"),
+            "DisplayName": label("Account", lang),
             "RequiredLevel": {"Value": "None"},
         },
     }
@@ -147,8 +149,9 @@ class DataverseAdmin:
         token_provider: Callable[[], Awaitable[str]] | None = None,
     ) -> None:
         self.base = settings.dataverse_url.rstrip("/")
+        self.lang = LANG  # replaced by the organisation's base language in check_environment
         self.api = f"{self.base}/api/data/v9.2"
-        self.http = http or httpx.AsyncClient(timeout=60)
+        self.http = http or httpx.AsyncClient(timeout=300)  # creating a table takes over a minute
         self.token = token_provider or MsalTokenProvider(
             tenant_id=settings.dataverse_tenant_id,
             client_id=settings.dataverse_client_id,
@@ -210,11 +213,8 @@ def _raise(r: httpx.Response, what: str) -> None:
         msg = r.json().get("error", {}).get("message", "")
     except ValueError:
         msg = r.text[:200]
-    hint = (
-        " (the application user lacks this right: needs System Customizer for setup/seeding/cleanup)"
-        if r.status_code == 403
-        else ""
-    )
+    msg = GUID.sub("<id>", msg)  # Dataverse errors echo user/tenant/business-unit ids: never print them
+    hint = " (the application user lacks this right)" if r.status_code == 403 else ""
     raise RuntimeError(f"dataverse {what}: HTTP {r.status_code} {msg[:300]}{hint}")
 
 
@@ -231,6 +231,9 @@ async def check_environment(settings: Settings, dv: DataverseAdmin) -> str:
         raise SafetyError(
             f"connected environment is {actual!r}, DATAVERSE_ENV_NAME is {expected!r}: refusing to run"
         )
+    org = await dv.rows("organizations", {"$select": "languagecode"})
+    if org and org[0].get("languagecode"):
+        dv.lang = int(org[0]["languagecode"])
     return actual
 
 
@@ -322,7 +325,7 @@ async def build_setup_plan(settings: Settings, dv: DataverseAdmin | None) -> Pla
 
             async def create_table(t: DvTable = t) -> None:
                 assert dv is not None
-                await dv.post("EntityDefinitions", table_body(t), solution=True)
+                await dv.post("EntityDefinitions", table_body(t, dv.lang), solution=True)
 
             plan.add("create", f"table {t.logical_name} ({t.label})", note, run=create_table)
 
@@ -339,7 +342,7 @@ async def build_setup_plan(settings: Settings, dv: DataverseAdmin | None) -> Pla
 
             async def create_lookup(entity: str = entity, rel: str = rel) -> None:
                 assert dv is not None
-                await dv.post("RelationshipDefinitions", lookup_body(entity, rel), solution=True)
+                await dv.post("RelationshipDefinitions", lookup_body(entity, rel, dv.lang), solution=True)
 
             plan.add("create", f"lookup {entity}.cal_account → account ({rel})", note, run=create_lookup)
 
@@ -357,7 +360,7 @@ async def build_setup_plan(settings: Settings, dv: DataverseAdmin | None) -> Pla
             assert dv is not None
             await dv.post(
                 f"EntityDefinitions(LogicalName='{entity}')/Keys",
-                {"SchemaName": key, "DisplayName": label("External ref"), "KeyAttributes": [attr]},
+                {"SchemaName": key, "DisplayName": label("External ref", dv.lang), "KeyAttributes": [attr]},
                 solution=True,
             )
 
@@ -472,7 +475,7 @@ async def _plan_column(plan: Plan, dv: DataverseAdmin | None, c: DvColumn, note:
     async def create() -> None:
         assert dv is not None
         await dv.post(
-            f"EntityDefinitions(LogicalName='{c.entity}')/Attributes", column_body(c), solution=True
+            f"EntityDefinitions(LogicalName='{c.entity}')/Attributes", column_body(c, dv.lang), solution=True
         )
 
     plan.add("create", target, note, run=create)

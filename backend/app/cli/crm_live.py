@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from typing import Literal
 
+import httpx
+
 from app.core.settings import get_settings
 from app.crm.live.plan import Plan, SafetyError
 
@@ -48,6 +50,9 @@ async def run(crm: Crm, command: str, *, dry_run: bool, offline: bool, cleanup: 
         return 2
     except (AssertionError, RuntimeError) as exc:
         print(f"FAILED: {exc}")
+        return 1
+    except httpx.HTTPError as exc:  # e.g. a timeout; metadata calls may still complete server-side, so re-run
+        print(f"FAILED: {type(exc).__name__} {exc}; re-running is safe (every step checks first)")
         return 1
     finally:
         aclose = getattr(admin, "aclose", None)

@@ -196,6 +196,8 @@ class FakeDv:
             return httpx.Response(204, headers={"OData-EntityId": f"{API}/{path}({guid})"})
         if path.startswith("RetrieveCurrentOrganization"):
             return httpx.Response(200, json={"Detail": {"FriendlyName": self.env}})
+        if path == "organizations":
+            return httpx.Response(200, json={"value": [{"languagecode": 1043}]})
         if path == "businessunits":
             return httpx.Response(200, json={"value": [{"businessunitid": "bu-root"}]})
         if path == "privileges":
@@ -256,6 +258,10 @@ def test_dv_reuses_shared_publisher_and_columns() -> None:
     asyncio.run(plan_with(fake, dv_settings(), execute=True))
     posts = [(p, b) for m, p, b in fake.writes if m == "POST"]
     assert not any(p == "publishers" for p, _ in posts)
+    labels = [
+        b["DisplayName"]["LocalizedLabels"][0]["LanguageCode"] for p, b in posts if p.endswith("/Attributes")
+    ]
+    assert set(labels) == {1043}  # the organisation's base language, not a hard-coded 1033
     contact_cols = [
         b["SchemaName"] for p, b in posts if p == "EntityDefinitions(LogicalName='contact')/Attributes"
     ]
@@ -305,3 +311,26 @@ def test_cli_offline_contacts_nothing(capsys: pytest.CaptureFixture[str]) -> Non
         assert asyncio.run(run("dataverse", "setup", dry_run=True, offline=True)) == 0
         assert asyncio.run(run("dataverse", "verify", dry_run=False, offline=True, cleanup=True)) == 0
     assert "nothing was contacted" in capsys.readouterr().out
+
+
+def test_dv_errors_never_print_ids() -> None:
+    msg = "Principal user (Id=ea877078-1bf3-f111-84e9-000d3a386d34) is missing prvCreateRole"
+    r = httpx.Response(403, json={"error": {"message": msg}})
+    with pytest.raises(RuntimeError) as exc:
+        dv._raise(r, "POST roles")  # pyright: ignore[reportPrivateUsage]
+    assert "ea877078" not in str(exc.value) and "<id>" in str(exc.value)
+
+
+def test_sf_deploy_errors_name_the_component() -> None:
+    out = {
+        "status": 1,
+        "result": {
+            "details": {
+                "componentFailures": {
+                    "fullName": "Calora_Triage_Integration",
+                    "problem": "Invalid field permission",
+                }
+            }
+        },
+    }
+    assert sf.sf_error(out) == "Calora_Triage_Integration: Invalid field permission"

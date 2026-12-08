@@ -94,10 +94,7 @@ SF_OBJECT_ACCESS: dict[str, tuple[bool, bool, bool]] = {
 SF_STANDARD_FIELDS: dict[str, bool] = {  # field → writable
     "Contact.Phone": False,
     "Contact.Email": False,
-    "Contact.MailingStreet": False,
-    "Contact.MailingPostalCode": False,
-    "Contact.MailingCity": False,
-    "Contact.MailingState": False,
+    "Contact.MailingAddress": False,  # FLS is set on the compound field, which covers street/city/postcode/state
     "Account.Type": False,
     "Asset.SerialNumber": False,
     "Asset.InstallDate": False,
