@@ -215,7 +215,7 @@ def _raise(r: httpx.Response, what: str) -> None:
         msg = r.text[:200]
     msg = GUID.sub("<id>", msg)  # Dataverse errors echo user/tenant/business-unit ids: never print them
     hint = " (the application user lacks this right)" if r.status_code == 403 else ""
-    raise RuntimeError(f"dataverse {what}: HTTP {r.status_code} {msg[:300]}{hint}")
+    raise RuntimeError(f"dataverse {GUID.sub('<id>', what)}: HTTP {r.status_code} {msg[:300]}{hint}")
 
 
 async def check_environment(settings: Settings, dv: DataverseAdmin) -> str:
@@ -231,7 +231,10 @@ async def check_environment(settings: Settings, dv: DataverseAdmin) -> str:
         raise SafetyError(
             f"connected environment is {actual!r}, DATAVERSE_ENV_NAME is {expected!r}: refusing to run"
         )
-    org = await dv.rows("organizations", {"$select": "languagecode"})
+    try:  # only setup needs the language (labels); the least-privilege role cannot read organizations
+        org = await dv.rows("organizations", {"$select": "languagecode"})
+    except RuntimeError:
+        org = []
     if org and org[0].get("languagecode"):
         dv.lang = int(org[0]["languagecode"])
     return actual
@@ -577,10 +580,20 @@ async def build_verify_plan(
     async def key_active() -> None:
         assert dv is not None
         entity, key, _ = DV_ALTERNATE_KEY
-        body = await dv.get(
-            f"EntityDefinitions(LogicalName='{entity}')/Keys(LogicalName='{key}')",
-            {"$select": "EntityKeyIndexStatus"},
-        )
+        try:
+            body = await dv.get(
+                f"EntityDefinitions(LogicalName='{entity}')/Keys(LogicalName='{key}')",
+                {"$select": "EntityKeyIndexStatus"},
+            )
+        except RuntimeError as exc:
+            if "HTTP 403" not in str(exc):
+                raise
+            # the production role has no metadata read (prvReadEntity) and doesn't need it; the idempotent-upsert
+            # check below proves the key works
+            print(
+                "          skipped: no metadata read under the production role (the upsert check covers it)"
+            )
+            return
         status = (body or {}).get("EntityKeyIndexStatus")
         if status != "Active":
             raise RuntimeError(

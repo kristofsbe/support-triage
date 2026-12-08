@@ -321,7 +321,7 @@ def test_dv_errors_never_print_ids() -> None:
     msg = "Principal user (Id=ea877078-1bf3-f111-84e9-000d3a386d34) is missing prvCreateRole"
     r = httpx.Response(403, json={"error": {"message": msg}})
     with pytest.raises(RuntimeError) as exc:
-        dv._raise(r, "POST roles")  # pyright: ignore[reportPrivateUsage]
+        dv._raise(r, "GET systemusers(ea877078-1bf3-f111-84e9-000d3a386d34)/x")  # pyright: ignore[reportPrivateUsage]
     assert "ea877078" not in str(exc.value) and "<id>" in str(exc.value)
 
 
