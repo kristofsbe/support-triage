@@ -121,7 +121,7 @@ export function LabelEditor({
 				<div className="grid gap-4 @3xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
 					<div className="min-w-0 space-y-4">
 						<LabelEmail input={input} />
-						<SenderContact contact={sender} />
+						<SenderContact contact={sender} crm={detail.crm} receivedAt={input.received_at} />
 					</div>
 					<div className="min-w-0 space-y-4">
 						<form

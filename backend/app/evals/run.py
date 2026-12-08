@@ -179,7 +179,9 @@ async def run_item(
         # the guard runs before CRM lookup; resolve the contact for the contact-match metric
         lookup = await crm.lookup(payload["from_email"])
         got["contact_id"] = lookup.contact.id if lookup.contact else None
-    draft = d.draft.model_dump() if d and d.draft else None
+    draft: dict[str, Any] | None = (
+        d.draft.model_dump() | {"validation_errors": d.validation_errors} if d and d.draft else None
+    )
     cost = sum(x.cost_usd for x in calls)
     model_ms = sum(x.latency_ms for x in calls)
     judge_out = None
@@ -386,6 +388,9 @@ async def run(
                     or r.got.get("category") != r.expected.get("category")
                 ),
                 "reasons": r.reasons,
+                # what the drafter wrote and what decide() saw, for the label-review screen
+                "draft": r.draft,
+                "decision_inputs": r.decision_inputs.model_dump(mode="json") if r.decision_inputs else None,
                 "cost_usd": round(r.cost_usd, 6),
                 "latency_ms": r.latency_ms,
                 "judge": r.judge,

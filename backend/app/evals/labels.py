@@ -157,6 +157,11 @@ class LabelStore:
                         "confidence": got.get("confidence"),
                         "contact_id": got.get("contact_id"),
                         "error": item.get("error"),
+                        "reasons": item.get("reasons") or [],
+                        "decision_inputs": item.get("decision_inputs"),
+                        "draft": item.get("draft"),
+                        "judge": item.get("judge"),
+                        "jev": got.get("jev"),
                     }
                 )
         return out

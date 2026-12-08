@@ -7,9 +7,10 @@ import {
 	UserRound,
 	UserX,
 } from "lucide-react";
-import type { ContactOption, LabelEmailInput } from "#/api/types";
+import type { ContactOption, LabelDetail, LabelEmailInput } from "#/api/types";
 import { KV, Section } from "#/components/section";
 import { formatBytes, formatDateTime } from "#/lib/format";
+import { cn } from "#/lib/utils";
 
 /** The eval email as the pipeline receives it (left column of the label detail). */
 export function LabelEmail({ input }: { input: LabelEmailInput }) {
@@ -97,8 +98,18 @@ export function LabelEmail({ input }: { input: LabelEmailInput }) {
 	);
 }
 
-/** CRM contact whose address matches the sender (what `crm_lookup` would find). */
-export function SenderContact({ contact }: { contact: ContactOption | null | undefined }) {
+type CrmView = NonNullable<LabelDetail["crm"]>;
+
+/** CRM contact whose address matches the sender, with the context `crm_lookup` gave the AI. */
+export function SenderContact({
+	contact,
+	crm,
+	receivedAt,
+}: {
+	contact: ContactOption | null | undefined;
+	crm?: CrmView | null;
+	receivedAt?: string | null;
+}) {
 	if (!contact)
 		return (
 			<Section title="CRM match for sender" icon={<UserX />} data-testid="sender-contact">
@@ -125,7 +136,84 @@ export function SenderContact({ contact }: { contact: ContactOption | null | und
 				<KV label="Contact id">
 					<span className="font-mono text-xs">{contact.id}</span>
 				</KV>
+				{crm && (
+					<>
+						<KV label="Contract">
+							{crm.contract ? (
+								<span data-testid="crm-contract">
+									{crm.contract.type} ({crm.contract.status}) · {crm.contract.start_date} →{" "}
+									{crm.contract.end_date}
+									{crm.contract.annual_service ? " · annual service" : ""}
+									{crm.contract.response_time_hours
+										? ` · ${crm.contract.response_time_hours} h response`
+										: ""}
+								</span>
+							) : (
+								<span className="text-muted-foreground">none</span>
+							)}
+						</KV>
+						<KV label="Installations">
+							{crm.assets?.length ? (
+								<ul className="space-y-0.5">
+									{crm.assets.map((a) => (
+										<li key={a.serial}>
+											{a.brand_id} {a.model_code}{" "}
+											<span className="font-mono text-xs text-muted-foreground">{a.serial}</span> · installed{" "}
+											{a.install_date}
+											{a.status !== "active" ? ` · ${a.status}` : ""}
+										</li>
+									))}
+								</ul>
+							) : (
+								<span className="text-muted-foreground">none</span>
+							)}
+						</KV>
+					</>
+				)}
 			</dl>
+			{crm && (
+				<div className="mt-2 border-t pt-2">
+					<div className="mb-1 text-xs text-muted-foreground">
+						Recent tickets (as the AI saw them; email received {formatDateTime(receivedAt)}). Repeat contact =
+						an open ticket created within {crm.repeat_contact_days} days before the email.
+					</div>
+					{crm.tickets?.length ? (
+						<ul className="space-y-1" data-testid="crm-tickets">
+							{crm.tickets.map((t) => (
+								<li
+									key={t.id}
+									data-repeat={t.repeat_contact}
+									className={cn(
+										"rounded px-2 py-1 text-[13px]",
+										t.repeat_contact && "bg-amber-500/12 ring-1 ring-amber-500/40",
+									)}
+								>
+									<span className="font-mono text-xs">{t.id}</span> · {t.status} · created{" "}
+									{formatDateTime(t.created_at)}{" "}
+									<span className="text-muted-foreground">
+										(
+										{t.days_before_email >= 0
+											? `${t.days_before_email} days before`
+											: `${-t.days_before_email} days after`}{" "}
+										the email)
+									</span>
+									{t.repeat_contact && (
+										<span className="ml-1 font-medium text-amber-700 dark:text-amber-300">
+											counts as repeat contact
+										</span>
+									)}
+									<div className="text-muted-foreground">
+										{t.subject}
+										{t.category ? ` · ${t.category}` : ""}
+									</div>
+								</li>
+							))}
+						</ul>
+					) : (
+						<p className="text-[13px] text-muted-foreground">No tickets.</p>
+					)}
+				</div>
+			)}
 		</Section>
 	);
 }

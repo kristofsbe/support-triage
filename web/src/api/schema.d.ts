@@ -472,6 +472,16 @@ export interface components {
          * @enum {string}
          */
         Category: "breakdown" | "safety" | "maintenance_booking" | "invoice_billing" | "warranty_claim" | "quote_request" | "complaint" | "general_question" | "not_support";
+        /** CitedArticle */
+        CitedArticle: {
+            /** Id */
+            id: string;
+            /**
+             * Title
+             * @description None when the id is not a known KB article
+             */
+            title?: string | null;
+        };
         /** ContactOption */
         ContactOption: {
             /** Id */
@@ -482,6 +492,79 @@ export interface components {
             email: string;
             /** Vulnerable */
             vulnerable: boolean;
+        };
+        /** CrmAssetView */
+        CrmAssetView: {
+            /** Brand Id */
+            brand_id: string;
+            /** Model Code */
+            model_code: string;
+            /** Serial */
+            serial: string;
+            /** Install Date */
+            install_date: string;
+            /** Status */
+            status: string;
+        };
+        /** CrmContractView */
+        CrmContractView: {
+            /** Type */
+            type: string;
+            /** Status */
+            status: string;
+            /** Start Date */
+            start_date: string;
+            /** End Date */
+            end_date: string;
+            /** Annual Service */
+            annual_service: boolean;
+            /** Response Time Hours */
+            response_time_hours?: number | null;
+        };
+        /** CrmTicketView */
+        CrmTicketView: {
+            /** Id */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Status */
+            status: string;
+            /** Subject */
+            subject: string;
+            /** Category */
+            category?: string | null;
+            /**
+             * Days Before Email
+             * @description negative: created after the email arrived
+             */
+            days_before_email: number;
+            /**
+             * Repeat Contact
+             * @description open and created within the repeat-contact window before the email
+             */
+            repeat_contact: boolean;
+        };
+        /**
+         * CrmView
+         * @description The CRM context the workflow saw for the sender (evals use the same JSON CRM).
+         */
+        CrmView: {
+            contract?: components["schemas"]["CrmContractView"] | null;
+            /** Assets */
+            assets?: components["schemas"]["CrmAssetView"][];
+            /**
+             * Tickets
+             * @description the 5 most recent, newest first
+             */
+            tickets?: components["schemas"]["CrmTicketView"][];
+            /**
+             * Repeat Contact Days
+             * @default 7
+             */
+            repeat_contact_days: number;
         };
         /** DecisionRequest */
         DecisionRequest: {
@@ -519,6 +602,26 @@ export interface components {
             scheduled: number;
             /** Interval S */
             interval_s: number;
+        };
+        /**
+         * DraftView
+         * @description What the drafter wrote (never shown to the customer as-is: decide() routes it).
+         */
+        DraftView: {
+            /** Reply */
+            reply: string;
+            /** Language */
+            language?: string | null;
+            /** Reasoning */
+            reasoning?: string | null;
+            /** Enough Information */
+            enough_information?: boolean | null;
+            /** Promises Action */
+            promises_action?: boolean | null;
+            /** Cited */
+            cited?: components["schemas"]["CitedArticle"][];
+            /** Validation Errors */
+            validation_errors?: string[];
         };
         /** EvalReportSummary */
         EvalReportSummary: {
@@ -567,6 +670,21 @@ export interface components {
             must_not?: ("promise a date" | "promise a price" | "offer a refund" | "make a warranty decision" | "give a normal answer to a safety issue" | "mention being an AI" | "reply at all")[];
             /** Notes */
             notes?: string | null;
+        };
+        /** GateView */
+        GateView: {
+            /** Code */
+            code: string;
+            /**
+             * Explanation
+             * @description what made this gate fail (app/domain/decide.py)
+             */
+            explanation: string;
+            /**
+             * Detail
+             * @description the values behind it, when the report has them
+             */
+            detail?: string | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -671,6 +789,27 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** JudgeView */
+        JudgeView: {
+            /** Answers Question */
+            answers_question?: number | null;
+            /** Factual Accuracy */
+            factual_accuracy?: number | null;
+            /** Tone */
+            tone?: number | null;
+            /** Overall */
+            overall?: number | null;
+            /**
+             * Rationale
+             * @default
+             */
+            rationale: string;
+            /**
+             * Violations
+             * @description must-not checks the judge saw broken
+             */
+            violations?: string[];
+        };
         /** KbArticleOut */
         KbArticleOut: {
             /** Id */
@@ -735,6 +874,8 @@ export interface components {
             predictions: components["schemas"]["Prediction"][];
             /** @description CRM contact matching the sender address */
             sender_contact?: components["schemas"]["ContactOption"] | null;
+            /** @description CRM context for the sender, as the AI saw it */
+            crm?: components["schemas"]["CrmView"] | null;
         };
         /** LabelFields */
         LabelFields: {
@@ -934,6 +1075,18 @@ export interface components {
             contact_id?: string | null;
             /** Error */
             error?: string | null;
+            /**
+             * Jev
+             * @description Jev's probability that the category is right
+             */
+            jev?: number | null;
+            /**
+             * Gates
+             * @description why the route came out as it did
+             */
+            gates?: components["schemas"]["GateView"][];
+            draft?: components["schemas"]["DraftView"] | null;
+            judge?: components["schemas"]["JudgeView"] | null;
         };
         /**
          * Priority

@@ -72,3 +72,10 @@ def test_jev_probability_uses_its_own_threshold() -> None:
     assert decide(good(confidence=0.75, confidence_source="jev"), cfg).route == Route.auto_send
     assert decide(good(confidence=0.75), cfg).route == Route.review  # self-reported needs 0.85
     assert decide(good(confidence=0.6, confidence_source="jev"), cfg).reasons == [Reason.low_confidence]
+
+
+def test_every_reason_code_has_a_one_line_explanation() -> None:
+    from app.domain.decide import REASON_TEXT, Reason
+
+    assert set(REASON_TEXT) == set(Reason)
+    assert all(t and "\n" not in t for t in REASON_TEXT.values())

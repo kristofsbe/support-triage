@@ -130,3 +130,64 @@ async def test_editing_off_is_read_only(client: httpx.AsyncClient, monkeypatch: 
     assert (
         await client.put("/v1/evals/labels/eval-001", json={"expected": d["expected"]})
     ).status_code == 403
+
+
+@pytest.fixture
+def with_default_report(dataset: Path) -> None:
+    shutil.copy(REPORTS / "2026-12-08-default.json", get_settings().eval_reports_dir)
+
+
+@pytest.mark.usefixtures("with_default_report")
+async def test_detail_shows_what_the_ai_wrote_and_why(client: httpx.AsyncClient) -> None:
+    d = (await client.get("/v1/evals/labels/eval-005")).json()
+    p = next(x for x in d["predictions"] if x["setup"] == "default")
+    draft = p["draft"]
+    assert draft["reply"] and draft["reasoning"] and draft["enough_information"] is False
+    assert draft["promises_action"] is False and draft["validation_errors"] == []
+    assert [c["id"] for c in draft["cited"]] == ["KB-EN-007", "KB-EN-005", "KB-EN-004"]
+    assert all(c["title"] for c in draft["cited"])  # titles resolved from data/kb
+    assert p["gates"] == [
+        {
+            "code": "not_enough_information",
+            "explanation": "the drafter said the email lacks the information to answer fully",
+            "detail": None,
+        }
+    ]
+    judge = p["judge"]
+    assert 1 <= judge["overall"] <= 5 and judge["rationale"] and isinstance(judge["violations"], list)
+    rules = next(x for x in d["predictions"] if x["setup"] == "rules")
+    assert rules["draft"] is None and rules["judge"] is None  # the rules baseline writes no reply
+
+
+@pytest.mark.usefixtures("with_default_report")
+async def test_repeat_contact_is_checkable_from_the_crm_card(client: httpx.AsyncClient) -> None:
+    d = (await client.get("/v1/evals/labels/eval-031")).json()
+    p = next(x for x in d["predictions"] if x["setup"] == "default")
+    gate = next(g for g in p["gates"] if g["code"] == "repeat_contact")
+    assert gate["detail"] == "1 open ticket(s) created within 7 days before the email"
+    crm = d["crm"]
+    assert crm["repeat_contact_days"] == 7 and crm["tickets"]
+    repeat = [t for t in crm["tickets"] if t["repeat_contact"]]
+    assert len(repeat) == 1 and repeat[0]["status"] == "open" and 0 <= repeat[0]["days_before_email"] <= 7
+    assert all(t["created_at"] for t in crm["tickets"])
+
+
+async def test_gate_details_use_the_policy_thresholds() -> None:
+    from app.api.labels import _gate  # pyright: ignore[reportPrivateUsage]
+
+    low = _gate("low_confidence", {"confidence": 0.72, "confidence_source": "jev"}, None)
+    assert low.detail == "0.72 (Jev) < 0.85"
+    cat = _gate("category_not_auto_sendable", {"category": "breakdown"}, None)
+    assert cat.detail and cat.detail.startswith("breakdown is not one of general_question")
+    bad = _gate("validation_failed", {}, {"validation_errors": ["language mismatch"]})
+    assert bad.detail == "language mismatch"
+    assert _gate("future_gate", None, None).explanation == "future gate"
+
+
+async def test_unknown_sender_has_no_crm_card(client: httpx.AsyncClient) -> None:
+    items = (await client.get("/v1/evals/labels")).json()["items"]
+    from app.crm.jsonfile import JsonCrm
+
+    known = {c.email.lower() for c in JsonCrm().contacts}
+    unknown = next(i for i in items if i["from_email"].lower() not in known)
+    assert (await client.get(f"/v1/evals/labels/{unknown['id']}")).json()["crm"] is None

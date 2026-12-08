@@ -1119,6 +1119,31 @@
         ],
         "title": "Category"
       },
+      "CitedArticle": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title",
+            "description": "None when the id is not a known KB article"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "CitedArticle"
+      },
       "ContactOption": {
         "properties": {
           "id": {
@@ -1146,6 +1171,172 @@
           "vulnerable"
         ],
         "title": "ContactOption"
+      },
+      "CrmAssetView": {
+        "properties": {
+          "brand_id": {
+            "type": "string",
+            "title": "Brand Id"
+          },
+          "model_code": {
+            "type": "string",
+            "title": "Model Code"
+          },
+          "serial": {
+            "type": "string",
+            "title": "Serial"
+          },
+          "install_date": {
+            "type": "string",
+            "title": "Install Date"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "brand_id",
+          "model_code",
+          "serial",
+          "install_date",
+          "status"
+        ],
+        "title": "CrmAssetView"
+      },
+      "CrmContractView": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "start_date": {
+            "type": "string",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "type": "string",
+            "title": "End Date"
+          },
+          "annual_service": {
+            "type": "boolean",
+            "title": "Annual Service"
+          },
+          "response_time_hours": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Time Hours"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "status",
+          "start_date",
+          "end_date",
+          "annual_service"
+        ],
+        "title": "CrmContractView"
+      },
+      "CrmTicketView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "days_before_email": {
+            "type": "number",
+            "title": "Days Before Email",
+            "description": "negative: created after the email arrived"
+          },
+          "repeat_contact": {
+            "type": "boolean",
+            "title": "Repeat Contact",
+            "description": "open and created within the repeat-contact window before the email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "created_at",
+          "status",
+          "subject",
+          "days_before_email",
+          "repeat_contact"
+        ],
+        "title": "CrmTicketView"
+      },
+      "CrmView": {
+        "properties": {
+          "contract": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CrmContractView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/CrmAssetView"
+            },
+            "type": "array",
+            "title": "Assets"
+          },
+          "tickets": {
+            "items": {
+              "$ref": "#/components/schemas/CrmTicketView"
+            },
+            "type": "array",
+            "title": "Tickets",
+            "description": "the 5 most recent, newest first"
+          },
+          "repeat_contact_days": {
+            "type": "integer",
+            "title": "Repeat Contact Days",
+            "default": 7
+          }
+        },
+        "type": "object",
+        "title": "CrmView",
+        "description": "The CRM context the workflow saw for the sender (evals use the same JSON CRM)."
       },
       "DecisionRequest": {
         "properties": {
@@ -1223,6 +1414,78 @@
           "interval_s"
         ],
         "title": "DemoResponse"
+      },
+      "DraftView": {
+        "properties": {
+          "reply": {
+            "type": "string",
+            "title": "Reply"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "reasoning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reasoning"
+          },
+          "enough_information": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enough Information"
+          },
+          "promises_action": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promises Action"
+          },
+          "cited": {
+            "items": {
+              "$ref": "#/components/schemas/CitedArticle"
+            },
+            "type": "array",
+            "title": "Cited"
+          },
+          "validation_errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Validation Errors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reply"
+        ],
+        "title": "DraftView",
+        "description": "What the drafter wrote (never shown to the customer as-is: decide() routes it)."
       },
       "EvalReportSummary": {
         "properties": {
@@ -1414,6 +1677,37 @@
         ],
         "title": "ExpectedLabels",
         "description": "The editable label set of one eval item (mirrors the `expected` object in emails.jsonl)."
+      },
+      "GateView": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation",
+            "description": "what made this gate fail (app/domain/decide.py)"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "the values behind it, when the report has them"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "explanation"
+        ],
+        "title": "GateView"
       },
       "HTTPValidationError": {
         "properties": {
@@ -1638,6 +1932,69 @@
         ],
         "title": "IngestResponse"
       },
+      "JudgeView": {
+        "properties": {
+          "answers_question": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answers Question"
+          },
+          "factual_accuracy": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Factual Accuracy"
+          },
+          "tone": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tone"
+          },
+          "overall": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overall"
+          },
+          "rationale": {
+            "type": "string",
+            "title": "Rationale",
+            "default": ""
+          },
+          "violations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Violations",
+            "description": "must-not checks the judge saw broken"
+          }
+        },
+        "type": "object",
+        "title": "JudgeView"
+      },
       "KbArticleOut": {
         "properties": {
           "id": {
@@ -1835,6 +2192,17 @@
               }
             ],
             "description": "CRM contact matching the sender address"
+          },
+          "crm": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CrmView"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "CRM context for the sender, as the AI saw it"
           }
         },
         "type": "object",
@@ -2525,6 +2893,46 @@
               }
             ],
             "title": "Error"
+          },
+          "jev": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jev",
+            "description": "Jev's probability that the category is right"
+          },
+          "gates": {
+            "items": {
+              "$ref": "#/components/schemas/GateView"
+            },
+            "type": "array",
+            "title": "Gates",
+            "description": "why the route came out as it did"
+          },
+          "draft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DraftView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "judge": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JudgeView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",

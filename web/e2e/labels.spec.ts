@@ -81,6 +81,50 @@ function makeItems(): Item[] {
 					contact_id: "CUST-0001",
 					error: null,
 				},
+				{
+					setup: "default",
+					report: "2026-12-08-default",
+					llm_mode: "replay",
+					category: "breakdown",
+					priority: "high",
+					language: "nl",
+					route: "review",
+					safety: false,
+					confidence: 0.95,
+					contact_id: "CUST-0001",
+					error: null,
+					jev: null,
+					gates: [
+						{
+							code: "not_enough_information",
+							explanation: "the drafter said the email lacks the information to answer fully",
+							detail: null,
+						},
+						{
+							code: "repeat_contact",
+							explanation: "the contact has an open ticket created within the repeat-contact window",
+							detail: "1 open ticket(s) created within 7 days before the email",
+						},
+					],
+					draft: {
+						reply:
+							"Beste Jan,\n\nFoutcode E47 betekent dat de druk te laag is.\n\nMet vriendelijke groeten,\nCalora",
+						language: "nl",
+						reasoning: "The serial is known but the pressure reading is missing.",
+						enough_information: false,
+						promises_action: false,
+						cited: [{ id: "KB-NL-004", title: "Foutcode E47: lage druk" }],
+						validation_errors: [],
+					},
+					judge: {
+						answers_question: 4,
+						factual_accuracy: 5,
+						tone: 4,
+						overall: 4,
+						rationale: "Grounded in the KB article; asks for the pressure reading.",
+						violations: [],
+					},
+				},
 			],
 			history: [],
 		},
@@ -140,6 +184,49 @@ const detailOf = (i: Item) => ({
 		i.from_email === "jan.peeters@inbox.example"
 			? { id: "CUST-0001", name: "Jan Peeters", email: i.from_email, vulnerable: true }
 			: null,
+	crm:
+		i.from_email === "jan.peeters@inbox.example"
+			? {
+					contract: {
+						type: "premium",
+						status: "active",
+						start_date: "2026-01-01",
+						end_date: "2026-12-31",
+						annual_service: true,
+						response_time_hours: 24,
+					},
+					assets: [
+						{
+							brand_id: "noordwind",
+							model_code: "NW-AQ9",
+							serial: "NW-2114-00387-6",
+							install_date: "2021-05-17",
+							status: "active",
+						},
+					],
+					tickets: [
+						{
+							id: "TCK-00040",
+							created_at: "2026-12-01T09:00:00+01:00",
+							status: "open",
+							subject: "Geen warm water",
+							category: "breakdown",
+							days_before_email: 2.9,
+							repeat_contact: true,
+						},
+						{
+							id: "TCK-00012",
+							created_at: "2026-10-02T09:00:00+01:00",
+							status: "closed",
+							subject: "Onderhoud",
+							category: "maintenance_booking",
+							days_before_email: 62.9,
+							repeat_contact: false,
+						},
+					],
+					repeat_contact_days: 7,
+				}
+			: null,
 });
 
 async function mockLabels(
@@ -179,7 +266,7 @@ async function mockLabels(
 					total: m.items.length,
 					reviewed: m.items.filter((i) => i.reviewed).length,
 					editing_enabled: m.editing,
-					setups: ["rules"],
+					setups: ["default", "rules"],
 				}),
 			);
 		if (method === "GET" && path === "meta")
@@ -368,4 +455,23 @@ test("labels: a 403 on write switches to read-only", async ({ page }) => {
 	await expect(page.getByTestId("labels-readonly-banner")).toBeVisible();
 	await expect(page.getByTestId("label-confirm")).toHaveCount(0);
 	await expect(item(page, "eval-901")).toHaveAttribute("data-reviewed", "false");
+});
+
+test("labels: shows what the AI wrote, why it routed so, and the CRM context it saw", async ({ page }) => {
+	await mockLabels(page);
+	await page.goto("/evals/labels?id=eval-901");
+	await expect(page.getByTestId("label-detail")).toHaveAttribute("data-item-id", "eval-901");
+	const out = page.getByTestId("ai-output-default");
+	await expect(page.getByTestId("ai-output-rules")).toHaveCount(0); // no draft, no gates
+	await out.locator("summary").click();
+	await expect(page.getByTestId("draft-default")).toContainText("Foutcode E47 betekent");
+	await expect(page.getByTestId("gates-default")).toContainText("lacks the information to answer fully");
+	await expect(page.getByTestId("gates-default")).toContainText("1 open ticket(s) created within 7 days");
+	await expect(out.getByTestId("cited-article")).toContainText("KB-NL-004");
+	await expect(page.getByTestId("judge-default")).toContainText("overall 4");
+	await expect(out).toContainText("must-not violations: none");
+	const tickets = page.getByTestId("crm-tickets");
+	await expect(tickets.locator('[data-repeat="true"]')).toContainText("TCK-00040");
+	await expect(tickets.locator('[data-repeat="true"]')).toContainText("counts as repeat contact");
+	await expect(page.getByTestId("crm-contract")).toContainText("premium (active)");
 });

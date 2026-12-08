@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+from datetime import datetime
+from functools import cache
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -10,11 +12,51 @@ from pydantic import BaseModel, Field
 
 from app.api.auth import require_auth
 from app.core.settings import get_settings
+from app.crm.base import open_recent
 from app.crm.jsonfile import JsonCrm
+from app.domain.decide import REASON_TEXT, Reason
 from app.domain.models import Category, Priority
+from app.domain.policy import (
+    AUTO_SEND_CATEGORIES,
+    AUTO_SEND_THRESHOLD,
+    JEV_CATEGORY_THRESHOLD,
+    REPEAT_CONTACT_DAYS,
+)
 from app.evals.labels import FIELD_NAMES, MUST_NOT_VOCABULARY, ExpectedLabels, LabelStore
 
 router = APIRouter(prefix="/v1/evals/labels", tags=["labels"], dependencies=[Depends(require_auth)])
+
+
+class CitedArticle(BaseModel):
+    id: str
+    title: str | None = Field(default=None, description="None when the id is not a known KB article")
+
+
+class DraftView(BaseModel):
+    """What the drafter wrote (never shown to the customer as-is: decide() routes it)."""
+
+    reply: str
+    language: str | None = None
+    reasoning: str | None = None
+    enough_information: bool | None = None
+    promises_action: bool | None = None
+    cited: list[CitedArticle] = Field(default_factory=list)
+    validation_errors: list[str] = Field(default_factory=list)
+
+
+class GateView(BaseModel):
+    code: str
+    explanation: str = Field(description="what made this gate fail (app/domain/decide.py)")
+    detail: str | None = Field(default=None, description="the values behind it, when the report has them")
+
+
+class JudgeView(BaseModel):
+    answers_question: int | None = None
+    factual_accuracy: int | None = None
+    tone: int | None = None
+    overall: int | None = None
+    rationale: str = ""
+    violations: list[str] = Field(default_factory=list, description="must-not checks the judge saw broken")
 
 
 class Prediction(BaseModel):
@@ -29,6 +71,10 @@ class Prediction(BaseModel):
     confidence: float | None = None
     contact_id: str | None = None
     error: str | None = None
+    jev: float | None = Field(default=None, description="Jev's probability that the category is right")
+    gates: list[GateView] = Field(default_factory=list, description="why the route came out as it did")
+    draft: DraftView | None = None
+    judge: JudgeView | None = None
 
 
 class LabelSummary(BaseModel):
@@ -70,6 +116,44 @@ class ContactOption(BaseModel):
     vulnerable: bool
 
 
+class CrmTicketView(BaseModel):
+    id: str
+    created_at: datetime
+    status: str
+    subject: str
+    category: str | None = None
+    days_before_email: float = Field(description="negative: created after the email arrived")
+    repeat_contact: bool = Field(
+        description="open and created within the repeat-contact window before the email"
+    )
+
+
+class CrmContractView(BaseModel):
+    type: str
+    status: str
+    start_date: str
+    end_date: str
+    annual_service: bool
+    response_time_hours: int | None = None
+
+
+class CrmAssetView(BaseModel):
+    brand_id: str
+    model_code: str
+    serial: str
+    install_date: str
+    status: str
+
+
+class CrmView(BaseModel):
+    """The CRM context the workflow saw for the sender (evals use the same JSON CRM)."""
+
+    contract: CrmContractView | None = None
+    assets: list[CrmAssetView] = Field(default_factory=list)
+    tickets: list[CrmTicketView] = Field(default_factory=list, description="the 5 most recent, newest first")
+    repeat_contact_days: int = REPEAT_CONTACT_DAYS
+
+
 class LabelDetail(BaseModel):
     id: str
     scenario: str | None
@@ -81,6 +165,7 @@ class LabelDetail(BaseModel):
     sender_contact: ContactOption | None = Field(
         default=None, description="CRM contact matching the sender address"
     )
+    crm: CrmView | None = Field(default=None, description="CRM context for the sender, as the AI saw it")
 
 
 class LabelMeta(BaseModel):
@@ -118,7 +203,86 @@ def _disagrees(expected: dict[str, Any], p: dict[str, Any]) -> bool:
     )
 
 
-def _detail(s: LabelStore, rec: dict[str, Any]) -> LabelDetail:
+@cache
+def _kb_titles() -> dict[str, str]:
+    from app.kb.ingest import load_articles
+
+    return {a.id: a.title for a in load_articles()}
+
+
+def _gate(code: str, inputs: dict[str, Any] | None, draft: dict[str, Any] | None) -> GateView:
+    """One failing gate with the values behind it (thresholds from domain/policy.py)."""
+    try:
+        explanation = REASON_TEXT[Reason(code)]
+    except ValueError:
+        explanation = code.replace("_", " ")
+    x = inputs or {}
+    detail: str | None = None
+    if code == "low_confidence" and x.get("confidence") is not None:
+        jev = x.get("confidence_source") == "jev"
+        threshold = JEV_CATEGORY_THRESHOLD if jev else AUTO_SEND_THRESHOLD
+        detail = f"{x['confidence']:.2f} ({'Jev' if jev else 'self-reported'}) < {threshold:.2f}"
+    elif code == "category_not_auto_sendable" and x.get("category"):
+        detail = f"{x['category']} is not one of {', '.join(sorted(AUTO_SEND_CATEGORIES))}"
+    elif code == "repeat_contact" and x.get("open_recent_tickets"):
+        detail = f"{x['open_recent_tickets']} open ticket(s) created within {REPEAT_CONTACT_DAYS} days before the email"
+    elif code == "validation_failed" and draft and draft.get("validation_errors"):
+        detail = "; ".join(draft["validation_errors"])
+    return GateView(code=code, explanation=explanation, detail=detail)
+
+
+def _prediction(p: dict[str, Any]) -> Prediction:
+    draft = p.get("draft")
+    titles = _kb_titles()
+    return Prediction.model_validate(
+        {k: v for k, v in p.items() if k not in ("draft", "judge", "reasons", "decision_inputs")}
+        | {
+            "gates": [_gate(c, p.get("decision_inputs"), draft) for c in p.get("reasons") or []],
+            "draft": DraftView.model_validate(
+                {
+                    k: draft.get(k)
+                    for k in ("reply", "language", "reasoning", "enough_information", "promises_action")
+                }
+                | {
+                    "cited": [
+                        {"id": a, "title": titles.get(a)} for a in draft.get("cited_article_ids") or []
+                    ],
+                    "validation_errors": draft.get("validation_errors") or [],
+                }
+            )
+            if draft
+            else None,
+            "judge": JudgeView.model_validate(p["judge"]) if p.get("judge") else None,
+        }
+    )
+
+
+async def _crm(sender: str, received_at: str) -> CrmView | None:
+    ctx = await JsonCrm().lookup(sender)  # the same lookup the eval workflow ran
+    if not ctx.matched:
+        return None
+    contract, tickets = ctx.contract, ctx.recent_tickets
+    when = datetime.fromisoformat(received_at)
+    repeat = {t.id for t in open_recent(tickets, before=when, days=REPEAT_CONTACT_DAYS)}
+    return CrmView(
+        contract=CrmContractView.model_validate(contract.model_dump()) if contract else None,
+        assets=[CrmAssetView.model_validate(a.model_dump()) for a in ctx.assets],
+        tickets=[
+            CrmTicketView(
+                id=t.id,
+                created_at=t.created_at,
+                status=t.status,
+                subject=t.subject,
+                category=t.category,
+                days_before_email=round((when - t.created_at).total_seconds() / 86400, 1),
+                repeat_contact=t.id in repeat,
+            )
+            for t in tickets
+        ],
+    )
+
+
+async def _detail(s: LabelStore, rec: dict[str, Any]) -> LabelDetail:
     sender = rec["input"]["from_email"].strip().lower()
     match = next((c for c in _contacts() if c.email.lower() == sender), None)
     return LabelDetail(
@@ -128,8 +292,9 @@ def _detail(s: LabelStore, rec: dict[str, Any]) -> LabelDetail:
         expected=ExpectedLabels.model_validate(rec["expected"]),
         reviewed=bool(rec.get("reviewed_by_human")),
         history=[HistoryEntry.model_validate(h) for h in s.history(rec["id"])],
-        predictions=[Prediction.model_validate(p) for p in s.predictions().get(rec["id"], [])],
+        predictions=[_prediction(p) for p in s.predictions().get(rec["id"], [])],
         sender_contact=match,
+        crm=await _crm(sender, rec["input"]["received_at"]),
     )
 
 
@@ -196,7 +361,7 @@ async def get_label(item_id: str) -> LabelDetail:
         rec = await asyncio.to_thread(s.get, item_id)
     except KeyError:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "no such eval item") from None
-    return _detail(s, rec)
+    return await _detail(s, rec)
 
 
 @router.post("/{item_id}/confirm", response_model=LabelDetail)
@@ -208,7 +373,7 @@ async def confirm_label(item_id: str) -> LabelDetail:
         rec = await asyncio.to_thread(s.confirm, item_id)
     except KeyError:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "no such eval item") from None
-    return _detail(s, rec)
+    return await _detail(s, rec)
 
 
 @router.put("/{item_id}", response_model=LabelDetail)
@@ -220,4 +385,4 @@ async def save_label(item_id: str, body: SaveLabelsRequest) -> LabelDetail:
         rec = await asyncio.to_thread(s.save, item_id, body.expected)
     except KeyError:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "no such eval item") from None
-    return _detail(s, rec)
+    return await _detail(s, rec)

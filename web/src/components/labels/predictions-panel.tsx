@@ -13,6 +13,7 @@ import {
 } from "#/lib/label-review";
 import { routeLabel, SETUP_LABELS } from "#/lib/labels";
 import { cn } from "#/lib/utils";
+import { AiOutputs } from "./ai-output";
 
 const ROW_LABELS: Record<PredictionField, string> = {
 	category: "Category",
@@ -159,6 +160,7 @@ export function PredictionsPanel({
 					</table>
 				</div>
 			)}
+			{predictions.length > 0 && <AiOutputs predictions={predictions} />}
 		</Section>
 	);
 }

@@ -32,6 +32,24 @@ class Reason(StrEnum):
     model_only_not_support = "model_only_not_support"
 
 
+#: one line per reason code: what made the gate fail (mirrors failing_gates below)
+REASON_TEXT: dict[Reason, str] = {
+    Reason.category_not_auto_sendable: "the category is not on the auto-send list (policy.AUTO_SEND_CATEGORIES)",
+    Reason.safety: "a safety signal from the keyword rules or the model, or the category is safety",
+    Reason.unknown_contact: "the sender's address matches no CRM contact",
+    Reason.vulnerable_contact: "the CRM flags this contact as vulnerable",
+    Reason.low_confidence: "the confidence (Jev's probability when available, else self-reported) is below the threshold",
+    Reason.needs_human: "the classifier set needs_human",
+    Reason.not_enough_information: "the drafter said the email lacks the information to answer fully",
+    Reason.promises_action: "the drafter said the reply promises a date, price, refund or decision",
+    Reason.validation_failed: "the draft failed a validator (language, citations, AI mention or the promise check)",
+    Reason.no_citations: "the draft cites no knowledge-base article",
+    Reason.has_attachments: "the email has attachments",
+    Reason.repeat_contact: "the contact has an open ticket created within the repeat-contact window",
+    Reason.model_only_not_support: "only the model judged this not a support email; a human confirms before closing",
+}
+
+
 class Hint(StrEnum):
     """Extra routing information that is not a gate (shown next to the reason codes)."""
 
