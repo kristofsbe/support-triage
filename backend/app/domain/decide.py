@@ -6,7 +6,6 @@ every gate passes, otherwise `review` with one reason code per failing gate.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from enum import StrEnum
 
 from pydantic import BaseModel, Field
@@ -110,7 +109,3 @@ def decide(x: DecisionInput, cfg: DecisionConfig | None = None) -> Decision:
     if x.category == Category.warranty_claim and x.has_attachments:
         hints.append(Hint.handoff_claim_intake)
     return Decision(route=Route.review if reasons else Route.auto_send, reasons=reasons, hints=hints)
-
-
-def reason_labels(reasons: Sequence[str]) -> list[str]:
-    return [r.replace("_", " ") for r in reasons]

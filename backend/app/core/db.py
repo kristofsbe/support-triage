@@ -6,9 +6,6 @@ NullPool engine created per task (asyncpg connections are bound to the loop that
 
 from __future__ import annotations
 
-from collections.abc import AsyncGenerator, AsyncIterator
-from contextlib import asynccontextmanager
-
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.pool import NullPool
 
@@ -39,33 +36,9 @@ def get_sessionmaker() -> async_sessionmaker[AsyncSession]:
     return _sessionmaker
 
 
-def set_engine(engine: AsyncEngine) -> None:
-    """Used by the worker and tests to install a loop-local engine."""
-    global _engine, _sessionmaker
-    _engine = engine
-    _sessionmaker = async_sessionmaker(engine, expire_on_commit=False)
-
-
 async def dispose_engine() -> None:
     global _engine, _sessionmaker
     if _engine is not None:
         await _engine.dispose()
     _engine = None
     _sessionmaker = None
-
-
-@asynccontextmanager
-async def session_scope() -> AsyncGenerator[AsyncSession]:
-    async with get_sessionmaker()() as s:
-        try:
-            yield s
-            await s.commit()
-        except BaseException:
-            await s.rollback()
-            raise
-
-
-async def get_session() -> AsyncIterator[AsyncSession]:
-    """FastAPI dependency."""
-    async with get_sessionmaker()() as s:
-        yield s

@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import delete, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -152,8 +152,3 @@ class SqlSink:
     ) -> None:
         await self.update_ticket(ticket_id, status=status.value, **fields)
         await self.publish(f"ticket.{status.value}", ticket_id, {"reason": reason} if reason else {})
-
-
-async def count_tickets(sm: async_sessionmaker[AsyncSession]) -> int:
-    async with sm() as s:
-        return int((await s.execute(select(func.count()).select_from(TicketRow))).scalar_one())

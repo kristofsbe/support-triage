@@ -72,7 +72,6 @@ class Settings(BaseSettings):
 
     # Embeddings
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-    embedding_dim: int = 384
     fastembed_cache_dir: Path = REPO_ROOT / ".cache" / "fastembed"
 
     # Tracing (optional): set Langfuse Cloud project keys to enable; nothing is traced without them

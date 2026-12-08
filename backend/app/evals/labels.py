@@ -79,10 +79,6 @@ class ExpectedLabels(BaseModel):
     notes: str | None = None
 
 
-class LabelError(Exception):
-    pass
-
-
 def _blank(v: Any) -> Any:
     return None if isinstance(v, str) and not v.strip() else v
 

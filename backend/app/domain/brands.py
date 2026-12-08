@@ -56,10 +56,6 @@ def load_brands(path: str | None = None) -> dict[str, Any]:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-def brand_by_id(brand_id: str) -> dict[str, Any] | None:
-    return next((b for b in load_brands()["brands"] if b["id"] == brand_id), None)
-
-
 def check_serial(serial: str) -> SerialCheck:
     s = serial.strip().upper()
     for brand in load_brands()["brands"]:
