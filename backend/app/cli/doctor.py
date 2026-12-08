@@ -43,6 +43,32 @@ async def check_anthropic(s: Settings) -> Check:
         return Check("anthropic key", FAIL, f"network error: {type(exc).__name__}")
 
 
+async def check_typesafe(s: Settings) -> Check:
+    """Optional: Jev checks the proposed category in gate 4. Lists models (no decision is billed)."""
+    if s.typesafe_api_key is None or not s.typesafe_api_key.get_secret_value():
+        return Check(
+            "typesafe key",
+            WARN,
+            "TYPESAFE_API_KEY not set — Jev check off, gate 4 uses self-reported confidence",
+        )
+    from typesafe_sdk import AsyncTypeSafeClient, RetryPolicy
+
+    key = s.typesafe_api_key.get_secret_value()
+    client = AsyncTypeSafeClient(api_key=key, retry=RetryPolicy(max_retries=0), timeout=15)
+    try:
+        listed = await client.models.list()
+        ids = [getattr(m, "id", str(m)) for m in getattr(listed, "data", [])]
+        want = s.verify_model.split(":", 1)[1]
+        ok = not ids or want in ids or want.startswith("jev-")
+        return Check(
+            "typesafe key", OK if ok else FAIL, f"valid ({_mask(key)}); models: {', '.join(ids[:5]) or '–'}"
+        )
+    except Exception as exc:
+        return Check("typesafe key", FAIL, f"{type(exc).__name__} ({_mask(key)})")
+    finally:
+        await client.aclose()
+
+
 async def check_db(s: Settings) -> list[Check]:
     from sqlalchemy import text
 
@@ -166,8 +192,10 @@ def cost_estimate() -> Check:
     reply_s = cost_usd("claude-sonnet-5-5", 7000, 900)
     reply_h = cost_usd("claude-haiku-5-5", 7000, 900)
     judge = cost_usd("claude-sonnet-5-5", 2500, 300)
+    jev = cost_usd("typesafe:jev-latest", 1500, 0)
     per = {
         "default": classify_h + reply_s + judge,
+        "default-jev": jev,  # classify/draft/judge cassettes are shared with default: only Jev is new
         "haiku": classify_h + reply_h + judge,
     }
     total = 60 * sum(per.values()) + 20 * (classify_h + reply_s)
@@ -201,6 +229,7 @@ async def run_doctor() -> int:
         )
     )
     checks.append(await check_anthropic(s))
+    checks.append(await check_typesafe(s))
     checks += await check_db(s)
     checks.append(await check_redis(s))
     checks.append(await check_http("mailpit", f"{s.mailpit_api_url}/api/v1/info"))

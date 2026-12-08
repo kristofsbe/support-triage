@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-KEYS = ("ANTHROPIC_API_KEY", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY")
+KEYS = ("ANTHROPIC_API_KEY", "TYPESAFE_API_KEY", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY")
 
 
 def parse(path: Path) -> dict[str, str]:

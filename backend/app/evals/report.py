@@ -69,6 +69,10 @@ def render_markdown(r: dict[str, Any]) -> str:
         ("Contact-match accuracy", _pct(m["contact_match_accuracy"])),
         ("Route accuracy", _pct(m["route_accuracy"])),
         (
+            "Auto-send precision (auto-sent replies that should have gone out)",
+            _pct(m.get("auto_send_precision")),
+        ),
+        (
             "Auto-send / review / close share",
             f"{_pct(m['auto_send_share'])} / {_pct(m['review_share'])} / {_pct(m['close_share'])}",
         ),
@@ -137,6 +141,20 @@ def render_markdown(r: dict[str, Any]) -> str:
         mc = "–" if b["mean_confidence"] is None else f"{b['mean_confidence']:.2f}"
         lines.append(f"| {b['lo']:.1f}–{b['hi']:.1f} | {b['count']} | {mc} | {_pct(b['accuracy'])} |")
     lines.append("")
+    jev = r.get("calibration_jev") or []
+    if any(b["count"] for b in jev):
+        lines.append("## Calibration: Jev vs self-reported confidence (category accuracy per bucket)")
+        lines.append("")
+        lines.append("Jev only runs for categories that can be auto-sent, so its buckets cover fewer items.")
+        lines.append("")
+        lines.append("| Bucket | Self-reported n | Self-reported accuracy | Jev n | Jev accuracy |")
+        lines.append("|---|---|---|---|---|")
+        for s_b, j_b in zip(r["calibration"], jev, strict=True):
+            lines.append(
+                f"| {s_b['lo']:.1f}–{s_b['hi']:.1f} | {s_b['count']} | {_pct(s_b['accuracy'])} "
+                f"| {j_b['count']} | {_pct(j_b['accuracy'])} |"
+            )
+        lines.append("")
     lines.append("## Misclassified items")
     lines.append("")
     bad = [i for i in r["per_item"] if not i["correct"].get("category") or not i["correct"].get("route")]

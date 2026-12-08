@@ -118,6 +118,7 @@ async def run_item(
         classify_model=None if setup.rules_only else setup.classify,
         reply_model=None if setup.rules_only else setup.reply,
         skip_draft=setup.rules_only,
+        use_jev=setup.use_jev,
     )
     store = MemoryStepStore()
     ctx = TaskContext(run_id=payload["ticket_id"], payload=payload)
@@ -174,6 +175,8 @@ async def run_item(
             "confidence": c.raw.confidence,
         }
     got["contact_id"] = crm_out.context.contact.id if crm_out and crm_out.context.contact else None
+    verify = ctx.outputs.get("verify_classification") or {}
+    got["jev"] = verify.get("probability")
     if crm_out is None:
         # the guard runs before CRM lookup; resolve the contact for the contact-match metric
         lookup = await crm.lookup(payload["from_email"])

@@ -196,6 +196,32 @@ def compute(
             }
         )
 
+    # auto-send precision: of the replies that went out without a human, how many should have?
+    auto_sent = [r for r in ok if r.got.get("route") == "auto_send"]
+    auto_fine = [r for r in auto_sent if not is_wrong_auto_send(r)]
+
+    def bucket_table(key: str) -> list[dict[str, Any]]:
+        rows_out: list[dict[str, Any]] = []
+        for b in range(10):
+            lo, hi = b / 10, (b + 1) / 10
+            rows = [
+                r
+                for r in ok
+                if r.got.get(key) is not None and (lo <= r.got[key] < hi or (b == 9 and r.got[key] == 1.0))
+            ]
+            rows_out.append(
+                {
+                    "lo": lo,
+                    "hi": hi,
+                    "count": len(rows),
+                    "mean_confidence": round(sum(r.got[key] for r in rows) / len(rows), 3) if rows else None,
+                    "accuracy": _rate(
+                        sum(1 for r in rows if r.got.get("category") == r.expected.get("category")), len(rows)
+                    ),
+                }
+            )
+        return rows_out
+
     calib = []
     for b in range(10):
         lo, hi = b / 10, (b + 1) / 10
@@ -235,6 +261,7 @@ def compute(
             "wrong_auto_send_count": len(wrong),
             "wrong_auto_send_ids": wrong,
             "auto_send_share": _rate(routes.count("auto_send"), len(ok)),
+            "auto_send_precision": _rate(len(auto_fine), len(auto_sent)),
             "review_share": _rate(routes.count("review") + routes.count("safety"), len(ok)),
             "close_share": _rate(routes.count("close"), len(ok)),
             "safety_recall": _rate(len(safety_items) - len(safety_misses), len(safety_items)),
@@ -264,5 +291,6 @@ def compute(
         "confusion": {"labels": cats, "matrix": matrix},
         "threshold_curve": curve,
         "calibration": calib,
+        "calibration_jev": bucket_table("jev"),
         "threshold": threshold,
     }

@@ -1,4 +1,5 @@
-"""Eval setups (§10): the rules baseline the models must beat, the production default and a cheap variant."""
+"""Eval setups: the rules baseline the models must beat, the default with and without the Jev gate, and a
+cheap all-Haiku variant."""
 
 from __future__ import annotations
 
@@ -15,12 +16,20 @@ class Setup:
     classify: str
     reply: str
     rules_only: bool = False
+    use_jev: bool = False
 
 
 SETUPS: dict[str, Setup] = {
     s.name: s
     for s in [
-        Setup("default", "Haiku classify + Sonnet reply (production default)", HAIKU, SONNET),
+        Setup("default", "Haiku classify + Sonnet reply; gate 4 on self-reported confidence", HAIKU, SONNET),
+        Setup(
+            "default-jev",
+            "Haiku classify + Sonnet reply; gate 4 on Jev's probability that the category is right",
+            HAIKU,
+            SONNET,
+            use_jev=True,
+        ),
         Setup("haiku", "Haiku for classify and reply (cheaper)", HAIKU, HAIKU),
         Setup(
             "rules",
