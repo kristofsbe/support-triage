@@ -322,30 +322,27 @@ class LlmGateway:
         return s
 
     def _write(self, set_name: str, call: LlmCall[Any], res: LlmResult[Any], *, synthetic: bool) -> None:
-        self.store.put(
-            set_name,
-            Cassette(
-                key=res.cassette_key,
-                model=res.model,
-                prompt_name=res.prompt_name,
-                prompt_version=res.prompt_version,
-                input_hash=res.input_hash,
-                input_preview={k: (str(v)[:200]) for k, v in call.cassette_input.items()},
-                output=res.output.model_dump(mode="json"),
-                input_tokens=res.input_tokens,
-                output_tokens=res.output_tokens,
-                cost_usd=res.cost_usd,
-                attempts=res.attempts,
-                validation_errors=res.validation_errors,
-                synthetic=synthetic,
-                # synthetic cassettes are rebuilt from fixtures; a fixed timestamp keeps rebuilds diff-free
-                **(
-                    {"recorded_at": datetime(2026, 12, 8, tzinfo=UTC), "latency_ms": 0}
-                    if synthetic
-                    else {"latency_ms": res.latency_ms}
-                ),
-            ),
+        cassette = Cassette(
+            key=res.cassette_key,
+            model=res.model,
+            prompt_name=res.prompt_name,
+            prompt_version=res.prompt_version,
+            input_hash=res.input_hash,
+            input_preview={k: (str(v)[:200]) for k, v in call.cassette_input.items()},
+            output=res.output.model_dump(mode="json"),
+            input_tokens=res.input_tokens,
+            output_tokens=res.output_tokens,
+            cost_usd=res.cost_usd,
+            latency_ms=res.latency_ms,
+            attempts=res.attempts,
+            validation_errors=res.validation_errors,
+            synthetic=synthetic,
         )
+        if synthetic:
+            # synthetic cassettes are rebuilt from fixtures; fixed values keep rebuilds diff-free
+            cassette.recorded_at = datetime(2026, 12, 8, tzinfo=UTC)
+            cassette.latency_ms = 0
+        self.store.put(set_name, cassette)
 
     def _default_model_factory(self, model: str) -> Any:
         provider, _, name = model.partition(":")
