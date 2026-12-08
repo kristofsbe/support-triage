@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.01304,
+  "input_hash": "4d30499ea75d44beeff7c39530aad89435b10e636997f0c85f24694f3c25b76f",
+  "input_preview": {
+    "body": "Beste,\n\nHoe kan ik het jaarlijks onderhoud van onze warmtepomp en ventilatie inplannen?\n\nGroeten,\nStijn De Clercq",
+    "category": "maintenance_booking",
+    "contact": "CUST-0025",
+    "language": "nl",
+    "subject": "Jaarlijks onderhoud"
+  },
+  "input_tokens": 3585,
+  "key": "b20dcfc6a3d98ce9d5306af88a7d5c67",
+  "latency_ms": 5813,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007",
+      "KB-EN-005"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Routine question answered from the booking article; no date or price promised, only the typical 4-8 week window and SMS confirmation are mentioned. Contract is Premium, so service is included.",
+    "reply": "Beste Stijn,\n\nBedankt voor uw bericht. Uw Premium-contract omvat één onderhoudsbezoek per jaar, dus u kunt uw onderhoud gewoon aanvragen. Dat kan op drie manieren:\n\n1. Via het klantenportaal: log in, kies \"Onderhoud aanvragen\" en geef uw voorkeursdagen of beperkingen door.\n2. Per e-mail naar support@calora.example, met uw naam, adres en contractnummer (CTR-…).\n3. Telefonisch, tijdens de kantooruren van maandag tot vrijdag, 08:00–17:30.\n\nOnze planningsploeg organiseert de bezoeken in regionale rondes. Meestal wordt een onderhoud ingepland binnen 4 tot 8 weken na uw aanvraag. U ontvangt de bevestigde datum en het tijdsvenster per sms. Een afspraak wordt dus pas vastgelegd via die sms, niet per e-mail. Past het voorgestelde moment niet, dan zoeken we samen naar een ander moment.\n\nVergeet na het bezoek uw onderhoudsattest niet te bewaren: u hebt het nodig bij een eventuele garantieclaim.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 587,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:49.888090Z",
+  "synthetic": false,
+  "validation_errors": []
+}

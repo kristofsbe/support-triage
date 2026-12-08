@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006604000000000001,
+  "input_hash": "47c88c385217729dc321721bbdff65a33ea709bd4344bf13f89b5eda79846eac",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nDeux choses :\n\n1) Depuis dimanche, notre ventilation (Polderlucht D300) affiche P4 et on n'entend plus l'air entrer dans les chambres. Je l'ai débranchée 30 secondes comme indiqué dans le ma",
+    "from": "fatima.benali@courrier.example",
+    "from_name": "Fatima Benali",
+    "subject": "Ventilation + facture"
+  },
+  "input_tokens": 3224,
+  "key": "48b1098b57394c9d7ac6675e184ba750",
+  "latency_ms": 4216,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.8,
+    "extracted": {
+      "address": null,
+      "brand": "polderlucht",
+      "company": null,
+      "contract_number": null,
+      "error_code": "P4",
+      "invoice_number": "INV-2026-00980",
+      "model": "D300",
+      "name": "Fatima Benali",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "installation address",
+      "full model code (e.g. PL-D300)",
+      "serial number",
+      "contract number",
+      "whether the duplicate invoice was paid"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer reports a Polderlucht D300 ventilation unit showing error P4 (supply fan fault) since Sunday, with no air entering the bedrooms. A power reset did not clear the error. She also received invoice INV-2026-00980 twice and asks whether she must pay both."
+  },
+  "output_tokens": 676,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:44.124276Z",
+  "synthetic": false,
+  "validation_errors": []
+}

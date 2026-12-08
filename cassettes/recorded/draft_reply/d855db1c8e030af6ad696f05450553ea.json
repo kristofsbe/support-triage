@@ -1,0 +1,32 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.0014369,
+  "input_hash": "4b009f85b70cb53d4b67b226308a9702f3d9dda01a3d99a361dcb29aa20520b6",
+  "input_preview": {
+    "body": "Bonjour,\n\nNous venons de terminer la rénovation de notre maison (nouveaux châssis, isolation de la toiture) et notre architecte nous conseille une ventilation double flux. Pourriez-vous nous faire un ",
+    "category": "quote_request",
+    "contact": "CUST-0034",
+    "language": "fr",
+    "subject": "Devis ventilation double flux"
+  },
+  "input_tokens": 8859,
+  "key": "d855db1c8e030af6ad696f05450553ea",
+  "latency_ms": 6093,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-009"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Quote process is covered by KB-FR-009, but subsidy eligibility is not confirmed in the articles and must be checked by an agent; the reply avoids promising any grant, price or warranty decision.",
+    "reply": "Bonjour Monsieur Mathieu,\n\nMerci pour votre message et pour vos travaux de rénovation. Nous serons ravis de vous établir un devis pour une ventilation double flux Polderlucht.\n\nLa démarche est simple : un conseiller se rend chez vous pour examiner l'isolation, l'emplacement possible du conduit et l'installation électrique. Le rendez-vous est fixé par notre équipe de planification et confirmé par SMS. Vous recevez ensuite un devis détaillé par écrit. Nous ne communiquons pas de prix avant cette visite, car le montant dépend de la situation sur place.\n\nPour les primes, les aides régionales peuvent parfois s'appliquer à une meilleure ventilation, mais les conditions changent régulièrement et nous ne pouvons pas garantir l'octroi d'une prime. Notre équipe vérifiera les aides potentiellement pertinentes pour votre projet et vous recontactera à ce sujet.\n\nN'hésitez pas à nous indiquer une surface approximative de la maison et le type d'installation actuelle si vous les avez sous la main.\n\nBien cordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 1102,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:59.151180Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.013582,
+  "input_hash": "694741e99cc22fabf5ab2437136dd5df5c05ca26f4f9f15fe4b22d8e19d48e56",
+  "input_preview": {
+    "body": "Madame, Monsieur,\n\nC'est la deuxième fois en quinze jours qu'un technicien passe pour ma chaudière et le code F22 est revenu ce matin. La pression chute toutes les nuits. Je commence sérieusement à pe",
+    "category": "complaint",
+    "contact": "CUST-0003",
+    "language": "fr",
+    "subject": "Encore en panne !"
+  },
+  "input_tokens": 3906,
+  "key": "2ec54c0abfab2246f00894806f300d9e",
+  "latency_ms": 5762,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-005"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Customer is angry about repeated F22 on AT-COMBI-28; KB-NL-005 says frequent refilling suggests a leak or expansion vessel fault. Asked for refill frequency and moisture info (serial already in CRM). No dates or outcomes promised; a human should escalate given high priority and the complaint about the contract.",
+    "reply": "Bonjour Monsieur Lambert,\n\nNous comprenons votre agacement : devoir remettre de l'eau chaque matin, malgré deux visites, est très pénible. Une pression qui chute à répétition (plus d'une remise en pression par mois) indique en général une fuite dans l'installation ou un vase d'expansion défectueux. C'est précisément ce qu'il faut faire vérifier.\n\nPour que notre équipe puisse traiter votre dossier, pourriez-vous nous répondre avec les informations suivantes :\n- le nombre de fois que vous avez dû remettre de l'eau depuis la dernière visite ;\n- si vous voyez de l'humidité ou de l'eau quelque part (sous la chaudière, aux raccords, sur le sol).\n\nSi vous voyez de l'eau près de prises électriques ou du raccordement électrique de la chaudière, ne touchez à rien et contactez-nous immédiatement.\n\nNous transmettons votre situation à notre équipe, qui reviendra vers vous. Nous ne pouvons toutefois pas vous indiquer ici de date ni de décision.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 577,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:54.153856Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.012704,
+  "input_hash": "07e3b500e8fbb87499c416b9bec322b530a0073f87e44e57141c209520cc8d17",
+  "input_preview": {
+    "body": "Hello again,\n\nOur Polderlucht D300 now shows P4 and the supply fan doesn't run at all, even after unplugging it for 30 seconds. Serial PL-2022-006132-7, installed by you in April 2022.\n\nIs this covere",
+    "category": "warranty_claim",
+    "contact": "CUST-0007",
+    "language": "en",
+    "subject": "Ventilation fan dead - warranty?"
+  },
+  "input_tokens": 4052,
+  "key": "2223dae48fdd31b4916646c554186469",
+  "latency_ms": 4372,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-008",
+      "KB-FR-010"
+    ],
+    "enough_information": true,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "Customer reports P4 after a reset and asks about warranty; KB says the 6-month filter condition applies and the warranty desk decides after inspection. No decision promised. Asked for filter receipts and last change date; the serial is already provided.",
+    "reply": "Hello Michael,\n\nThank you for your message, and for being upfront about the filters. I'm sorry your ventilation unit is giving you trouble.\n\nA P4 code means a supply fan fault. Since the code came back after you unplugged the unit for 30 seconds, please don't open the fan housing or try to remove the fan yourself. We'd like to have it looked at.\n\nOn warranty: the EC fans on Polderlucht units carry an extended 6-year warranty, provided the filters were replaced at least every 6 months with original Polderlucht filters. Filters changed about once a year may therefore affect eligibility. I can't tell you the outcome by email, because our warranty desk decides this after an inspection. If you have any filter receipts, please keep them and send them to us along with the date of your last filter change.\n\nWe have your serial number (PL-2022-006132-7). Our team will follow up with you about the next steps.\n\nKind regards,\nThe Calora team"
+  },
+  "output_tokens": 460,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:43.331726Z",
+  "synthetic": false,
+  "validation_errors": []
+}

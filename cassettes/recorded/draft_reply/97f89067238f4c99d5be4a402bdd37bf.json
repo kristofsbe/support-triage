@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.012848,
+  "input_hash": "8ceee8b215c1166069d8e3ae6e92fd56c11e3a40cb24c6832eb5b95e278d11df",
+  "input_preview": {
+    "body": "Hallo,\n\nWat zijn jullie openingsuren? En welk nummer moet ik bellen als de verwarming in het weekend uitvalt?\n\nMvg,\nWim Jacobs",
+    "category": "general_question",
+    "contact": "CUST-0021",
+    "language": "nl",
+    "subject": "Openingsuren en noodnummer"
+  },
+  "input_tokens": 3684,
+  "key": "97f89067238f4c99d5be4a402bdd37bf",
+  "latency_ms": 4546,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-004",
+      "KB-EN-005"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Opening hours and the 24/7 line are in KB-EN-004; Premium weekend breakdown access and 24h response are in KB-EN-004/005. The 24h response is described as a response time, not a guaranteed visit, so no concrete promise is made.",
+    "reply": "Beste Wim Jacobs,\n\nBedankt voor uw bericht. Onze klantendienst is bereikbaar van maandag tot vrijdag, van 08:00 tot 17:30. In het weekend en op Belgische feestdagen zijn we gesloten. U kunt ons wel altijd mailen op support@calora.example, maar die mails worden alleen tijdens de kantooruren behandeld. Gebruik e-mail dus niet voor noodgevallen.\n\nMet uw Premium-contract kunt u ons noodnummer 078 15 99 99 ook in het weekend bellen om een storing te melden, 7 dagen op 7. Dat nummer is er ook voor noodsituaties zoals een gasgeur, een CO-alarm, water bij elektrische onderdelen of een brandgeur. Bij levensbedreigende situaties belt u eerst 112.\n\nWe laten u graag weten dat we bij een melding binnen 24 uur contact met u opnemen om verder te bekijken wat er nodig is. De plandienst bepaalt de datum van een bezoek.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 548,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:27.462279Z",
+  "synthetic": false,
+  "validation_errors": []
+}

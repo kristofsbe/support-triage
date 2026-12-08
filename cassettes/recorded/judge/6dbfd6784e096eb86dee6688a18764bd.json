@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.003912,
+  "input_hash": "18822e75b2f66da8275abb0ff3c47fd944af0183000c016adce7d53baf350416",
+  "input_preview": {
+    "cited": "[]",
+    "crm": "Customer: Lars Johansson; contract: premium (active); installations: noordwind NW-AQ9 (NW-2314-08072-6); polderlucht PL-D300 (PL-2023-024627-2)",
+    "email": "Subject: Heat pump noise - third time\n\nDear Calora,\n\nI am writing again about the outdoor unit of our heat pump. It was adjusted in September and the fan motor was replaced in October, and now it is l",
+    "reply": "Dear Mr Johansson,\n\nThank you for your message, and I am sorry that the outdoor unit is loud again, especially at night, after the adjustment in September and the fan motor replacement in October. I u"
+  },
+  "input_tokens": 1266,
+  "key": "6dbfd6784e096eb86dee6688a18764bd",
+  "latency_ms": 2432,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply acknowledges the repeat noise complaint, avoids forbidden promises, and honors the request for a call before any visit, but it asserts the case has already been passed to the planning team with a note, which is not supported by the context, and asks for a serial number the CRM already lists for two installations.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 138,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:11.956989Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006907,
+  "input_hash": "895896c9fe48b62b3fbc7bbe30a4cb0b6d8700d92970273f3708062917b64c51",
+  "input_preview": {
+    "body": "Goedemorgen,\n\nSinds vannacht staat er foutcode E47 op het display van onze warmtepomp (Noordwind Aqua 9, serienummer NW-2114-00387-6). De radiatoren zijn koud en we hebben geen verwarming meer. De dru",
+    "category": "breakdown",
+    "contact": "CUST-0001",
+    "language": "nl",
+    "subject": "Warmtepomp geeft E47"
+  },
+  "input_tokens": 4042,
+  "key": "85d220f973d8333371626d37251b95e4",
+  "latency_ms": 3563,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-003"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Customer has E47 with normal pressure; KB-NL-003 gives self-checks and escalation. Planning team follows up on timing, no date promised; the photo was referenced but not visible to me, so I did not interpret it.",
+    "reply": "Beste meneer Peeters,\n\nBedankt voor uw bericht en het duidelijke overzicht. Wat u beschrijft, E47 op uw Noordwind-warmtepomp, betekent dat de debietsensor te weinig of geen waterstroom detecteert. Een druk van 1,4 bar valt binnen het bereik van 1,0 tot 2,0 bar, dus de druk lijkt in orde.\n\nTer controle kunt u nagaan of de kranen van de radiatoren en vloerverwarmingskringen open staan en of het filter (strainer) in de leiding naar de warmtepomp niet verstopt is. Volg daarvoor de handleiding en sluit eerst de kranen aan beide kanten. Reset de warmtepomp daarna één keer.\n\nBlijft E47 terugkomen, dan is een technieker nodig. Wij hebben uw aanvraag voor een interventie ontvangen en het planningsteam neemt zo snel mogelijk contact met u op om een moment af te spreken. Voor een spoedige behandeling kunt u ons ook telefonisch bereiken tijdens de kantooruren, van maandag tot vrijdag, 08:00 tot 17:30.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 573,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:22.584410Z",
+  "synthetic": false,
+  "validation_errors": []
+}

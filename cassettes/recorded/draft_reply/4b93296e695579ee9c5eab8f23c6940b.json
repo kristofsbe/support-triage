@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.01337,
+  "input_hash": "6368e14349ba04bb704765a5825d646c6b6dfbd90a4d7e9f4c4b749722991ec7",
+  "input_preview": {
+    "body": "Dit is nu al de derde keer op twee maanden!!! Ik betaal voor een premium contract en er gebeurt niks. Belachelijk.\n\nBel me terug. Vandaag nog.\n\nBart",
+    "category": "complaint",
+    "contact": "CUST-0014",
+    "language": "nl",
+    "subject": "WEER KAPOT"
+  },
+  "input_tokens": 3880,
+  "key": "4b93296e695579ee9c5eab8f23c6940b",
+  "latency_ms": 6531,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-009"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Customer demands a callback today but gives no device or error code. Premium response is 24h and visit timing is not guaranteed, so I made no same-day promise; I asked which device and what symptom. Agent should call him promptly and review the repeat-failure history.",
+    "reply": "Beste meneer De Smet,\n\nWe begrijpen uw frustratie: drie storingen in twee maanden is zeker niet wat u van een Premium-contract verwacht, en onze excuses voor het ongemak.\n\nMet uw Premium-contract nemen we na uw storingsmelding contact met u op binnen 24 uur, en de onderdelen en werkuren voor herstellingen zijn inbegrepen. Een Premium-contract geeft u ook toegang tot de storingslijn, 7 dagen op 7. Het tijdstip van een bezoek wordt door onze planning vastgelegd en per sms bevestigd. Wij kunnen u hier dus geen uur of datum beloven. Wel geven we uw bericht door, zodat een collega uw eerdere storingen kan nakijken en contact met u opneemt.\n\nOm u snel verder te helpen, hebben we nog wat gegevens nodig. Over welk toestel gaat het: de Noordwind-warmtepomp (NW-AQ12) of de Polderlucht (PL-D450)? Welke foutcode of welk probleem ziet u, en verwarmt het toestel nog?\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 561,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:49:35.972433Z",
+  "synthetic": false,
+  "validation_errors": []
+}

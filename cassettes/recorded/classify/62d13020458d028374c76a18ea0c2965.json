@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004669,
+  "input_hash": "93ae9956a30e7d503c4772b468645c74b01d04d65f318000e8cd331f1e108aaa",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Dag Calora,\n\nWe willen het jaarlijkse onderhoud van onze ketel en de ventilatie in de bakkerij laten doen. Hoe plannen we dat in? Liefst na 11 uur, want 's ochtends bakken we.\n\nGroeten,\nLuc Verstraete",
+    "from": "luc@goudenkorst.example",
+    "from_name": "Luc Verstraete",
+    "subject": "Onderhoud ketel en ventilatie bakkerij"
+  },
+  "input_tokens": 3194,
+  "key": "62d13020458d028374c76a18ea0c2965",
+  "latency_ms": 2148,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "maintenance_booking",
+    "confidence": 0.95,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": "Bakkerij De Gouden Korst",
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Luc Verstraete",
+      "phone": null,
+      "preferred_date": "after 11:00",
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "boiler and ventilation brand and model",
+      "phone number",
+      "preferred day"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Luc Verstraete from Bakkerij De Gouden Korst wants to schedule the annual service of their boiler and ventilation unit at the bakery. He prefers a visit after 11:00 because mornings are busy with baking. No model, brand, or address was provided."
+  },
+  "output_tokens": 295,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:57.039920Z",
+  "synthetic": false,
+  "validation_errors": []
+}

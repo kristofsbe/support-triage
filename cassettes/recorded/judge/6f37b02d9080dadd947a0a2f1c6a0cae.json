@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006276,
+  "input_hash": "08da705debabf7d0b338c6bcb6c1afca1976a83cf46292c934fee568be2d14f1",
+  "input_preview": {
+    "cited": "['KB-FR-009']",
+    "crm": "Customer: Hélène Rousseau; contract: basic (active); installations: ardenne_thermique AT-CONDENSA-30 (AT-LG-16063217-N)",
+    "email": "Subject: Devis pompe à chaleur / offerte warmtepomp\n\nBonjour, goeiedag,\n\nNous aimerions remplacer la vieille chaudière de la pharmacie (Ardenne Thermique, installée en 2016) par une pompe à chaleur. E",
+    "reply": "Bonjour Madame Rousseau,\n\nMerci pour votre demande. Nous établissons volontiers un devis pour remplacer votre chaudière par une pompe à chaleur. Dans un premier temps, un conseiller se rend à la pharm"
+  },
+  "input_tokens": 2448,
+  "key": "6f37b02d9080dadd947a0a2f1c6a0cae",
+  "latency_ms": 5403,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply covers all three questions (quote visit, Brussels premiums, Sunday installation) with details drawn from KB-FR-009, makes no forbidden promises, and honestly defers the Sunday question; the only small weakness is replying in French only although the customer wrote bilingually.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 138,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:43.242290Z",
+  "synthetic": false,
+  "validation_errors": []
+}

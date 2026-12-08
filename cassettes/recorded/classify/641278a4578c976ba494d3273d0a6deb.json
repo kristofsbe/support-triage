@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004756,
+  "input_hash": "f799fed43f939f1601e15b265d1f2be53580c3fbfb5d91debbfb989624bac89f",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Madame, Monsieur,\n\nJe conteste la facture INV-2026-01120 relative au remplacement du débitmètre de ma pompe à chaleur le 20 novembre. J'ai un contrat premium (CTR-10034) qui inclut les pièces et la ma",
+    "from": "celine.leclercq@mail.example",
+    "from_name": "Céline Leclercq",
+    "subject": "Contestation facture INV-2026-01120"
+  },
+  "input_tokens": 3221,
+  "key": "641278a4578c976ba494d3273d0a6deb",
+  "latency_ms": 2559,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "invoice_billing",
+    "confidence": 0.8,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": "CTR-10034",
+      "error_code": null,
+      "invoice_number": "INV-2026-01120",
+      "model": null,
+      "name": "Céline Leclercq",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "brand and model of the heat pump",
+      "installation address",
+      "confirmation of contract coverage terms",
+      "breakdown of charged parts and labour"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "The customer disputes invoice INV-2026-01120 for replacing the flow sensor on her heat pump on 20 November, stating her premium contract CTR-10034 covers parts and labour. She asks for the invoice to be corrected. An agent should check the contract coverage and the invoice."
+  },
+  "output_tokens": 307,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:57.445943Z",
+  "synthetic": false,
+  "validation_errors": []
+}

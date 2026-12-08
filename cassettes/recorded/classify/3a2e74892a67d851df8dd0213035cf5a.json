@@ -1,0 +1,54 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0007351,
+  "input_hash": "7047f7e9e73414f93c09e86bb66b8e16214feaf2a174214367d0ad405778a472",
+  "input_preview": {
+    "attachment_types": "['image/jpeg', 'application/pdf']",
+    "attachments": "['typeplaatje.jpg', 'factuur_installatie_2022.pdf']",
+    "body": "Goedemiddag,\n\nVorige week is jullie technieker langs geweest omdat onze warmtepomp veel lawaai maakte en niet meer verwarmde. Hij stelde vast dat de compressor defect is. We verwarmen nu met de back-u",
+    "from": "frederik.vanacker@postbus.example",
+    "from_name": "Frederik Van Acker",
+    "subject": "Garantieaanvraag compressor warmtepomp"
+  },
+  "input_tokens": 3376,
+  "key": "3a2e74892a67d851df8dd0213035cf5a",
+  "latency_ms": 21128,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "warranty_claim",
+    "confidence": 0.92,
+    "extracted": {
+      "address": null,
+      "brand": "noordwind",
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Frederik Van Acker",
+      "phone": null,
+      "preferred_date": null,
+      "serial": "NW-2229-09716-4"
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "invoice number",
+      "confirmed model code (email says Aqua 12)",
+      "premium contract number",
+      "warranty terms confirming the 10-year compressor coverage",
+      "preferred visit date for compressor repair"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Frederik Van Acker reports that a Noordwind heat pump (serial NW-2229-09716-4), installed by Calora in September 2022, has a failed compressor diagnosed by a technician last week. He is asking whether the compressor is covered by an extended 10-year warranty, and he attached a nameplate photo and the installation invoice. The customer says the home is currently heated by the backup resistance heater."
+  },
+  "output_tokens": 795,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:49:31.499886Z",
+  "synthetic": false,
+  "validation_errors": []
+}

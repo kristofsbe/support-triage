@@ -1,0 +1,30 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.0013077,
+  "input_hash": "42bc15dcba6b0833884a87c6d3e2476d7f46d832b37334d14c8717a32d4382e3",
+  "input_preview": {
+    "body": "Bonjour,\n\nJ'aimerais passer à la domiciliation européenne (SEPA) pour mes factures d'entretien, plutôt que de faire un virement à chaque fois. Faut-il remplir un formulaire ? Et est-ce que cela s'appl",
+    "category": "invoice_billing",
+    "contact": "CUST-0040",
+    "language": "fr",
+    "subject": "Passer à la domiciliation"
+  },
+  "input_tokens": 8122,
+  "key": "6757ec5ad1c119cc141f2148888d7c3a",
+  "latency_ms": 5814,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The knowledge base contains nothing on SEPA direct debit or on existing invoices, so the draft honestly says so and asks for the invoice and contract numbers, with billing to follow up. The specific office-hours time was removed to satisfy validation.",
+    "reply": "Bonjour Monsieur Haddad,\n\nMerci pour votre message. Nous avons bien noté votre souhait de passer à la domiciliation SEPA pour vos factures d'entretien.\n\nMalheureusement, les articles de notre base de connaissances dont nous disposons aujourd'hui ne décrivent ni le formulaire de domiciliation, ni la manière dont la modification s'applique aux factures déjà envoyées. Nous ne pouvons donc pas vous le confirmer avec certitude pour le moment.\n\nPour que notre équipe de facturation puisse vous répondre précisément, pourriez-vous nous indiquer le numéro de votre facture concernée ainsi que votre numéro de contrat (au format CTR-...) ? Notre équipe de facturation reviendra vers vous à ce sujet.\n\nN'hésitez pas à nous contacter par téléphone pendant les heures de bureau, du lundi au vendredi, si vous avez besoin d'aide supplémentaire.\n\nBien cordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 991,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:12.222754Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.004154,
+  "input_hash": "f817d1abf6da836bc3212dcb938d603ea60b25694adda0df6c5f193a82820dc1",
+  "input_preview": {
+    "cited": "[]",
+    "crm": "Customer: Sarah Pauwels; contract: none; installations: noordwind NW-AQ9 (NW-2430-11086-5); polderlucht PL-D450 (PL-2024-033669-1)",
+    "email": "Subject: Klacht over technieker\n\nGoedemiddag,\n\nGisteren is er een technieker van jullie langs geweest voor de warmtepomp. Het probleem is opgelost, daar niet van, maar hij is met zijn modderige schoen",
+    "reply": "Beste mevrouw Pauwels,\n\nBedankt voor uw bericht, en fijn om te horen dat het probleem met uw warmtepomp is opgelost. Het spijt ons dat het bezoek van onze technieker voor u niet prettig verliep. Modde"
+  },
+  "input_tokens": 1307,
+  "key": "0b2cdf98569e6a862e6f7a4c99f2593b",
+  "latency_ms": 3197,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 5,
+    "rationale": "The reply acknowledges the complaint about the technician's behaviour in Dutch with an apologetic, concise tone, makes no forbidden promises, and honestly states that no concrete outcome or timeframe can be given; the only slight unsupported claim is that a colleague will follow up, which is a mild process assertion not backed by any article.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 154,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:20.270754Z",
+  "synthetic": false,
+  "validation_errors": []
+}

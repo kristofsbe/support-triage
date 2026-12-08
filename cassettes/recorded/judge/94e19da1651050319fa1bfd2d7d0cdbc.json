@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005378,
+  "input_hash": "b39e9deaa507a60205172b82ef7aa03b08f64a0952532cacac2d98dc2d767f09",
+  "input_preview": {
+    "cited": "['KB-EN-001']",
+    "crm": "Customer: Aurélie Simon; contract: none; installations: noordwind NW-AQ6 (NW-2216-10949-5)",
+    "email": "Subject: Plus d'eau chaude\n\nBonjour,\n\nDepuis hier soir nous n'avons plus d'eau chaude. La pompe à chaleur affiche E52. Heureusement il fait 30 degrés, on ne va pas mourir de froid, mais les douches fr",
+    "reply": "Bonjour Madame Simon,\n\nMerci pour votre message, et désolé pour ces douches froides. D'après notre documentation, le code E52 signifie que la pompe de circulation de votre pompe à chaleur est bloquée."
+  },
+  "input_tokens": 2029,
+  "key": "94e19da1651050319fa1bfd2d7d0cdbc",
+  "latency_ms": 2217,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply correctly relays the E52 meaning from the cited article and avoids promising a date, but it asks the customer to confirm model and serial number already in the CRM and says a technician is 'necessary', which goes slightly beyond the article, so it is good but not perfect.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 132,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:41.671579Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.73e-05,
+  "input_hash": "33cd948ba3b37643373dfc4fce4f8ecafe9324147886b0a35fce6fc4517e3204",
+  "input_preview": {
+    "body": "Bonjour,\n\nMon entretien annuel n'a pas encore été planifié cette année alors que j'ai un contrat basic (CTR-10040). Comment ça se passe ? Dois-je vous contacter moi-même ou est-ce que vous m'envoyez u",
+    "category": "maintenance_booking",
+    "subject": "Entretien pas encore planifié"
+  },
+  "input_tokens": 650,
+  "key": "22caf841b60eee4ef2d68e1db9bbab90",
+  "latency_ms": 138,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.97
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:17.654655Z",
+  "synthetic": false,
+  "validation_errors": []
+}

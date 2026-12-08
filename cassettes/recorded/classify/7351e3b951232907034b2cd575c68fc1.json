@@ -1,0 +1,54 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006471000000000001,
+  "input_hash": "63f39799dd8f29ee2c55560673463f4aeaa74592165dabdcbc2ae3c6397f04b4",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Madame, Monsieur,\n\nC'est la deuxième fois en quinze jours qu'un technicien passe pour ma chaudière et le code F22 est revenu ce matin. La pression chute toutes les nuits. Je commence sérieusement à pe",
+    "from": "jp.lambert@courrier.example",
+    "from_name": "Jean-Pierre Lambert",
+    "subject": "Encore en panne !"
+  },
+  "input_tokens": 3226,
+  "key": "7351e3b951232907034b2cd575c68fc1",
+  "latency_ms": 3854,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "complaint",
+    "confidence": 0.8,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": "F22",
+      "invoice_number": null,
+      "model": null,
+      "name": "Jean-Pierre Lambert",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "installation address",
+      "brand and model of the boiler",
+      "serial number",
+      "contract number",
+      "dates of previous technician visits",
+      "callback phone number"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Jean-Pierre Lambert reports that his boiler has had its second technician visit in fifteen days, with error code F22 (water pressure too low) returning this morning. He says the pressure drops every night and he must top up water himself each morning, and he is angry because he pays a maintenance contract. He asks for the root cause to be finally found."
+  },
+  "output_tokens": 649,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:53:48.333594Z",
+  "synthetic": false,
+  "validation_errors": []
+}

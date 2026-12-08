@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006396,
+  "input_hash": "e12d1d3709317d25c53712b4b113a311fd9b0e400f1c25c34525d2df54abf1a0",
+  "input_preview": {
+    "cited": "['KB-EN-002']",
+    "crm": "Customer: Frederik Van Acker; contract: premium (active); installations: noordwind NW-AQ12 (NW-2229-09716-4); polderlucht PL-D450 (PL-2022-029559-4)",
+    "email": "Subject: Garantieaanvraag compressor warmtepomp\n\nGoedemiddag,\n\nVorige week is jullie technieker langs geweest omdat onze warmtepomp veel lawaai maakte en niet meer verwarmde. Hij stelde vast dat de co",
+    "reply": "Beste meneer Van Acker,\n\nBedankt voor uw bericht en voor de foto van het typeplaatje en de installatiefactuur. Het spijt ons dat uw warmtepomp niet meer werkt en dat u nu met de back-upweerstand moet "
+  },
+  "input_tokens": 2323,
+  "key": "12b67e091dcc25e841b48c7e840da66e",
+  "latency_ms": 2546,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply correctly avoids a warranty decision, ties the 10-year extended warranty to documented annual maintenance (per KB-EN-002) and asks for the service certificates, though it does not confirm the premium contract's repair coverage or give the 24-hour contact window from the article; the mention of a separate warranty department is mildly unsupported but plausible, and the tone is polite and in Dutch.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 175,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:31.907955Z",
+  "synthetic": false,
+  "validation_errors": []
+}

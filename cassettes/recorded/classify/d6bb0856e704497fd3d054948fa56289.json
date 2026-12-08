@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.000715,
+  "input_hash": "daa3358ff82a87da388d01d40647f7f598facc2941963e828be0bf1d2947a654",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Goedemorgen,\n\nOnze warmtepomp (Noordwind Aqua 9, serienummer NW-2403-05195-0) staat sinds vanochtend op E47 en het huis koelt af. De druk staat op 1,2 bar. Ik heb hem één keer uit en aan gezet, maar d",
+    "from": "hilde.vermeulen@vlaamsmail.example",
+    "from_name": "Hilde Vermeulen",
+    "subject": "Geen verwarming - E47"
+  },
+  "input_tokens": 3235,
+  "key": "d6bb0856e704497fd3d054948fa56289",
+  "latency_ms": 4680,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.93,
+    "extracted": {
+      "address": "Meensesteenweg 166, Roeselare",
+      "brand": "noordwind",
+      "company": null,
+      "contract_number": null,
+      "error_code": "E47",
+      "invoice_number": null,
+      "model": null,
+      "name": "Hilde Vermeulen",
+      "phone": null,
+      "preferred_date": null,
+      "serial": "NW-2403-05195-0"
+    },
+    "language": "nl",
+    "missing_info": [
+      "Model code (e.g. NW-AQ9 or NW-AQ9 variant) not stated; customer wrote 'Aqua 9'",
+      "Phone number for callback",
+      "Preferred date or time slot for visit",
+      "Whether the system is still heating or fully without heat"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Customer Hilde Vermeulen reports her Noordwind heat pump (serial NW-2403-05195-0) shows error E47 (flow sensor fault, no or too little water flow) since this morning, and the house is cooling down. She restarted the unit once without success and reports a pressure of 1.2 bar. She asks for a technician to be sent."
+  },
+  "output_tokens": 783,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:53:32.490114Z",
+  "synthetic": false,
+  "validation_errors": []
+}

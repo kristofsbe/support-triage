@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004492,
+  "input_hash": "cf7b9b679b5639907e95e56aedd6c243b8a1dcd24842385c154d40d81be65428",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour Messieurs-Dames,\n\nMa fille m'a dit qu'il fallait faire l'entretien de la chaudière chaque année. Comment est-ce que je dois faire pour prendre rendez-vous ? Je n'entends plus très bien au télé",
+    "from": "monique.hubert@courrier.example",
+    "from_name": "Monique Hubert",
+    "subject": "Entretien de la chaudière"
+  },
+  "input_tokens": 3197,
+  "key": "f5ef82caab347018548198865c7d3537",
+  "latency_ms": 6136,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "maintenance_booking",
+    "confidence": 0.93,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Monique Hubert",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "installation address",
+      "boiler brand and model",
+      "preferred date for the service visit",
+      "phone number for contact"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Monique Hubert asks how to book the annual boiler service and prefers written communication because she has difficulty hearing on the phone. No brand, model, address or contact phone is given. Reply in writing with the booking options."
+  },
+  "output_tokens": 259,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:49.385565Z",
+  "synthetic": false,
+  "validation_errors": []
+}

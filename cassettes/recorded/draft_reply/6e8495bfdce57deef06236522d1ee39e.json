@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.014126,
+  "input_hash": "5552c0f6413658a7d0f58c3865c83ba956a2c4e16b050a0683e44e0413799343",
+  "input_preview": {
+    "body": "Hallo,\n\nOnze warmtepomp staat sinds vanochtend op E12 en verwarmt niet meer. Ik heb gecontroleerd of de kranen van de vloerverwarming open staan en één keer gereset, maar de fout komt terug.\n\nHet seri",
+    "category": "breakdown",
+    "contact": "CUST-0039",
+    "language": "nl",
+    "subject": "warmtepomp E12"
+  },
+  "input_tokens": 3903,
+  "key": "6e8495bfdce57deef06236522d1ee39e",
+  "latency_ms": 6195,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-004"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "E12 persists after valve check and one reset, so a technician is warranted per KB-NL-004. Missing water pressure and recent works info; serial is in CRM but customer should confirm. No date promised, planning team will follow up. Customer has no service contract, so no response-time claims made.",
+    "reply": "Beste Annelies,\n\nBedankt voor uw bericht. Dat uw warmtepomp niet meer verwarmt, is vervelend. E12 betekent dat de hogedrukbeveiliging is aangesproken: het toestel kan zijn warmte niet voldoende kwijt aan het verwarmingssysteem en schakelt zich af om schade te voorkomen. U hebt de kranen van de vloerverwarming al gecontroleerd en één keer gereset, dat is precies de juiste aanpak. Reset het toestel nu niet opnieuw, want dat lost het probleem niet op en belast de compressor.\n\nVoor een technieker hebben we nog enkele gegevens nodig. Kunt u ons doorgeven:\n- de waterdruk op de manometer (die hoort tussen 1,0 en 2,0 bar te liggen);\n- of er recent werken aan de verwarming zijn gebeurd;\n- het serienummer van het typeplaatje (begint met NW-), zodra u het kunt aflezen.\n\nOver een bezoek kan ik zelf geen afspraak of tijdstip beloven. Zodra we uw gegevens hebben, volgt ons planningsteam dit verder met u op. U kunt ons ook bellen tijdens de kantooruren (ma-vr 08:00-17:30).\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 632,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:59.909826Z",
+  "synthetic": false,
+  "validation_errors": []
+}

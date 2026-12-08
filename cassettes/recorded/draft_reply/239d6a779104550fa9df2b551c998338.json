@@ -1,0 +1,33 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.028068,
+  "input_hash": "49144cc1812d18ae4b625ead830f82e7bb54bd1fd5449e9de41d6639e6d662e2",
+  "input_preview": {
+    "body": "Bonjour,\n\nQuelle est exactement la différence entre le contrat basic et le contrat premium ? J'hésite à passer au premium à l'échéance de mon contrat actuel.\n\nCordialement,\nGrégoire Noël",
+    "category": "general_question",
+    "contact": "CUST-0060",
+    "language": "fr",
+    "subject": "Basic ou premium ?"
+  },
+  "input_tokens": 8414,
+  "key": "239d6a779104550fa9df2b551c998338",
+  "latency_ms": 8944,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-005",
+      "KB-NL-009"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Answered from KB-EN-005/KB-NL-009. Removed the explicit office-hours times that triggered the date validator. No prices quoted; rates only offered in writing on request.",
+    "reply": "Bonjour Monsieur Noël,\n\nMerci pour votre message. Voici les différences entre nos deux contrats.\n\nContrat Basic : l'entretien annuel est inclus, nous traitons votre signalement de panne et vous contactons dans les 48 heures, les pièces ne sont pas incluses et sont facturées séparément, et les pannes se signalent pendant les heures de bureau ou par e-mail.\n\nContrat Premium : l'entretien annuel est inclus, nous vous contactons dans les 24 heures, les pièces et la main-d'œuvre des réparations sont incluses, et la ligne de dépannage est accessible 7 jours sur 7, week-end compris.\n\nCe délai de réponse n'est pas une garantie d'intervention sur place : la date de la visite est fixée par notre équipe de planification et confirmée par SMS.\n\nLe passage de Basic à Premium est possible à tout moment, via support@calora.example ou le portail client, sans attendre l'échéance de votre contrat. Si vous souhaitez connaître les tarifs actuels, n'hésitez pas à nous le demander : nous vous les transmettrons par écrit.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 1124,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:31.312677Z",
+  "synthetic": false,
+  "validation_errors": []
+}

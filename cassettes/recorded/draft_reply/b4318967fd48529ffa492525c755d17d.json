@@ -1,0 +1,30 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.011828,
+  "input_hash": "dfed3d3ee304562b52aee3154d99f6f0595682688dee5f1b522137365e036b08",
+  "input_preview": {
+    "body": "Dear Calora,\n\nI am writing again about the outdoor unit of our heat pump. It was adjusted in September and the fan motor was replaced in October, and now it is loud again, especially at night. Our bed",
+    "category": "complaint",
+    "contact": "CUST-0038",
+    "language": "en",
+    "subject": "Heat pump noise - third time"
+  },
+  "input_tokens": 3779,
+  "key": "b4318967fd48529ffa492525c755d17d",
+  "latency_ms": 4603,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [],
+    "enough_information": false,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "Angry repeat complaint; KB has no article on outdoor unit noise, so no cited articles. Reply acknowledges the call-first and wheelchair requests, defers to planning team without promising date or outcome, and asks for noise details and contact times. Needs human follow-up by an agent, high priority.",
+    "reply": "Dear Mr Johansson,\n\nThank you for writing, and I am sorry the noise has come back. I understand how frustrating this is, especially at night with your bedroom right above the unit, and after already having had it looked at twice.\n\nI have passed on your request to be called before any visit is planned, and I have noted that you use a wheelchair so this can be taken into account. Our planning team and a technician will follow up with you directly about next steps. I cannot say today what the outcome or timing will be, as that needs to be assessed by them.\n\nTo help them prepare, could you reply with a short description of the noise (for example humming, rattling or whistling), when it is loudest, and the best phone number and times to reach you? Our knowledge base does not contain specific guidance on outdoor unit noise, so a technician will need to look into this.\n\nKind regards,\nThe Calora team"
+  },
+  "output_tokens": 427,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:55.535866Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,50 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004382,
+  "input_hash": "e1a431e7c10807a77a586ad8958185238502b4bcfac9ca1f1236e7ba3941df7e",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hi,\n\nOur finance team asks what your standard payment terms are and how we should reference payments. Could you let us know?\n\nBest,\nSam Patel\nBrightdesk Coworking",
+    "from": "sam.patel@brightdesk.example",
+    "from_name": "Sam Patel",
+    "subject": "Invoice payment terms"
+  },
+  "input_tokens": 3127,
+  "key": "b15000f3bbd6d0e63981aed48212f20b",
+  "latency_ms": 2318,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "invoice_billing",
+    "confidence": 0.85,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": "Brightdesk Coworking",
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Sam Patel",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "en",
+    "missing_info": [
+      "customer account or contract number",
+      "which invoice or service the payment relates to"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Sam Patel from Brightdesk Coworking asks for Calora Services' standard payment terms and how payments should be referenced. This is a routine billing information question that can be answered from standard terms."
+  },
+  "output_tokens": 251,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:53:54.581147Z",
+  "synthetic": false,
+  "validation_errors": []
+}

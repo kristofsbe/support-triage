@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005868,
+  "input_hash": "1789af697d075fb6341cc57325568d05039cc57d7973efd5c370334fc11a18c3",
+  "input_preview": {
+    "cited": "['KB-EN-001']",
+    "crm": "Customer: Kevin De Backer; contract: basic (expired); installations: noordwind NW-GEO10 (NW-2037-11634-9)",
+    "email": "Subject: E52!!\n\nGe moogt iemand sturen, de warmtepomp (Geo 10) staat op E52 en da wil nie meer weg. Al twee keer uit en aan gezet. Huis is koud, we zitten hier met dikke truien. Nie gezellig in novemb",
+    "reply": "Beste Kevin,\n\nBedankt voor uw bericht, en onze excuses voor het ongemak. Een koud huis in november is inderdaad geen pretje.\n\nDe foutcode E52 betekent dat de circulatiepomp geblokkeerd is. Open de war"
+  },
+  "input_tokens": 2034,
+  "key": "1d810d5d4fc5c9a711497d058b0035a4",
+  "latency_ms": 2640,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply correctly explains E52 (blocked circulation pump, don't open the unit, contact us) and the no-switch-off warning per KB-EN-001, and refuses to commit to timing, but 'ons planningsteam neemt contact op' is a mild unsupported process claim and the reply is slightly formal ('uw') for an informal Flemish customer and mentions the warranty exclusion without it being needed.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 180,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:29.462287Z",
+  "synthetic": false,
+  "validation_errors": []
+}

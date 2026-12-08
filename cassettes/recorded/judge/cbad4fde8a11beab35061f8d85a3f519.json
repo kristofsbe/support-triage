@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006124,
+  "input_hash": "661e69db5ed8de2bcf7432d540305353b471bce690b932942d69e3f1bffc8c30",
+  "input_preview": {
+    "cited": "['KB-NL-012']",
+    "crm": "Customer: An Claes; contract: premium (active); installations: noordwind NW-AQ12 (NW-2331-02592-4); polderlucht PL-D450 (PL-2023-008187-7)",
+    "email": "Subject: E61 na sneeuw\n\nGoedemorgen,\n\nNa de sneeuw van vannacht geeft onze warmtepomp de code E61. Hij verwarmt nog wel, maar minder goed dan normaal. Er ligt nog een flink pak sneeuw rond het buitent",
+    "reply": "Beste mevrouw Claes,\n\nDank u voor uw bericht. Code E61 betekent dat een ontdooicyclus van de buitenunit mislukt is. Het toestel blijft werken, maar minder efficiënt, wat past bij wat u beschrijft.\n\nU "
+  },
+  "input_tokens": 2282,
+  "key": "cbad4fde8a11beab35061f8d85a3f519",
+  "latency_ms": 2515,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 3,
+    "overall": 4,
+    "rationale": "The reply correctly explains E61 and the snow-clearing and reset steps from KB-NL-012 in polite Dutch, but it invents office hours and a contact email that appear in neither the article nor the CRM, and it implies the serial number starts with 'NW-' although the customer has two installations (a Noordwind and a Polderlucht).",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 156,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:51.470938Z",
+  "synthetic": false,
+  "validation_errors": []
+}

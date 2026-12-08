@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006563,
+  "input_hash": "5552c0f6413658a7d0f58c3865c83ba956a2c4e16b050a0683e44e0413799343",
+  "input_preview": {
+    "body": "Hallo,\n\nOnze warmtepomp staat sinds vanochtend op E12 en verwarmt niet meer. Ik heb gecontroleerd of de kranen van de vloerverwarming open staan en één keer gereset, maar de fout komt terug.\n\nHet seri",
+    "category": "breakdown",
+    "contact": "CUST-0039",
+    "language": "nl",
+    "subject": "warmtepomp E12"
+  },
+  "input_tokens": 3903,
+  "key": "484f6498bb3c8073f48fceadec51c9e3",
+  "latency_ms": 3907,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-004"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Customer reports E12 with no heat and asks for a visit but has no serial number; the KB-NL-004 article covers E12 steps. Asked for serial and pressure, and deferred scheduling to the planning team without promising a date.",
+    "reply": "Beste mevrouw Verhoeven,\n\nBedankt voor uw bericht en het vervelende moment. De foutcode E12 wijst op een beveiliging die is aangesproken omdat de warmte niet goed kwijt kan aan het verwarmingssysteem. U heeft al de vloerverwarmingskranen gecontroleerd en één reset gedaan, wat correct is. Reset het toestel daarna niet opnieuw, want herhaald resetten lost het probleem niet op en belast de compressor.\n\nOm de aanvraag voor een technieker door te geven, hebben wij het serienummer nodig. Dat staat op het typeplaatje van uw Noordwind-warmtepomp en heeft de vorm NW-JJWW-NNNNN-C. Mogen we u vragen het door te sturen wanneer u het kunt nakijken? Ook de waterdruk op de manometer (die tussen 1,0 en 2,0 bar hoort te liggen) is nuttig om te weten.\n\nHet planningsteam neemt daarna contact met u op over een afspraak.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 532,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:11.094511Z",
+  "synthetic": false,
+  "validation_errors": []
+}

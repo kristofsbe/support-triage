@@ -1,0 +1,32 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.026594,
+  "input_hash": "42fafcbce17a4ea6959f949795beb176587912b2ac2a2d6416b2de1c0fef955d",
+  "input_preview": {
+    "body": "Madame, Monsieur,\n\nJe conteste la facture INV-2026-01120 relative au remplacement du débitmètre de ma pompe à chaleur le 20 novembre. J'ai un contrat premium (CTR-10034) qui inclut les pièces et la ma",
+    "category": "invoice_billing",
+    "contact": "CUST-0045",
+    "language": "fr",
+    "subject": "Contestation facture INV-2026-01120"
+  },
+  "input_tokens": 8277,
+  "key": "f3b5c633824ffd916e9af54093c6c3ff",
+  "latency_ms": 8142,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-005"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "KB-EN-005 confirms Premium includes parts and labour; CRM shows an active Premium contract. Whether the invoice is corrected is a billing decision, so no outcome is promised and the case goes to billing. The CTR number cited by the customer is not listed in the CRM, so the agent should check it. The intervention date was removed from the reply.",
+    "reply": "Bonjour Madame Leclercq,\n\nMerci pour votre message concernant la facture INV-2026-01120.\n\nNotre contrat Premium inclut, selon nos conditions, les pièces et la main-d'œuvre pour les réparations, et votre contrat est bien enregistré comme Premium et actif. Nous ne pouvons toutefois pas vous dire ici si la facture sera corrigée : il faut d'abord que notre équipe de facturation vérifie la facture ainsi que le détail de l'intervention concernée.\n\nNous lui transmettons donc votre demande, et elle reviendra vers vous. Si vous disposez d'un rapport d'intervention ou d'un devis relatif au remplacement du débitmètre, n'hésitez pas à nous l'envoyer en réponse à cet e-mail, cela facilitera la vérification.\n\nNous vous remercions de votre patience.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 1004,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:05.645910Z",
+  "synthetic": false,
+  "validation_errors": []
+}

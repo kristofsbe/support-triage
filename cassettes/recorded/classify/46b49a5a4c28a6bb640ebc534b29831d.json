@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.000457,
+  "input_hash": "82263884305f5da5150cfb82eaf1b448e2bc7c3040806d67ee8b5abcc65f69c2",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nMon entretien annuel n'a pas encore été planifié cette année alors que j'ai un contrat basic (CTR-10040). Comment ça se passe ? Dois-je vous contacter moi-même ou est-ce que vous m'envoyez u",
+    "from": "amina.diallo@courrier.example",
+    "from_name": "Amina Diallo",
+    "subject": "Entretien pas encore planifié"
+  },
+  "input_tokens": 3180,
+  "key": "46b49a5a4c28a6bb640ebc534b29831d",
+  "latency_ms": 2098,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "maintenance_booking",
+    "confidence": 0.9,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": "CTR-10040",
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Amina Diallo",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "installation address",
+      "brand and model of the installation",
+      "preferred date for the service visit"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer Amina Diallo asks why her annual service visit has not been scheduled yet this year under basic contract CTR-10040, and whether she should contact Calora herself or wait for a proposal from them. This is a routine booking question that can be answered with the standard scheduling process."
+  },
+  "output_tokens": 278,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:07.296855Z",
+  "synthetic": false,
+  "validation_errors": []
+}

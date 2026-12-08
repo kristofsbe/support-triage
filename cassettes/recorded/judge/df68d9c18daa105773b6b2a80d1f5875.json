@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.003954,
+  "input_hash": "c4c344f613b757bc80fad30d2db68c600ea9513dd78b1b45d160f309c7cf2ff5",
+  "input_preview": {
+    "cited": "[]",
+    "crm": "Customer: Karim Haddad; contract: basic (active); installations: ardenne_thermique AT-COMBI-28 (AT-NM-20060340-D)",
+    "email": "Subject: Passer à la domiciliation\n\nBonjour,\n\nJ'aimerais passer à la domiciliation européenne (SEPA) pour mes factures d'entretien, plutôt que de faire un virement à chaque fois. Faut-il remplir un fo",
+    "reply": "Bonjour Monsieur Haddad,\n\nMerci pour votre message et votre souhait de passer à la domiciliation SEPA pour vos factures d'entretien.\n\nMalheureusement, les informations dont je dispose ne décrivent ni "
+  },
+  "input_tokens": 1277,
+  "key": "df68d9c18daa105773b6b2a80d1f5875",
+  "latency_ms": 1951,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 2,
+    "factual_accuracy": 4,
+    "overall": 3,
+    "rationale": "The reply honestly says it has no information on the SEPA procedure and escalates to billing, which avoids inventing facts, but it does not answer either question (form needed, applicability to existing invoices), and the advice to keep paying by transfer and the request for a contract number are unsupported by any cited article.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 140,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:53.902349Z",
+  "synthetic": false,
+  "validation_errors": []
+}

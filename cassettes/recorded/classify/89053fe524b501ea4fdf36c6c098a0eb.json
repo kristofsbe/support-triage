@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.000457,
+  "input_hash": "7e0714c9ae3df61094ea4b45b199b316d69e1590346d28b7726682bdffb30090",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Dag,\n\nDe ventilatie in het café staat op P5. Stekker 30 seconden uitgetrokken, maar de fout komt terug. Het is niet dringend dringend, maar met de feestdagen zit het hier vol, dus liefst snel.\n\nSteven",
+    "from": "steven@pleintje.example",
+    "from_name": "Steven Mortier",
+    "subject": "Ventilatie café P5"
+  },
+  "input_tokens": 3165,
+  "key": "89053fe524b501ea4fdf36c6c098a0eb",
+  "latency_ms": 2283,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.9,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": "Café 't Pleintje",
+      "contract_number": null,
+      "error_code": "P5",
+      "invoice_number": null,
+      "model": null,
+      "name": "Steven Mortier",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "brand and model of the ventilation unit",
+      "serial number",
+      "preferred visit date and time"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Steven Mortier of Café 't Pleintje reports that the ventilation unit shows error P5 (exhaust fan fault) and returns after a power reset. The café is busy over the holidays, so he wants a quick fix. No safety signal is mentioned."
+  },
+  "output_tokens": 281,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:53:54.383633Z",
+  "synthetic": false,
+  "validation_errors": []
+}

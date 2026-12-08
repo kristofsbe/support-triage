@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004595,
+  "input_hash": "083b803a24870961351e756f5d3161cef531a99b203d84eccd70bf1bc278df26",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hi,\n\nEvery now and then our heat pump shows E05 for a few minutes and then carries on heating as normal. It has happened three times this week. Should someone have a look?\n\nThanks,\nEmma Clarke",
+    "from": "emma.clarke@mail.example",
+    "from_name": "Emma Clarke",
+    "subject": "Heat pump showing E05 now and then"
+  },
+  "input_tokens": 3140,
+  "key": "165d6d3ce1ce7e5d4c41e24768559c24",
+  "latency_ms": 2915,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.85,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": "E05",
+      "invoice_number": null,
+      "model": null,
+      "name": "Emma Clarke",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "en",
+    "missing_info": [
+      "brand and model of the heat pump",
+      "installation address",
+      "serial number",
+      "preferred visit date",
+      "contact phone number"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer Emma Clarke reports her heat pump intermittently shows error E05 (communication error between indoor and outdoor unit) for a few minutes, three times this week, then resumes normal heating. She asks for someone to inspect it. Brand and model are not stated; the error code points to a Noordwind unit."
+  },
+  "output_tokens": 291,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:53:30.741781Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.012214,
+  "input_hash": "b5263d054b51502bbfd5131b03d5d5756efcb706bd0680cdf9538b67610fc05b",
+  "input_preview": {
+    "body": "Bonjour,\n\nNous déménageons fin février. Que se passe-t-il avec notre contrat d'entretien ? Peut-on le transférer à notre nouvelle adresse, ou au nouveau propriétaire de la maison ?\n\nMerci d'avance,\nOl",
+    "category": "general_question",
+    "contact": "CUST-0020",
+    "language": "fr",
+    "subject": "Déménagement et contrat"
+  },
+  "input_tokens": 3607,
+  "key": "5ef0cc6a775dfd2d228b9349d546a937",
+  "latency_ms": 5012,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-005"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The KB has no policy on transferring contracts when moving; only the cancellation notice period is covered (KB-EN-005). Asked for contract number, new address and move date; an agent needs to confirm transfer options.",
+    "reply": "Bonjour Monsieur Gilson,\n\nMerci pour votre message et bonne continuation pour votre déménagement.\n\nLes informations dont nous disposons ne précisent malheureusement pas ce qu'il advient d'un contrat d'entretien en cas de déménagement, ni s'il peut être transféré à une nouvelle adresse ou au nouveau propriétaire. Nous préférons ne pas vous donner une information inexacte. Ce que nous pouvons vous indiquer, c'est que la résiliation d'un contrat est soumise au délai de préavis prévu dans vos conditions contractuelles. Vous les trouverez avec votre confirmation de contrat (numéro CTR-…) et dans votre portail client.\n\nPour que notre équipe puisse vous répondre précisément, pourriez-vous nous communiquer votre numéro de contrat (CTR-…), votre nouvelle adresse et la date exacte du déménagement ? Un collaborateur reviendra ensuite vers vous au sujet de votre contrat.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 500,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:49:45.541629Z",
+  "synthetic": false,
+  "validation_errors": []
+}

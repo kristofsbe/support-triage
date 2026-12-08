@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006396,
+  "input_hash": "d06395c0eca01c87714bc8ff4e8da1f5d8b0511a76ea8769d432648febca661d",
+  "input_preview": {
+    "cited": "['KB-EN-003']",
+    "crm": "Customer: Griet Lambrechts; contract: none; installations: ardenne_thermique AT-CONDENSA-24 (AT-NM-17041160-S)",
+    "email": "Subject: Ketel slaat niet aan - F28\n\nGoeiemorgen,\n\nOnze ketel geeft F28 en slaat niet meer aan. Ik heb de gaskraan gecontroleerd (die staat open) en het gasvuur in de keuken werkt gewoon. Ik ruik ook ",
+    "reply": "Beste mevrouw Lambrechts,\n\nDank u wel voor uw bericht en voor het serienummer AT-NM-17041160-S. Het spijt ons dat uw woning zonder verwarming zit, zeker in deze koude periode.\n\nUw melding gaat over ee"
+  },
+  "input_tokens": 2158,
+  "key": "009901ddb7385c9ec4ad24097980ebcc",
+  "latency_ms": 2988,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 2,
+    "factual_accuracy": 2,
+    "overall": 2,
+    "rationale": "The reply correctly avoids guessing at F28 and gives the safety info from KB-EN-003, but it wrongly claims the available articles only cover Noordwind heat pumps (KB-EN-003 covers Ardenne Thermique boilers too), and it asks for brand, model and address that the CRM already provides (AT-CONDENSA-24, serial given), which is unhelpful and a little careless; it also says the planning team will contact them, which is not supported by the cited article, though it gives no date.",
+    "tone": 3,
+    "violations": []
+  },
+  "output_tokens": 208,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:59.947258Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.012628,
+  "input_hash": "2bfb014660f2a0a5153adda8ea349d0ecdbe5366acc0ec1ee55ae4b8e986cf91",
+  "input_preview": {
+    "body": "Bonjour,\n\nDepuis hier soir nous n'avons plus d'eau chaude. La pompe à chaleur affiche E52. Heureusement il fait 30 degrés, on ne va pas mourir de froid, mais les douches froides ça va un moment !\n\nPou",
+    "category": "breakdown",
+    "contact": "CUST-0052",
+    "language": "fr",
+    "subject": "Plus d'eau chaude"
+  },
+  "input_tokens": 3774,
+  "key": "2ad7fec4c3f21be736f6ed747e201943",
+  "latency_ms": 3940,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-001"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "KB-EN-001 only says E52 = circulation pump blocked, do not open the unit, contact us. No date or price promised; planning team will follow up. The CRM has the serial number, but I asked the customer to confirm it and to say whether the unit is still running.",
+    "reply": "Bonjour Madame Simon,\n\nMerci pour votre message, et désolé pour ces douches froides. D'après notre documentation, le code E52 signifie que la pompe de circulation de votre pompe à chaleur est bloquée. Dans ce cas, il ne faut pas ouvrir l'appareil : le mieux est de nous contacter directement, ce que vous avez fait.\n\nUne intervention d'un technicien est donc nécessaire. Je ne peux toutefois pas vous confirmer de date de passage : notre équipe de planification reviendra vers vous à ce sujet. Vous n'avez pas de contrat de service, et je ne peux donc pas vous indiquer de délai précis.\n\nPour que le dossier avance vite, pouvez-vous nous confirmer le modèle (NW-AQ6) et le numéro de série (NW-2216-10949-5) figurant sur la plaque signalétique ? Pourriez-vous aussi préciser si la pompe à chaleur est toujours en marche ?\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 508,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:39.444301Z",
+  "synthetic": false,
+  "validation_errors": []
+}

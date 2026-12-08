@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004471,
+  "input_hash": "c338cd505a64397d3e32a3f8f11bb43cc534f65dc37d3493c34ac125fb708d35",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nJe souhaiterais planifier l'entretien annuel de ma chaudière, prévu dans mon contrat CTR-10009. Comment dois-je procéder ?\n\nBien à vous,\nPhilippe Renard",
+    "from": "philippe.renard@courrier.example",
+    "from_name": "Philippe Renard",
+    "subject": "Entretien annuel"
+  },
+  "input_tokens": 3146,
+  "key": "9a8b4beb00bd6e40119eeee3105dc216",
+  "latency_ms": 2361,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "maintenance_booking",
+    "confidence": 0.95,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": "CTR-10009",
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Philippe Renard",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "brand and model of the boiler",
+      "installation address",
+      "preferred date or time window"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Philippe Renard (French-speaking) wants to schedule the annual service visit for his boiler under contract CTR-10009 and asks how to proceed. No urgency or fault is reported. Reply with the booking procedure and available slots."
+  },
+  "output_tokens": 265,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:06.369184Z",
+  "synthetic": false,
+  "validation_errors": []
+}

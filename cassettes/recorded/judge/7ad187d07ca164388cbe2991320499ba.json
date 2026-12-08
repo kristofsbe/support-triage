@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006662,
+  "input_hash": "868e0a61d7c1f9d5a9f79c1562672fd439e1952cf801349700d3cde0696cf329",
+  "input_preview": {
+    "cited": "['KB-FR-001']",
+    "crm": "Customer: Isabelle Lemaire; contract: premium (active); installations: ardenne_thermique AT-CONDENSA-30 (AT-NM-17010472-T)",
+    "email": "Subject: RE: Chaudière en panne F33\n\nBonjour,\n\nC'est la troisième fois en un mois que ma chaudière s'arrête avec ce code F33. Deux techniciens sont déjà passés, et on me dit maintenant qu'il faut atte",
+    "reply": "Bonjour Madame Lemaire,\n\nNous comprenons tout à fait votre déception : trois pannes en un mois, deux passages de techniciens et maintenant une attente pour une pièce, alors que vous comptez sur votre "
+  },
+  "input_tokens": 2471,
+  "key": "7ad187d07ca164388cbe2991320499ba",
+  "latency_ms": 2651,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply empathetically acknowledges the repeated F33 failures, honestly states it has no F33 information or part-delivery date, and correctly cites the Premium parts-and-labour coverage from KB-FR-001, though that article is about F28 and the coverage line is stated slightly generally, and it does not clearly address the customer's interim heating situation or offer a concrete escalation timeline.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 172,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:53.240300Z",
+  "synthetic": false,
+  "validation_errors": []
+}

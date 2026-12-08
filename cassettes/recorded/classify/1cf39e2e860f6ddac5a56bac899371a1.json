@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00046290000000000003,
+  "input_hash": "f5ee3f22947dd5f7028de5d2a62dc3cde865cfa6f42d2bb0716cd84315dff685",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Goedemiddag,\n\nGisteren is er een technieker van jullie langs geweest voor de warmtepomp. Het probleem is opgelost, daar niet van, maar hij is met zijn modderige schoenen door heel de gang en de woonka",
+    "from": "sarah.pauwels@postbus.example",
+    "from_name": "Sarah Pauwels",
+    "subject": "Klacht over technieker"
+  },
+  "input_tokens": 3234,
+  "key": "1cf39e2e860f6ddac5a56bac899371a1",
+  "latency_ms": 2719,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "complaint",
+    "confidence": 0.93,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Sarah Pauwels",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "technician name or visit reference",
+      "visit date confirmation",
+      "customer's preferred resolution"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Customer Sarah Pauwels complains that a technician who visited yesterday for her heat pump walked through the hallway and living room in muddy shoes without comment and was curt when she raised it. The heat pump problem itself was resolved. Agent should follow up on the technician conduct complaint."
+  },
+  "output_tokens": 279,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:11.907554Z",
+  "synthetic": false,
+  "validation_errors": []
+}

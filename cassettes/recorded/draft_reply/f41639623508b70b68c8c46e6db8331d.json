@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.013158,
+  "input_hash": "a990007572bd4df74041bdf648ed2d6e4c9799f6a1c6b6da0911417717393bc2",
+  "input_preview": {
+    "body": "Dag Calora,\n\nWe willen het jaarlijkse onderhoud van onze ketel en de ventilatie in de bakkerij laten doen. Hoe plannen we dat in? Liefst na 11 uur, want 's ochtends bakken we.\n\nGroeten,\nLuc Verstraete",
+    "category": "maintenance_booking",
+    "contact": "CUST-0011",
+    "language": "nl",
+    "subject": "Onderhoud ketel en ventilatie bakkerij"
+  },
+  "input_tokens": 3649,
+  "key": "f41639623508b70b68c8c46e6db8331d",
+  "latency_ms": 5638,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Customer wants to book annual service; KB-EN-007 covers the process. The address and contract number are missing per the article, so I asked for them. No date or time slot is promised; only the general 4-8 week timeframe and SMS confirmation are stated.",
+    "reply": "Beste meneer Verstraete,\n\nBedankt voor uw bericht. Uw Premium-contract omvat één onderhoudsbezoek per jaar. U kunt dat aanvragen via het klantenportaal (kies 'Onderhoud aanvragen' en vermeld daar uw voorkeur, bijvoorbeeld 'liefst na 11 uur'), per e-mail naar support@calora.example of telefonisch van maandag tot vrijdag tussen 08:00 en 17:30.\n\nUw voorkeur om na 11 uur langs te komen geven we graag door aan onze planningsploeg. Wilt u ons hiervoor het adres van de bakkerij en uw contractnummer (CTR-…) bezorgen? Dan kunnen wij uw aanvraag correct doorgeven voor de ketel en de ventilatie-unit.\n\nHoud er rekening mee dat het bezoek meestal binnen 4 tot 8 weken na de aanvraag wordt ingepland. De bevestigde datum en het tijdsvenster ontvangt u per sms van onze planningsploeg. Per e-mail bevestigen we nooit een datum. Past het voorstel niet, dan zoeken we een ander moment.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 586,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:02.732078Z",
+  "synthetic": false,
+  "validation_errors": []
+}

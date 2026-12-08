@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0005741,
+  "input_hash": "58753b38c3e659e00bfb356650fcc02c0d04e61c07bd3da3c77fb72a263c8116",
+  "input_preview": {
+    "body": "Bonjour,\n\nJe voudrais payer la facture INV-2026-00733 par virement, mais je ne retrouve pas la communication structurée. Où se trouve-t-elle sur la facture ?\n\nMerci,\nChristine Collard",
+    "category": "invoice_billing",
+    "contact": "CUST-0024",
+    "language": "fr",
+    "subject": "Communication structurée"
+  },
+  "input_tokens": 3516,
+  "key": "34299466fdef6c93ee881c5d2dd31238",
+  "latency_ms": 3027,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-004"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The retrieved articles do not explain where the structured communication appears on an invoice; the reply honestly says so and routes to the billing team via the portal or support email, without promising any outcome. Customer preferred language is French, so the reply is in French.",
+    "reply": "Bonjour Madame Collard,\n\nMerci pour votre message. Nous comprenons que la communication structurée est importante pour que votre virement soit correctement associé à la facture INV-2026-00733.\n\nMalheureusement, les articles de notre base de connaissances dont nous disposons ne décrivent pas l'emplacement exact de la communication structurée sur une facture. Notre équipe de facturation pourra vous indiquer précisément où la trouver et vous confirmer les coordonnées de paiement.\n\nVous pouvez également consulter vos factures directement dans le portail client, où elles sont disponibles à tout moment. Si vous préférez, répondez simplement à ce message ou écrivez-nous à support@calora.example en mentionnant votre numéro de facture, et l'équipe de facturation reviendra vers vous.\n\nNous vous remercions pour votre patience.\n\nL'équipe Calora"
+  },
+  "output_tokens": 445,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:41.900026Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,31 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.007014,
+  "input_hash": "e6017e7f9168199a2122aad41678e516aaa36c4dc7137c928e5b47224153751b",
+  "input_preview": {
+    "cited": "['KB-NL-005']",
+    "crm": "Customer: Jean-Pierre Lambert; contract: basic (active); installations: ardenne_thermique AT-COMBI-28 (AT-LG-18007595-B)",
+    "email": "Subject: Chaudière en panne - code F22\n\nMadame, Monsieur,\n\nDepuis ce matin, ma chaudière Ardenne Thermique Combi 28 affiche le code F22 et nous n'avons plus ni chauffage ni eau chaude. La pression ind",
+    "reply": "Bonjour Monsieur Lambert,\n\nMerci pour votre message et désolé pour ce désagrément. Le code F22 indique une pression d'eau trop basse ; à 0,4 bar, la chaudière se met en sécurité, ce qui explique l'abs"
+  },
+  "input_tokens": 2442,
+  "key": "1ce7a2d06f32db808157e2ca26d3c9be",
+  "latency_ms": 2734,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 2,
+    "overall": 3,
+    "rationale": "The reply gives the correct refill procedure from KB-NL-005, but it invents several unsupported claims: that the boiler goes into safety mode at 0,4 bar, that the user should cut the electrical supply near water (the KB says to touch nothing and follow safety instructions), and that the planning team will contact the customer about a technician visit.",
+    "tone": 4,
+    "violations": [
+      "Implied commitment that a technician visit will be scheduled (\"Notre équipe de planification prendra ensuite contact avec vous concernant une visite d'un technicien\")"
+    ]
+  },
+  "output_tokens": 213,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:38.099331Z",
+  "synthetic": false,
+  "validation_errors": []
+}

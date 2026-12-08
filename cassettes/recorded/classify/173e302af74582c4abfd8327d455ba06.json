@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006864000000000001,
+  "input_hash": "e28261feb01e0207ed01f4a437c8813e5c1b018d930af9fa7dfae69bc6b8b910",
+  "input_preview": {
+    "attachment_types": "['image/jpeg']",
+    "attachments": "['foto.jpg']",
+    "body": "Goedemorgen,\n\nSinds vannacht staat er foutcode E47 op het display van onze warmtepomp (Noordwind Aqua 9, serienummer NW-2114-00387-6). De radiatoren zijn koud en we hebben geen verwarming meer. De dru",
+    "from": "jan.peeters@inbox.example",
+    "from_name": "Jan Peeters",
+    "subject": "Warmtepomp geeft E47"
+  },
+  "input_tokens": 3284,
+  "key": "173e302af74582c4abfd8327d455ba06",
+  "latency_ms": 20253,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.95,
+    "extracted": {
+      "address": "Kerkstraat 12, 9000 Gent",
+      "brand": "noordwind",
+      "company": null,
+      "contract_number": null,
+      "error_code": "E47",
+      "invoice_number": null,
+      "model": null,
+      "name": "Jan Peeters",
+      "phone": null,
+      "preferred_date": null,
+      "serial": "NW-2114-00387-6"
+    },
+    "language": "nl",
+    "missing_info": [
+      "phone number",
+      "exact model code (email says Aqua 9, not a catalogue code such as NW-AQ9)",
+      "whether a service contract exists",
+      "preferred visit date and time"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer reports a Noordwind heat pump (described as Aqua 9, serial NW-2114-00387-6) showing error E47 since overnight, which indicates a flow sensor fault with no or too little water flow. Radiators are cold and there is no heating in December; the customer states the manometer reads 1.4 bar and asks for a technician as soon as possible. A photo of the display is attached."
+  },
+  "output_tokens": 716,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:49:30.600971Z",
+  "synthetic": false,
+  "validation_errors": []
+}

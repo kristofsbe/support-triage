@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.013044,
+  "input_hash": "662d53321112b21c456a85798ed3b72725cc4dc142fe534215811058325829de",
+  "input_preview": {
+    "body": "Bonjour,\n\nC'est la troisième fois en un mois que ma chaudière s'arrête avec ce code F33. Deux techniciens sont déjà passés, et on me dit maintenant qu'il faut attendre une pièce. Pendant ce temps, je ",
+    "category": "complaint",
+    "contact": "CUST-0005",
+    "language": "fr",
+    "subject": "RE: Chaudière en panne F33"
+  },
+  "input_tokens": 4117,
+  "key": "2f585c04e7daa8842be75b1154370a04",
+  "latency_ms": 4043,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-001"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "No KB article covers F33; only KB-FR-001 states Premium includes parts and labour. Complaint is high priority and needs human follow-up from planning. No date, price or outcome promised. Asked for last visit date and report number.",
+    "reply": "Bonjour Madame Lemaire,\n\nNous comprenons tout à fait votre déception : trois pannes en un mois, deux passages de techniciens et maintenant une attente pour une pièce, alors que vous comptez sur votre contrat Premium. Nous en sommes sincèrement désolés.\n\nNos articles ne contiennent malheureusement aucune information sur le code F33, nous ne pouvons donc pas vous en donner la cause ni vous dire quand la pièce arrivera. Nous pouvons en revanche vous confirmer que, avec un contrat Premium, les pièces et la main-d'œuvre sont comprises.\n\nNous transmettons votre message à notre équipe de planification afin qu'elle fasse le point sur votre dossier et revienne vers vous. Pour l'aider, pourriez-vous nous indiquer la date de la dernière visite et, si vous l'avez, le numéro de dossier ou de rapport remis par le technicien ?\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 481,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:50.578325Z",
+  "synthetic": false,
+  "validation_errors": []
+}

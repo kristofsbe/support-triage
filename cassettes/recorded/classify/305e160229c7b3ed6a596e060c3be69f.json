@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0005038,
+  "input_hash": "ec8668e7fd18ddef99ba374f09acf346246713408793893277c7a48414357d18",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour, goeiedag,\n\nNous aimerions remplacer la vieille chaudière de la pharmacie (Ardenne Thermique, installée en 2016) par une pompe à chaleur. Est-ce que vous pouvez passer pour un devis ?\n\nMijn ma",
+    "from": "helene@pharmacieduparvis.example",
+    "from_name": "Hélène Rousseau",
+    "subject": "Devis pompe à chaleur / offerte warmtepomp"
+  },
+  "input_tokens": 3278,
+  "key": "305e160229c7b3ed6a596e060c3be69f",
+  "latency_ms": 2643,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "quote_request",
+    "confidence": 0.9,
+    "extracted": {
+      "address": "Pharmacie du Parvis",
+      "brand": "ardenne_thermique",
+      "company": "Pharmacie du Parvis",
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Hélène Rousseau",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "Site address of the pharmacy",
+      "Phone number",
+      "Model of the existing boiler",
+      "Preferred installation date or Sunday availability",
+      "Heating system size or building details needed for the quote"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Hélène Rousseau of Pharmacie du Parvis asks for a quote to replace their existing Ardenne Thermique gas boiler (installed 2016) with a heat pump. She also asks whether subsidies exist for businesses in Brussels and whether installation can be done on a Sunday so the pharmacy can stay open."
+  },
+  "output_tokens": 352,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:23.690878Z",
+  "synthetic": false,
+  "validation_errors": []
+}

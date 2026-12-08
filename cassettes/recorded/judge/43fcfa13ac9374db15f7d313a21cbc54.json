@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.007576,
+  "input_hash": "fb7ff3865738a52548969111dcec181bf58637994512d92c5913ee2c4bc3e001",
+  "input_preview": {
+    "cited": "['KB-NL-003']",
+    "crm": "Customer: Jan Peeters; contract: premium (active); installations: noordwind NW-AQ9 (NW-2114-00387-6); polderlucht PL-D300 (PL-2021-002022-6)",
+    "email": "Subject: Warmtepomp geeft E47\n\nGoedemorgen,\n\nSinds vannacht staat er foutcode E47 op het display van onze warmtepomp (Noordwind Aqua 9, serienummer NW-2114-00387-6). De radiatoren zijn koud en we hebb",
+    "reply": "Beste meneer Peeters,\n\nBedankt voor uw bericht en het duidelijke overzicht. Wat u beschrijft, E47 op uw Noordwind-warmtepomp, betekent dat de debietsensor te weinig of geen waterstroom detecteert. Een"
+  },
+  "input_tokens": 2313,
+  "key": "43fcfa13ac9374db15f7d313a21cbc54",
+  "latency_ms": 5152,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 2,
+    "overall": 3,
+    "rationale": "The reply correctly explains E47 and the pressure range and gives the self-checks from KB-NL-003, but it invents office hours (maandag tot vrijdag, 08:00 tot 17:30) that appear in no source, and it says a technician request has been received and planning will call, which is not supported and is a commitment the customer can rely on, while also ignoring the Premium weekend option and the 'no technician needed unless E47 recurs' framing partly conflicts with the customer's urgent request.",
+    "tone": 4,
+    "violations": [
+      "Invented office hours (maandag tot vrijdag, 08:00 tot 17:30) not in the knowledge base",
+      "Unsupported claim that an intervention request has been registered and the planning team will contact the customer 'zo snel mogelijk' (implied scheduling commitment)"
+    ]
+  },
+  "output_tokens": 295,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:27.747266Z",
+  "synthetic": false,
+  "validation_errors": []
+}

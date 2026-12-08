@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6712000000000004e-05,
+  "input_hash": "f653ffd33a84ce610d736348c5f517e6e18e576773dabc6ecec68e5ed598357f",
+  "input_preview": {
+    "body": "Hi there,\n\nOur ventilation unit (Polderlucht D300) shows P1 on the little screen. I assume it's the filters? Can I swap them myself, and how do I reset the message afterwards?\n\nThanks,\nMichael",
+    "category": "general_question",
+    "subject": "P1 on ventilation unit"
+  },
+  "input_tokens": 636,
+  "key": "20b09f8e8c83a0431d90f8fb92ca078f",
+  "latency_ms": 243,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.82
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:15.986366Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006764,
+  "input_hash": "0a4c09267bf40ad44130da80bc0dd17bf96e550e17c4a2abda146898e6e3e987",
+  "input_preview": {
+    "cited": "['KB-EN-007', 'KB-EN-004']",
+    "crm": "Customer: Thierry Masson; contract: basic (active); installations: ardenne_thermique AT-COMBI-35 (AT-LG-22042119-C)",
+    "email": "Subject: Technicien jamais venu\n\nMadame, Monsieur,\n\nJ'ai pris congé hier pour l'entretien annuel prévu entre 8h et 12h, confirmé par SMS. Personne n'est venu et personne ne m'a prévenu. J'ai attendu j",
+    "reply": "Bonjour Monsieur Masson,\n\nNous comprenons votre frustration. Vous avez pris congé pour attendre notre technicien, et il est normal que vous attendiez une explication claire et un nouveau rendez-vous.\n"
+  },
+  "input_tokens": 2717,
+  "key": "4f8ee822105c7d1c2f4acc4653e8da0c",
+  "latency_ms": 2457,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply is polite, in French, and correctly avoids promising a date (new date by SMS from planning, per KB-EN-007), but it gives no explanation and only promises one will follow, and it does not convey urgency about the rebooking, so the customer's request is only partly met.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 133,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:52.986903Z",
+  "synthetic": false,
+  "validation_errors": []
+}

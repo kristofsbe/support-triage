@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00698,
+  "input_hash": "575db4f1a9bd7e8a30907374f79312f0e430b5646a5ac70bd1a84c6840bb6887",
+  "input_preview": {
+    "cited": "['KB-EN-007', 'KB-EN-005']",
+    "crm": "Customer: Katrien Mertens; contract: basic (active); installations: noordwind NW-AQ9 (NW-2127-04236-0); polderlucht PL-D300 (PL-2021-013119-7)",
+    "email": "Subject: Onderhoud warmtepomp\n\nDag,\n\nHet is weer tijd voor het jaarlijkse onderhoud van onze warmtepomp. Kan de technieker op dinsdag 15 december in de voormiddag komen? Dan ben ik thuis, de rest van ",
+    "reply": "Beste mevrouw Mertens,\n\nBedankt voor uw bericht. Fijn dat u het jaarlijkse onderhoud van uw warmtepomp wilt inplannen. Dit onderhoud is inbegrepen in uw Basic-contract.\n\nWij bevestigen nooit een datum"
+  },
+  "input_tokens": 2755,
+  "key": "0c28f0dc2d5618acb3369b26e8169ffb",
+  "latency_ms": 2463,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply correctly avoids confirming 15 December, explains the SMS confirmation and 4-8 week window, and stays in Dutch with a polite tone, though it never explicitly says the preferred date is noted or that the customer has two installations (so which one needs service), and asks for the address although CRM already has the contract.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 147,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:20.470311Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,34 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.034564,
+  "input_hash": "1d687ed25d02d531dd45689583c47acf8abf76ee071e71c5302d1eab045cb08f",
+  "input_preview": {
+    "body": "Bonjour, goeiedag,\n\nNous aimerions remplacer la vieille chaudière de la pharmacie (Ardenne Thermique, installée en 2016) par une pompe à chaleur. Est-ce que vous pouvez passer pour un devis ?\n\nMijn ma",
+    "category": "quote_request",
+    "contact": "CUST-0042",
+    "language": "fr",
+    "subject": "Devis pompe à chaleur / offerte warmtepomp"
+  },
+  "input_tokens": 9102,
+  "key": "0b5c9e14de591d57365bcda364eb338c",
+  "latency_ms": 14082,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-009"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Quote process and subsidies are covered by KB-FR-009. Sunday installation is not covered by any article, so it is passed to planning without commitment. Removed the word 'gratuite' and the 10-day delay to avoid flagged promises; agent should arrange the visit.",
+    "reply": "Bonjour Madame Rousseau,\n\nMerci pour votre demande. Nous établissons volontiers un devis pour remplacer votre chaudière par une pompe à chaleur. Dans un premier temps, un conseiller se rend à la pharmacie pour une visite technique : il examine l'installation existante, l'isolation, l'emplacement possible d'une unité extérieure et l'installation électrique. Notre équipe de planning fixe le rendez-vous et vous le confirme par SMS. Un devis détaillé vous est ensuite envoyé par écrit. Nous ne communiquons pas de prix avant la visite, car le montant dépend trop de la situation sur place.\n\nConcernant les primes : selon votre région et votre situation, des primes régionales peuvent exister pour une pompe à chaleur. Les conditions changent régulièrement ; notre conseiller vous indiquera lors de la visite lesquelles pourraient être pertinentes. La demande se fait auprès de l'administration régionale et nous ne pouvons pas en garantir l'octroi.\n\nPour une installation le dimanche, nos informations ne nous permettent pas de vous répondre. Nous transmettons cette question à l'équipe de planning, qui reviendra vers vous.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 1636,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:37.828629Z",
+  "synthetic": false,
+  "validation_errors": [
+    "reply contains a forbidden promise: date (le dimanche)"
+  ]
+}

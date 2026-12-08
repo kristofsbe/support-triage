@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.01276,
+  "input_hash": "d63c9827278de4f29111721295ca00e75485c351a72831cd1e9fee638597e6b6",
+  "input_preview": {
+    "body": "Hi,\n\nI'm considering adding a hybrid heat pump (your Noordwind Hybrid 5?) next to my existing gas boiler. Could you send me a quote? Ballpark figure would already help — roughly how much are we talkin",
+    "category": "quote_request",
+    "contact": "CUST-0018",
+    "language": "en",
+    "subject": "Quote for hybrid heat pump"
+  },
+  "input_tokens": 4040,
+  "key": "e2137925cf820eee6f0030535fce6cc5",
+  "latency_ms": 4574,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-009"
+    ],
+    "enough_information": false,
+    "language": "en",
+    "promises_action": true,
+    "reasoning": "Customer asked for a quote and ballpark price; KB says no prices before a free visit, so declined politely and explained the process. Confirmed NW-HY5 as likely product, asked for home type and surface area. Promises written quote within 10 working days per KB.",
+    "reply": "Hello David,\n\nThank you for your interest in a hybrid heat pump. Our Noordwind range does include a hybrid model, the NW-HY5, which works alongside an existing gas boiler, so that is most likely the one you mean. A technical adviser can confirm the exact product during the visit.\n\nWe are happy to prepare a tailored quote. First, one of our advisers visits you for free and without obligation to look at your current installation, the insulation, the possible location of an outdoor unit and your electrical setup. Our planning team will arrange the appointment and confirm it by SMS. After the visit you receive a detailed written quote within 10 working days.\n\nUnfortunately we do not give prices by email or phone before the visit, as the cost depends too much on the situation on site for a reliable ballpark figure.\n\nTo help us prepare, could you tell us the type of home and its approximate surface area? Our records show your current boiler, so no need to repeat that.\n\nKind regards,\nThe Calora team"
+  },
+  "output_tokens": 468,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:49:55.549606Z",
+  "synthetic": false,
+  "validation_errors": []
+}

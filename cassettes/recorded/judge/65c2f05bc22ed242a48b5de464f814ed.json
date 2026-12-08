@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.007522,
+  "input_hash": "076773e173f255efa58651c0e6f6297a445329293bc0bc55bf443f55c6cc639d",
+  "input_preview": {
+    "cited": "['KB-EN-003', 'KB-EN-004']",
+    "crm": "Unknown sender (no CRM match).",
+    "email": "Subject: Noodnummer\n\nDag,\n\nIk ben klant bij jullie (privé, in Mechelen) maar stuur dit even vanop het werk. Wat is het nummer dat ik moet bellen als er buiten de kantooruren iets mis is met de warmtep",
+    "reply": "Beste meneer Willems,\n\nBedankt voor uw bericht. Voor problemen met uw warmtepomp buiten de kantooruren kunt u ons 24/7 noodnummer bellen: 078 15 99 99. Dit nummer is dag en nacht bereikbaar, ook in he"
+  },
+  "input_tokens": 2756,
+  "key": "65c2f05bc22ed242a48b5de464f814ed",
+  "latency_ms": 2876,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply gives the 24/7 number 078 15 99 99 and correctly explains, per KB-EN-003 and KB-EN-004, that it is for emergencies and for Premium breakdown reports, while Basic contract holders go through office hours or email; the only minor slips are the opening line implying the number covers any heat-pump problem, the slightly ambiguous '48 hours' framing, and a small grammar error ('de contractnummer'), and no forbidden promise is made.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 201,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:49.428566Z",
+  "synthetic": false,
+  "validation_errors": []
+}

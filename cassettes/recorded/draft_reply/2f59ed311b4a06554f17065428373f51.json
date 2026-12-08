@@ -1,0 +1,33 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.0013213,
+  "input_hash": "4ac4f0beb7fb4658caa806f72222ab094ad4f8cdac395a536e77d87e48636676",
+  "input_preview": {
+    "body": "Madame, Monsieur,\n\nJ'ai pris congé hier pour l'entretien annuel prévu entre 8h et 12h, confirmé par SMS. Personne n'est venu et personne ne m'a prévenu. J'ai attendu jusqu'à 14h.\n\nJe trouve cela inadm",
+    "category": "complaint",
+    "contact": "CUST-0027",
+    "language": "fr",
+    "subject": "Technicien jamais venu"
+  },
+  "input_tokens": 8108,
+  "key": "2f59ed311b4a06554f17065428373f51",
+  "latency_ms": 5982,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007",
+      "KB-EN-004"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The articles explain how visits are scheduled by SMS and how to contact support, but contain no procedure for a missed appointment, so the explanation must come from the planning team. The draft promises only that planning will follow up and does not commit to any date.",
+    "reply": "Bonjour Monsieur Masson,\n\nNous comprenons votre frustration. Vous avez pris congé pour attendre notre technicien, et il est normal que vous attendiez une explication claire et un nouveau rendez-vous.\n\nVotre demande a bien été transmise à notre équipe de planification, qui examinera ce qui s'est passé lors de la visite prévue hier et reviendra vers vous. Nous ne pouvons pas vous confirmer ici une date ou un créneau : la nouvelle date vous sera communiquée par SMS par notre équipe de planification, comme pour la visite initiale.\n\nSi vous le souhaitez, vous pouvez également nous contacter par téléphone pendant nos heures de bureau, du lundi au vendredi, ou par e-mail à support@calora.example, en indiquant votre numéro de contrat (CTR-…) afin que nous puissions vous aider plus rapidement.\n\nNous vous prions de nous excuser pour ce désagrément.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 1021,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:50.513764Z",
+  "synthetic": false,
+  "validation_errors": []
+}

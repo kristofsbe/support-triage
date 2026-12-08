@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.012862,
+  "input_hash": "de494069c8634e61a78fe823d1212a65f2d25edf647fbe36c0f9f9f8872c8d39",
+  "input_preview": {
+    "body": "Bonjour Messieurs-Dames,\n\nMa fille m'a dit qu'il fallait faire l'entretien de la chaudière chaque année. Comment est-ce que je dois faire pour prendre rendez-vous ? Je n'entends plus très bien au télé",
+    "category": "maintenance_booking",
+    "contact": "CUST-0036",
+    "language": "fr",
+    "subject": "Entretien de la chaudière"
+  },
+  "input_tokens": 3711,
+  "key": "db03ae5880c1a6a472fff66889c2178a",
+  "latency_ms": 5775,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Customer asked how to book annual service in writing; KB-EN-007 covers email and portal booking and SMS confirmation. No date or price promised. Address and contract number are requested only as content for her booking email; the 4-8 week timeframe was left out to avoid implying a commitment.",
+    "reply": "Bonjour Madame Hubert,\n\nMerci pour votre message. Votre contrat Premium comprend une visite d'entretien par an, et vous pouvez tout à fait faire votre demande par écrit, sans téléphoner.\n\nVoici deux possibilités :\n1. Par e-mail : répondez simplement à ce message ou écrivez à support@calora.example en indiquant votre nom, votre adresse et votre numéro de contrat (CTR-…).\n2. Via le portail client : connectez-vous, choisissez « Demander un entretien » et indiquez vos jours préférés ou vos contraintes éventuelles.\n\nNotre équipe de planification organise les visites par tournées régionales. La date et la plage horaire vous sont ensuite communiquées par SMS, car nous ne confirmons jamais de date précise par e-mail. Si le créneau proposé ne vous convient pas, vous pourrez répondre au SMS ou nous écrire pour en chercher un autre.\n\nN'hésitez pas à nous préciser tout renseignement utile pour l'accès à votre domicile.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 544,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:55.217792Z",
+  "synthetic": false,
+  "validation_errors": []
+}

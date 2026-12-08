@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.01209,
+  "input_hash": "9a966ca055c135fd9dd63ef6aad8551668f531032af480049e320f4107eeaf38",
+  "input_preview": {
+    "body": "Hallo,\n\nIk heb gisteren factuur INV-2026-00412 ontvangen voor het onderhoud van onze ketel. Tegen wanneer moet die betaald zijn, en mag ik gewoon overschrijven via mijn bankapp?\n\nAlvast bedankt!\nSofie",
+    "category": "invoice_billing",
+    "contact": "CUST-0006",
+    "language": "nl",
+    "subject": "Vraag over factuur"
+  },
+  "input_tokens": 3855,
+  "key": "3848267fb238db0e955d4b5dbeac6c07",
+  "latency_ms": 5072,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-006"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "KB-NL-006 covers the 30-day payment term and bank transfer with structured communication; no amounts or dates were quoted and no commitments made.",
+    "reply": "Beste mevrouw Maes,\n\nBedankt voor uw bericht. Onze facturen zijn betaalbaar binnen 30 dagen na factuurdatum. Voor factuur INV-2026-00412 geldt dus die termijn, geteld vanaf de datum die op de factuur staat.\n\nU kunt zeker gewoon overschrijven via uw bankapp. Gebruik daarbij altijd de gestructureerde mededeling (+++…/…/…+++) die op de factuur staat, zodat uw betaling automatisch aan de juiste factuur wordt gekoppeld. Als u liever niet elk jaar zelf overschrijft, kunt u via het klantenportaal of per e-mail ook een SEPA-domiciliëring aanvragen.\n\nHebt u nog vragen over de factuur? Vermeld dan gerust het factuurnummer in uw bericht.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 438,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:49:34.503224Z",
+  "synthetic": false,
+  "validation_errors": []
+}

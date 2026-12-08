@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.7594e-05,
+  "input_hash": "3ee585f89c7c168fd0b425a303a5e7bdaecb9c0eebe57a514b49d7b6fbb9dfec",
+  "input_preview": {
+    "body": "Hoi,\n\nOns buitentoestel blaast soms een grote wolk stoom uit en maakt dan een sissend geluid, vooral 's ochtends als het vriest. Daarna werkt alles weer normaal en het huis is warm. Is dat normaal of ",
+    "category": "general_question",
+    "subject": "Stoom uit warmtepomp normaal?"
+  },
+  "input_tokens": 657,
+  "key": "3fdfce673aa7f8faeb9915e1b7999e00",
+  "latency_ms": 218,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.44
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:17.573702Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006718,
+  "input_hash": "ffb4b373859b1e574a4198ae9e42d661bc0a731603dc636720d903d013a1a435",
+  "input_preview": {
+    "cited": "['KB-FR-009']",
+    "crm": "Customer: Didier Mathieu; contract: none; installations: ardenne_thermique AT-COMBI-28 (AT-NM-18052668-F)",
+    "email": "Subject: Devis ventilation double flux\n\nBonjour,\n\nNous venons de terminer la rénovation de notre maison (nouveaux châssis, isolation de la toiture) et notre architecte nous conseille une ventilation d",
+    "reply": "Bonjour Monsieur Mathieu,\n\nMerci pour votre message et pour vos travaux de rénovation. Nous serons ravis de vous établir un devis pour une ventilation double flux Polderlucht.\n\nLa démarche est simple "
+  },
+  "input_tokens": 2359,
+  "key": "10fd714419144bbc7c789528a648192e",
+  "latency_ms": 3105,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 3,
+    "overall": 4,
+    "rationale": "The reply correctly explains the free-visit quote process, the no-price-before-visit policy and the uncertainty of regional premiums, but it misses that Wavre is in Wallonia (the article only names Flanders and Brussels) and slightly misstates who checks aid (the advisor tells the customer during the visit, and the reply says the team will 'recontact' them), plus it omits the 'free and no-obligation' detail and the 10 working day timeframe is correctly not promised.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 200,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:02.266635Z",
+  "synthetic": false,
+  "validation_errors": []
+}

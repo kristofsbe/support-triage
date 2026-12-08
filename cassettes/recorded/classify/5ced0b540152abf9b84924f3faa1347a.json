@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00045470000000000005,
+  "input_hash": "fa3696e585bc86b5502bdf1cb6d2474c80a48cbf0acd6fe5b479120d443a09a6",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nDepuis hier soir nous n'avons plus d'eau chaude. La pompe à chaleur affiche E52. Heureusement il fait 30 degrés, on ne va pas mourir de froid, mais les douches froides ça va un moment !\n\nPou",
+    "from": "aurelie.simon@courrier.example",
+    "from_name": "Aurélie Simon",
+    "subject": "Plus d'eau chaude"
+  },
+  "input_tokens": 3187,
+  "key": "5ced0b540152abf9b84924f3faa1347a",
+  "latency_ms": 2338,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.93,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": "E52",
+      "invoice_number": null,
+      "model": null,
+      "name": "Aurélie Simon",
+      "phone": null,
+      "preferred_date": "this week",
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "installation address",
+      "brand and model of heat pump",
+      "serial number",
+      "contact phone number",
+      "preferred day this week"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Customer Aurélie Simon reports no hot water since the previous evening and a heat pump displaying error E52 (circulation pump blocked). She asks for a technician visit this week. No safety signal; it is summer so no urgent heating loss."
+  },
+  "output_tokens": 272,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:35.447017Z",
+  "synthetic": false,
+  "validation_errors": []
+}

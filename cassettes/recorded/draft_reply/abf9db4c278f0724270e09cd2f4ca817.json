@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.013858,
+  "input_hash": "96042b8d44387eccb464c9afbee820eff5a9415c7e257084564f84ab0c08a744",
+  "input_preview": {
+    "body": "Goedemiddag,\n\nVorige week is jullie technieker langs geweest omdat onze warmtepomp veel lawaai maakte en niet meer verwarmde. Hij stelde vast dat de compressor defect is. We verwarmen nu met de back-u",
+    "category": "warranty_claim",
+    "contact": "CUST-0046",
+    "language": "nl",
+    "subject": "Garantieaanvraag compressor warmtepomp"
+  },
+  "input_tokens": 4244,
+  "key": "abf9db4c278f0724270e09cd2f4ca817",
+  "latency_ms": 5804,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-002"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "KB only states that the 10-year compressor warranty depends on documented annual maintenance; the decision belongs to the warranty desk. Asked for the service certificates, since we cannot verify them from the email; no outcome promised. Agent should forward the case and attachments to the warranty desk.",
+    "reply": "Beste meneer Van Acker,\n\nBedankt voor uw bericht en voor de foto van het typeplaatje en de installatiefactuur. Wat vervelend dat uw warmtepomp is uitgevallen en dat u nu op de back-upweerstand verwarmt.\n\nUit onze informatie blijkt dat de verlengde garantie van 10 jaar op de compressor afhangt van gedocumenteerd jaarlijks onderhoud. Of de compressor in uw geval onder die garantie valt, kan ik hier niet beoordelen: dat is een beslissing van onze garantiedienst. Ik kan daarover dus geen uitspraak doen of iets beloven.\n\nOm uw dossier vlot te laten behandelen, vragen wij u de onderhoudscertificaten van de voorbije jaren (2023, 2024 en 2025) door te sturen, voor zover u die nog hebt. Wij bezorgen uw aanvraag samen met de bijlagen aan de garantiedienst, die er verder mee aan de slag gaat.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 537,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:49:37.363312Z",
+  "synthetic": false,
+  "validation_errors": []
+}

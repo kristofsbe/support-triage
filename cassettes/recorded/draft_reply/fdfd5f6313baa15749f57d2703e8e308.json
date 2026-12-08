@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.011864,
+  "input_hash": "0b87a6a771d844d1f599e4cf3341cd62cf5dda529ee5d71e6189660d67071cc0",
+  "input_preview": {
+    "body": "Hello,\n\nOut of curiosity: what personal data do you keep about us as customers, and for how long? And if we ever end the contract, how would we ask you to delete it?\n\nKind regards,\nPriya Raman",
+    "category": "general_question",
+    "contact": "CUST-0029",
+    "language": "en",
+    "subject": "Personal data"
+  },
+  "input_tokens": 3552,
+  "key": "fdfd5f6313baa15749f57d2703e8e308",
+  "latency_ms": 4101,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-006"
+    ],
+    "enough_information": true,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "KB-EN-006 fully answers the data, retention and deletion request questions. No dates, prices or decisions promised; the written confirmation is described as standard process from the article.",
+    "reply": "Dear Priya Raman,\n\nThank you for your question. Calora keeps the following data: your contact details (name, address, email, phone), installation details (brand, model, serial number, installation date and service history), contract and billing data (contract and invoice numbers, payment method), and your correspondence with us, including notes from calls and technician visits. If you have told us about a situation that helps us prioritise urgent help, we note that too. We use it to plan maintenance and repairs, send appointment texts, issue invoices, handle manufacturer warranty claims and meet legal obligations. We do not sell your data or use it for third-party advertising.\n\nWe keep your data for as long as your contract runs. After it ends, we delete or anonymise it, except for records we are legally required to keep longer, such as invoices.\n\nTo request deletion, email support@calora.example with the subject line \"Privacy request\", stating your name, address and contract number if you have one. We may ask you to confirm your identity first, and we will confirm in writing once the request is handled. Our full privacy statement is in the customer portal.\n\nKind regards,\nThe Calora team"
+  },
+  "output_tokens": 476,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:46.474692Z",
+  "synthetic": false,
+  "validation_errors": []
+}

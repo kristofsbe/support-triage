@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006705,
+  "input_hash": "d63c9827278de4f29111721295ca00e75485c351a72831cd1e9fee638597e6b6",
+  "input_preview": {
+    "body": "Hi,\n\nI'm considering adding a hybrid heat pump (your Noordwind Hybrid 5?) next to my existing gas boiler. Could you send me a quote? Ballpark figure would already help — roughly how much are we talkin",
+    "category": "quote_request",
+    "contact": "CUST-0018",
+    "language": "en",
+    "subject": "Quote for hybrid heat pump"
+  },
+  "input_tokens": 4040,
+  "key": "de4bbc949c0bc63f1d470945274017d5",
+  "latency_ms": 3974,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-009"
+    ],
+    "enough_information": true,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "Quote process and no-price policy are grounded in KB-FR-009; the visit and quote timing are stated as process, not a promised date. Product name mismatch is flagged for agent confirmation.",
+    "reply": "Hello David,\n\nThank you for getting in touch about adding a hybrid heat pump next to your gas boiler. We would be happy to prepare a quote for you.\n\nThe process starts with a free, no-obligation technical visit. An adviser will come to your home at Kasteelstraat 18 in Overijse to look at your existing installation, the insulation, a possible location for the outdoor unit, and the electrical set-up. The appointment is scheduled by our planning team and confirmed by SMS. You will then receive a written, detailed quote within 10 working days of the visit.\n\nWe do not give prices by email or phone before the visit, because the cost depends too much on the situation on site to give a reliable estimate. During the visit the adviser can also tell you which regional renovation or energy premiums might apply to you, and which documents you will need. Please note that we cannot guarantee any premium, as those are granted by the regional authorities.\n\nYou mentioned the Noordwind Hybrid 5. Our catalogue lists this model as NW-HY5, so we will confirm the exact product with you during the visit. If you have the model or serial number of your current boiler to hand, please include it in your reply so the adviser can prepare.\n\nKind regards,\nThe Calora team"
+  },
+  "output_tokens": 533,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:16.009181Z",
+  "synthetic": false,
+  "validation_errors": []
+}

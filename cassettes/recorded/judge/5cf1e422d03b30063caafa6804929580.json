@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005996,
+  "input_hash": "08c02b60e4924c15a7dc21f7737c273b6b43f268f5806d1c5561874b4734f9bd",
+  "input_preview": {
+    "cited": "['KB-EN-007']",
+    "crm": "Customer: Ilse Van Damme; contract: basic (expired); installations: ardenne_thermique AT-CONDENSA-30 (AT-NM-18046914-V)",
+    "email": "Subject: H07 op ketel\n\nHallo,\n\nOp onze ketel staat sinds gisteren H07. Hij werkt wel nog gewoon. Wat betekent dat? Moet ik iets doen?\n\nGroeten,\nIlse Van Damme\n",
+    "reply": "Beste mevrouw Van Damme,\n\nBedankt voor uw bericht. De melding H07 op uw Ardenne Thermique-ketel is een herinnering dat de jaarlijkse onderhoudsbeurt eraan komt. Het toestel blijft gewoon werken, u hoe"
+  },
+  "input_tokens": 2003,
+  "key": "5cf1e422d03b30063caafa6804929580",
+  "latency_ms": 2394,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply correctly explains that H07 is an annual-service reminder, that the boiler keeps working, and how to book, all in Dutch with a polite tone, but it says the service 'eraan komt' (is coming up) when the KB says it is due, and it ignores that the customer's basic contract is expired (so a one-off service may be needed, and no visit is included), which is a minor accuracy gap; the 4-8 weeks timeframe is stated as typical, not as a promise.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 199,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:36.625923Z",
+  "synthetic": false,
+  "validation_errors": []
+}

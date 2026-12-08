@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006294,
+  "input_hash": "0376b334d0351448ca3cef8e7ee1fe355a14de57ee57d925aabb24d0be686c4d",
+  "input_preview": {
+    "cited": "['KB-NL-012']",
+    "crm": "Customer: Lotte Huysmans; contract: none; installations: noordwind NW-AQ9 (NW-2338-10401-3)",
+    "email": "Subject: Stoom uit warmtepomp normaal?\n\nHoi,\n\nOns buitentoestel blaast soms een grote wolk stoom uit en maakt dan een sissend geluid, vooral 's ochtends als het vriest. Daarna werkt alles weer normaal",
+    "reply": "Beste Lotte,\n\nDank voor uw bericht. Wat u beschrijft is bij een lucht-water-warmtepomp zoals uw Noordwind NW-AQ9 meestal volkomen normaal. Bij temperaturen rond het vriespunt en vochtig weer vormt er "
+  },
+  "input_tokens": 2322,
+  "key": "a925f04d593f69aff674f84f7e8b684d",
+  "latency_ms": 2633,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply directly tells Lotte that steam and hissing during frosty mornings is normal defrost behaviour, using only facts from KB-NL-012 and her CRM-listed NW-AQ9, with useful when-to-contact guidance and no forbidden promises; the formal 'u' register is slightly stiff for a casual email, which is the only minor tone issue.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 165,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:05.191583Z",
+  "synthetic": false,
+  "validation_errors": []
+}

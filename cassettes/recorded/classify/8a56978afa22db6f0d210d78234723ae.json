@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00043640000000000004,
+  "input_hash": "fd9833ccd4b49f90ed872551340171958d4c7b9268b23a7c94fa2fdbee72f8a2",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nNous allons déménager au printemps. Comment se passe le transfert de notre contrat d'entretien ? Le nouveau propriétaire peut-il le reprendre ?\n\nMerci,\nSophie Delvaux",
+    "from": "sophie.delvaux@courrier.example",
+    "from_name": "Sophie Delvaux",
+    "subject": "Déménagement"
+  },
+  "input_tokens": 3149,
+  "key": "8a56978afa22db6f0d210d78234723ae",
+  "latency_ms": 2026,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "general_question",
+    "confidence": 0.9,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Sophie Delvaux",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "current installation address",
+      "new owner details",
+      "planned move date",
+      "contract number"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Sophie Delvaux is moving in spring and asks how the maintenance contract can be transferred and whether the new owner can take it over. This is a general contract question about moving house that can be answered from standard information."
+  },
+  "output_tokens": 243,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:53:47.795127Z",
+  "synthetic": false,
+  "validation_errors": []
+}

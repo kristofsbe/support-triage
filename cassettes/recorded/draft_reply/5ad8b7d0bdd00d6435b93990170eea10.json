@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006322000000000001,
+  "input_hash": "42fafcbce17a4ea6959f949795beb176587912b2ac2a2d6416b2de1c0fef955d",
+  "input_preview": {
+    "body": "Madame, Monsieur,\n\nJe conteste la facture INV-2026-01120 relative au remplacement du débitmètre de ma pompe à chaleur le 20 novembre. J'ai un contrat premium (CTR-10034) qui inclut les pièces et la ma",
+    "category": "invoice_billing",
+    "contact": "CUST-0045",
+    "language": "fr",
+    "subject": "Contestation facture INV-2026-01120"
+  },
+  "input_tokens": 3697,
+  "key": "5ad8b7d0bdd00d6435b93990170eea10",
+  "latency_ms": 3375,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-005"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The Premium contract article supports that parts and labour are covered, but the specific invoice and intervention coverage must be checked by billing; no amounts or corrections are promised. Asking for the serial number to locate the record.",
+    "reply": "Bonjour Madame Leclercq,\n\nMerci pour votre message concernant la facture INV-2026-01120. Nous comprenons votre demande et nous avons bien pris note de votre contestation.\n\nLe contrat Premium couvre, selon nos conditions, les pièces et la main-d'œuvre pour les réparations. Afin de vérifier la couverture de votre contrat (CTR-10034) et le détail de la facture, notre équipe de facturation va examiner votre dossier et reviendra vers vous. Nous ne sommes malheureusement pas en mesure de vous confirmer aujourd'hui le résultat de cette vérification ni une correction de la facture.\n\nPour nous aider à traiter votre dossier plus rapidement, pourriez-vous nous confirmer le numéro de série du débitmètre remplacé ou de votre pompe à chaleur (NW-AQ12, numéro figurant sur la plaque signalétique), ainsi que la référence exacte de la facture, si vous la possédez ? Vous pouvez répondre directement à ce courriel.\n\nNous vous remercions pour votre patience.\n\nL'équipe Calora"
+  },
+  "output_tokens": 525,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:17.066032Z",
+  "synthetic": false,
+  "validation_errors": []
+}

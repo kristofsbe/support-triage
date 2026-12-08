@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.013512,
+  "input_hash": "314068eeabb78afb1a440203784755eef9b8306ab99b504b4a9bc2c2d991953d",
+  "input_preview": {
+    "body": "Goedemorgen,\n\nOnze warmtepomp (Noordwind Aqua 9, serienummer NW-2403-05195-0) staat sinds vanochtend op E47 en het huis koelt af. De druk staat op 1,2 bar. Ik heb hem één keer uit en aan gezet, maar d",
+    "category": "breakdown",
+    "contact": "CUST-0023",
+    "language": "nl",
+    "subject": "Geen verwarming - E47"
+  },
+  "input_tokens": 3976,
+  "key": "f7441edc11dcfcd7ebf960b9bda13371",
+  "latency_ms": 5096,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-003"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Pressure OK and reset done; KB says technician needed if E47 persists. No date promised; planning team will follow up. Missing whether hot water is still available. Customer has no contract so no response-time claim made; agent should prioritise given the house is cooling down.",
+    "reply": "Beste mevrouw Vermeulen,\n\nBedankt voor uw bericht en onze excuses voor het ongemak. U hebt al de juiste stappen gezet: de druk van 1,2 bar ligt binnen het normale bereik (1,0 tot 2,0 bar) en de reset hebt u één keer uitgevoerd. Als de fout E47 blijft terugkomen, ligt de oorzaak waarschijnlijk bij de sensor of de circulatie, en dan is een technieker nodig.\n\nWilt u nog even nakijken of de vuilfilter in de leiding naar de warmtepomp niet verstopt is (sluit eerst de kranen aan beide kanten en volg de handleiding) en of de kranen van de radiatoren of vloerverwarmingskringen open staan? Schakel de warmtepomp ook niet volledig uit, want zonder circulatie kan vorstschade ontstaan.\n\nKunt u ons laten weten of u nog warm water hebt? Uw model en serienummer hebben we al. We geven uw melding door aan het planningsteam, dat contact met u opneemt over het vervolg.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 556,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:37.642612Z",
+  "synthetic": false,
+  "validation_errors": []
+}

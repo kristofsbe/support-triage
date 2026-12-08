@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005472,
+  "input_hash": "e26d6555ab9762fbdabcf0437c8ee6864af1a6705e94852d257291febb782512",
+  "input_preview": {
+    "cited": "['KB-EN-007']",
+    "crm": "Customer: Ilse Van Damme; contract: basic (expired); installations: ardenne_thermique AT-CONDENSA-30 (AT-NM-18046914-V)",
+    "email": "Subject: H07 op ketel\n\nHallo,\n\nOp onze ketel staat sinds gisteren H07. Hij werkt wel nog gewoon. Wat betekent dat? Moet ik iets doen?\n\nGroeten,\nIlse Van Damme\n",
+    "reply": "Beste mevrouw Van Damme,\n\nBedankt voor uw bericht. Op een Ardenne Thermique-ketel is de melding H07 gewoon een herinnering dat het jaarlijks onderhoud aan de beurt is. Het is dus geen storing: de kete"
+  },
+  "input_tokens": 1986,
+  "key": "aa0caddc56d71a8575ce481e06306f56",
+  "latency_ms": 2325,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply correctly explains that H07 on an Ardenne Thermique boiler is an annual service reminder, says the boiler keeps working and that she only needs to book maintenance, and uses the booking channels and SMS confirmation from KB-EN-007, in polite Dutch with no invented facts or forbidden promises.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 150,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:36.281729Z",
+  "synthetic": false,
+  "validation_errors": []
+}

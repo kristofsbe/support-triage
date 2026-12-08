@@ -1,0 +1,32 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.0014522,
+  "input_hash": "de494069c8634e61a78fe823d1212a65f2d25edf647fbe36c0f9f9f8872c8d39",
+  "input_preview": {
+    "body": "Bonjour Messieurs-Dames,\n\nMa fille m'a dit qu'il fallait faire l'entretien de la chaudière chaque année. Comment est-ce que je dois faire pour prendre rendez-vous ? Je n'entends plus très bien au télé",
+    "category": "maintenance_booking",
+    "contact": "CUST-0036",
+    "language": "fr",
+    "subject": "Entretien de la chaudière"
+  },
+  "input_tokens": 8417,
+  "key": "c0de3b6b7ef6103adaee48c1ac7ad12d",
+  "latency_ms": 6942,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Booking options are clear from KB-EN-007 and the customer is on a premium contract, but the boiler brand/model, address and contact phone are missing, so the agent should verify the CRM record and the planning team will confirm the date by SMS.",
+    "reply": "Bonjour Madame Hubert,\n\nMerci pour votre message, et bien sûr nous vous écrirons volontiers. Oui, votre contrat inclut une visite d'entretien par an, et cet entretien est important pour le bon fonctionnement et la sécurité de votre appareil.\n\nVous pouvez demander votre visite de trois façons :\n\n1. Via le portail client : connectez-vous, choisissez « Demander un entretien » et indiquez vos jours de préférence ou vos contraintes.\n2. Par e-mail : écrivez-nous à support@calora.example en indiquant votre nom, votre adresse et votre numéro de contrat (CTR-…).\n3. Par téléphone, pendant les heures de bureau, du lundi au vendredi.\n\nNotre équipe planning organise les visites par tournées régionales, en général dans les 4 à 8 semaines suivant votre demande. La date vous sera confirmée par SMS, car nous ne fixons pas de rendez-vous définitif par e-mail.\n\nPour nous permettre de traiter votre demande, pourriez-vous nous indiquer la marque et le modèle de votre chaudière, ainsi que l'adresse de l'installation et un numéro de téléphone où vous joindre par SMS ?\n\nAvec nos meilleures salutations,\nL'équipe Calora"
+  },
+  "output_tokens": 1221,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:49.265776Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,30 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.012162,
+  "input_hash": "42bc15dcba6b0833884a87c6d3e2476d7f46d832b37334d14c8717a32d4382e3",
+  "input_preview": {
+    "body": "Bonjour,\n\nJ'aimerais passer à la domiciliation européenne (SEPA) pour mes factures d'entretien, plutôt que de faire un virement à chaque fois. Faut-il remplir un formulaire ? Et est-ce que cela s'appl",
+    "category": "invoice_billing",
+    "contact": "CUST-0040",
+    "language": "fr",
+    "subject": "Passer à la domiciliation"
+  },
+  "input_tokens": 3626,
+  "key": "d55f820d18fa74dfa1cb00b5fc78e4d3",
+  "latency_ms": 4631,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The knowledge base has no article on SEPA direct debit, the form or treatment of already-issued invoices, so the draft says so honestly and hands over to the billing team. Asks for contract number; no date, price or outcome is promised.",
+    "reply": "Bonjour Monsieur Haddad,\n\nMerci pour votre message et votre souhait de passer à la domiciliation SEPA pour vos factures d'entretien.\n\nMalheureusement, les informations dont je dispose ne décrivent ni la procédure de domiciliation, ni l'existence d'un formulaire à remplir, ni la façon dont cela s'appliquerait aux factures déjà envoyées. Je ne souhaite donc pas vous donner de réponse approximative.\n\nJe transmets votre demande à notre équipe de facturation, qui reviendra vers vous pour vous indiquer la marche à suivre. En attendant, pour les factures déjà reçues, je vous conseille de continuer à les régler par virement afin d'éviter tout retard, sauf indication contraire de leur part.\n\nSi vous le souhaitez, vous pouvez déjà nous communiquer votre numéro de contrat (CTR-…) en réponse à cet email, ce qui facilitera le traitement de votre demande.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 491,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:51.946740Z",
+  "synthetic": false,
+  "validation_errors": []
+}

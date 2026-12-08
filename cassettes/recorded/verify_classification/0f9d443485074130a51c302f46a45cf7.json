@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6544000000000002e-05,
+  "input_hash": "557ba73cfe3a2f73d8fe02a7e4a9b2caf90d072c9012cd0099d37d7328a96325",
+  "input_preview": {
+    "body": "Bonjour,\n\nJe souhaiterais planifier l'entretien annuel de ma chaudière, prévu dans mon contrat CTR-10009. Comment dois-je procéder ?\n\nBien à vous,\nPhilippe Renard",
+    "category": "maintenance_booking",
+    "subject": "Entretien annuel"
+  },
+  "input_tokens": 632,
+  "key": "0f9d443485074130a51c302f46a45cf7",
+  "latency_ms": 170,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.99
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:16.357768Z",
+  "synthetic": false,
+  "validation_errors": []
+}

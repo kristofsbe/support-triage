@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00655,
+  "input_hash": "66d9b83bf82430c02b5805e4969cd4f0e6cc1af95b08970aa7edaf48643f887d",
+  "input_preview": {
+    "cited": "['KB-EN-007', 'KB-EN-004']",
+    "crm": "Customer: Philippe Renard; contract: premium (active); installations: ardenne_thermique AT-COMBI-35 (AT-LG-23017185-M)",
+    "email": "Subject: Entretien annuel\n\nBonjour,\n\nJe souhaiterais planifier l'entretien annuel de ma chaudière, prévu dans mon contrat CTR-10009. Comment dois-je procéder ?\n\nBien à vous,\nPhilippe Renard\n",
+    "reply": "Bonjour Monsieur Renard, merci pour votre message. Votre contrat comprend bien un entretien annuel de votre chaudière. Vous pouvez demander votre visite de trois manières : via le portail client, rubr"
+  },
+  "input_tokens": 2675,
+  "key": "9e8ea453fe305915d300745c55ec0ed7",
+  "latency_ms": 1711,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply explains the three ways to book, the 4-8 week typical timeframe and SMS confirmation, all supported by KB-EN-007 and the CRM context, in French with a polite, concise tone and without promising a specific date.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 120,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:42.757241Z",
+  "synthetic": false,
+  "validation_errors": []
+}

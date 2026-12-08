@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.01109,
+  "input_hash": "f090e7e43b5cadb023720b78e92207cc34ab5c4c5a9fd710f269baf1b39912e9",
+  "input_preview": {
+    "body": "Hi,\n\nQuick question: what are the payment terms for your invoices? My account is with a Dutch bank — is a normal SEPA transfer fine, and what should I put as the reference?\n\nThanks,\nEmma",
+    "category": "invoice_billing",
+    "contact": "CUST-0050",
+    "language": "en",
+    "subject": "Payment terms"
+  },
+  "input_tokens": 3585,
+  "key": "2f0c404c5e1288557ebf1aef63a77016",
+  "latency_ms": 3888,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-004",
+      "KB-EN-006"
+    ],
+    "enough_information": false,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "None of the retrieved articles cover payment terms, SEPA transfers or payment references, so the question cannot be answered. Draft says so honestly, points to the portal/office hours and asks for the invoice number so billing can follow up.",
+    "reply": "Hi Emma,\n\nThanks for your message. Unfortunately, the information I have available does not cover payment terms, whether transfers from a Dutch bank are accepted, or which payment reference to use, so I don't want to give you an answer that might be wrong.\n\nWhat I can tell you is that your invoices carry an invoice number in the format INV-… and that you can view your invoices in the customer portal. Our billing team can confirm the payment terms and the correct reference for you. To help them, could you reply with the invoice number (INV-…) you are asking about, or let us know if you have not yet received an invoice?\n\nYou can also call us during office hours, Monday to Friday, 08:00-17:30, with any questions about invoices.\n\nKind regards,\nThe Calora team"
+  },
+  "output_tokens": 392,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:15.760184Z",
+  "synthetic": false,
+  "validation_errors": []
+}

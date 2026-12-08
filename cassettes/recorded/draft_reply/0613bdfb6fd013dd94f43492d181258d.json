@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.01197,
+  "input_hash": "d08e94807d6ff57aa746f166f69d26b0ab676a85ed2f64e52c2208625765e377",
+  "input_preview": {
+    "body": "Hi,\n\nEvery now and then our heat pump shows E05 for a few minutes and then carries on heating as normal. It has happened three times this week. Should someone have a look?\n\nThanks,\nEmma Clarke",
+    "category": "breakdown",
+    "contact": "CUST-0050",
+    "language": "en",
+    "subject": "Heat pump showing E05 now and then"
+  },
+  "input_tokens": 3750,
+  "key": "0613bdfb6fd013dd94f43492d181258d",
+  "latency_ms": 3870,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-002"
+    ],
+    "enough_information": false,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "KB-EN-002 covers E05 and says to contact Calora if it returns. The customer didn't state the model or serial number. CRM has a Noordwind NW-AQ6, but it is not confirmed as the unit affected, so I asked for confirmation. No date, price or visit is promised, as she has no contract.",
+    "reply": "Hi Emma,\n\nThanks for getting in touch. E05 is a communication error between the indoor and outdoor unit of a Noordwind heat pump. It is often triggered by a short power cut, a storm or a tripped breaker on one of the two units. If you haven't tried it yet, you can switch the heat pump off at the isolator switch (and the outdoor isolator, if there is one), wait 1 minute, then switch it back on and give it a few minutes to restart.\n\nSince the code keeps returning, a technician should check for a loose connection, damaged cabling or a faulty control board. To pass this on, please reply with the model and the serial number from the rating plate (format NW-YYWW-NNNNN-C), and let us know whether the heat pump is still heating normally between the errors. Our team will then follow up with you about the next steps.\n\nKind regards,\nThe Calora team"
+  },
+  "output_tokens": 447,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:34.696015Z",
+  "synthetic": false,
+  "validation_errors": []
+}

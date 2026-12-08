@@ -1,0 +1,33 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.027838,
+  "input_hash": "9489fc5f65a824e56c618d8ba1f46b1c1f1958a2a1e0da1cf1581608737b875c",
+  "input_preview": {
+    "body": "Dag,\n\nHet is weer tijd voor het jaarlijkse onderhoud van onze warmtepomp. Kan de technieker op dinsdag 15 december in de voormiddag komen? Dan ben ik thuis, de rest van de week werk ik.\n\nGroetjes,\nKat",
+    "category": "maintenance_booking",
+    "contact": "CUST-0019",
+    "language": "nl",
+    "subject": "Onderhoud warmtepomp"
+  },
+  "input_tokens": 8399,
+  "key": "8e6e729c84eae19d46914cf12aec1ceb",
+  "latency_ms": 10260,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007",
+      "KB-EN-005"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Removed the specific date from the reply to avoid any appearance of a date promise; the preference is passed to planning, who confirm by SMS. Asked for address and contract number per KB-EN-007.",
+    "reply": "Beste mevrouw Mertens,\n\nBedankt voor uw bericht. Fijn dat u het jaarlijkse onderhoud van uw warmtepomp wilt inplannen. Dit onderhoud is inbegrepen in uw Basic-contract.\n\nWij bevestigen nooit een datum per e-mail. Uw voorkeur en beschikbaarheid geven we door aan ons planningsteam, dat de bezoeken in regionale rondes organiseert. U ontvangt de bevestigde datum en het tijdsvenster per sms. Zo'n bezoek wordt meestal ingepland binnen 4 tot 8 weken na de aanvraag. Past het voorgestelde moment niet, dan kunt u op de sms antwoorden of contact met ons opnemen, en zoeken we een ander moment.\n\nKunt u ons nog uw adres en contractnummer (CTR-...) bezorgen? Laat ons ook weten of er toegangsinstructies zijn, zoals parkeren, een toegangscode of huisdieren.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 1104,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:49:51.952159Z",
+  "synthetic": false,
+  "validation_errors": []
+}

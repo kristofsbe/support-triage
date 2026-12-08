@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006186,
+  "input_hash": "54f9cd32db9eed93a61f497a110eafae7382ec6547417275ef90107eb88c9f70",
+  "input_preview": {
+    "cited": "['KB-EN-007']",
+    "crm": "Customer: Ruben Smets; contract: premium (active); installations: noordwind NW-HY5 (NW-2436-08757-1); ardenne_thermique AT-COMBI-28 (AT-NM-18062258-B)",
+    "email": "Subject: Fwd: Verslag interventie - garantie\n\nBeste,\n\nZie hieronder het verslag van jullie technieker. Ik dien hierbij mijn garantieaanvraag in voor de vervangen circulatiepomp. De warmtepomp is pas t",
+    "reply": "Beste heer Smets,\n\nBedankt voor uw bericht en voor het doorsturen van het interventieverslag. We hebben uw garantieaanvraag voor de vervangen circulatiepomp van uw Noordwind Hybrid 5 (serienummer NW-2"
+  },
+  "input_tokens": 2258,
+  "key": "905e473778fe684a94c48f615cf8670b",
+  "latency_ms": 2524,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply acknowledges the warranty claim, avoids promising a decision, and sensibly asks for maintenance certificates (supported by KB-EN-007 stating documented maintenance/service certificate is needed for warranty claims), though it slightly overstates by saying the garantieteam will contact them and calls the model 'Hybrid 5' as in the report, which is fine.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 167,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:16.785995Z",
+  "synthetic": false,
+  "validation_errors": []
+}

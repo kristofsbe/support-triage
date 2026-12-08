@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006176,
+  "input_hash": "e90da09743aac833273af708a5e6579147e7ed0bf1c5470a876fb3e87756e7c4",
+  "input_preview": {
+    "cited": "['KB-NL-004']",
+    "crm": "Customer: Annelies Verhoeven; contract: none; installations: noordwind NW-AQ9 (NW-2141-08346-X); polderlucht PL-D450 (PL-2021-025449-4)",
+    "email": "Subject: warmtepomp E12\n\nHallo,\n\nOnze warmtepomp staat sinds vanochtend op E12 en verwarmt niet meer. Ik heb gecontroleerd of de kranen van de vloerverwarming open staan en één keer gereset, maar de f",
+    "reply": "Beste Annelies,\n\nBedankt voor uw bericht. Dat uw warmtepomp niet meer verwarmt, is vervelend. E12 betekent dat de hogedrukbeveiliging is aangesproken: het toestel kan zijn warmte niet voldoende kwijt "
+  },
+  "input_tokens": 2248,
+  "key": "3fb6c2fdbf2b9f13c4b8e744e879c63a",
+  "latency_ms": 2835,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply explains E12, correctly says not to reset again, asks for the info the KB lists (pressure, recent works, serial number) and avoids promising a visit date, though it says the planning team will follow up, which is not in the KB, and it asks for a serial number although the CRM shows an NW-AQ9 serial and does not mention that the Polderlucht unit is a separate installation.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 168,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:02.755014Z",
+  "synthetic": false,
+  "validation_errors": []
+}

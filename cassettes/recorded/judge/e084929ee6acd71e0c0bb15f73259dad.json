@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006282,
+  "input_hash": "6f8390ba92f993507e81e2e0afb48e6c19d0d7cba219005eaabd010217cfd1df",
+  "input_preview": {
+    "cited": "['KB-FR-009']",
+    "crm": "Unknown sender (no CRM match).",
+    "email": "Subject: Offerte warmtepomp\n\nGoedenavond,\n\nOnze gasketel is ruim 20 jaar oud en we denken eraan om over te schakelen op een warmtepomp. Kunnen jullie eens langskomen voor een offerte? Het gaat om een ",
+    "reply": "Beste meneer Van Parys,\n\nBedankt voor uw aanvraag. Een overstap van een gasketel naar een warmtepomp is een goed moment om de mogelijkheden in uw woning te bekijken.\n\nZo werkt het: een van onze advise"
+  },
+  "input_tokens": 2306,
+  "key": "e084929ee6acd71e0c0bb15f73259dad",
+  "latency_ms": 2740,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply correctly explains the free-visit-then-quote process in Dutch, with no prices, dates or premium guarantees, but it never says the visit is free and without obligation or mentions the 10-working-day quote timeline, and it doesn't confirm that his address and phone number were received or that the visit will be scheduled (the 'Tot snel' is slightly presumptuous).",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 167,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:38.817555Z",
+  "synthetic": false,
+  "validation_errors": []
+}

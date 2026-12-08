@@ -1,0 +1,32 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.028594,
+  "input_hash": "839431aa0370371a608a977d1105fd7ba549a3047cf76d00256a7af1db9b9161",
+  "input_preview": {
+    "body": "Goedendag,\n\nWij bouwen een nieuwe woning in Lochristi (oplevering voorjaar 2027) en zoeken een installateur voor een lucht-water warmtepomp met ventilatie systeem D. Kunnen jullie een offerte maken? D",
+    "category": "quote_request",
+    "contact": "None",
+    "language": "nl",
+    "subject": "Offerte warmtepomp nieuwbouw"
+  },
+  "input_tokens": 8737,
+  "key": "4c1eae2353ea353effca0f6652d2b742",
+  "latency_ms": 9766,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-009"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Standard quote process from KB-FR-009; removed the word 'gratis' per validation feedback, no prices, dates or outcomes promised. The article does not explicitly cover new-build plan review, so the agent should confirm scoping and follow up.",
+    "reply": "Beste mevrouw Dewulf,\n\nBedankt voor uw aanvraag en veel succes met uw nieuwbouwproject in Lochristi. Wij maken graag een offerte op maat voor een lucht-water warmtepomp en een ventilatiesysteem D.\n\nZo gaat het in zijn werk: een adviseur komt vrijblijvend bij u langs om de mogelijkheden te bekijken, bijvoorbeeld de plaats voor een buitenunit of luchtkanalen en de elektrische installatie. Onze planning legt de afspraak vast en bevestigt die via sms. Daarna ontvangt u een gedetailleerd schriftelijk voorstel. Vóór het bezoek geven wij geen prijzen door, omdat het bedrag te veel afhangt van de situatie ter plaatse.\n\nUw bouwplannen zijn welkom: u kunt ze als antwoord op deze e-mail doorsturen, samen met een korte beschrijving van de woning (type en ongeveer de oppervlakte). Een collega neemt daarna contact met u op om de vervolgstappen te bespreken.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 1112,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:57.796246Z",
+  "synthetic": false,
+  "validation_errors": []
+}

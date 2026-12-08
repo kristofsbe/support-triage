@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6880000000000004e-05,
+  "input_hash": "88da231cdefc01359db237da2b93b6fbbaf92a854b46f4595a2f4d8b86957317",
+  "input_preview": {
+    "body": "Hi Calora team,\n\nWe'd like to book the annual service for the heat pump and the ventilation system at our coworking space on Rue Royale. What's the best way to arrange this?\n\nBest,\nSam Patel\nFacilitie",
+    "category": "maintenance_booking",
+    "subject": "Annual service booking"
+  },
+  "input_tokens": 640,
+  "key": "5dde4281a3f0ffa492fd241c62609f49",
+  "latency_ms": 175,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.98
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:17.086294Z",
+  "synthetic": false,
+  "validation_errors": []
+}

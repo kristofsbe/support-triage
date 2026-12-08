@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.008476,
+  "input_hash": "5da9d8b8ae207f4f8210faa3a0dbd7fbc68a036d66b979ee65247e689d25ec7e",
+  "input_preview": {
+    "cited": "['KB-FR-001', 'KB-EN-003']",
+    "crm": "Customer: Lieve Goossens; contract: premium (active); installations: ardenne_thermique AT-CONDENSA-24 (AT-LG-16024857-W)",
+    "email": "Subject: Geen verwarming bij mijn moeder\n\nGoedemorgen,\n\nIk schrijf namens mijn moeder, Lieve Goossens, vanaf haar e-mailadres. Haar verwarming is sinds gisterenavond volledig uitgevallen. Op de ketel ",
+    "reply": "Beste meneer Goossens,\n\nBedankt voor uw bericht. Wat vervelend dat uw moeder zonder verwarming zit. Haar ketel (AT-CONDENSA-24) heeft een premiumcontract, dus onderdelen en werkuren zijn inbegrepen.\n\n"
+  },
+  "input_tokens": 3388,
+  "key": "a89531aa534efa351c537cda58995786",
+  "latency_ms": 2868,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 4,
+    "overall": 3,
+    "rationale": "The reply is accurate to the KB and makes no forbidden promises (it explicitly declines to give a date), but it fails to treat the urgency (84-year-old alone at 14°C) by not clearly escalating, not pointing to the office phone or support address, and not asking for the serial number/phone-based dispatch, while also telling the elderly woman to do checks herself when the son is far away.",
+    "tone": 3,
+    "violations": []
+  },
+  "output_tokens": 170,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:09.820395Z",
+  "synthetic": false,
+  "validation_errors": []
+}

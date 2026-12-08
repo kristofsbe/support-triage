@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.013686,
+  "input_hash": "4507360bade114c621aa6e49d90e1d4dea148e3e7c85a04c6683cc5bdda9d26f",
+  "input_preview": {
+    "body": "Hoi,\n\nOns buitentoestel blaast soms een grote wolk stoom uit en maakt dan een sissend geluid, vooral 's ochtends als het vriest. Daarna werkt alles weer normaal en het huis is warm. Is dat normaal of ",
+    "category": "general_question",
+    "contact": "CUST-0049",
+    "language": "nl",
+    "subject": "Stoom uit warmtepomp normaal?"
+  },
+  "input_tokens": 3958,
+  "key": "7ee6b28bdd7705243dfa3748e2754ac0",
+  "latency_ms": 5259,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-012"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Symptoms match a normal defrost cycle described in KB-NL-012; model NW-AQ9 is covered and confirmed in CRM. No promises made, no safety signals.",
+    "reply": "Beste Lotte,\n\nDank voor uw bericht. Wat u beschrijft is bij een lucht-water-warmtepomp zoals uw Noordwind NW-AQ9 meestal volkomen normaal. Bij temperaturen rond het vriespunt en vochtig weer vormt er zich ijs op de lamellen van de buitenunit. Het toestel ontdooit zichzelf dan automatisch. Tijdens zo'n ontdooicyclus stopt de ventilator even, hoort u soms een sissend of klikkend geluid en komt er een wolk stoom uit de unit. Dat is waterdamp, geen rook. Dit duurt meestal enkele minuten en kan bij koud, vochtig weer meerdere keren per uur gebeuren.\n\nU hoeft zich dus geen zorgen te maken zolang alles daarna normaal werkt. Houd wel een halve meter rond de unit vrij en zorg dat het dooiwater kan wegvloeien. Neem contact met ons op bij schurende, ratelende of bonkende geluiden, sterke trillingen, ijs dat blijft hangen of de foutcode E61 die vaak terugkomt. Vermeld dan uw model, serienummer en wanneer het geluid optreedt.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 577,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:02.547755Z",
+  "synthetic": false,
+  "validation_errors": []
+}

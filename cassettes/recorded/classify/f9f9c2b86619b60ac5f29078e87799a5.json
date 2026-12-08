@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0005775,
+  "input_hash": "fe51d8c55d76259016487de4f7cb8ec77c2b58a048e2e2ac6a598341634c226f",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Dag,\n\nIk ben klant bij jullie (privé, in Mechelen) maar stuur dit even vanop het werk. Wat is het nummer dat ik moet bellen als er buiten de kantooruren iets mis is met de warmtepomp?\n\nKoen Willems\nPr",
+    "from": "koen.willems@bouwbureau-verhaegen.example",
+    "from_name": "Koen Willems",
+    "subject": "Noodnummer"
+  },
+  "input_tokens": 3185,
+  "key": "f9f9c2b86619b60ac5f29078e87799a5",
+  "latency_ms": 3474,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "general_question",
+    "confidence": 0.85,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": "Bouwbureau Verhaegen",
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Koen Willems",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "customer or contract number",
+      "heat pump brand and model"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Koen Willems, a private customer in Mechelen who is writing from work, asks which emergency number to call for heat pump problems outside office hours. This is a routine informational question that can be answered from general contact information. No fault or safety signal is described."
+  },
+  "output_tokens": 518,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:46.802153Z",
+  "synthetic": false,
+  "validation_errors": []
+}

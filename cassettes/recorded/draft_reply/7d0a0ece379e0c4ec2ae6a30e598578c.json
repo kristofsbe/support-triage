@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006842,
+  "input_hash": "b88b5ce477022c8c50e60fa216f7a201a8a9b5776a8af6c44e2617e9e5002843",
+  "input_preview": {
+    "body": "Bonjour,\n\nDeux choses :\n\n1) Depuis dimanche, notre ventilation (Polderlucht D300) affiche P4 et on n'entend plus l'air entrer dans les chambres. Je l'ai débranchée 30 secondes comme indiqué dans le ma",
+    "category": "breakdown",
+    "contact": "CUST-0016",
+    "language": "fr",
+    "subject": "Ventilation + facture"
+  },
+  "input_tokens": 4067,
+  "key": "7d0a0ece379e0c4ec2ae6a30e598578c",
+  "latency_ms": 3010,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-010"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "P4 troubleshooting is covered by KB-FR-010, but a technician visit requires planning and the duplicate invoice needs billing review; serial number and filter date are missing. Reply asks for these without promising dates or refunds.",
+    "reply": "Bonjour Madame Benali,\n\nMerci pour votre message, et désolés pour ce désagrément. Le code P4 indique un défaut du ventilateur de pulsion, c'est-à-dire celui qui fait entrer l'air neuf dans le logement. Comme vous l'avez fait, il faut couper l'unité 30 secondes ; si P4 revient, il est nécessaire qu'un technicien inspecte l'appareil. Nous ne pouvons pas réparer le ventilateur à distance, et vous ne devez pas ouvrir le boîtier vous-même.\n\nPour que notre équipe planification puisse vous recontacter rapidement, pourriez-vous nous indiquer le modèle exact et le numéro de série de la plaque signalétique (PL-…) ? Dites-nous aussi si l'unité fonctionne encore partiellement et quand vous avez remplacé les filtres pour la dernière fois.\n\nConcernant la facture INV-2026-00980 reçue en double, notre équipe facturation va examiner votre dossier et vous répondra. Dans l'attente, merci de ne pas effectuer de paiement pour ce doublon.\n\nBien cordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 555,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:03.917342Z",
+  "synthetic": false,
+  "validation_errors": []
+}

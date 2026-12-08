@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.646e-05,
+  "input_hash": "9953ae49501517526f6dba622a1019bac9e038423ccf191d8595a98c0d8ab72a",
+  "input_preview": {
+    "body": "Hello,\n\nOut of curiosity: what personal data do you keep about us as customers, and for how long? And if we ever end the contract, how would we ask you to delete it?\n\nKind regards,\nPriya Raman",
+    "category": "general_question",
+    "subject": "Personal data"
+  },
+  "input_tokens": 630,
+  "key": "2a975ddc0678ef40ee4268e1e8b6d1eb",
+  "latency_ms": 173,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.97
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:17.159996Z",
+  "synthetic": false,
+  "validation_errors": []
+}

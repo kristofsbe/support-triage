@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0117,
+  "input_hash": "c2267e06891d9fa2aa945adf5987327a9dda0764a1d16949179e2a94d174d4d4",
+  "input_preview": {
+    "body": "Bonjour,\n\nJ'ai bien reçu votre facture pour l'entretien de la chaudière. Quel est le délai de paiement, et puis-je payer par simple virement ?\n\nMerci,\nOlivier Gilson",
+    "category": "invoice_billing",
+    "contact": "CUST-0020",
+    "language": "fr",
+    "subject": "Délai de paiement facture"
+  },
+  "input_tokens": 3785,
+  "key": "8f806db9a34d894ed946d6e207f74ace",
+  "latency_ms": 4003,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-007"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The question about the payment deadline (30 days) and bank transfer is fully answered by KB-FR-007. No invoice number was given, but it is not needed for this general answer; it is only mentioned for future questions. No amounts, dates or decisions were promised.",
+    "reply": "Bonjour Monsieur Gilson,\n\nMerci pour votre message. Nos factures sont payables à 30 jours à compter de la date de facture. Vous pouvez tout à fait payer par virement bancaire. Veuillez simplement utiliser la communication structurée (+++…/…/…+++) indiquée sur votre facture : votre paiement sera ainsi automatiquement lié à la bonne facture. Si vous préférez, une domiciliation (SEPA) est également possible, via le portail client ou par e-mail.\n\nSi vous avez une question sur le contenu de la facture, n'hésitez pas à nous écrire en mentionnant son numéro (au format INV-2026-00001), afin que nous puissions la retrouver rapidement.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 413,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:34.814090Z",
+  "synthetic": false,
+  "validation_errors": []
+}

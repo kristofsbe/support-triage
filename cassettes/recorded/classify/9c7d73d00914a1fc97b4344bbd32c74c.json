@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00046140000000000005,
+  "input_hash": "cb2d83acdcddd83fafa9cd6c45d337d55b18ea30fa31bbfd5f03765b62c730ad",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Goeiemiddag,\n\nWat is eigenlijk het verschil tussen jullie basic en premium contract? We hebben nu basic voor de garage.\n\nPatrick Van Hecke\nGarage Van Hecke",
+    "from": "patrick@garagevanhecke.example",
+    "from_name": "Patrick Van Hecke",
+    "subject": "Basic of premium?"
+  },
+  "input_tokens": 3144,
+  "key": "9c7d73d00914a1fc97b4344bbd32c74c",
+  "latency_ms": 2242,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "general_question",
+    "confidence": 0.85,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": "Garage Van Hecke",
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Patrick Van Hecke",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "Site address of the garage installation",
+      "Installed equipment brand and model, if relevant to contract",
+      "Contract number for current basic contract"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Patrick Van Hecke of Garage Van Hecke asks what the difference is between the basic and premium service contracts, and notes they currently have the basic contract for their garage. This is a general product information question that can be answered from contract information. No safety or technical issue is reported."
+  },
+  "output_tokens": 294,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:53:47.233657Z",
+  "synthetic": false,
+  "validation_errors": []
+}

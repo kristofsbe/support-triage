@@ -1,0 +1,32 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.0014011,
+  "input_hash": "5cc4f48a582a87c9d172bc89d98bc14684a620478298358e039bcffeddf49734",
+  "input_preview": {
+    "body": "Goedenavond,\n\nOnze gasketel is ruim 20 jaar oud en we denken eraan om over te schakelen op een warmtepomp. Kunnen jullie eens langskomen voor een offerte? Het gaat om een rijwoning uit 1975, vorig jaa",
+    "category": "quote_request",
+    "contact": "None",
+    "language": "nl",
+    "subject": "Offerte warmtepomp"
+  },
+  "input_tokens": 8646,
+  "key": "915d1ced7450c7cd9c4bb31d0ff22585",
+  "latency_ms": 5779,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-009"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Article KB-FR-009 describes the quote process in French; I used its content to answer in Dutch without promising any date, price or warranty. The planning team sets the visit date, and the customer's address and phone are already in the email, so no further information is needed.",
+    "reply": "Beste meneer Van Parys,\n\nBedankt voor uw aanvraag. Een overstap van een gasketel naar een warmtepomp is een goed moment om de mogelijkheden in uw woning te bekijken.\n\nZo werkt het: een van onze adviseurs komt langs voor een technische visite. Hij bekijkt de bestaande installatie, de isolatie, de mogelijke plaats voor een buitenunit en de elektrische installatie. Het afspraakmoment wordt door onze planning bepaald en u ontvangt de bevestiging per sms. Op basis van die visite ontvangt u een schriftelijk en gedetailleerd voorstel.\n\nWe geven vooraf geen prijs per e-mail of telefonisch, omdat die sterk afhangt van de situatie ter plaatse. Tijdens de visite kan de adviseur ook aangeven welke gewestelijke premies in Vlaanderen eventueel van toepassing kunnen zijn. Die aanvraag verloopt via de overheid; wij kunnen de toekenning ervan niet garanderen.\n\nTot snel,\n\nHet Calora-team"
+  },
+  "output_tokens": 1073,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:36.065768Z",
+  "synthetic": false,
+  "validation_errors": []
+}

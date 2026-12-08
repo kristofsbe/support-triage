@@ -1,0 +1,30 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006039000000000001,
+  "input_hash": "dfed3d3ee304562b52aee3154d99f6f0595682688dee5f1b522137365e036b08",
+  "input_preview": {
+    "body": "Dear Calora,\n\nI am writing again about the outdoor unit of our heat pump. It was adjusted in September and the fan motor was replaced in October, and now it is loud again, especially at night. Our bed",
+    "category": "complaint",
+    "contact": "CUST-0038",
+    "language": "en",
+    "subject": "Heat pump noise - third time"
+  },
+  "input_tokens": 3779,
+  "key": "3987c523206998d046bb30139e63560f",
+  "latency_ms": 2905,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [],
+    "enough_information": false,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "Noise complaint is not covered by the provided articles (E47/P1/safety only), so the reply escalates to planning without promising a date, and asks for error code and serial to diagnose. The customer's request for a call is noted for the planning team.",
+    "reply": "Dear Mr Johansson,\n\nThank you for your message, and I am sorry that the outdoor unit is loud again, especially at night, after the adjustment in September and the fan motor replacement in October. I understand how frustrating it is that this is the third time, and that you are looking for a lasting solution.\n\nThe knowledge base we have available does not describe causes of noise from the outdoor unit or a permanent repair for it, so I cannot give you a diagnosis by email. I have passed your case to our planning team with a note that this is a repeat complaint and that you would like to be called before any visit is arranged. They will follow up with you directly to discuss the next steps.\n\nTo help them, could you tell us whether the noise is constant or comes and goes, and whether any error code is showing on the display of the unit? Please also confirm the serial number of the outdoor unit, which you can find on the rating plate.\n\nWe will take your accessibility needs into account in every step.\n\nKind regards,\n\nThe Calora team"
+  },
+  "output_tokens": 452,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:09.520609Z",
+  "synthetic": false,
+  "validation_errors": []
+}

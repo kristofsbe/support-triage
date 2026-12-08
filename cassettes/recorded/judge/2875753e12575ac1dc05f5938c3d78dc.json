@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.007184,
+  "input_hash": "89141853487d2526052426f665155d4581ba3ee95a31c96ba3168a9d1335d03f",
+  "input_preview": {
+    "cited": "['KB-EN-004', 'KB-EN-003']",
+    "crm": "Unknown sender (no CRM match).",
+    "email": "Subject: Noodnummer\n\nDag,\n\nIk ben klant bij jullie (privé, in Mechelen) maar stuur dit even vanop het werk. Wat is het nummer dat ik moet bellen als er buiten de kantooruren iets mis is met de warmtep",
+    "reply": "Beste meneer Willems,\n\nBedankt voor uw bericht. Onze noodlijn is 078 15 99 99 en is dag en nacht bereikbaar, ook in het weekend en op feestdagen.\n\nDeze lijn is bedoeld voor noodsituaties: een gasgeur "
+  },
+  "input_tokens": 2817,
+  "key": "2875753e12575ac1dc05f5938c3d78dc",
+  "latency_ms": 2284,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 5,
+    "rationale": "The reply gives the 24/7 emergency number and correctly explains from KB-EN-004 and KB-EN-003 when it applies, including the Premium/Basic breakdown distinction, in polite Dutch; the only slight stretch is the portal claim that the contract can be found there, which is supported by the article's 'view your contract' line.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 155,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:54.885002Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.007826,
+  "input_hash": "d25ce0fd9f8a3af2efcabf1c632d55ecda3e23f5275b638edbb41b81a258f63d",
+  "input_preview": {
+    "cited": "['KB-EN-001', 'KB-EN-002']",
+    "crm": "Customer: Aurélie Simon; contract: none; installations: noordwind NW-AQ6 (NW-2216-10949-5)",
+    "email": "Subject: Plus d'eau chaude\n\nBonjour,\n\nDepuis hier soir nous n'avons plus d'eau chaude. La pompe à chaleur affiche E52. Heureusement il fait 30 degrés, on ne va pas mourir de froid, mais les douches fr",
+    "reply": "Bonjour Madame Simon,\n\nMerci pour votre message, et désolé pour cette panne d'eau chaude. Selon notre documentation, le code E52 signale que la pompe de circulation est bloquée. Nous vous demandons do"
+  },
+  "input_tokens": 2858,
+  "key": "5cf0db080b154e75539d61adfe2bb596",
+  "latency_ms": 3001,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 2,
+    "overall": 3,
+    "rationale": "The reply correctly relays that E52 means a blocked circulation pump and not to open the unit, but it invents a phone number (078 15 99 99) and the claim that the planning team will review the request this week, which no article or CRM data supports, and it suggests checking pressure and valves, which KB-EN-001 ties to E47 rather than E52.",
+    "tone": 4,
+    "violations": [
+      "Implied scheduling commitment: planning team will review the visit request \"this week\" and come back with a slot",
+      "Invented phone number 078 15 99 99 not in the sources"
+    ]
+  },
+  "output_tokens": 211,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:42.684341Z",
+  "synthetic": false,
+  "validation_errors": []
+}

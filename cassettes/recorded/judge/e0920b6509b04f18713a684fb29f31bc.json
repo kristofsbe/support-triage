@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.004146,
+  "input_hash": "6fc434be5856b9bac634973a30482d5fb86b2be8384ebea995620d5ba5e9b144",
+  "input_preview": {
+    "cited": "[]",
+    "crm": "Customer: Karim Haddad; contract: basic (active); installations: ardenne_thermique AT-COMBI-28 (AT-NM-20060340-D)",
+    "email": "Subject: Passer à la domiciliation\n\nBonjour,\n\nJ'aimerais passer à la domiciliation européenne (SEPA) pour mes factures d'entretien, plutôt que de faire un virement à chaque fois. Faut-il remplir un fo",
+    "reply": "Bonjour Monsieur Haddad,\n\nMerci pour votre message. Nous avons bien noté votre souhait de passer à la domiciliation SEPA pour vos factures d'entretien.\n\nMalheureusement, les articles de notre base de "
+  },
+  "input_tokens": 1278,
+  "key": "e0920b6509b04f18713a684fb29f31bc",
+  "latency_ms": 2712,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 2,
+    "factual_accuracy": 3,
+    "overall": 3,
+    "rationale": "The reply honestly says the knowledge base has no information on the SEPA form or on already-sent invoices, so it does not answer either question, but it escalates sensibly and in polite French; the 'CTR-...' contract format and the phone hours (Monday to Friday, office hours) are not supported by any cited article or CRM data, so they are unsupported details.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 159,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:14.939655Z",
+  "synthetic": false,
+  "validation_errors": []
+}

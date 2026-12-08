@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006186,
+  "input_hash": "e6915a9c35b4fd9999ec44b83d517bb1336afb7d5834059aec05f5d0de64a6b3",
+  "input_preview": {
+    "cited": "['KB-FR-010']",
+    "crm": "Customer: Fatima Benali; contract: none; installations: ardenne_thermique AT-COMBI-28 (AT-NM-19025816-U); polderlucht PL-D300 (PL-2019-011475-9)",
+    "email": "Subject: Ventilation + facture\n\nBonjour,\n\nDeux choses :\n\n1) Depuis dimanche, notre ventilation (Polderlucht D300) affiche P4 et on n'entend plus l'air entrer dans les chambres. Je l'ai débranchée 30 s",
+    "reply": "Bonjour Madame Benali,\n\nMerci pour votre message. Vous avez déjà fait le bon geste en débranchant l'unité pendant 30 secondes. Comme P4 (défaut du ventilateur de pulsion) revient, nous devons la faire"
+  },
+  "input_tokens": 2363,
+  "key": "3ae04e568f20976198ac988a93916df0",
+  "latency_ms": 2499,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply correctly handles P4 per KB-FR-010 and appropriately defers the duplicate invoice question to billing, but it adds unsupported claims (the planning team will recontact the customer, and advice not to pay the invoice) and omits the serial number and model details the article asks for, which the CRM already has.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 146,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:51.500759Z",
+  "synthetic": false,
+  "validation_errors": []
+}

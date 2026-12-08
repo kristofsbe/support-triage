@@ -1,0 +1,34 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.0013955,
+  "input_hash": "be51525757de6aadd59899ba66cddbedca4962f1cd4df30ca8f9465b8441b067",
+  "input_preview": {
+    "body": "Bonjour,\n\nMon entretien annuel n'a pas encore été planifié cette année alors que j'ai un contrat basic (CTR-10040). Comment ça se passe ? Dois-je vous contacter moi-même ou est-ce que vous m'envoyez u",
+    "category": "maintenance_booking",
+    "contact": "CUST-0057",
+    "language": "fr",
+    "subject": "Entretien pas encore planifié"
+  },
+  "input_tokens": 8135,
+  "key": "4fd27ad678bc573df41ccbe64dda8b4b",
+  "latency_ms": 6604,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007",
+      "KB-EN-005",
+      "KB-EN-004"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Routine booking question answered from KB-EN-007 (booking channels, 4-8 week timing, SMS confirmation). Removed the specific office-hours times that the validator flagged; the CRM confirms an active basic contract but not this year's visit status, so the agent may want to check planning status.",
+    "reply": "Bonjour Madame Diallo,\n\nMerci pour votre message. Votre contrat Basic inclut bien un entretien annuel. Vous pouvez demander votre visite de trois façons : via le portail client (rubrique « Demander un entretien », où vous indiquez vos disponibilités), par e-mail à support@calora.example en précisant votre nom, votre adresse et votre numéro de contrat CTR-10040, ou par téléphone pendant les heures de bureau, du lundi au vendredi.\n\nNotre équipe de planification organise les visites par tournées régionales. En général, la visite a lieu dans les 4 à 8 semaines suivant votre demande. Nous ne confirmons jamais une date par e-mail : vous recevrez la date et la plage horaire par SMS de notre équipe de planification. Si le créneau proposé ne vous convient pas, répondez simplement au SMS et nous chercherons une autre solution.\n\nSi votre chaudière affiche le code H07, il s'agit simplement d'un rappel que l'entretien annuel est à effectuer ; l'appareil continue de fonctionner normalement.\n\nBien cordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 1164,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:27.138686Z",
+  "synthetic": false,
+  "validation_errors": []
+}

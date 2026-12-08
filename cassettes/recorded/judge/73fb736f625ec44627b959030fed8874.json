@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005748,
+  "input_hash": "a7972611ceeef4bbee1d1276428e3032b59c60b42f2ce00d703539a4a81aeeaf",
+  "input_preview": {
+    "cited": "['KB-NL-004']",
+    "crm": "Customer: Annelies Verhoeven; contract: none; installations: noordwind NW-AQ9 (NW-2141-08346-X); polderlucht PL-D450 (PL-2021-025449-4)",
+    "email": "Subject: warmtepomp E12\n\nHallo,\n\nOnze warmtepomp staat sinds vanochtend op E12 en verwarmt niet meer. Ik heb gecontroleerd of de kranen van de vloerverwarming open staan en één keer gereset, maar de f",
+    "reply": "Beste mevrouw Verhoeven,\n\nBedankt voor uw bericht en het vervelende moment. De foutcode E12 wijst op een beveiliging die is aangesproken omdat de warmte niet goed kwijt kan aan het verwarmingssysteem."
+  },
+  "input_tokens": 2164,
+  "key": "73fb736f625ec44627b959030fed8874",
+  "latency_ms": 2524,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 3,
+    "overall": 4,
+    "rationale": "The reply correctly explains E12, warns against further resets and asks for the serial number and water pressure as the article requires, but it invents details not in the KB (the typeplaatje location and the NW-JJWW-NNNNN-C format) and leaves out the contact route, though it does not promise a date or price.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 142,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:13.629431Z",
+  "synthetic": false,
+  "validation_errors": []
+}

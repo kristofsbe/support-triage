@@ -1,0 +1,50 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00045740000000000006,
+  "input_hash": "4201c2275cd7de907782d5c9898a3487355ede003baf61b177dc709a6fedf6eb",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nPour notre comptabilité : quel est le délai de paiement de vos factures, et que se passe-t-il en cas de retard (frais de rappel) ?\n\nCordialement,\nMarc Rousseau\nComptabilité – Pharmacie du Pa",
+    "from": "compta@pharmacieduparvis.example",
+    "from_name": "Marc Rousseau",
+    "subject": "Délai de paiement"
+  },
+  "input_tokens": 3164,
+  "key": "324853fa7c6d0dab661729563b606f53",
+  "latency_ms": 2594,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "general_question",
+    "confidence": 0.8,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": "Pharmacie du Parvis",
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Marc Rousseau",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "customer number or contract reference",
+      "invoice number if question concerns a specific invoice"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Marc Rousseau from the accounts department of Pharmacie du Parvis asks what the payment term for Calora invoices is and whether late payment triggers reminder fees. This is a general billing-policy question that can be answered from standard information, though it touches on invoicing terms."
+  },
+  "output_tokens": 282,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:55.841468Z",
+  "synthetic": false,
+  "validation_errors": []
+}

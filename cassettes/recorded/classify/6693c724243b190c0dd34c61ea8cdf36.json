@@ -1,0 +1,49 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00043870000000000004,
+  "input_hash": "5d7ce45ab10d2b2e66182c174ded6713a463e71e607b96bf09828f1f8f8ba039",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nJe voudrais payer la facture INV-2026-00733 par virement, mais je ne retrouve pas la communication structurée. Où se trouve-t-elle sur la facture ?\n\nMerci,\nChristine Collard",
+    "from": "christine.collard@mail.example",
+    "from_name": "Christine Collard",
+    "subject": "Communication structurée"
+  },
+  "input_tokens": 3142,
+  "key": "6693c724243b190c0dd34c61ea8cdf36",
+  "latency_ms": 2181,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "invoice_billing",
+    "confidence": 0.95,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": "INV-2026-00733",
+      "model": null,
+      "name": "Christine Collard",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "invoice copy or layout to locate structured communication"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer asks where to find the structured payment reference (communication structurée) on invoice INV-2026-00733 so she can pay by bank transfer. This is a routine billing question that can be answered with general payment information."
+  },
+  "output_tokens": 249,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:12.008608Z",
+  "synthetic": false,
+  "validation_errors": []
+}

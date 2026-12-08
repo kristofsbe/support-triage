@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005454,
+  "input_hash": "dfd39d598061ceef2795b1649b7edd8724144a1dd784c39eff710a0ab7d1998a",
+  "input_preview": {
+    "cited": "['KB-EN-007']",
+    "crm": "Customer: Luc Verstraete; contract: premium (active); installations: ardenne_thermique AT-CONDENSA-30 (AT-NM-19020062-T); polderlucht PL-D450 (PL-2021-009009-6)",
+    "email": "Subject: Onderhoud ketel en ventilatie bakkerij\n\nDag Calora,\n\nWe willen het jaarlijkse onderhoud van onze ketel en de ventilatie in de bakkerij laten doen. Hoe plannen we dat in? Liefst na 11 uur, wan",
+    "reply": "Beste meneer Verstraete,\n\nBedankt voor uw bericht. Uw Premium-contract omvat één onderhoudsbezoek per jaar. U kunt dat aanvragen via het klantenportaal (kies 'Onderhoud aanvragen' en vermeld daar uw v"
+  },
+  "input_tokens": 2097,
+  "key": "9de91ad29c1f25262abe2c9794a410d0",
+  "latency_ms": 2810,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply answers how to book maintenance in Dutch, passes on the after-11 preference, and accurately cites the KB's booking channels, 4-8 week timeframe and SMS-only confirmation, with no invented facts or forbidden promises.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 126,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:05.552815Z",
+  "synthetic": false,
+  "validation_errors": []
+}

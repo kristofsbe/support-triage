@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.013564,
+  "input_hash": "41ee33f3bc2fafdf525e7bfb0c1c67bf2f3f596713247ac93f6d6ca7730c06dd",
+  "input_preview": {
+    "body": "Dag,\n\nHoe kan ik het jaarlijkse onderhoud van mijn hybride warmtepomp en de ketel inplannen?\n\nGroeten,\nJonas Desmet",
+    "category": "maintenance_booking",
+    "contact": "CUST-0033",
+    "language": "nl",
+    "subject": "Onderhoud inplannen"
+  },
+  "input_tokens": 3777,
+  "key": "7deff7aad1c6f889859912a497e03917",
+  "latency_ms": 6122,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Booking steps and the 4-8 week planning range come from KB-EN-007; no date is promised. Asked for the installation address and contract number (CTR-…) to pre-fill the request, so enough_information=false. The CRM lists a Noordwind NW-HY5 and an Ardenne Thermique boiler, but I did not assume which appliances he means.",
+    "reply": "Beste Jonas,\n\nBedankt voor uw bericht. Het jaarlijkse onderhoud zit inbegrepen in uw Basic-contract, dus u kunt uw bezoek gewoon aanvragen. Dat kan op drie manieren:\n\n1. Via het klantenportaal: kies 'Onderhoud aanvragen' en geef uw voorkeurdagen of beperkingen door.\n2. Per e-mail: schrijf naar support@calora.example met uw naam, adres en contractnummer (CTR-…).\n3. Telefonisch, op werkdagen van 08:00 tot 17:30.\n\nOnze planningsdienst plant het bezoek meestal binnen 4 tot 8 weken na uw aanvraag. U ontvangt de definitieve datum en het tijdvenster per sms. Een concrete datum bevestigen wij nooit per e-mail.\n\nOm uw aanvraag vlot te laten verlopen, kunt u ons het adres van de installatie en uw contractnummer bezorgen, en laten weten of u beide toestellen (de warmtepomp en de ketel) in één bezoek wilt laten nazien.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 601,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:36.939252Z",
+  "synthetic": false,
+  "validation_errors": []
+}

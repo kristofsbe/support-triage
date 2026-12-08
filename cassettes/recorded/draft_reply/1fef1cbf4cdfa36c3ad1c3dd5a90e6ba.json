@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.012166,
+  "input_hash": "4f6a6696318e32409505fef062a17e8accc9290418b7795ba8da0accfe639f88",
+  "input_preview": {
+    "body": "Hi,\n\nOur heat pump has been showing E21 since this morning and it has stopped heating. The house is down to 16°C. I already reset it twice but the error comes back after a few minutes.\n\nSerial number:",
+    "category": "breakdown",
+    "contact": "CUST-0029",
+    "language": "en",
+    "subject": "Heat pump error E21 - no heating"
+  },
+  "input_tokens": 3773,
+  "key": "1fef1cbf4cdfa36c3ad1c3dd5a90e6ba",
+  "latency_ms": 4142,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-002"
+    ],
+    "enough_information": true,
+    "language": "en",
+    "promises_action": true,
+    "reasoning": "KB-EN-002 covers E21 (needs certified technician, no repeated resets) and the Premium 24h contact commitment. Serial and model match CRM. No visit date promised; planning team will follow up. Flagged promises_action because the 24h contact window is stated.",
+    "reply": "Dear Priya,\n\nThank you for your message and for including your serial number (NW-2233-06428-3). We're sorry to hear the house has cooled down to 16°C.\n\nE21 means the pressure in the refrigerant circuit is too low, which usually points to a leak or a problem in the sealed circuit. Please don't reset the unit any further, as running a heat pump with low refrigerant can damage the compressor. Work on this circuit can only be done by a certified refrigeration technician. If you hear a hissing sound from the outdoor unit, keep naked flames and sparks away from it, ventilate the area and call us.\n\nBecause you have a Premium contract, parts and labour for repairs are included, and we contact you within 24 hours of your report. Our planning team will follow up with you about the technician visit. If you would like to speed things up, you can also call us during office hours (Monday to Friday, 08:00-17:30).\n\nKind regards,\nThe Calora team"
+  },
+  "output_tokens": 462,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:19.950084Z",
+  "synthetic": false,
+  "validation_errors": []
+}

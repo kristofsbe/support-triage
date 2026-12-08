@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.000435,
+  "input_hash": "d12be868b24ed65b9f069a6b8efaac7b078650581d689805e57711f904e4644f",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Beste,\n\nGraag had ik het jaarlijkse onderhoud van onze ketel ingepland. Hoe pak ik dat best aan? Ons contractnummer is CTR-10004.\n\nGroeten,\nPieter Janssens",
+    "from": "pieter.janssens@postbus.example",
+    "from_name": "Pieter Janssens",
+    "subject": "Onderhoud ketel inplannen"
+  },
+  "input_tokens": 3155,
+  "key": "e2545d4fcaef564942f1f150ffb777e7",
+  "latency_ms": 2403,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "maintenance_booking",
+    "confidence": 0.95,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": "CTR-10004",
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Pieter Janssens",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "boiler brand and model",
+      "preferred date for service visit"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Pieter Janssens asks how to schedule the annual service visit for his boiler. He provides contract number CTR-10004. No brand, model or address was given."
+  },
+  "output_tokens": 239,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:50:56.195635Z",
+  "synthetic": false,
+  "validation_errors": []
+}

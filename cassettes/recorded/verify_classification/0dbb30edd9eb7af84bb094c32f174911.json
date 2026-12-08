@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6334000000000002e-05,
+  "input_hash": "9014d8db03088ba6b28f933adf5f9e305b9f1ad125040d3a18e69ea6ffdaa971",
+  "input_preview": {
+    "body": "Hallo,\n\nOp onze ketel staat sinds gisteren H07. Hij werkt wel nog gewoon. Wat betekent dat? Moet ik iets doen?\n\nGroeten,\nIlse Van Damme",
+    "category": "general_question",
+    "subject": "H07 op ketel"
+  },
+  "input_tokens": 627,
+  "key": "0dbb30edd9eb7af84bb094c32f174911",
+  "latency_ms": 178,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.38
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:17.975060Z",
+  "synthetic": false,
+  "validation_errors": []
+}

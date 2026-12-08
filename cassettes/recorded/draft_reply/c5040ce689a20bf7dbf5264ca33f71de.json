@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006855,
+  "input_hash": "49144cc1812d18ae4b625ead830f82e7bb54bd1fd5449e9de41d6639e6d662e2",
+  "input_preview": {
+    "body": "Bonjour,\n\nQuelle est exactement la différence entre le contrat basic et le contrat premium ? J'hésite à passer au premium à l'échéance de mon contrat actuel.\n\nCordialement,\nGrégoire Noël",
+    "category": "general_question",
+    "contact": "CUST-0060",
+    "language": "fr",
+    "subject": "Basic ou premium ?"
+  },
+  "input_tokens": 3730,
+  "key": "c5040ce689a20bf7dbf5264ca33f71de",
+  "latency_ms": 3857,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-005",
+      "KB-NL-009"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The customer asks a general contract comparison question, which the KB answers fully. No prices, dates or decisions are promised; the reply only offers to send rates in writing, which the KB states.",
+    "reply": "Bonjour Monsieur Noël,\n\nMerci pour votre question. Voici les principales différences entre nos deux contrats d'entretien.\n\nLe contrat Basic comprend l'entretien annuel. En cas de panne, nous prenons contact avec vous dans les 48 heures, pendant les heures de bureau (du lundi au vendredi, 08h00-17h30) ou par e-mail. Les pièces ne sont pas comprises et sont facturées séparément.\n\nLe contrat Premium comprend également l'entretien annuel. Le délai de réaction est de 24 heures, les pièces et la main-d'œuvre pour les réparations sont incluses, et la ligne de dépannage est accessible 7 jours sur 7, y compris le week-end.\n\nAppelez-le délai de réaction : il s'agit du moment où nous traitons votre signalement et prenons contact avec vous pour fixer une intervention. La date de la visite est fixée par notre équipe planning et confirmée par SMS.\n\nUn passage de Basic à Premium est possible à tout moment, via support@calora.example ou le portail client. Le passage de Premium à Basic n'est possible qu'au renouvellement du contrat.\n\nSi vous le souhaitez, nous pouvons vous indiquer par écrit les tarifs actuels afin de comparer. N'hésitez pas à revenir vers nous.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 625,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:31.008725Z",
+  "synthetic": false,
+  "validation_errors": []
+}

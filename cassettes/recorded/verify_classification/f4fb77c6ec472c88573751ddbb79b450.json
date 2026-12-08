@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.73e-05,
+  "input_hash": "883823bcddcda9824d303de9cc596b7d074562033bd8df74ce1d27abba499b48",
+  "input_preview": {
+    "body": "Dag,\n\nHet is weer tijd voor het jaarlijkse onderhoud van onze warmtepomp. Kan de technieker op dinsdag 15 december in de voormiddag komen? Dan ben ik thuis, de rest van de week werk ik.\n\nGroetjes,\nKat",
+    "category": "maintenance_booking",
+    "subject": "Onderhoud warmtepomp"
+  },
+  "input_tokens": 650,
+  "key": "f4fb77c6ec472c88573751ddbb79b450",
+  "latency_ms": 229,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.99
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:16.756392Z",
+  "synthetic": false,
+  "validation_errors": []
+}

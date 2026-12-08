@@ -1,0 +1,49 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004388,
+  "input_hash": "1a1ba8cfe74de35b382bd8197b5a915794f02e05585f1c4719cdfffb471c2718",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hi,\n\nQuick question: what are the payment terms for your invoices? My account is with a Dutch bank — is a normal SEPA transfer fine, and what should I put as the reference?\n\nThanks,\nEmma",
+    "from": "emma.clarke@mail.example",
+    "from_name": "Emma Clarke",
+    "subject": "Payment terms"
+  },
+  "input_tokens": 3133,
+  "key": "e678546403fe5527fa15f1effb28c883",
+  "latency_ms": 2562,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "invoice_billing",
+    "confidence": 0.9,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Emma Clarke",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "en",
+    "missing_info": [
+      "invoice number for payment reference"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer Emma Clarke asks about payment terms for Calora invoices, specifically whether a normal SEPA transfer from a Dutch bank is acceptable and what payment reference to use. This is a routine billing question that can be answered from general payment information."
+  },
+  "output_tokens": 251,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:11.815822Z",
+  "synthetic": false,
+  "validation_errors": []
+}

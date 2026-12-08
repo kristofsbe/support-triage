@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0005692000000000001,
+  "input_hash": "ced1d0952872bba980c6aaa2f5fc98c7bb697ce56926fe45b9042d7c2503f7b5",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hi,\n\nSince a few days our heat pump (serial NW-2206-01907-8) shows E33. It is still heating, but the house doesn't feel as warm as usual on the colder days and the heating seems to run at the same lev",
+    "from": "michael.obrien@mail.example",
+    "from_name": "Michael O'Brien",
+    "subject": "E33 on heat pump"
+  },
+  "input_tokens": 3167,
+  "key": "261fdd9e23e89687e9632e02472e7c6e",
+  "latency_ms": 3630,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.9,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": "E33",
+      "invoice_number": null,
+      "model": null,
+      "name": "Michael O'Brien",
+      "phone": null,
+      "preferred_date": null,
+      "serial": "NW-2206-01907-8"
+    },
+    "language": "en",
+    "missing_info": [
+      "installation address",
+      "model code",
+      "contact phone number",
+      "confirmation of brand",
+      "preferred visit date"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Michael O'Brien reports error E33 (outdoor temperature sensor fault) on his heat pump, which has been showing for a few days. The unit still heats, but the house is cooler than usual on cold days and the output seems constant. The brand is not stated, though E33 matches the Noordwind catalogue."
+  },
+  "output_tokens": 505,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:01.507109Z",
+  "synthetic": false,
+  "validation_errors": []
+}

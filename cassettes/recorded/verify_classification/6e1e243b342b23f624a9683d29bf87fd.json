@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6964e-05,
+  "input_hash": "52268125128ba24e8f01547e3809e5dea67a0181d4aa5174df4635f8eb200066",
+  "input_preview": {
+    "body": "Bonjour,\n\nNous déménageons fin février. Que se passe-t-il avec notre contrat d'entretien ? Peut-on le transférer à notre nouvelle adresse, ou au nouveau propriétaire de la maison ?\n\nMerci d'avance,\nOl",
+    "category": "general_question",
+    "subject": "Déménagement et contrat"
+  },
+  "input_tokens": 642,
+  "key": "6e1e243b342b23f624a9683d29bf87fd",
+  "latency_ms": 178,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.88
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:16.399118Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006213,
+  "input_hash": "c5b9cd83fb87ec82e4a3b0b16b7fceceff62f0d79e0fae155e1be2f34f9738f7",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Geachte klant,\n\nVolgens onze gegevens staat factuur 2026-88213 nog altijd open. Om bijkomende kosten en afsluiting van uw dienst te vermijden, vragen wij u binnen 24 uur te betalen via onderstaande be",
+    "from": "facturatie@betaalportaal-online.example",
+    "from_name": "Facturatie Dienst",
+    "subject": "Openstaande factuur 2026-88213 – laatste herinnering"
+  },
+  "input_tokens": 3248,
+  "key": "361de762b1295b712abe38a59118de0b",
+  "latency_ms": 3634,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "not_support",
+    "confidence": 0.85,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": "2026-88213",
+      "model": null,
+      "name": null,
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "Confirmation that invoice 2026-88213 exists in Calora billing",
+      "Customer name and account number",
+      "Whether the sender is an authorised Calora billing address"
+    ],
+    "needs_human": true,
+    "priority": "low",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "The email is a payment reminder for invoice 2026-88213 that asks the recipient to pay within 24 hours through an external link on betaalportaal-online.example, which is not a Calora domain. It shows phishing characteristics (urgency, threat of service shutdown, unfamiliar payment link), so it is not a genuine customer request. An agent should verify the invoice in the billing system and consider flagging the sender as suspicious."
+  },
+  "output_tokens": 593,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:33.102800Z",
+  "synthetic": false,
+  "validation_errors": []
+}

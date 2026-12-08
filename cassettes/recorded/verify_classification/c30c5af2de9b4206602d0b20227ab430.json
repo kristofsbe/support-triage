@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6586000000000003e-05,
+  "input_hash": "d489d0239473ee2e62974be44d290287bcaa3d9b09dd9649d44058c88a942755",
+  "input_preview": {
+    "body": "Goeiedag,\n\nHoe werkt het eigenlijk als ik niet akkoord ga met een factuur van jullie? Ik wil eerst de procedure kennen voor ik iets indien.\n\nBedankt,\nGert Vandenberghe",
+    "category": "invoice_billing",
+    "subject": "Procedure betwisting factuur"
+  },
+  "input_tokens": 633,
+  "key": "c30c5af2de9b4206602d0b20227ab430",
+  "latency_ms": 169,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.96
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:18.092822Z",
+  "synthetic": false,
+  "validation_errors": []
+}

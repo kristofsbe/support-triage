@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0013593,
+  "input_hash": "dbdbd99e878d4f7560cb370e1b5ee42c8a31fb27cbb6fd430771a1dbe075a259",
+  "input_preview": {
+    "body": "Goedemorgen,\n\nIk schrijf namens mijn moeder, Lieve Goossens, vanaf haar e-mailadres. Haar verwarming is sinds gisterenavond volledig uitgevallen. Op de ketel brandt een rood lampje en er staat F29 of ",
+    "category": "breakdown",
+    "contact": "CUST-0015",
+    "language": "nl",
+    "subject": "Geen verwarming bij mijn moeder"
+  },
+  "input_tokens": 4293,
+  "key": "04ec03dbf0a1f03c0d98de2d68e99823",
+  "latency_ms": 10800,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-001",
+      "KB-EN-003"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Urgent no-heat case with elderly resident at 14 degrees; gave one-reset guidance and gas/CO safety escalation per articles, and routed scheduling to the planning team without promising a date. Agent should confirm the error code and call the customer quickly given the urgency.",
+    "reply": "Beste meneer Goossens, dank u voor uw bericht. Het is vervelend dat uw moeder, mevrouw Lieve Goossens, sinds gisteravond zonder verwarming zit, zeker omdat zij alleen woont en het binnen nog maar 14 graden is. Op basis van uw beschrijving gaat het om een ketel die is stilgevallen omdat er geen vlam is ontstaan of de vlam is doorgebrand (code F28 of F29). Volgens onze richtlijnen mag u eenmaal resetten: controleer eerst of de gaskraan onder de ketel open staat en of de ketel stroom krijgt, en druk daarna maar één keer op de resetknop. Herhaal de reset niet als de code terugkomt. Ruikt u gas, of krijgt uw moeder hoofdpijn, misselijkheid of duizeligheid, verlaat dan onmiddellijk het gebouw, bel 112 vanuit de buitenlucht en bel daarna onze spoedlijn 078 15 99 99, die dag en nacht bereikbaar is. Ons planningsteam neemt zo snel mogelijk contact met u op via 0478 21 33 90 om een interventie te bekijken. Als u het foutcijfer nog kunt aflezen, laat ons dat dan weten. Met vriendelijke groeten, Het Calora-team"
+  },
+  "output_tokens": 1860,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:48.967132Z",
+  "synthetic": false,
+  "validation_errors": []
+}

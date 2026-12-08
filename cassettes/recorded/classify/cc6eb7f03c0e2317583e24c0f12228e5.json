@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004491,
+  "input_hash": "7d536cdb27d6c30d328094800c341d0246c90ef8dc821aa6650de3e450bd5bfe",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nComment puis-je planifier l'entretien annuel de ma chaudière et de la ventilation ? C'est compris dans mon contrat premium, si je ne me trompe pas.\n\nBien à vous,\nBernard Dumont",
+    "from": "bernard.dumont@mail.example",
+    "from_name": "Bernard Dumont",
+    "subject": "Entretien annuel chaudière et ventilation"
+  },
+  "input_tokens": 3161,
+  "key": "cc6eb7f03c0e2317583e24c0f12228e5",
+  "latency_ms": 2271,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "maintenance_booking",
+    "confidence": 0.93,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Bernard Dumont",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "installation address",
+      "boiler brand and model",
+      "contract number",
+      "preferred date for service visit"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Bernard Dumont asks how to schedule the annual service for his boiler and ventilation system, and believes it is included in his premium contract. No brand, model, address or contract number is given. Agent should confirm the contract coverage and offer booking options."
+  },
+  "output_tokens": 266,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:53:36.973891Z",
+  "synthetic": false,
+  "validation_errors": []
+}

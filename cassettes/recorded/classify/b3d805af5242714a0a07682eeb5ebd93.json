@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.000459,
+  "input_hash": "a17d442eed9d36e94341f3af093e498df818dda9995297f33cd7c47f67aa5054",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Goedemorgen,\n\nNa de sneeuw van vannacht geeft onze warmtepomp de code E61. Hij verwarmt nog wel, maar minder goed dan normaal. Er ligt nog een flink pak sneeuw rond het buitentoestel.\n\nWat moet ik doe",
+    "from": "an.claes@postbus.example",
+    "from_name": "An Claes",
+    "subject": "E61 na sneeuw"
+  },
+  "input_tokens": 3170,
+  "key": "b3d805af5242714a0a07682eeb5ebd93",
+  "latency_ms": 2321,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.9,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": "E61",
+      "invoice_number": null,
+      "model": null,
+      "name": "An Claes",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "model of the heat pump",
+      "installation address",
+      "whether the heat pump is still running normally or has stopped",
+      "contact phone number"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Customer reports error E61 (defrost cycle failed) on their heat pump after overnight snow; the unit still heats but less well than usual, and snow lies around the outdoor unit. Likely needs a technician to check the defrost cycle and clear snow, and the customer asks what to do now."
+  },
+  "output_tokens": 284,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:47.864473Z",
+  "synthetic": false,
+  "validation_errors": []
+}

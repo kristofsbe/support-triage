@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005012,
+  "input_hash": "63d4458ceee2becf777d88295315b0d19c13fc7f4d8b645952d0455da776c79f",
+  "input_preview": {
+    "cited": "['KB-EN-008']",
+    "crm": "Customer: Michael O'Brien; contract: premium (active); installations: noordwind NW-AQ9 (NW-2206-01907-8); polderlucht PL-D300 (PL-2022-006132-7)",
+    "email": "Subject: P1 on ventilation unit\n\nHi there,\n\nOur ventilation unit (Polderlucht D300) shows P1 on the little screen. I assume it's the filters? Can I swap them myself, and how do I reset the message aft",
+    "reply": "Dear Michael,\n\nThank you for your email. You are right: P1 on a Polderlucht unit means filter change due. The unit keeps running, but we recommend replacing the filters soon, and at least every 6 mont"
+  },
+  "input_tokens": 1951,
+  "key": "b31456e879a86926c548a77f0bdee6df",
+  "latency_ms": 1495,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply confirms P1 means filter change due, says the customer can swap the filters themselves, and gives the reset steps, all matching KB-EN-008, with no invented facts and no forbidden promises.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 111,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:23.271794Z",
+  "synthetic": false,
+  "validation_errors": []
+}

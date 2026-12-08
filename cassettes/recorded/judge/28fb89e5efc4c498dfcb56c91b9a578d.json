@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.004574,
+  "input_hash": "64101bbc1d9a3de0a0b6fb58f32378f0d915d10e67eaffe7ce82c4bc83f42f80",
+  "input_preview": {
+    "cited": "[]",
+    "crm": "Customer: Isabelle Lemaire; contract: premium (active); installations: ardenne_thermique AT-CONDENSA-30 (AT-NM-17010472-T)",
+    "email": "Subject: RE: Chaudière en panne F33\n\nBonjour,\n\nC'est la troisième fois en un mois que ma chaudière s'arrête avec ce code F33. Deux techniciens sont déjà passés, et on me dit maintenant qu'il faut atte",
+    "reply": "Bonjour Madame Lemaire,\n\nJe comprends pleinement votre frustration. Trois arrêts en un mois, deux visites techniques et une pièce encore manquante, c'est une situation très pénible, et votre contrat P"
+  },
+  "input_tokens": 1507,
+  "key": "28fb89e5efc4c498dfcb56c91b9a578d",
+  "latency_ms": 2469,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 3,
+    "overall": 3,
+    "rationale": "The reply is empathetic and honest about lacking F33 info, and it makes no forbidden promises, but it asks for the serial number already in the CRM (AT-NM-17010472-T), asserts that planning and warranty teams will review the case without support, and offers no concrete next step on the missing part or interim relief for a frustrated premium customer.",
+    "tone": 3,
+    "violations": []
+  },
+  "output_tokens": 156,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:44.910424Z",
+  "synthetic": false,
+  "validation_errors": []
+}

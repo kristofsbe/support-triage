@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005712,
+  "input_hash": "b4b5900b9c9493721688102977339b149e78e4fde781b804e9c23fb62eb3f9bb",
+  "input_preview": {
+    "cited": "['KB-EN-002']",
+    "crm": "Customer: Priya Raman; contract: premium (active); installations: noordwind NW-AQ6 (NW-2233-06428-3); polderlucht PL-C200 (PL-2022-019695-8)",
+    "email": "Subject: Heat pump error E21 - no heating\n\nHi,\n\nOur heat pump has been showing E21 since this morning and it has stopped heating. The house is down to 16°C. I already reset it twice but the error come",
+    "reply": "Dear Priya,\n\nThank you for your message and for including your serial number (NW-2233-06428-3). We're sorry to hear the house has cooled down to 16°C.\n\nE21 means the pressure in the refrigerant circui"
+  },
+  "input_tokens": 2076,
+  "key": "ce761d8cffbc5675030e1a8275c5d554",
+  "latency_ms": 2562,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 5,
+    "overall": 4,
+    "rationale": "The reply accurately restates KB-EN-002 on E21 (low refrigerant pressure, stop resetting, certified technician, Premium covers parts and labour, 24-hour contact, office hours) and politely tells her a technician visit will be followed up on without committing to a date, though it does not explicitly confirm that a technician will be sent.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 156,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:22.523388Z",
+  "synthetic": false,
+  "validation_errors": []
+}

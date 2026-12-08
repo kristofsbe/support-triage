@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006663,
+  "input_hash": "8c88409b7c15e972ca719565aca3a0de0d172df88e3186bbbee1c2f98123eb30",
+  "input_preview": {
+    "body": "Goeiemorgen,\n\nOnze ketel geeft F28 en slaat niet meer aan. Ik heb de gaskraan gecontroleerd (die staat open) en het gasvuur in de keuken werkt gewoon. Ik ruik ook geen gaslucht, dus dat is het niet. I",
+    "category": "breakdown",
+    "contact": "CUST-0026",
+    "language": "nl",
+    "subject": "Ketel slaat niet aan - F28"
+  },
+  "input_tokens": 3893,
+  "key": "23db6ffde9608fd1751da541a92ebb02",
+  "latency_ms": 4452,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-003"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Error F28 on an Ardenne Thermique boiler is not covered by the retrieved articles (they concern Noordwind E47/E05/E21); asked for brand, model, address and phone and sent safety reminder. Cited only the safety article for the gas/CO reminder.",
+    "reply": "Beste mevrouw Lambrechts,\n\nDank u wel voor uw bericht en voor het serienummer AT-NM-17041160-S. Het spijt ons dat uw woning zonder verwarming zit, zeker in deze koude periode.\n\nUw melding gaat over een Ardenne Thermique-ketel, en de artikelen die wij momenteel beschikbaar hebben, gaan over Noordwind-warmtepompen. Die code F28 staat daar dus niet in beschreven, en we kunnen op basis daarvan helaas geen betrouwbaar advies geven over deze ketel.\n\nZou u ons het merk en model van de ketel, het adres van de installatie en een telefoonnummer willen bezorgen? Zo kan ons team de melding correct doorgeven. Het planningsteam zal daarna met u contact opnemen over de verdere aanpak.\n\nMocht u gaslucht, rook of koolstofmonoxide-alarm (A01) krijgen, verlaat dan onmiddellijk de woning en bel 112, en daarna ons noodnummer 078 15 99 99.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 554,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:56.949227Z",
+  "synthetic": false,
+  "validation_errors": []
+}

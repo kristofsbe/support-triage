@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00721,
+  "input_hash": "921a8e1addd648712639fff159b6ea562a3bd667cd7d3cc8af83e70e120a5254",
+  "input_preview": {
+    "cited": "['KB-EN-007', 'KB-EN-005']",
+    "crm": "Customer: Katrien Mertens; contract: basic (active); installations: noordwind NW-AQ9 (NW-2127-04236-0); polderlucht PL-D300 (PL-2021-013119-7)",
+    "email": "Subject: Onderhoud warmtepomp\n\nDag,\n\nHet is weer tijd voor het jaarlijkse onderhoud van onze warmtepomp. Kan de technieker op dinsdag 15 december in de voormiddag komen? Dan ben ik thuis, de rest van ",
+    "reply": "Beste mevrouw Mertens,\n\nDank u voor uw bericht. We begrijpen dat u het jaarlijkse onderhoud van uw warmtepomp graag in de voormiddag wilt laten uitvoeren, op een moment waarop u thuis bent.\n\nWe kunnen"
+  },
+  "input_tokens": 2785,
+  "key": "552783c1ea93803bcc6ef23137d413e9",
+  "latency_ms": 3008,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply correctly explains that the date cannot be confirmed by email, that planning takes 4 to 8 weeks and that an SMS follows, and it notes her preference, but it never explicitly says 15 December in the morning can't be guaranteed, and it has a typo ('tijdsvork') plus a slightly redundant request for address and contract number given the CRM context.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 164,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:54.939248Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006332,
+  "input_hash": "07e3b500e8fbb87499c416b9bec322b530a0073f87e44e57141c209520cc8d17",
+  "input_preview": {
+    "body": "Hello again,\n\nOur Polderlucht D300 now shows P4 and the supply fan doesn't run at all, even after unplugging it for 30 seconds. Serial PL-2022-006132-7, installed by you in April 2022.\n\nIs this covere",
+    "category": "warranty_claim",
+    "contact": "CUST-0007",
+    "language": "en",
+    "subject": "Ventilation fan dead - warranty?"
+  },
+  "input_tokens": 4052,
+  "key": "f6095c7274e464609b4ff2b48f20944b",
+  "latency_ms": 3270,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-008",
+      "KB-FR-010"
+    ],
+    "enough_information": false,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "Warranty eligibility depends on filter history and an inspection, so the reply defers the decision to the warranty desk without promising an outcome. Asked for filter dates and receipts; the reply does not confirm a timeline.",
+    "reply": "Dear Michael,\n\nThank you for your email and for being open about the filters. Code P4 means a fault in the supply fan, which brings fresh air into the home. Since you have already tried a 30-second power reset without success, the next step is for our team to inspect the unit.\n\nAbout the warranty: the extended 6-year warranty on the EC fans applies only when the filters have been replaced at least every 6 months with original Polderlucht filters. Because your filters were changed roughly once a year, eligibility may be affected. We cannot make that decision by email. Our warranty desk will review your unit and your filter receipts after inspection and will come back to you with their decision.\n\nIn the meantime, please do not open the fan housing yourself. If you can, send us the date of the last filter change and any filter receipts you still have, so the warranty desk has everything they need. Please also keep the unit switched off at the plug if you notice a burning smell or crackling.\n\nWarm regards,\nThe Calora team"
+  },
+  "output_tokens": 456,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:39.957550Z",
+  "synthetic": false,
+  "validation_errors": []
+}

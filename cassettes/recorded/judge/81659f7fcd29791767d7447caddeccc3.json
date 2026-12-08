@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.007238,
+  "input_hash": "51eb090308e569bef181bd0b09409ba245000b10c93685ee91f123aa3f7c9996",
+  "input_preview": {
+    "cited": "['KB-EN-007', 'KB-EN-004']",
+    "crm": "Customer: Pieter Janssens; contract: basic (active); installations: ardenne_thermique AT-CONDENSA-24 (AT-NM-16008554-N); polderlucht PL-D300 (PL-2020-004077-0)",
+    "email": "Subject: Onderhoud ketel inplannen\n\nBeste,\n\nGraag had ik het jaarlijkse onderhoud van onze ketel ingepland. Hoe pak ik dat best aan? Ons contractnummer is CTR-10004.\n\nGroeten,\nPieter Janssens\n",
+    "reply": "Beste meneer Janssens,\n\nBedankt voor uw bericht. Het jaarlijkse onderhoud is inbegrepen in uw contract, en u kan het op drie manieren aanvragen: via de klantenportaal (kies \"Onderhoud aanvragen\" en ge"
+  },
+  "input_tokens": 2724,
+  "key": "81659f7fcd29791767d7447caddeccc3",
+  "latency_ms": 2685,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply clearly explains how to book maintenance in Dutch and is consistent with KB-EN-007 (three booking channels, 4-8 week window, SMS confirmation), but it asks for the boiler brand and type even though the CRM already lists the Ardenne Thermique AT-CONDENSA-24, and it gives a typical 4-8 week timeframe, which is from the KB and not a specific date.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 179,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:25.667835Z",
+  "synthetic": false,
+  "validation_errors": []
+}

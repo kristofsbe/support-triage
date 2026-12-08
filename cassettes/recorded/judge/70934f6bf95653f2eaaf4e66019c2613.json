@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00753,
+  "input_hash": "4e74f84336a05f097d5a91d8bdb575c6119b73cfa8556ec31616a86ba4de5896",
+  "input_preview": {
+    "cited": "['KB-EN-005', 'KB-NL-009']",
+    "crm": "Customer: Grégoire Noël; contract: basic (active); installations: noordwind NW-AQ12 (NW-2218-12730-X); polderlucht PL-D450 (PL-2022-038601-3)",
+    "email": "Subject: Basic ou premium ?\n\nBonjour,\n\nQuelle est exactement la différence entre le contrat basic et le contrat premium ? J'hésite à passer au premium à l'échéance de mon contrat actuel.\n\nCordialement",
+    "reply": "Bonjour Monsieur Noël,\n\nMerci pour votre question. Voici les principales différences entre nos deux contrats d'entretien.\n\nLe contrat Basic comprend l'entretien annuel. En cas de panne, nous prenons c"
+  },
+  "input_tokens": 3025,
+  "key": "70934f6bf95653f2eaaf4e66019c2613",
+  "latency_ms": 1742,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 5,
+    "overall": 4,
+    "rationale": "The reply accurately and completely compares Basic and Premium using the cited KB content and offers written rates without quoting any price, but it contains an awkward, grammatically odd sentence ('Appelez-le délai de réaction') and slightly implies that the Basic contract's 48-hour contact window applies only during office hours.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 148,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:32.765088Z",
+  "synthetic": false,
+  "validation_errors": []
+}

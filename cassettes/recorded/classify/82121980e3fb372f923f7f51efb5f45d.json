@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004775,
+  "input_hash": "4a590dede1ce6ca5ed5ebab4b9daa591eb97d3fc392db0d146aba7d8f08c6b1d",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hello again,\n\nOur Polderlucht D300 now shows P4 and the supply fan doesn't run at all, even after unplugging it for 30 seconds. Serial PL-2022-006132-7, installed by you in April 2022.\n\nIs this covere",
+    "from": "michael.obrien@mail.example",
+    "from_name": "Michael O'Brien",
+    "subject": "Ventilation fan dead - warranty?"
+  },
+  "input_tokens": 3200,
+  "key": "82121980e3fb372f923f7f51efb5f45d",
+  "latency_ms": 2612,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "warranty_claim",
+    "confidence": 0.85,
+    "extracted": {
+      "address": null,
+      "brand": "polderlucht",
+      "company": null,
+      "contract_number": null,
+      "error_code": "P4",
+      "invoice_number": null,
+      "model": "PL-D300",
+      "name": "Michael O'Brien",
+      "phone": null,
+      "preferred_date": null,
+      "serial": "PL-2022-006132-7"
+    },
+    "language": "en",
+    "missing_info": [
+      "installation address",
+      "warranty terms and filter maintenance history",
+      "whether a technician visit is requested",
+      "contract or proof of purchase"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer Michael O'Brien reports his Polderlucht D300 ventilation unit shows error P4 (supply fan fault) and the supply fan does not run, even after a power reset. He asks whether this is covered under warranty, and admits filters were changed only about once a year, which may affect eligibility."
+  },
+  "output_tokens": 315,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:38.901045Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.013436,
+  "input_hash": "8c88409b7c15e972ca719565aca3a0de0d172df88e3186bbbee1c2f98123eb30",
+  "input_preview": {
+    "body": "Goeiemorgen,\n\nOnze ketel geeft F28 en slaat niet meer aan. Ik heb de gaskraan gecontroleerd (die staat open) en het gasvuur in de keuken werkt gewoon. Ik ruik ook geen gaslucht, dus dat is het niet. I",
+    "category": "breakdown",
+    "contact": "CUST-0026",
+    "language": "nl",
+    "subject": "Ketel slaat niet aan - F28"
+  },
+  "input_tokens": 3893,
+  "key": "dbafecca1a75cb3293d6df7d26cddeac",
+  "latency_ms": 5256,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-003"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "No KB article covers Ardenne F28 ignition failure, so no troubleshooting given; only safety info cited. Address and phone are missing, so asked for them; no date or outcome promised, handoff to planning team mentioned only.",
+    "reply": "Beste mevrouw Lambrechts,\n\nBedankt voor uw bericht en uw duidelijke omschrijving. Vervelend dat u in deze koude periode zonder verwarming zit.\n\nHelaas bevatten onze artikels geen informatie over foutcode F28 op uw Ardenne Thermique-ketel, dus ik kan u er geen betrouwbare uitleg of oplossing over geven. Het is goed dat u de gaskraan hebt gecontroleerd en geen gasgeur ruikt. Ruikt u toch ooit gas: open ramen en deuren, verlaat de woning en bel 112, en daarna onze noodlijn 078 15 99 99 (dag en nacht bereikbaar).\n\nWij geven uw melding door aan het planningsteam, dat contact met u opneemt. Zo kunnen we u correct helpen, wilt u ons nog laten weten op welk adres de ketel staat en op welk telefoonnummer we u het best bereiken? Wilt u een monteur laten komen, dan kunt u ons ook tijdens de kantooruren bereiken op support@calora.example (maandag tot vrijdag, 08:00–17:30).\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 565,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:31.916025Z",
+  "synthetic": false,
+  "validation_errors": []
+}

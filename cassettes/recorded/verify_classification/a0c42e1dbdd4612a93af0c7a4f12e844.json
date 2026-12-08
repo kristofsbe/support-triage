@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6796000000000002e-05,
+  "input_hash": "c9de11ee1656fa7ca9169275c0e777b0ad65a81c6325c70e28d04d00c92f513a",
+  "input_preview": {
+    "body": "Beste,\n\nGraag had ik het jaarlijkse onderhoud van onze ketel ingepland. Hoe pak ik dat best aan? Ons contractnummer is CTR-10004.\n\nGroeten,\nPieter Janssens",
+    "category": "maintenance_booking",
+    "subject": "Onderhoud ketel inplannen"
+  },
+  "input_tokens": 638,
+  "key": "a0c42e1dbdd4612a93af0c7a4f12e844",
+  "latency_ms": 229,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.98
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:15.947316Z",
+  "synthetic": false,
+  "validation_errors": []
+}

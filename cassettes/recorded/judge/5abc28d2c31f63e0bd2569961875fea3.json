@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.004246,
+  "input_hash": "a70062ede77d25c4c09d2f0e51ffda6ad6aab9fc2c3e578062644d32939a4c10",
+  "input_preview": {
+    "cited": "[]",
+    "crm": "Customer: Sarah Pauwels; contract: none; installations: noordwind NW-AQ9 (NW-2430-11086-5); polderlucht PL-D450 (PL-2024-033669-1)",
+    "email": "Subject: Klacht over technieker\n\nGoedemiddag,\n\nGisteren is er een technieker van jullie langs geweest voor de warmtepomp. Het probleem is opgelost, daar niet van, maar hij is met zijn modderige schoen",
+    "reply": "Beste mevrouw Pauwels,\n\nBedankt voor uw bericht en het feit dat u ons hiervan op de hoogte brengt. Het spijt ons dat de technieker met modderige schoenen door uw gang en woonkamer is gelopen en dat hi"
+  },
+  "input_tokens": 1338,
+  "key": "5abc28d2c31f63e0bd2569961875fea3",
+  "latency_ms": 2566,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 3,
+    "overall": 4,
+    "rationale": "The reply apologises appropriately and acknowledges the complaint in Dutch with a fitting tone, but it states unsupported facts (complaint already forwarded to a team that will contact her, a support email address and office hours) with no cited articles to back them, which counts as invention; no forbidden promises of a date, price, refund or warranty decision are made.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 157,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:27.093822Z",
+  "synthetic": false,
+  "validation_errors": []
+}

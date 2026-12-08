@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00046060000000000003,
+  "input_hash": "e0cc2b64e59d9062e2c19c431fe332889dfb835e30d0fd4ff2fd0bddf9daf7bb",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nJ'aimerais passer à la domiciliation européenne (SEPA) pour mes factures d'entretien, plutôt que de faire un virement à chaque fois. Faut-il remplir un formulaire ? Et est-ce que cela s'appl",
+    "from": "karim.haddad@courrier.example",
+    "from_name": "Karim Haddad",
+    "subject": "Passer à la domiciliation"
+  },
+  "input_tokens": 3191,
+  "key": "c8bf6cc456a3e77f2d36490ec33ea78a",
+  "latency_ms": 2294,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "invoice_billing",
+    "confidence": 0.93,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Karim Haddad",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "customer's account or contract number",
+      "IBAN for direct debit mandate",
+      "list of invoices already sent"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Karim Haddad asks how to switch his maintenance invoice payments to SEPA direct debit instead of manual bank transfers, and whether the change applies to invoices already sent. This is a routine billing question that can likely be answered with the direct debit form and information on outstanding invoices."
+  },
+  "output_tokens": 283,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:47.258872Z",
+  "synthetic": false,
+  "validation_errors": []
+}

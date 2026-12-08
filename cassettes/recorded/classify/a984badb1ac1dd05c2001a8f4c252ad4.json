@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00045270000000000005,
+  "input_hash": "1b31a6b441e20ebafc8c5d820126c0fdc0aec67342228b8b44c5c30dd0f373ed",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Dag,\n\nHet is weer tijd voor het jaarlijkse onderhoud van onze warmtepomp. Kan de technieker op dinsdag 15 december in de voormiddag komen? Dan ben ik thuis, de rest van de week werk ik.\n\nGroetjes,\nKat",
+    "from": "katrien.mertens@inbox.example",
+    "from_name": "Katrien Mertens",
+    "subject": "Onderhoud warmtepomp"
+  },
+  "input_tokens": 3177,
+  "key": "a984badb1ac1dd05c2001a8f4c252ad4",
+  "latency_ms": 1497,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "maintenance_booking",
+    "confidence": 0.95,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Katrien Mertens",
+      "phone": null,
+      "preferred_date": "2026-12-15 morning",
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "brand and model of heat pump",
+      "phone number",
+      "contract number"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Katrien Mertens requests the annual maintenance visit for her heat pump on Tuesday 15 December in the morning, when she will be home. No brand, model or address is given in the email. The agent should check availability and confirm the appointment."
+  },
+  "output_tokens": 270,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:49:41.637092Z",
+  "synthetic": false,
+  "validation_errors": []
+}

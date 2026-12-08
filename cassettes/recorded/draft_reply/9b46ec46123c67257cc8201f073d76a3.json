@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.01334,
+  "input_hash": "f5671973c0d58fcadd4d4ea759ae3803a3df3120bc96fca77aefd3f4ad29852f",
+  "input_preview": {
+    "body": "Dag,\n\nIk ben klant bij jullie (privé, in Mechelen) maar stuur dit even vanop het werk. Wat is het nummer dat ik moet bellen als er buiten de kantooruren iets mis is met de warmtepomp?\n\nKoen Willems\nPr",
+    "category": "general_question",
+    "contact": "None",
+    "language": "nl",
+    "subject": "Noodnummer"
+  },
+  "input_tokens": 3675,
+  "key": "9b46ec46123c67257cc8201f073d76a3",
+  "latency_ms": 5721,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-004",
+      "KB-EN-003"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Routine question answered from KB-EN-004 (emergency line, premium/basic rules) and KB-EN-003 (112 guidance). Sender unknown in CRM so contract type is unknown; explained both cases without promising anything.",
+    "reply": "Beste meneer Willems,\n\nBedankt voor uw bericht. Onze noodlijn is 078 15 99 99 en is dag en nacht bereikbaar, ook in het weekend en op feestdagen.\n\nDeze lijn is bedoeld voor noodsituaties: een gasgeur (bel eerst 112 zodra u buiten bent), een CO-alarm of foutcode A01 op een Ardenne Thermique-ketel, water in de buurt van elektrische onderdelen, of een brandgeur, rook of vonken. In levensbedreigende situaties belt u altijd eerst 112.\n\nVoor een gewone storing buiten de kantooruren geldt dit: Premium-contracthouders kunnen de noodlijn ook gebruiken om een defect te melden, 7 dagen op 7. Met een Basic-contract meldt u een storing tijdens de kantooruren (maandag tot vrijdag, 08.00–17.30 uur) of via support@calora.example. Voor noodgevallen is e-mail niet geschikt, want die mailbox wordt 's nachts en in het weekend niet gevolgd.\n\nWelk contract u heeft, kunnen wij hier niet zien. U vindt het terug in uw klantenportaal.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 599,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:52.585685Z",
+  "synthetic": false,
+  "validation_errors": []
+}

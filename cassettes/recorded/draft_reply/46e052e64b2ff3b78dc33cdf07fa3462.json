@@ -1,0 +1,30 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006277,
+  "input_hash": "c89c323e7fa4c5430e446665996220e814f0361bb3cb22b643670b0df6898e11",
+  "input_preview": {
+    "body": "Goedemiddag,\n\nGisteren is er een technieker van jullie langs geweest voor de warmtepomp. Het probleem is opgelost, daar niet van, maar hij is met zijn modderige schoenen door heel de gang en de woonka",
+    "category": "complaint",
+    "contact": "CUST-0053",
+    "language": "nl",
+    "subject": "Klacht over technieker"
+  },
+  "input_tokens": 3792,
+  "key": "46e052e64b2ff3b78dc33cdf07fa3462",
+  "latency_ms": 3879,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": true,
+    "reasoning": "Complaint about technician conduct is not covered by the articles, so no article is cited; the reply only commits to passing the complaint to the team for follow-up, with no outcome or time promised. Agent should review the complaint handling.",
+    "reply": "Beste mevrouw Pauwels,\n\nBedankt voor uw bericht en het feit dat u ons hiervan op de hoogte brengt. Het spijt ons dat de technieker met modderige schoenen door uw gang en woonkamer is gelopen en dat hij kortaf reageerde toen u er een opmerking over maakte. Dat is niet de manier waarop wij willen werken, en we begrijpen dat u dit als onprofessioneel ervaart.\n\nWe zijn blij dat het probleem met de warmtepomp intussen is opgelost. Uw klacht over het gedrag van de technieker hebben we doorgegeven aan ons team, dat dit verder zal opvolgen. Die collega's nemen daarna rechtstreeks contact met u op.\n\nHeeft u nog vragen of wilt u iets aanvullen, dan kunt u ons altijd bereiken via support@calora.example of tijdens de kantooruren, maandag tot vrijdag van 08:00 tot 17:30.\n\nMet vriendelijke groeten,\n\nHet Calora-team"
+  },
+  "output_tokens": 497,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:24.523436Z",
+  "synthetic": false,
+  "validation_errors": []
+}

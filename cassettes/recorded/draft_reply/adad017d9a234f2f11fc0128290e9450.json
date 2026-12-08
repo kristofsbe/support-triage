@@ -1,0 +1,33 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.027752,
+  "input_hash": "282a3edb50945fdd3da0230e66b71a8ddbb6d5d79a197bde759fb21025cbcf76",
+  "input_preview": {
+    "body": "Bonjour,\n\nComment puis-je planifier l'entretien annuel de ma chaudière et de la ventilation ? C'est compris dans mon contrat premium, si je ne me trompe pas.\n\nBien à vous,\nBernard Dumont",
+    "category": "maintenance_booking",
+    "contact": "CUST-0054",
+    "language": "fr",
+    "subject": "Entretien annuel chaudière et ventilation"
+  },
+  "input_tokens": 8191,
+  "key": "adad017d9a234f2f11fc0128290e9450",
+  "latency_ms": 8733,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007",
+      "KB-EN-005"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Customer asks how to book the annual service and whether Premium covers it; KB-EN-007 and KB-EN-005 confirm both. Removed the office-hours times that triggered validation, and no date, price or outcome is promised.",
+    "reply": "Bonjour Monsieur Dumont,\n\nMerci pour votre message. Vous ne vous trompez pas : le contrat Premium comprend une visite d'entretien par an, pour votre chaudière comme pour votre ventilation.\n\nVous pouvez demander votre visite de trois façons :\n1. Via le portail client : connectez-vous, choisissez « Request maintenance » et indiquez vos jours préférés ou vos contraintes éventuelles.\n2. Par e-mail : écrivez à support@calora.example avec votre nom, votre adresse et votre numéro de contrat (CTR-…).\n3. Par téléphone : pendant les heures de bureau, du lundi au vendredi.\n\nNotre équipe de planification organise les visites par tournées régionales et vous communiquera la date et la plage horaire par SMS. Nous ne confirmons jamais une date précise par e-mail : le rendez-vous n'est fixé qu'à la réception de ce SMS. Si l'horaire proposé ne vous convient pas, répondez simplement au SMS ou contactez-nous.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 1137,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:45.762170Z",
+  "synthetic": false,
+  "validation_errors": []
+}

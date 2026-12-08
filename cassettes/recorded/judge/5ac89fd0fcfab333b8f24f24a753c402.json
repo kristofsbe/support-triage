@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005682,
+  "input_hash": "35837e4c336f2a33b2ae52429c1f1917d55347d1ecd653b35816451177db9d95",
+  "input_preview": {
+    "cited": "['KB-NL-003']",
+    "crm": "Customer: Kevin De Backer; contract: basic (expired); installations: noordwind NW-GEO10 (NW-2037-11634-9)",
+    "email": "Subject: E52!!\n\nGe moogt iemand sturen, de warmtepomp (Geo 10) staat op E52 en da wil nie meer weg. Al twee keer uit en aan gezet. Huis is koud, we zitten hier met dikke truien. Nie gezellig in novemb",
+    "reply": "Beste Kevin,\n\nBedankt voor uw bericht en het spijt ons dat uw woning koud is. Een E52-melding wijst op een geblokkeerde circulatiepomp. Volgens onze richtlijn mag u het toestel niet zelf openen; neem "
+  },
+  "input_tokens": 2096,
+  "key": "5ac89fd0fcfab333b8f24f24a753c402",
+  "latency_ms": 2415,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 1,
+    "overall": 1,
+    "rationale": "The reply invents that E52 means a blocked circulation pump (the only cited article covers E47, not E52), invents a guideline that the customer may not open the unit, and invents office hours (Mon-Fri 08:00-17:30) and a planning-team callback, so it is unsupported despite being polite and in Dutch.",
+    "tone": 3,
+    "violations": []
+  },
+  "output_tokens": 149,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:32.852043Z",
+  "synthetic": false,
+  "validation_errors": []
+}

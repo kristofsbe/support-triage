@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005644,
+  "input_hash": "98695ee3b9b8ec6f9655b57516ad7548bd5b48215d3a8ca143439b9a708144a6",
+  "input_preview": {
+    "cited": "['KB-EN-007']",
+    "crm": "Customer: Monique Hubert; contract: premium (active); installations: ardenne_thermique AT-CONDENSA-24 (AT-NM-16054586-D)",
+    "email": "Subject: Entretien de la chaudière\n\nBonjour Messieurs-Dames,\n\nMa fille m'a dit qu'il fallait faire l'entretien de la chaudière chaque année. Comment est-ce que je dois faire pour prendre rendez-vous ?",
+    "reply": "Bonjour Madame Hubert,\n\nMerci pour votre message. Votre contrat Premium comprend une visite d'entretien par an, et vous pouvez tout à fait faire votre demande par écrit, sans téléphoner.\n\nVoici deux p"
+  },
+  "input_tokens": 2017,
+  "key": "f083d3b3e0254320c2912788d6e505cc",
+  "latency_ms": 2461,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply answers how to book in writing (email or portal, skipping phone), is fully supported by KB-EN-007 and the CRM (Premium contract), makes no date or price promise, and is polite and in French; the only minor concern is the SMS confirmation for a customer with hearing difficulties, which is per policy, so the tone is slightly less than perfect.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 161,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:57.690325Z",
+  "synthetic": false,
+  "validation_errors": []
+}

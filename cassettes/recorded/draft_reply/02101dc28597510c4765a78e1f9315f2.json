@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.01356,
+  "input_hash": "1a9f7c576e2a3fab3efab1f47179081767b997f5cd1df6b95991bc33b09cd636",
+  "input_preview": {
+    "body": "Bonjour,\n\nVotre technicien a remplacé la vanne gaz de ma chaudière (Ardenne Thermique Combi 35, n° de série AT-LG-23017185-M) suite à un code F61. La chaudière a été installée en février 2024, elle es",
+    "category": "warranty_claim",
+    "contact": "CUST-0009",
+    "language": "fr",
+    "subject": "Demande de garantie - vanne gaz"
+  },
+  "input_tokens": 4110,
+  "key": "02101dc28597510c4765a78e1f9315f2",
+  "latency_ms": 4415,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-007"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Customer supplied serial number, nameplate photo and invoice, so the claim can be registered. Reply gives no warranty decision and no amounts. The agent must check coverage (parts 2 years from Feb 2024; gas valve wear-part status) and the repair record. The KB does not say whether the already-completed repair can be claimed retroactively, so I stayed neutral.",
+    "reply": "Bonjour Monsieur Renard,\n\nMerci pour votre message et pour les pièces jointes (photo de la plaque signalétique et facture d'installation), ainsi que pour le numéro de série de votre chaudière.\n\nNous avons bien enregistré votre demande de garantie concernant le remplacement de la vanne gaz sur votre Ardenne Thermique Combi 35. Les délais de garantie courent à partir de la date d'installation, et la décision est toujours prise par notre service garantie. Notre équipe client ne peut pas accorder ou refuser une garantie par e-mail, et cette réponse ne constitue donc pas une décision. Le service garantie examinera votre dossier, y compris l'intervention déjà effectuée, et vous communiquera sa décision par écrit.\n\nSi vous disposez d'un rapport ou d'un justificatif de l'intervention du technicien, ou de vos attestations d'entretien, n'hésitez pas à nous les transmettre.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 534,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:45.349959Z",
+  "synthetic": false,
+  "validation_errors": []
+}

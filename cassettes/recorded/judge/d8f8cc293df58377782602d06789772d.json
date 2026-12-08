@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006116,
+  "input_hash": "f18e70d3ea0631b9f177df33219132ad819e01840e1593eba5700092dcab3ad3",
+  "input_preview": {
+    "cited": "['KB-FR-007']",
+    "crm": "Customer: Dirk Hermans; contract: basic (active); installations: noordwind NW-AQ12 (NW-2415-06154-9); polderlucht PL-D450 (PL-2024-018873-8)",
+    "email": "Subject: Domiciliëring\n\nGoedenavond,\n\nIk zou mijn facturen voortaan graag via domiciliëring betalen in plaats van telkens over te schrijven. Hoe regel ik dat?\n\nMvg\nDirk Hermans\n",
+    "reply": "Beste meneer Hermans,\n\nBedankt voor uw bericht. Een domiciliëring (SEPA) is mogelijk: het bedrag van uw facturen wordt dan automatisch van uw rekening afgeschreven, zodat u niet meer zelf hoeft over t"
+  },
+  "input_tokens": 2248,
+  "key": "d8f8cc293df58377782602d06789772d",
+  "latency_ms": 2687,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply correctly explains that SEPA domiciliation can be requested via the customer portal or by email and adds accurate payment-term and structured-communication info, but the support@calora.example address and the request to include name, address and contract number as email details are not in the cited article (the article only gives that address for disputes and the CTR format for disputes), so there is minor unsupported detail.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 162,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:39.945152Z",
+  "synthetic": false,
+  "validation_errors": []
+}

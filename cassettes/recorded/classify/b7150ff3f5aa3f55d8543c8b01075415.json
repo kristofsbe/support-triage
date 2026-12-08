@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004345,
+  "input_hash": "c57f424d851b8edd36c9ad12e9a81c6d1e554df07f5685899f146abc5706aa8a",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hallo,\n\nWat zijn jullie openingsuren? En welk nummer moet ik bellen als de verwarming in het weekend uitvalt?\n\nMvg,\nWim Jacobs",
+    "from": "wim.jacobs@postbus.example",
+    "from_name": "Wim Jacobs",
+    "subject": "Openingsuren en noodnummer"
+  },
+  "input_tokens": 3140,
+  "key": "b7150ff3f5aa3f55d8543c8b01075415",
+  "latency_ms": 2387,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "general_question",
+    "confidence": 0.85,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Wim Jacobs",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "brand and model of heating system",
+      "nature of heating failure if reported"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer Wim Jacobs asks for Calora Services' opening hours and which number to call when heating fails over the weekend. This is a general information question; no installation details or fault are reported."
+  },
+  "output_tokens": 241,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:22.864040Z",
+  "synthetic": false,
+  "validation_errors": []
+}

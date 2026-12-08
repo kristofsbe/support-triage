@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005712,
+  "input_hash": "629a09324dc0e9de11bbac5fa8e7ac3dfb5267f7d279b9e104d78b00446d079e",
+  "input_preview": {
+    "cited": "['KB-EN-007']",
+    "crm": "Customer: Monique Hubert; contract: premium (active); installations: ardenne_thermique AT-CONDENSA-24 (AT-NM-16054586-D)",
+    "email": "Subject: Entretien de la chaudière\n\nBonjour Messieurs-Dames,\n\nMa fille m'a dit qu'il fallait faire l'entretien de la chaudière chaque année. Comment est-ce que je dois faire pour prendre rendez-vous ?",
+    "reply": "Bonjour Madame Hubert,\n\nMerci pour votre message, et bien sûr nous vous écrirons volontiers. Oui, votre contrat inclut une visite d'entretien par an, et cet entretien est important pour le bon fonctio"
+  },
+  "input_tokens": 2086,
+  "key": "cbf99643fab702a6f4c77dc4a06a0e72",
+  "latency_ms": 3828,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply accurately explains how to book, in French, and respects the customer's preference for written contact, but it mentions phone booking despite her hearing difficulty, asks for the boiler brand and model which the CRM already has, and 'en général dans les 4 à 8 semaines' is a general timeframe from the KB rather than a firm promise.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 154,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:53.104656Z",
+  "synthetic": false,
+  "validation_errors": []
+}

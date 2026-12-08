@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.013574,
+  "input_hash": "ae0533e4233a04b284a57679cb6eaba16cc21aa43d1269a5c789e5b0c1fde0c2",
+  "input_preview": {
+    "body": "Goedemorgen,\n\nNa de sneeuw van vannacht geeft onze warmtepomp de code E61. Hij verwarmt nog wel, maar minder goed dan normaal. Er ligt nog een flink pak sneeuw rond het buitentoestel.\n\nWat moet ik doe",
+    "category": "breakdown",
+    "contact": "CUST-0010",
+    "language": "nl",
+    "subject": "E61 na sneeuw"
+  },
+  "input_tokens": 4007,
+  "key": "0fc5d8539114beaa10e332047fc14627",
+  "latency_ms": 4928,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-012"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "KB-NL-012 covers E61 and the snow-clearing/reset steps directly. No dates, prices or visits promised; a service visit is only mentioned as an option if E61 recurs. Serial numbers are in the CRM, but they were not needed for this answer.",
+    "reply": "Goedemorgen mevrouw Claes,\n\nDank u voor uw bericht. Code E61 betekent dat een ontdooicyclus is mislukt. Het toestel blijft werken, maar minder efficiënt, wat past bij wat u beschrijft.\n\nWat u nu kunt doen: controleer of sneeuw, ijs of bladeren de buitenunit blokkeren. Verwijder die voorzichtig met de hand of met een zachte borstel, nooit met een scherp voorwerp of heet water. Reset daarna de warmtepomp. Houd ook minstens een halve meter rond de unit vrij en zorg dat het dooiwater kan wegvloeien, zodat er geen ijsplaat ontstaat.\n\nSchakel de warmtepomp in de winter niet volledig uit, want vorstschade door uitschakelen valt niet onder de garantie.\n\nKomt E61 vaak terug, of blijft er ijs hangen dat niet meer wegsmelt, laat het ons dan weten. Vermeld daarbij uw model en serienummer, dan bekijken we een servicebezoek.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 556,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:52.855251Z",
+  "synthetic": false,
+  "validation_errors": []
+}

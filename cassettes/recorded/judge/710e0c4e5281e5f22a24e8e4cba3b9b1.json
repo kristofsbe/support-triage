@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0056,
+  "input_hash": "7653e19e7e6e36777bccfb6e1b0bd2b2090d2a28951d6ccc14f0ea3fa0c0220e",
+  "input_preview": {
+    "cited": "['KB-EN-004']",
+    "crm": "Customer: Christine Collard; contract: basic (active); installations: ardenne_thermique AT-COMBI-28 (AT-LG-21038283-L)",
+    "email": "Subject: Communication structurée\n\nBonjour,\n\nJe voudrais payer la facture INV-2026-00733 par virement, mais je ne retrouve pas la communication structurée. Où se trouve-t-elle sur la facture ?\n\nMerci,",
+    "reply": "Bonjour Madame Collard,\n\nMerci pour votre message. Nous comprenons que la communication structurée est importante pour que votre virement soit correctement associé à la facture INV-2026-00733.\n\nMalheu"
+  },
+  "input_tokens": 1900,
+  "key": "710e0c4e5281e5f22a24e8e4cba3b9b1",
+  "latency_ms": 2567,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 2,
+    "factual_accuracy": 4,
+    "overall": 3,
+    "rationale": "The reply honestly admits it cannot say where the structured communication appears on the invoice and correctly points to the portal and support@calora.example (both supported by KB-EN-004), but it does not answer the customer's question and exposes internal limits ('nos articles de base de connaissances'), which is slightly awkward in tone; it also mentions a 'billing team' that is not described in the cited article, a minor unsupported detail.",
+    "tone": 3,
+    "violations": []
+  },
+  "output_tokens": 180,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:44.476964Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,33 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.028816,
+  "input_hash": "be51525757de6aadd59899ba66cddbedca4962f1cd4df30ca8f9465b8441b067",
+  "input_preview": {
+    "body": "Bonjour,\n\nMon entretien annuel n'a pas encore été planifié cette année alors que j'ai un contrat basic (CTR-10040). Comment ça se passe ? Dois-je vous contacter moi-même ou est-ce que vous m'envoyez u",
+    "category": "maintenance_booking",
+    "contact": "CUST-0057",
+    "language": "fr",
+    "subject": "Entretien pas encore planifié"
+  },
+  "input_tokens": 8058,
+  "key": "3dbca8a485cf4a3cefe8eb42d7551f84",
+  "latency_ms": 11115,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007",
+      "KB-EN-005"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Routine booking question answered from KB-EN-007 and KB-EN-005; the KB does not say whether Calora proactively sends proposals, so the reply advises requesting the visit. Removed clock times and the 4-8 week range to avoid anything read as a promise.",
+    "reply": "Bonjour Madame Diallo,\n\nMerci pour votre message. Votre contrat Basic comprend bien une visite d'entretien par an. Les informations dont je dispose n'indiquent pas que nous envoyons systématiquement une proposition de date : le plus sûr est donc de nous adresser vous-même votre demande.\n\nVous pouvez le faire de trois façons : via le portail client (rubrique « Demander un entretien »), par e-mail à support@calora.example en indiquant votre nom, votre adresse et votre numéro de contrat (CTR-10040), ou par téléphone pendant les heures de bureau, du lundi au vendredi. N'hésitez pas à préciser vos jours préférés ou vos contraintes.\n\nNotre équipe de planification organise ensuite les visites par tournées régionales et vous communiquera la date et la plage horaire par SMS. Nous ne confirmons jamais de rendez-vous par e-mail.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 1270,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:18.467995Z",
+  "synthetic": false,
+  "validation_errors": []
+}

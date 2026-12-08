@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005574,
+  "input_hash": "ddb6046010f9ead0eb64e4d28d78680bf93dced45f5fba930ada8f18ce05c652",
+  "input_preview": {
+    "cited": "['KB-EN-004']",
+    "crm": "Customer: Marc Rousseau; contract: basic (active); installations: ardenne_thermique AT-CONDENSA-30 (AT-LG-16063217-N)",
+    "email": "Subject: Délai de paiement\n\nBonjour,\n\nPour notre comptabilité : quel est le délai de paiement de vos factures, et que se passe-t-il en cas de retard (frais de rappel) ?\n\nCordialement,\nMarc Rousseau\nCo",
+    "reply": "Bonjour Monsieur Rousseau,\n\nMerci pour votre message. Malheureusement, les informations dont je dispose ne mentionnent ni le délai de paiement de nos factures, ni d'éventuels frais de rappel en cas de"
+  },
+  "input_tokens": 1932,
+  "key": "f1c3e2577ad3faf131014a9348054157",
+  "latency_ms": 2823,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 2,
+    "factual_accuracy": 4,
+    "overall": 3,
+    "rationale": "The reply honestly says the cited article contains no payment term or reminder-fee information and so does not invent any, and it correctly points to the customer portal and asks for a contract or invoice number (both in KB-EN-004), but it cannot answer the actual question and adds mildly unsupported claims (terms 'normally' appear on invoices/contract, and the request is being forwarded to a billing team).",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 171,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:03.154877Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.7552000000000003e-05,
+  "input_hash": "9f4f65b265d6813b9224beca9d65ae62342ded309551b8a9dc0c287500cafabb",
+  "input_preview": {
+    "body": "Dag,\n\nIk ben klant bij jullie (privé, in Mechelen) maar stuur dit even vanop het werk. Wat is het nummer dat ik moet bellen als er buiten de kantooruren iets mis is met de warmtepomp?\n\nKoen Willems\nPr",
+    "category": "general_question",
+    "subject": "Noodnummer"
+  },
+  "input_tokens": 656,
+  "key": "25bb8abcc0405e8abcaaa17ae9bb0c80",
+  "latency_ms": 172,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.86
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:18.278006Z",
+  "synthetic": false,
+  "validation_errors": []
+}

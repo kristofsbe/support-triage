@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005454,
+  "input_hash": "16dd43517b5155a1a7cd394253c90a1c1b7be1428eea027c997c053b53529ed6",
+  "input_preview": {
+    "cited": "['KB-EN-006']",
+    "crm": "Customer: Gert Vandenberghe; contract: basic (expired); installations: ardenne_thermique AT-COMBI-28 (AT-NM-19075684-N)",
+    "email": "Subject: Procedure betwisting factuur\n\nGoeiedag,\n\nHoe werkt het eigenlijk als ik niet akkoord ga met een factuur van jullie? Ik wil eerst de procedure kennen voor ik iets indien.\n\nBedankt,\nGert Vanden",
+    "reply": "Beste meneer Vandenberghe,\n\nBedankt voor uw bericht. Helaas bevat onze kennisbank geen beschreven procedure voor het betwisten van een factuur, dus ik kan u daar nu geen stappen of termijnen over geve"
+  },
+  "input_tokens": 1952,
+  "key": "686dfd6d383b8808c753a709ec198d11",
+  "latency_ms": 2571,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply honestly says the knowledge base has no invoice-dispute procedure and routes the customer to billing without inventing steps, deadlines or outcomes, though it can't actually answer the question and asks for details the customer did not want to submit yet; the INV-… format is supported by KB-EN-006, and the support address is also in the cited article.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 155,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:43.321815Z",
+  "synthetic": false,
+  "validation_errors": []
+}

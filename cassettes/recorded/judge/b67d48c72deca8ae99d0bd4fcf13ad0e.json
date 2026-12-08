@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006384,
+  "input_hash": "ff655cd44cedd76b340ead5860a8fc74a3111ab87aee274c95435fb4cc5c3cc2",
+  "input_preview": {
+    "cited": "['KB-EN-002']",
+    "crm": "Customer: Frederik Van Acker; contract: premium (active); installations: noordwind NW-AQ12 (NW-2229-09716-4); polderlucht PL-D450 (PL-2022-029559-4)",
+    "email": "Subject: Garantieaanvraag compressor warmtepomp\n\nGoedemiddag,\n\nVorige week is jullie technieker langs geweest omdat onze warmtepomp veel lawaai maakte en niet meer verwarmde. Hij stelde vast dat de co",
+    "reply": "Beste meneer Van Acker,\n\nBedankt voor uw bericht en voor de foto van het typeplaatje en de installatiefactuur. Wat vervelend dat uw warmtepomp is uitgevallen en dat u nu op de back-upweerstand verwarm"
+  },
+  "input_tokens": 2302,
+  "key": "b67d48c72deca8ae99d0bd4fcf13ad0e",
+  "latency_ms": 2142,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply answers the warranty question appropriately by citing the maintenance condition from KB-EN-002 and declining to decide on coverage, asks for service certificates, and uses polite, concise Dutch; the specific years 2023-2025 are a reasonable inference from the Sept 2022 install, though not explicitly in the sources, and it does not mention the Premium contract's repair coverage or contact timeline.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 178,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:01.071120Z",
+  "synthetic": false,
+  "validation_errors": []
+}

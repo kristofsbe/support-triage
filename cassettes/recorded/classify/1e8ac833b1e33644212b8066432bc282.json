@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.000465,
+  "input_hash": "db1aeb8530918beb54bdcd4e8f26ea624973a7113616e3e8f719a18f4a50c879",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hi Calora team,\n\nWe'd like to book the annual service for the heat pump and the ventilation system at our coworking space on Rue Royale. What's the best way to arrange this?\n\nBest,\nSam Patel\nFacilitie",
+    "from": "sam.patel@brightdesk.example",
+    "from_name": "Sam Patel",
+    "subject": "Annual service booking"
+  },
+  "input_tokens": 3150,
+  "key": "1e8ac833b1e33644212b8066432bc282",
+  "latency_ms": 2259,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "maintenance_booking",
+    "confidence": 0.93,
+    "extracted": {
+      "address": "Rue Royale",
+      "brand": null,
+      "company": "Brightdesk Coworking",
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Sam Patel",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "en",
+    "missing_info": [
+      "exact site address",
+      "heat pump and ventilation brand and model",
+      "serial numbers",
+      "preferred date or time window",
+      "contact phone number"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Sam Patel from Brightdesk Coworking wants to book the annual service for a heat pump and a ventilation system at their coworking space on Rue Royale. No brand, model, or serial numbers were given. The agent should arrange a service slot and collect the equipment details."
+  },
+  "output_tokens": 300,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:36.850660Z",
+  "synthetic": false,
+  "validation_errors": []
+}

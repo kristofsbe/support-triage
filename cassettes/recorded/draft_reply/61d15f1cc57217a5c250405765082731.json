@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0005937000000000001,
+  "input_hash": "0b87a6a771d844d1f599e4cf3341cd62cf5dda529ee5d71e6189660d67071cc0",
+  "input_preview": {
+    "body": "Hello,\n\nOut of curiosity: what personal data do you keep about us as customers, and for how long? And if we ever end the contract, how would we ask you to delete it?\n\nKind regards,\nPriya Raman",
+    "category": "general_question",
+    "contact": "CUST-0029",
+    "language": "en",
+    "subject": "Personal data"
+  },
+  "input_tokens": 3552,
+  "key": "61d15f1cc57217a5c250405765082731",
+  "latency_ms": 2811,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-006"
+    ],
+    "enough_information": true,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "KB-EN-006 fully answers the data, retention and deletion questions, so the triage routing to a privacy specialist is unnecessary; the reply answers directly without promising any action or timing.",
+    "reply": "Hello Priya,\n\nThank you for your question. Calora keeps your contact details (name, address, email and phone number), the details of your installed appliances (brand, model, serial number, installation date and service history), your contract and billing data (contract number, invoices and payment method), and your correspondence with us. We use this to schedule maintenance and repairs, issue invoices, handle warranty claims and meet our legal obligations. We do not sell your data or use it for third-party advertising.\n\nWe keep your data for as long as your contract runs. After it ends, we delete or anonymise your data, except for records we are legally required to keep longer, such as invoices.\n\nYou have the right to access, correct, delete or object to the processing of your data, and to receive it in a portable format. To make a request, email support@calora.example with the subject line \"Privacy request\", including your name, address and contract number if you have one. We may ask you to confirm your identity first. Please note that while your Premium contract is active, deleting your data would mean we can no longer provide the service, so we would discuss the options with you first.\n\nKind regards,\nThe Calora team"
+  },
+  "output_tokens": 477,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:05.141499Z",
+  "synthetic": false,
+  "validation_errors": []
+}

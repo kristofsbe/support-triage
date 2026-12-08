@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.7342000000000004e-05,
+  "input_hash": "7e1d976e0448f71a559edaea4b2f5b192e07cfad54379dbd09faabb1e4058b9f",
+  "input_preview": {
+    "body": "Hallo,\n\nIk heb gisteren factuur INV-2026-00412 ontvangen voor het onderhoud van onze ketel. Tegen wanneer moet die betaald zijn, en mag ik gewoon overschrijven via mijn bankapp?\n\nAlvast bedankt!\nSofie",
+    "category": "invoice_billing",
+    "subject": "Vraag over factuur"
+  },
+  "input_tokens": 651,
+  "key": "0c885f52b5366f7efe5324210f4f64fd",
+  "latency_ms": 209,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.99
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:15.935880Z",
+  "synthetic": false,
+  "validation_errors": []
+}

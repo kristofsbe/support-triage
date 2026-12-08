@@ -1,0 +1,34 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.013156,
+  "input_hash": "e98ab46bf11b8675d4c29383e2e5f7aa32679090f693a414eb73c8e8f4fbdf73",
+  "input_preview": {
+    "body": "Beste,\n\nGraag had ik het jaarlijkse onderhoud van onze ketel ingepland. Hoe pak ik dat best aan? Ons contractnummer is CTR-10004.\n\nGroeten,\nPieter Janssens",
+    "category": "maintenance_booking",
+    "contact": "CUST-0004",
+    "language": "nl",
+    "subject": "Onderhoud ketel inplannen"
+  },
+  "input_tokens": 3568,
+  "key": "773c2bbc395ca4deb4745bbf0bdb9316",
+  "latency_ms": 5148,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007",
+      "KB-EN-005",
+      "KB-EN-004"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "The customer's question is answered from KB-EN-007. The CRM lists two installations (a boiler and a ventilation unit), and no address was given, so the reply asks which appliance is meant and for the address. The 4-8 week timeframe is stated as typical, not promised.",
+    "reply": "Beste meneer Janssens,\n\nBedankt voor uw bericht. Het jaarlijkse onderhoud is inbegrepen in uw Basic-contract, dus u kunt uw bezoek gewoon aanvragen. Dat kan op drie manieren:\n\n1. Via het klantenportaal: kies \"Onderhoud aanvragen\" en geef uw voorkeursdagen of beperkingen door.\n2. Per e-mail naar support@calora.example, met uw naam, adres en contractnummer. Uw contractnummer CTR-10004 hebben we al, maar uw adres hebben we nog nodig.\n3. Telefonisch, van maandag tot vrijdag tussen 08:00 en 17:30.\n\nUw bezoek wordt ingepland door ons planningsteam. Dat gebeurt meestal binnen 4 tot 8 weken na uw aanvraag. U ontvangt de bevestigde datum en het tijdsblok per sms. Een datum bevestigen we nooit per e-mail.\n\nU hebt twee installaties bij ons geregistreerd. Laat ons dus even weten voor welk toestel u het onderhoud wilt, en wat uw adres is.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 602,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:01.404189Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006318,
+  "input_hash": "4f6a6696318e32409505fef062a17e8accc9290418b7795ba8da0accfe639f88",
+  "input_preview": {
+    "body": "Hi,\n\nOur heat pump has been showing E21 since this morning and it has stopped heating. The house is down to 16°C. I already reset it twice but the error comes back after a few minutes.\n\nSerial number:",
+    "category": "breakdown",
+    "contact": "CUST-0029",
+    "language": "en",
+    "subject": "Heat pump error E21 - no heating"
+  },
+  "input_tokens": 3773,
+  "key": "4e4821c1284d6b0eb697d82cb42d3acc",
+  "latency_ms": 3675,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-002"
+    ],
+    "enough_information": true,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "E21 is covered by KB-EN-002 (certified technician, do not reset repeatedly, Premium contact within 24h), but I must not promise a visit date, so the reply says the planning team will follow up. The reply avoids quoting the 24h response time as a promise; the claim that the team will follow up is a process statement, not a commitment to a specific outcome.",
+    "reply": "Dear Priya,\n\nThank you for your message, and I'm sorry your home has dropped to 16°C. An E21 code on your Noordwind heat pump means the refrigerant pressure is too low. This points to a possible leak or a fault in the sealed circuit, and according to our guidance this always needs a certified refrigeration technician. Please do not reset the unit again, as running it with low refrigerant can damage the compressor.\n\nWe have noted your serial number NW-2233-06428-3 and your Premium contract, so your report is on file. Our planning team will follow up with you about a technician visit. Please note that I cannot confirm a specific date or time slot here.\n\nIn the meantime, if you have not already done so, please keep the unit switched on so the frost protection can work, and keep an eye on the indoor temperature. If you notice a hissing sound from the outdoor unit, keep naked flames and sparks away from it, ventilate the area and let us know straight away.\n\nWith kind regards,\nThe Calora team"
+  },
+  "output_tokens": 509,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:46.497131Z",
+  "synthetic": false,
+  "validation_errors": []
+}

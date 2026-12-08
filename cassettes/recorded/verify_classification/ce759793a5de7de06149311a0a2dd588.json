@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.9400000000000003e-05,
+  "input_hash": "c50d2606d26463964b44483bfad59d164ff202a486a78574975009d65fdc8fea",
+  "input_preview": {
+    "body": "Madame, Monsieur,\n\nJe conteste la facture INV-2026-01120 relative au remplacement du débitmètre de ma pompe à chaleur le 20 novembre. J'ai un contrat premium (CTR-10034) qui inclut les pièces et la ma",
+    "category": "invoice_billing",
+    "subject": "Contestation facture INV-2026-01120"
+  },
+  "input_tokens": 700,
+  "key": "ce759793a5de7de06149311a0a2dd588",
+  "latency_ms": 189,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.86
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:17.579691Z",
+  "synthetic": false,
+  "validation_errors": []
+}

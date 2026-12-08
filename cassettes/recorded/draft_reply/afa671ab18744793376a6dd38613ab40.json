@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00062,
+  "input_hash": "a9752eb0a826453a734411944c6f6fbf0344c8b47ed27f4dd2819ba36fab2b45",
+  "input_preview": {
+    "body": "Hi there,\n\nOur ventilation unit (Polderlucht D300) shows P1 on the little screen. I assume it's the filters? Can I swap them myself, and how do I reset the message afterwards?\n\nThanks,\nMichael",
+    "category": "general_question",
+    "contact": "CUST-0007",
+    "language": "en",
+    "subject": "P1 on ventilation unit"
+  },
+  "input_tokens": 3950,
+  "key": "afa671ab18744793376a6dd38613ab40",
+  "latency_ms": 2766,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-008"
+    ],
+    "enough_information": true,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "Question is fully answered by KB-EN-008 (P1 filter change, reset procedure, warranty note). No dates, prices or decisions promised; the customer's contract is premium but no warranty decision is made.",
+    "reply": "Dear Michael,\n\nThank you for your email. You are right: P1 on a Polderlucht unit means filter change due. The unit keeps running, but we recommend replacing the filters soon, and at least every 6 months.\n\nYes, you can replace them yourself. Switch the unit off or unplug it, open the filter hatch on the front, and remove both filters (the supply and the exhaust filter). Note the direction of the arrow on the frame, then insert the new filters the same way round. Close the hatch, switch the unit back on, and hold the button for 5 seconds until P1 disappears.\n\nPlease use original Polderlucht filters and keep your receipts. This matters for the 6-year warranty on the EC fans. Filters themselves are consumables and are not covered by the warranty, and the unit should never run without filters.\n\nIf you cannot find the filters or P1 stays on after the reset, please email support@calora.example and we will help you further.\n\nKind regards,\nThe Calora team"
+  },
+  "output_tokens": 450,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:21.765724Z",
+  "synthetic": false,
+  "validation_errors": []
+}

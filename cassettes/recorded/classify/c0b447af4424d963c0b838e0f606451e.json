@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006898,
+  "input_hash": "4dfcdd28b85216a4b1eb59f7ea834d1ab3594cc1fe2b6bcda155f4c4bbe53ab7",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Madame, Monsieur,\n\nDepuis ce matin, ma chaudière Ardenne Thermique Combi 28 affiche le code F22 et nous n'avons plus ni chauffage ni eau chaude. La pression indiquée est à 0,4 bar.\n\nPouvez-vous m'indi",
+    "from": "jp.lambert@courrier.example",
+    "from_name": "Jean-Pierre Lambert",
+    "subject": "Chaudière en panne - code F22"
+  },
+  "input_tokens": 3248,
+  "key": "c0b447af4424d963c0b838e0f606451e",
+  "latency_ms": 4227,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.95,
+    "extracted": {
+      "address": null,
+      "brand": "ardenne_thermique",
+      "company": null,
+      "contract_number": null,
+      "error_code": "F22",
+      "invoice_number": null,
+      "model": "Combi 28",
+      "name": "Jean-Pierre Lambert",
+      "phone": "0476 58 20 13",
+      "preferred_date": null,
+      "serial": "AT-LG-18007595-B"
+    },
+    "language": "fr",
+    "missing_info": [
+      "installation address",
+      "confirmation of exact model code (AT-COMBI-28 or other)",
+      "customer availability for a technician visit",
+      "whether the boiler has been reset or the pressure topped up"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Jean-Pierre Lambert reports that his Ardenne Thermique Combi 28 boiler shows error F22 (water pressure too low, reading 0.4 bar) since this morning, leaving him without heating or hot water. He asks for troubleshooting steps or a technician visit. It is November, so a technician should be scheduled promptly."
+  },
+  "output_tokens": 730,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:02.510809Z",
+  "synthetic": false,
+  "validation_errors": []
+}

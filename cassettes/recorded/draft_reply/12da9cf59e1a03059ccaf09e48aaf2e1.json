@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.013368,
+  "input_hash": "93ccd2d9c394c0c41e4280869a550f42a2f01030b2175678dc8de1eeeb60d922",
+  "input_preview": {
+    "body": "Goeiemiddag,\n\nWat is eigenlijk het verschil tussen jullie basic en premium contract? We hebben nu basic voor de garage.\n\nPatrick Van Hecke\nGarage Van Hecke",
+    "category": "general_question",
+    "contact": "CUST-0059",
+    "language": "nl",
+    "subject": "Basic of premium?"
+  },
+  "input_tokens": 3769,
+  "key": "12da9cf59e1a03059ccaf09e48aaf2e1",
+  "latency_ms": 4800,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-009"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Customer asked for the Basic vs Premium differences; fully answered from KB-NL-009 without quoting prices or promising outcomes. Offered rates in writing on request, which is not a concrete commitment.",
+    "reply": "Goeiemiddag meneer Van Hecke,\n\nBedankt voor uw vraag. Hieronder vindt u de verschillen tussen Basic en Premium.\n\nBeide contracten omvatten het jaarlijks onderhoud.\n\nBasic (uw huidige contract): bij een storing nemen we binnen 48 uur contact met u op. Onderdelen zijn niet inbegrepen en worden apart gefactureerd. Storingen meldt u tijdens de kantooruren (ma-vr 08:00-17:30) of per e-mail.\n\nPremium: bij een storing nemen we binnen 24 uur contact met u op. Onderdelen én werkuren voor herstellingen zijn inbegrepen. Daarnaast hebt u toegang tot de storingslijn 7 dagen op 7, ook in het weekend.\n\nDe reactietijd is de termijn waarbinnen we uw melding behandelen en contact opnemen om een interventie in te plannen. Het is geen garantie dat een technieker dan al ter plaatse is.\n\nOverstappen van Basic naar Premium kan op elk moment via support@calora.example of het klantenportaal. Wilt u de actuele tarieven? Laat het ons weten, dan bezorgen wij die u schriftelijk.\n\nHet Calora-team"
+  },
+  "output_tokens": 583,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:52.092113Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005064,
+  "input_hash": "f9f46cb8764f33d33af76e62d5f3bd6680b655d78a227bc9d2a656b9ccf0f29d",
+  "input_preview": {
+    "cited": "['KB-EN-006']",
+    "crm": "Customer: Priya Raman; contract: premium (active); installations: noordwind NW-AQ6 (NW-2233-06428-3); polderlucht PL-C200 (PL-2022-019695-8)",
+    "email": "Subject: Personal data\n\nHello,\n\nOut of curiosity: what personal data do you keep about us as customers, and for how long? And if we ever end the contract, how would we ask you to delete it?\n\nKind rega",
+    "reply": "Hello Priya,\n\nThank you for your question. Calora keeps your contact details (name, address, email and phone number), the details of your installed appliances (brand, model, serial number, installatio"
+  },
+  "input_tokens": 1962,
+  "key": "a51f391324daf14594456dc163c30a35",
+  "latency_ms": 1977,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply accurately covers what data is kept, retention, and how to request deletion, all supported by KB-EN-006 and the CRM (Premium contract), in a polite and concise tone with no forbidden promises.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 114,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:07.129871Z",
+  "synthetic": false,
+  "validation_errors": []
+}

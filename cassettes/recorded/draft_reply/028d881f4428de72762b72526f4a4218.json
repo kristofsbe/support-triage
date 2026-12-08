@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0007113,
+  "input_hash": "4507360bade114c621aa6e49d90e1d4dea148e3e7c85a04c6683cc5bdda9d26f",
+  "input_preview": {
+    "body": "Hoi,\n\nOns buitentoestel blaast soms een grote wolk stoom uit en maakt dan een sissend geluid, vooral 's ochtends als het vriest. Daarna werkt alles weer normaal en het huis is warm. Is dat normaal of ",
+    "category": "general_question",
+    "contact": "CUST-0049",
+    "language": "nl",
+    "subject": "Stoom uit warmtepomp normaal?"
+  },
+  "input_tokens": 3958,
+  "key": "028d881f4428de72762b72526f4a4218",
+  "latency_ms": 4068,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-012",
+      "KB-EN-003"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Description matches a normal defrost cycle per KB-NL-012; no safety signal. Brand/model is NW-AQ9 per CRM, so no need to ask; safety guidance referenced from KB-EN-003 for escalation.",
+    "reply": "Beste Lotte,\n\nBedankt voor uw bericht. Wat u beschrijft, is zeer waarschijnlijk normaal. Bij temperaturen rond het vriespunt en vochtig weer kan er ijs vormen op de lamellen van de buitenunit. De warmtepomp ontdooit zichzelf dan automatisch. Tijdens zo'n ontdooicyclus stopt de ventilator even, hoort u soms een sissend of klikkend geluid en komt er een wolk stoom uit de unit. Dat is waterdamp, geen rook. Het duurt meestal enkele minuten en kan bij koud, vochtig weer meerdere keren per uur gebeuren.\n\nDat de werking daarna weer normaal is en het huis warm blijft, wijst er ook op dat alles in orde is.\n\nWilt u wel alert blijven voor schurende, ratelende of bonkende geluiden, sterke trillingen, ijs dat niet meer wegsmelt of een brandgeur. Bij zo'n situatie schakelt u het toestel uit aan de zekeringkast en belt u onze noodlijn 078 15 99 99. Als er een foutcode E61 op het display verschijnt, controleer dan of er geen sneeuw, ijs of bladeren de buitenunit blokkeren.\n\nHeeft u nog vragen, dan horen we het graag.\n\nHet Calora-team"
+  },
+  "output_tokens": 631,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:16.135897Z",
+  "synthetic": false,
+  "validation_errors": []
+}

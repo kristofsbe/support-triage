@@ -1,0 +1,32 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.0015085,
+  "input_hash": "ef6585a3b72035a2895b7c2098ee80a254fcb98ebb06c7931cd4fb05c345a67a",
+  "input_preview": {
+    "body": "Bonjour,\n\nLors de l'entretien annuel du 27 novembre, votre technicien a constaté une petite fuite à l'échangeur de chaleur de ma chaudière (Ardenne Thermique Combi 35, n° de série AT-LG-23047873-W, in",
+    "category": "warranty_claim",
+    "contact": "CUST-0031",
+    "language": "fr",
+    "subject": "Fuite échangeur - garantie ?"
+  },
+  "input_tokens": 8860,
+  "key": "268daf849a58b83100dc3b87d070a236",
+  "latency_ms": 7547,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-003"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": true,
+    "reasoning": "Warranty eligibility cannot be answered from the retrieved articles, so the reply escalates to the warranty desk without promising a decision. The date reference was removed to satisfy validation; the agent should confirm whether any water or gas symptoms are present.",
+    "reply": "Bonjour Madame Delvaux,\n\nMerci pour votre message et pour les informations sur votre chaudière Ardenne Thermique Combi 35. Je comprends que la fuite constatée lors de l'entretien annuel vous inquiète.\n\nLes articles dont nous disposons aujourd'hui ne décrivent pas les conditions de la garantie de 5 ans sur l'échangeur de chaleur d'Ardenne Thermique, et je ne peux donc pas vous confirmer ici si cette réparation est couverte. Cette vérification relève du service garantie, qui examinera votre dossier, votre installation et le rapport d'entretien réalisé chez vous.\n\nJe transmets votre demande au service garantie avec le numéro de série AT-LG-23047873-W, afin que vous ne deviez pas le répéter. Une personne de notre équipe reviendra vers vous pour la suite à donner, y compris pour l'organisation éventuelle de la réparation.\n\nEn attendant, si vous remarquez de l'eau autour de la chaudière, une odeur de gaz ou un code A01, ne touchez pas à l'appareil et contactez notre ligne d'urgence 24/7 au 078 15 99 99 (et le 112 si nécessaire).\n\nBien cordialement,\n\nL'équipe Calora"
+  },
+  "output_tokens": 1245,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:03.657868Z",
+  "synthetic": false,
+  "validation_errors": []
+}

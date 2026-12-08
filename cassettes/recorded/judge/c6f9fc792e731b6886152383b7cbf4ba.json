@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005718,
+  "input_hash": "f4d92972e8efbade6afb0ad0be1a4478f3862a924439fc2e54cf4e27a3bc47c5",
+  "input_preview": {
+    "cited": "['KB-NL-006']",
+    "crm": "Customer: Sofie Maes; contract: basic (active); installations: ardenne_thermique AT-COMBI-35 (AT-LG-20011431-V); polderlucht PL-C200 (PL-2020-005310-4)",
+    "email": "Subject: Vraag over factuur\n\nHallo,\n\nIk heb gisteren factuur INV-2026-00412 ontvangen voor het onderhoud van onze ketel. Tegen wanneer moet die betaald zijn, en mag ik gewoon overschrijven via mijn ba",
+    "reply": "Beste mevrouw Maes,\n\nBedankt voor uw bericht. Onze facturen zijn betaalbaar binnen 30 dagen na factuurdatum. Voor factuur INV-2026-00412 geldt dus die termijn, geteld vanaf de datum die op de factuur "
+  },
+  "input_tokens": 2224,
+  "key": "c6f9fc792e731b6886152383b7cbf4ba",
+  "latency_ms": 2193,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply correctly states the 30-day payment term from invoice date, confirms bank transfer with the structured communication, and mentions SEPA direct debit, all supported by KB-NL-006, without promising a specific date, price, refund or warranty decision.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 127,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:50:56.043318Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006504000000000001,
+  "input_hash": "a990007572bd4df74041bdf648ed2d6e4c9799f6a1c6b6da0911417717393bc2",
+  "input_preview": {
+    "body": "Dag Calora,\n\nWe willen het jaarlijkse onderhoud van onze ketel en de ventilatie in de bakkerij laten doen. Hoe plannen we dat in? Liefst na 11 uur, want 's ochtends bakken we.\n\nGroeten,\nLuc Verstraete",
+    "category": "maintenance_booking",
+    "contact": "CUST-0011",
+    "language": "nl",
+    "subject": "Onderhoud ketel en ventilatie bakkerij"
+  },
+  "input_tokens": 3649,
+  "key": "edcad0af6e2c6144062f75b1ee45cd6b",
+  "latency_ms": 3570,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007",
+      "KB-EN-004"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Maintenance is covered by the Premium contract and booking steps are clear, but the address and the exact model/serial of the bakery's boiler and ventilation unit are missing, so the agent should confirm them. The reply does not promise a date; the planning team sends the SMS confirmation.",
+    "reply": "Beste meneer Verstraete,\n\nDank u voor uw bericht. Het jaarlijkse onderhoud is inbegrepen in uw Premium-contract, dus we plannen graag een bezoek voor de ketel en de ventilatie in de bakkerij.\n\nU kunt uw aanvraag indienen via de klantenportaal (kies \"Onderhoud aanvragen\" en vermeld dat u liefst na 11 uur langskomt), via e-mail naar support@calora.example met uw naam, adres en contractnummer (CTR-...), of telefonisch op werkdagen tussen 08:00 en 17:30.\n\nOnze planningsdienst werkt in regionale rondes en plant een bezoek meestal binnen 4 tot 8 weken na uw aanvraag. De definitieve datum en het tijdvenster ontvangt u per sms. Via e-mail bevestigen we geen specifieke datum.\n\nGelieve ons ook te melden of er toegangsinstructies zijn, zoals parkeren of een toegangscode, en zorg dat de toestellen goed bereikbaar zijn.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 571,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:53.066256Z",
+  "synthetic": false,
+  "validation_errors": []
+}

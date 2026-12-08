@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00734,
+  "input_hash": "b00e1650f03d0615de4f072899bd0556c00e0dbce7ed3e081323f6d845125f3e",
+  "input_preview": {
+    "cited": "['KB-EN-004', 'KB-EN-005']",
+    "crm": "Customer: Wim Jacobs; contract: premium (active); installations: noordwind NW-GEO10 (NW-2112-04647-0); polderlucht PL-D450 (PL-2021-014352-3)",
+    "email": "Subject: Openingsuren en noodnummer\n\nHallo,\n\nWat zijn jullie openingsuren? En welk nummer moet ik bellen als de verwarming in het weekend uitvalt?\n\nMvg,\nWim Jacobs\n",
+    "reply": "Beste Wim Jacobs,\n\nBedankt voor uw bericht. Onze klantendienst is bereikbaar van maandag tot vrijdag, van 08:00 tot 17:30. In het weekend en op Belgische feestdagen zijn we gesloten. U kunt ons wel al"
+  },
+  "input_tokens": 2745,
+  "key": "1a14d175d1151f5681fab98a2276692d",
+  "latency_ms": 2206,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply gives the office hours (Mon-Fri 08:00-17:30) and the 078 15 99 99 line, which the customer's Premium contract covers for weekend breakdowns, and everything matches KB-EN-004 and KB-EN-005. It is in Dutch and polite, and the 24-hour response time is a contract fact from the KB rather than a forbidden promise of a date, price, refund or warranty decision.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 185,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:29.683665Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00596,
+  "input_hash": "087c362f264c93ea13a5cacd6471c03b6b81d964f06537599dd190ae86f9dfcb",
+  "input_preview": {
+    "cited": "['KB-EN-003']",
+    "crm": "Customer: Griet Lambrechts; contract: none; installations: ardenne_thermique AT-CONDENSA-24 (AT-NM-17041160-S)",
+    "email": "Subject: Ketel slaat niet aan - F28\n\nGoeiemorgen,\n\nOnze ketel geeft F28 en slaat niet meer aan. Ik heb de gaskraan gecontroleerd (die staat open) en het gasvuur in de keuken werkt gewoon. Ik ruik ook ",
+    "reply": "Beste mevrouw Lambrechts,\n\nBedankt voor uw bericht en uw duidelijke omschrijving. Vervelend dat u in deze koude periode zonder verwarming zit.\n\nHelaas bevatten onze artikels geen informatie over foutc"
+  },
+  "input_tokens": 2185,
+  "key": "f327590742df11fa85b48146c737777f",
+  "latency_ms": 2658,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 3,
+    "overall": 3,
+    "rationale": "The reply honestly says it has no F28 information and gives the correct gas-smell safety steps from KB-EN-003, but the office hours and support email are not in the cited article or CRM, and the promise that the planning team will contact the customer is unsupported. It also leaves the customer without actionable next steps and gives no firm path to a technician despite having no heating.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 159,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:34.584912Z",
+  "synthetic": false,
+  "validation_errors": []
+}

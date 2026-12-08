@@ -1,0 +1,30 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006011,
+  "input_hash": "1b7aee00def4880ebd4c96a131bf7cec8c8143931e453edd52d7b916ae711386",
+  "input_preview": {
+    "body": "Goeiedag,\n\nHoe werkt het eigenlijk als ik niet akkoord ga met een factuur van jullie? Ik wil eerst de procedure kennen voor ik iets indien.\n\nBedankt,\nGert Vandenberghe",
+    "category": "invoice_billing",
+    "contact": "CUST-0051",
+    "language": "nl",
+    "subject": "Procedure betwisting factuur"
+  },
+  "input_tokens": 3641,
+  "key": "832788e81d67987f6f9c0f1ba93bc94a",
+  "latency_ms": 3675,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "The knowledge base has no article on invoice dispute procedures, so the reply honestly says so and asks for the invoice number and details; no action or timing is promised.",
+    "reply": "Goeiedag meneer Vandenberghe,\n\nBedankt voor uw vraag. Het spijt ons dat u het niet eens bent met een factuur. Wij begrijpen dat u eerst de procedure wil kennen.\n\nHelaas bevatten onze richtlijnen die ik hier kan raadplegen geen specifieke procedure voor het betwisten van een factuur, dus ik kan u daarover op dit moment niet met zekerheid informeren. Het facturatieteam kan u wel precies vertellen hoe u een betwisting kan indienen en wat de verdere stappen zijn.\n\nOm uw vraag door te geven aan het facturatieteam, kunt u ons het factuurnummer (INV-...) en het bedrag waarover u twijfelt bezorgen, samen met een korte toelichting. U kan dit antwoorden op deze e-mail of sturen naar support@calora.example.\n\nWij bezorgen u zo snel mogelijk een reactie van het facturatieteam.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 474,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:36.583598Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00048140000000000005,
+  "input_hash": "7b1a0a636bdd140eead1e1a6fbbd3a06eca0d62131d66e5b28f7392cdfe9e792",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nNous venons de terminer la rénovation de notre maison (nouveaux châssis, isolation de la toiture) et notre architecte nous conseille une ventilation double flux. Pourriez-vous nous faire un ",
+    "from": "didier.mathieu@mail.example",
+    "from_name": "Didier Mathieu",
+    "subject": "Devis ventilation double flux"
+  },
+  "input_tokens": 3229,
+  "key": "f1bb8f4bab33179fdf364499f1bab8af",
+  "latency_ms": 2412,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "quote_request",
+    "confidence": 0.93,
+    "extracted": {
+      "address": "Chaussée de Bruxelles 145, 1300 Wavre",
+      "brand": "polderlucht",
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Didier Mathieu",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "phone number",
+      "preferred model or system size",
+      "house size or number of rooms",
+      "availability for site visit",
+      "confirmation of subsidy eligibility"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Didier Mathieu asks for a quote for a Polderlucht double-flow ventilation system for his renovated house in Wavre, following advice from his architect. He also asks whether subsidies are still available for this type of installation. Subsidy questions need checking by an agent before answering."
+  },
+  "output_tokens": 317,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:26.080480Z",
+  "synthetic": false,
+  "validation_errors": []
+}

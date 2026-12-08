@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00047630000000000003,
+  "input_hash": "9838bd85f40f21116db296b4b5ad61129cc36a28f4c7ccf541d6349fbafd8038",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Goedenavond,\n\nOnze gasketel is ruim 20 jaar oud en we denken eraan om over te schakelen op een warmtepomp. Kunnen jullie eens langskomen voor een offerte? Het gaat om een rijwoning uit 1975, vorig jaa",
+    "from": "joris.vanparys@postbus.example",
+    "from_name": "Joris Van Parys",
+    "subject": "Offerte warmtepomp"
+  },
+  "input_tokens": 3233,
+  "key": "900cc0d28af3187dc65116070dba140e",
+  "latency_ms": 2412,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "quote_request",
+    "confidence": 0.95,
+    "extracted": {
+      "address": "Hoogstraat 41, 9800 Deinze",
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Joris Van Parys",
+      "phone": "0472 31 58 06",
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "preferred visit date",
+      "heating system details and heat loss or radiator information",
+      "preferred heat pump type or budget"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Joris Van Parys asks for a site visit and price quote to replace his 20+ year old gas boiler with a heat pump. The house is a 1975 terraced home, fully insulated last year, in Deinze. A sales consultant should schedule the visit and assess the installation."
+  },
+  "output_tokens": 306,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:04.989846Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,32 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.0016110999999999999,
+  "input_hash": "b5263d054b51502bbfd5131b03d5d5756efcb706bd0680cdf9538b67610fc05b",
+  "input_preview": {
+    "body": "Bonjour,\n\nNous déménageons fin février. Que se passe-t-il avec notre contrat d'entretien ? Peut-on le transférer à notre nouvelle adresse, ou au nouveau propriétaire de la maison ?\n\nMerci d'avance,\nOl",
+    "category": "general_question",
+    "contact": "CUST-0020",
+    "language": "fr",
+    "subject": "Déménagement et contrat"
+  },
+  "input_tokens": 8071,
+  "key": "ec155c97736b153f3bf08220b8f02361",
+  "latency_ms": 8611,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-005"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The retrieved articles do not cover contract transfer on moving or change of owner, so the reply says so honestly and asks for the contract number, move date and new owner details. The team will follow up; no outcome is promised.",
+    "reply": "Bonjour Olivier,\n\nMerci pour votre message et pour l'information concernant votre déménagement fin février.\n\nNos documents disponibles ne décrivent pas la procédure de transfert d'un contrat d'entretien vers une nouvelle adresse ou un nouveau propriétaire. Je préfère donc ne pas vous donner une réponse incertaine.\n\nPour que notre équipe puisse examiner votre situation, pourriez-vous nous communiquer votre numéro de contrat (au format CTR-…, que vous trouvez sur votre confirmation de contrat ou sur votre facture annuelle) ainsi que la date exacte de votre déménagement ? Si vous connaissez les coordonnées du nouveau propriétaire, merci de nous les indiquer également. Nous reviendrons vers vous au sujet des options possibles.\n\nVous pouvez aussi nous joindre par téléphone pendant les heures de bureau, du lundi au vendredi.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 1608,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:42.224021Z",
+  "synthetic": false,
+  "validation_errors": []
+}

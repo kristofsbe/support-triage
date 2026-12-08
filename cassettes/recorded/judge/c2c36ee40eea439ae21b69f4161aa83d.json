@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005686,
+  "input_hash": "51d70d64b13f60b25973d70415b0e73ffb76e0af877df83998805b1ddd1d3fbc",
+  "input_preview": {
+    "cited": "['KB-EN-005']",
+    "crm": "Customer: Olivier Gilson; contract: basic (active); installations: ardenne_thermique AT-COMBI-28 (AT-NM-18031570-Y)",
+    "email": "Subject: Déménagement et contrat\n\nBonjour,\n\nNous déménageons fin février. Que se passe-t-il avec notre contrat d'entretien ? Peut-on le transférer à notre nouvelle adresse, ou au nouveau propriétaire ",
+    "reply": "Bonjour Monsieur Gilson,\n\nMerci pour votre message et bonne continuation pour votre déménagement.\n\nLes informations dont nous disposons ne précisent malheureusement pas ce qu'il advient d'un contrat d"
+  },
+  "input_tokens": 2013,
+  "key": "c2c36ee40eea439ae21b69f4161aa83d",
+  "latency_ms": 2519,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply honestly states that the cited article does not cover transfer on moving, correctly cites the cancellation notice period from KB-EN-005, and asks for the details needed for follow-up, though it does not resolve the question and slightly overstates that the conditions are found 'with your contract confirmation' (the article only says the contract number appears there, and the portal shows contract type and dates).",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 166,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:06.880009Z",
+  "synthetic": false,
+  "validation_errors": []
+}

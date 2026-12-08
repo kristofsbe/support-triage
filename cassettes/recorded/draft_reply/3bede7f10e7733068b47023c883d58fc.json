@@ -1,0 +1,33 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.030594,
+  "input_hash": "74b74e96137805c9bae222f5b57d76f765bcb2190beecc21efc52be53ec8c32d",
+  "input_preview": {
+    "body": "Bonjour,\n\nLa chaudière de la salle (Ardenne Thermique Condensa 30) affiche F22 depuis ce matin et la salle est froide. J'ai remis de la pression mais elle redescend. Nous ouvrons à midi avec quarante ",
+    "category": "breakdown",
+    "contact": "CUST-0022",
+    "language": "fr",
+    "subject": "Plus de chauffage au restaurant"
+  },
+  "input_tokens": 9397,
+  "key": "3bede7f10e7733068b47023c883d58fc",
+  "latency_ms": 9716,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-005",
+      "KB-NL-005"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Urgent F22 with pressure dropping again suggests leak or expansion vessel per KB; no date, slot or time promised, escalated to planning. Removed office hours mention that triggered validation. Asked for fill count, moisture and model confirmation; agent should dispatch quickly given noon opening.",
+    "reply": "Bonjour Monsieur Fontaine,\n\nMerci de votre message, et nous sommes désolés pour cette situation juste avant votre ouverture. Une pression qui redescend peu après le remplissage indique en général une fuite possible dans l'installation ou un vase d'expansion défectueux : un technicien doit alors intervenir. Veuillez ne pas réarmer la chaudière à répétition, car cela risque d'aggraver le problème. Si vous voyez de l'eau près des prises ou du raccordement électrique, ne touchez à rien.\n\nJe transmets votre demande à notre service planning, qui reviendra vers vous. Je ne peux pas vous confirmer à ce stade de créneau ni d'heure d'intervention, mais les pannes de chauffage complètes sont traitées en priorité.\n\nPour aider le planning, pouvez-vous nous indiquer combien de fois vous avez rempli la chaudière aujourd'hui et si vous constatez de l'humidité ou de l'eau quelque part ? Merci aussi de confirmer qu'il s'agit bien de la AT-CONDENSA-30 (numéro de série AT-LG-18034447-W).\n\nL'équipe Calora"
+  },
+  "output_tokens": 1180,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:11.879156Z",
+  "synthetic": false,
+  "validation_errors": []
+}

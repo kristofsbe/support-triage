@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.008656,
+  "input_hash": "909c7b6e1aaa4bbea757cedb7e49929e4f948955499006ef58743d74bb2d309e",
+  "input_preview": {
+    "cited": "['KB-EN-007', 'KB-EN-005', 'KB-EN-004']",
+    "crm": "Customer: Pieter Janssens; contract: basic (active); installations: ardenne_thermique AT-CONDENSA-24 (AT-NM-16008554-N); polderlucht PL-D300 (PL-2020-004077-0)",
+    "email": "Subject: Onderhoud ketel inplannen\n\nBeste,\n\nGraag had ik het jaarlijkse onderhoud van onze ketel ingepland. Hoe pak ik dat best aan? Ons contractnummer is CTR-10004.\n\nGroeten,\nPieter Janssens\n",
+    "reply": "Beste meneer Janssens,\n\nBedankt voor uw bericht. Het jaarlijkse onderhoud is inbegrepen in uw Basic-contract, dus u kunt uw bezoek gewoon aanvragen. Dat kan op drie manieren:\n\n1. Via het klantenportaa"
+  },
+  "input_tokens": 3513,
+  "key": "a5633451ad3c9908f715bc776bc240e0",
+  "latency_ms": 2576,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply is in Dutch and explains the three booking routes, the 4-8 week timeframe and SMS confirmation, all matching KB-EN-007; the CRM context supports the Basic contract and two installations, but 'we need your address' goes slightly beyond the article, and '4 to 8 weeks' is a general KB timeframe rather than a promised date.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 163,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:04.000945Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006253,
+  "input_hash": "e98ab46bf11b8675d4c29383e2e5f7aa32679090f693a414eb73c8e8f4fbdf73",
+  "input_preview": {
+    "body": "Beste,\n\nGraag had ik het jaarlijkse onderhoud van onze ketel ingepland. Hoe pak ik dat best aan? Ons contractnummer is CTR-10004.\n\nGroeten,\nPieter Janssens",
+    "category": "maintenance_booking",
+    "contact": "CUST-0004",
+    "language": "nl",
+    "subject": "Onderhoud ketel inplannen"
+  },
+  "input_tokens": 3568,
+  "key": "e6dfe719a1e13a5a58b2fb6857f5bcd1",
+  "latency_ms": 3971,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007",
+      "KB-EN-004"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Booking process is well covered by KB-EN-007; the customer gave no brand, model or address, which are needed to plan, so the reply asks for them. Timing is stated only as the usual range from the article, with no firm date promised.",
+    "reply": "Beste meneer Janssens,\n\nBedankt voor uw bericht. Het jaarlijkse onderhoud is inbegrepen in uw contract, en u kan het op drie manieren aanvragen: via de klantenportaal (kies \"Onderhoud aanvragen\" en geef uw voorkeursdagen door), per e-mail naar support@calora.example, of telefonisch op werkdagen tussen 08:00 en 17:30.\n\nOm de aanvraag vlot te verwerken, vragen wij u om uw naam, het adres van de installatie en het merk en type van uw ketel mee te delen. Het volledige contractnummer CTR-10004 hebben wij al ontvangen.\n\nOnze planningsdienst plant bezoeken meestal binnen 4 tot 8 weken na uw aanvraag. De definitieve datum en tijdvak ontvangt u per sms; wij bevestigen een afspraak dus niet per e-mail. Past het voorgestelde moment niet, dan kunt u op die sms antwoorden en zoeken wij een andere datum.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 537,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:22.967279Z",
+  "synthetic": false,
+  "validation_errors": []
+}

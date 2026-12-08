@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00047890000000000004,
+  "input_hash": "c9772ffb9ff8f418808fec8785d36cb35c3266a02c5393b3b189679f158a6c92",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hallo,\n\nWij zijn met de bakkerij gesloten van 1 tot en met 4 januari. Kan het onderhoud van de ketel op maandag 4 januari gebeuren? Dan zijn we niet aan het bakken.\n\nGroetjes,\nMieke Verstraete\nBakkeri",
+    "from": "mieke@goudenkorst.example",
+    "from_name": "Mieke Verstraete",
+    "subject": "Onderhoud op 4 januari?"
+  },
+  "input_tokens": 3189,
+  "key": "49bf42d9ee36cd39c6074a25f9870e4c",
+  "latency_ms": 2623,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "maintenance_booking",
+    "confidence": 0.93,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": "Bakkerij De Gouden Korst",
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Mieke Verstraete",
+      "phone": null,
+      "preferred_date": "2027-01-04",
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "boiler brand and model",
+      "customer phone number",
+      "contract number",
+      "confirmation of the time window on 4 January"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Mieke Verstraete from Bakkerij De Gouden Korst asks whether the annual boiler maintenance can be scheduled on Monday 4 January, since the bakery is closed from 1 to 4 January. The request needs a booking confirmation from the scheduling team. No brand, model or address is given."
+  },
+  "output_tokens": 320,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:53:56.783301Z",
+  "synthetic": false,
+  "validation_errors": []
+}

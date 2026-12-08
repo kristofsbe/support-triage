@@ -1,0 +1,32 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.0020512,
+  "input_hash": "1d687ed25d02d531dd45689583c47acf8abf76ee071e71c5302d1eab045cb08f",
+  "input_preview": {
+    "body": "Bonjour, goeiedag,\n\nNous aimerions remplacer la vieille chaudière de la pharmacie (Ardenne Thermique, installée en 2016) par une pompe à chaleur. Est-ce que vous pouvez passer pour un devis ?\n\nMijn ma",
+    "category": "quote_request",
+    "contact": "CUST-0042",
+    "language": "fr",
+    "subject": "Devis pompe à chaleur / offerte warmtepomp"
+  },
+  "input_tokens": 9107,
+  "key": "2af065f62a0096dc60f7fc2c6bbb3cde",
+  "latency_ms": 11209,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-009"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Quote process and subsidy guidance are covered by KB-FR-009, but Sunday installation is not addressed in any article, so the planning team must confirm it. The Dutch part of the email is answered in French because the customer's preferred language is fr.",
+    "reply": "Bonjour Madame Rousseau, merci pour votre message. Nous serions ravis d'établir un devis pour remplacer la chaudière Ardenne Thermique de la Pharmacie du Parvis par une pompe à chaleur. La procédure commence par une visite technique d'un conseiller, qui examine l'installation existante, l'isolation, l'emplacement possible de l'unité extérieure et l'installation électrique. Le rendez-vous est fixé par notre planning et confirmé par SMS, et le devis écrit vous est envoyé dans les 10 jours ouvrables après la visite. Nous ne communiquons pas de prix avant cette visite. Concernant les primes, des aides régionales à l'énergie ou à la rénovation peuvent s'appliquer selon votre région (Flandre ou Bruxelles-Capitale) et votre situation. Notre conseiller vous indiquera lors de la visite les aides pertinentes ; la demande se fait auprès de l'administration régionale et nous ne pouvons pas en garantir l'octroi. Concernant une installation en dehors des horaires habituels, nos informations ne le précisent pas : notre équipe planning vérifiera cette possibilité et vous répondra. Bien cordialement, L'équipe Calora"
+  },
+  "output_tokens": 2281,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:39.625546Z",
+  "synthetic": false,
+  "validation_errors": []
+}

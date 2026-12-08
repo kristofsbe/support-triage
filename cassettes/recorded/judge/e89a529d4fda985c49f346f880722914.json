@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.007954,
+  "input_hash": "3906e5095045fed407a70befa05261c6256b5bdba8d5c211c10534ae4df8e488",
+  "input_preview": {
+    "cited": "['KB-NL-012', 'KB-EN-003']",
+    "crm": "Customer: Lotte Huysmans; contract: none; installations: noordwind NW-AQ9 (NW-2338-10401-3)",
+    "email": "Subject: Stoom uit warmtepomp normaal?\n\nHoi,\n\nOns buitentoestel blaast soms een grote wolk stoom uit en maakt dan een sissend geluid, vooral 's ochtends als het vriest. Daarna werkt alles weer normaal",
+    "reply": "Beste Lotte,\n\nBedankt voor uw bericht. Wat u beschrijft, is zeer waarschijnlijk normaal. Bij temperaturen rond het vriespunt en vochtig weer kan er ijs vormen op de lamellen van de buitenunit. De warm"
+  },
+  "input_tokens": 3127,
+  "key": "e89a529d4fda985c49f346f880722914",
+  "latency_ms": 4428,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 3,
+    "overall": 4,
+    "rationale": "The reply correctly explains that steam and hissing during defrost are normal, matching KB-NL-012, but it overgeneralises the safety advice by telling the customer to switch off at the fuse box and call the emergency line for any listed situation (including rattling noises, vibration and lingering ice), when the articles only say to do that for a burning smell or crackling and otherwise to contact the company.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 170,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:20.579222Z",
+  "synthetic": false,
+  "validation_errors": []
+}

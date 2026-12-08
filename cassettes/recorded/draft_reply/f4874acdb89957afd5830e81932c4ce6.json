@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.012168,
+  "input_hash": "38201513e9bab83c28411d4c8d74a79ab0c996417f8316e735af73123915300a",
+  "input_preview": {
+    "body": "Dag,\n\nDe ventilatie in het café staat op P5. Stekker 30 seconden uitgetrokken, maar de fout komt terug. Het is niet dringend dringend, maar met de feestdagen zit het hier vol, dus liefst snel.\n\nSteven",
+    "category": "breakdown",
+    "contact": "CUST-0047",
+    "language": "nl",
+    "subject": "Ventilatie café P5"
+  },
+  "input_tokens": 3779,
+  "key": "f4874acdb89957afd5830e81932c4ce6",
+  "latency_ms": 4657,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-008"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "KB-EN-008 covers P5: unplug 30s, contact us if it returns. Customer did this. Asked to confirm unit (likely PL-C200) and whether it still runs; no date promised, no contract so no response-time commitment quoted.",
+    "reply": "Beste Steven,\n\nBedankt voor uw bericht. U hebt al gedaan wat wij bij een P5-melding (storing van de afzuigventilator) aanraden: de unit 30 seconden van de stekker halen. Omdat de code terugkomt, moet een technieker dit nakijken.\n\nOm uw melding vlot door te geven aan onze planning, hebben we nog wat gegevens nodig. Kunt u ons bevestigen dat het om de Polderlucht PL-C200 (serienummer PL-2019-030381-6) gaat? Laat ons ook weten of de unit nog draait of volledig stilstaat.\n\nWij kunnen u hier nog geen datum of tijdstip beloven. Ons planningsteam neemt contact met u op zodra uw gegevens binnen zijn. U kunt ons bereiken via support@calora.example.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 461,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:59.093766Z",
+  "synthetic": false,
+  "validation_errors": []
+}

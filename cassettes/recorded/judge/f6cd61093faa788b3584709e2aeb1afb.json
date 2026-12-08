@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.007134,
+  "input_hash": "773f7a57f48d13bfa8ab903fade75916a189c93fe8a286cfa5736d0c954d40ac",
+  "input_preview": {
+    "cited": "['KB-EN-005', 'KB-NL-009']",
+    "crm": "Customer: Grégoire Noël; contract: basic (active); installations: noordwind NW-AQ12 (NW-2218-12730-X); polderlucht PL-D450 (PL-2022-038601-3)",
+    "email": "Subject: Basic ou premium ?\n\nBonjour,\n\nQuelle est exactement la différence entre le contrat basic et le contrat premium ? J'hésite à passer au premium à l'échéance de mon contrat actuel.\n\nCordialement",
+    "reply": "Bonjour Monsieur Noël,\n\nMerci pour votre message. Voici les différences entre nos deux contrats.\n\nContrat Basic : l'entretien annuel est inclus, nous traitons votre signalement de panne et vous contac"
+  },
+  "input_tokens": 2957,
+  "key": "f6cd61093faa788b3584709e2aeb1afb",
+  "latency_ms": 2363,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply accurately lays out the Basic vs Premium differences in French, matches KB-EN-005, adds the useful point that upgrading is possible at any time, and offers written rates without quoting any price, date, refund or warranty decision.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 122,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:33.690745Z",
+  "synthetic": false,
+  "validation_errors": []
+}

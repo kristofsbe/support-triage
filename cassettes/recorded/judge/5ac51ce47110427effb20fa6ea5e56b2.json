@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.007076,
+  "input_hash": "477072a3a05880f128b9a25d83170d626efd6b6eeccc9071d28ee739aafd03b7",
+  "input_preview": {
+    "cited": "['KB-EN-001', 'KB-EN-002']",
+    "crm": "Customer: Michael O'Brien; contract: premium (active); installations: noordwind NW-AQ9 (NW-2206-01907-8); polderlucht PL-D300 (PL-2022-006132-7)",
+    "email": "Subject: E33 on heat pump\n\nHi,\n\nSince a few days our heat pump (serial NW-2206-01907-8) shows E33. It is still heating, but the house doesn't feel as warm as usual on the colder days and the heating s",
+    "reply": "Dear Michael,\n\nThank you for your message, and sorry to hear the house is not as warm as usual. Unfortunately, our knowledge base does not describe error E33 on Noordwind heat pumps, so I cannot confi"
+  },
+  "input_tokens": 2818,
+  "key": "5ac51ce47110427effb20fa6ea5e56b2",
+  "latency_ms": 2544,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply honestly says E33 is not documented and asks for useful details, with facts matching the KB and CRM, but it asks for the model name already in the CRM (NW-AQ9) and does not directly arrange a technician visit as Michael requested, and the 'planning team' follow-up is slightly invented.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 144,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:21.060611Z",
+  "synthetic": false,
+  "validation_errors": []
+}

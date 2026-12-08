@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005954,
+  "input_hash": "6a1c91f0ab4c8b1ca05c8b587d2760dad3b5fbfcf23729db1c59b11d7d6c6406",
+  "input_preview": {
+    "cited": "['KB-NL-006']",
+    "crm": "Customer: Sofie Maes; contract: basic (active); installations: ardenne_thermique AT-COMBI-35 (AT-LG-20011431-V); polderlucht PL-C200 (PL-2020-005310-4)",
+    "email": "Subject: Vraag over factuur\n\nHallo,\n\nIk heb gisteren factuur INV-2026-00412 ontvangen voor het onderhoud van onze ketel. Tegen wanneer moet die betaald zijn, en mag ik gewoon overschrijven via mijn ba",
+    "reply": "Beste mevrouw Maes,\n\nBedankt voor uw bericht. Factuur INV-2026-00412 is betaalbaar binnen 30 dagen na factuurdatum. De exacte vervaldag vindt u op de factuur zelf.\n\nU kunt via overschrijving betalen, "
+  },
+  "input_tokens": 2277,
+  "key": "e8c16ba5243efed94913f455022c88cf",
+  "latency_ms": 2380,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 5,
+    "rationale": "The reply correctly gives the 30-day term and confirms bank transfer with the structured communication, all supported by KB-NL-006; the only minor stretch is explicitly mentioning the bank app and the domiciliation remark, which are reasonable inferences, and no forbidden promises are made.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 140,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:25.399063Z",
+  "synthetic": false,
+  "validation_errors": []
+}

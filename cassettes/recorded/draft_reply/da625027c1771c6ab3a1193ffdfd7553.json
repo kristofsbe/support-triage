@@ -1,0 +1,30 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0005432000000000001,
+  "input_hash": "98f6c3368da8fff9d0c3c89a214c8616a8a7c15057076b603c89d64ffe32b4d6",
+  "input_preview": {
+    "body": "Bonjour,\n\nPour notre comptabilité : quel est le délai de paiement de vos factures, et que se passe-t-il en cas de retard (frais de rappel) ?\n\nCordialement,\nMarc Rousseau\nComptabilité – Pharmacie du Pa",
+    "category": "general_question",
+    "contact": "CUST-0043",
+    "language": "fr",
+    "subject": "Délai de paiement"
+  },
+  "input_tokens": 3602,
+  "key": "da625027c1771c6ab3a1193ffdfd7553",
+  "latency_ms": 2472,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The retrieved articles do not cover payment terms or reminder fees, so the reply admits this, routes to billing, and asks for the contract or invoice number. No information was invented.",
+    "reply": "Bonjour Monsieur Rousseau,\n\nMerci pour votre message. Malheureusement, nos articles d'aide disponibles ne précisent pas le délai de paiement de nos factures ni les éventuels frais de rappel en cas de retard. Je ne souhaite pas vous donner une information inexacte à ce sujet.\n\nNotre équipe de facturation va examiner votre question et vous répondra directement. Pour l'aider à retrouver votre dossier, pourriez-vous nous indiquer le numéro de contrat (CTR-...) ou le numéro de facture (INV-...) concerné ?\n\nN'hésitez pas à nous recontacter si vous avez d'autres questions.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 366,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:47.769727Z",
+  "synthetic": false,
+  "validation_errors": []
+}

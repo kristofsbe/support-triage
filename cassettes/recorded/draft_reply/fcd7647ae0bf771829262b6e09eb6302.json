@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.01169,
+  "input_hash": "2f84dcf387ea7193b23b0edd38b48c9c010a763b22ede773546cd03e839dc105",
+  "input_preview": {
+    "body": "Hi Calora team,\n\nWe'd like to book the annual service for the heat pump and the ventilation system at our coworking space on Rue Royale. What's the best way to arrange this?\n\nBest,\nSam Patel\nFacilitie",
+    "category": "maintenance_booking",
+    "contact": "CUST-0056",
+    "language": "en",
+    "subject": "Annual service booking"
+  },
+  "input_tokens": 3705,
+  "key": "fcd7647ae0bf771829262b6e09eb6302",
+  "latency_ms": 5831,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007"
+    ],
+    "enough_information": false,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "KB-EN-007 explains how to book and how dates are set. The contract number and address are not in the email, so I asked for them (plus access info); a typical 4-8 week window is stated as general info with no date promised.",
+    "reply": "Hi Sam,\n\nThank you for your message. Your Premium contract includes one service visit per year, so you can request it in any of these ways:\n\n1. Customer portal: log in, choose \"Request maintenance\" and enter your preferred days or any restrictions.\n2. Email: write to support@calora.example with your name, address and contract number (CTR-...).\n3. Phone: Monday to Friday, 08:00-17:30.\n\nOur planning team organises visits in regional rounds, and a visit is usually scheduled within 4 to 8 weeks of the request. The confirmed date and time window will be sent to you by text message, as we never confirm a specific date by email. If you prefer to continue by email, please send us your contract number and the address on Rue Royale, plus any access instructions such as parking or entry codes. Please also add the rating plate details of both units if you have them to hand.\n\nBest regards,\nThe Calora team"
+  },
+  "output_tokens": 428,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:42.736513Z",
+  "synthetic": false,
+  "validation_errors": []
+}

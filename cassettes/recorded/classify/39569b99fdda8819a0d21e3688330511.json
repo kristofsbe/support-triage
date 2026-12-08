@@ -1,0 +1,54 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0007035,
+  "input_hash": "b4a538ad5b2a197f12ce29e85c47a2a856f277dd764b6cb6356d59e5a2070621",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nC'est la troisième fois en un mois que ma chaudière s'arrête avec ce code F33. Deux techniciens sont déjà passés, et on me dit maintenant qu'il faut attendre une pièce. Pendant ce temps, je ",
+    "from": "isabelle.lemaire@courrier.example",
+    "from_name": "Isabelle Lemaire",
+    "subject": "RE: Chaudière en panne F33"
+  },
+  "input_tokens": 3235,
+  "key": "39569b99fdda8819a0d21e3688330511",
+  "latency_ms": 4794,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "complaint",
+    "confidence": 0.7,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": "F33",
+      "invoice_number": null,
+      "model": null,
+      "name": "Isabelle Lemaire",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "installation address",
+      "boiler brand and model",
+      "serial number",
+      "contract number",
+      "expected arrival date of the part",
+      "dates of previous technician visits"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Isabelle Lemaire reports her boiler has stopped three times in one month with error code F33. Two technicians have already visited, and she is now told she must wait for a part, so she is heating with an electric heater. She holds a premium contract and is very dissatisfied with the repeated failures."
+  },
+  "output_tokens": 760,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:46.472914Z",
+  "synthetic": false,
+  "validation_errors": []
+}

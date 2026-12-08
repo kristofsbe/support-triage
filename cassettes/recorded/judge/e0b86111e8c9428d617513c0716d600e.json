@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.009036,
+  "input_hash": "0539d636ed578d49d7054490eaff3664c675ce4ac3de0a38dd492ee64b430aa9",
+  "input_preview": {
+    "cited": "['KB-FR-001', 'KB-EN-003']",
+    "crm": "Customer: Lieve Goossens; contract: premium (active); installations: ardenne_thermique AT-CONDENSA-24 (AT-LG-16024857-W)",
+    "email": "Subject: Geen verwarming bij mijn moeder\n\nGoedemorgen,\n\nIk schrijf namens mijn moeder, Lieve Goossens, vanaf haar e-mailadres. Haar verwarming is sinds gisterenavond volledig uitgevallen. Op de ketel ",
+    "reply": "Beste meneer Goossens, dank u voor uw bericht. Het is vervelend dat uw moeder, mevrouw Lieve Goossens, sinds gisteravond zonder verwarming zit, zeker omdat zij alleen woont en het binnen nog maar 14 g"
+  },
+  "input_tokens": 3368,
+  "key": "e0b86111e8c9428d617513c0716d600e",
+  "latency_ms": 3452,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 3,
+    "overall": 3,
+    "rationale": "The reply is polite, in Dutch, and gives accurate safety and reset guidance, but it never clearly says a technician is needed or gives the support email/office hours or the details to provide (serial number is known from the CRM), and it states 'Ons planningsteam neemt zo snel mogelijk contact op' (an unsupported commitment not in the KB) and tells an 84-year-old's son that the mother may check/reset without noting he is away, while the KB says to contact support if code recurs, so the answer to 'can you send someone ASAP' is only vaguely addressed.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 230,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:52.434136Z",
+  "synthetic": false,
+  "validation_errors": []
+}

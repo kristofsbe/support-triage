@@ -1,0 +1,47 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004486,
+  "input_hash": "011a394e345a1127c27ebbe3b18a211a5aa3889d045cabafd53c9d8253761995",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Beste ondernemer,\n\nWist u dat installateurs die met Leadmachine Pro werken gemiddeld 3x meer offerteaanvragen krijgen?\n\nWij leveren exclusieve leads van huiseigenaars die een warmtepomp willen, rechts",
+    "from": "groei@leadmachine-pro.example",
+    "from_name": "Leadmachine Pro",
+    "subject": "200 warmtepomp-leads per maand voor Calora?"
+  },
+  "input_tokens": 3311,
+  "key": "c48215eaefb0b2904cca30435d0ec2c7",
+  "latency_ms": 1979,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "not_support",
+    "confidence": 0.98,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": "Leadmachine Pro",
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Sander",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [],
+    "needs_human": false,
+    "priority": "low",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Unsolicited sales pitch from Leadmachine Pro offering pay-per-lead heat pump customer leads and a demo. This is not a customer support request and requires no action beyond possibly honoring the unsubscribe request."
+  },
+  "output_tokens": 235,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:50:58.276199Z",
+  "synthetic": false,
+  "validation_errors": []
+}

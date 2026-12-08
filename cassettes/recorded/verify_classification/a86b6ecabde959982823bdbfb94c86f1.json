@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.7930000000000002e-05,
+  "input_hash": "5c33f829453bd8c4b56379dbb2875a026ca9180559ad623ffe2b49d69107d907",
+  "input_preview": {
+    "body": "Dag Calora,\n\nWe willen het jaarlijkse onderhoud van onze ketel en de ventilatie in de bakkerij laten doen. Hoe plannen we dat in? Liefst na 11 uur, want 's ochtends bakken we.\n\nGroeten,\nLuc Verstraete",
+    "category": "maintenance_booking",
+    "subject": "Onderhoud ketel en ventilatie bakkerij"
+  },
+  "input_tokens": 665,
+  "key": "a86b6ecabde959982823bdbfb94c86f1",
+  "latency_ms": 155,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.98
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:18.384142Z",
+  "synthetic": false,
+  "validation_errors": []
+}

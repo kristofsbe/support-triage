@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006565,
+  "input_hash": "6368e14349ba04bb704765a5825d646c6b6dfbd90a4d7e9f4c4b749722991ec7",
+  "input_preview": {
+    "body": "Dit is nu al de derde keer op twee maanden!!! Ik betaal voor een premium contract en er gebeurt niks. Belachelijk.\n\nBel me terug. Vandaag nog.\n\nBart",
+    "category": "complaint",
+    "contact": "CUST-0014",
+    "language": "nl",
+    "subject": "WEER KAPOT"
+  },
+  "input_tokens": 3880,
+  "key": "579a018b19a614ec82e02a5742db0139",
+  "latency_ms": 3848,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-002",
+      "KB-NL-009"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Complaint about repeated failures with no device or error code given; asked for details and serial number. Callback timing is not promised here; the agent should call him today as requested and review the repeat-failure history.",
+    "reply": "Beste heer De Smet,\n\nHet spijt ons dat uw installatie opnieuw is uitgevallen, en dat dit al de derde keer in twee maanden is. Wij begrijpen dat u hierdoor gefrustreerd bent, zeker met een premium contract.\n\nOm u zo snel mogelijk te kunnen helpen, hebben wij een paar gegevens nodig: welk toestel het betreft (de Noordwind NW-AQ12 of de Polderlucht PL-D450), de foutcode die op het display verschijnt en hoe vaak die is verschenen, en het serienummer van het toestel (NW-... of PL-...). Met een premium contract nemen wij binnen 24 uur contact met u op na uw melding.\n\nU kunt deze gegevens antwoorden op deze e-mail of doorgeven via support@calora.example. Ons team bekijkt ook de eerdere storingen die u heeft gemeld. Voor de terugbelafspraak zal het team van de planning of de technische dienst met u contact opnemen; wij kunnen u hierbij geen exact tijdstip beloven.\n\nMet vriendelijke groet,\nHet Calora-team"
+  },
+  "output_tokens": 537,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:27.175475Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,33 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.028606,
+  "input_hash": "afa493497793b9001003819653051ab98c848972336a02be134243d655a92270",
+  "input_preview": {
+    "body": "Hallo,\n\nWij zijn met de bakkerij gesloten van 1 tot en met 4 januari. Kan het onderhoud van de ketel op maandag 4 januari gebeuren? Dan zijn we niet aan het bakken.\n\nGroetjes,\nMieke Verstraete\nBakkeri",
+    "category": "maintenance_booking",
+    "contact": "CUST-0012",
+    "language": "nl",
+    "subject": "Onderhoud op 4 januari?"
+  },
+  "input_tokens": 8678,
+  "key": "46fb379e1a12442af9a6e499725d2c95",
+  "latency_ms": 9297,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-002",
+      "KB-EN-005"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Removed the explicit date from the reply so no date is promised or echoed; explained SMS confirmation process and asked for address, contract number and which appliance.",
+    "reply": "Beste mevrouw Verstraete,\n\nBedankt voor uw bericht en fijn dat u laat weten wanneer de bakkerij gesloten is. Dat nemen we graag mee.\n\nJaarlijks onderhoud zit inbegrepen in uw Premium-contract. Onze planningsdienst stelt de rondes per regio samen en plant een bezoek doorgaans in binnen 4 tot 8 weken na uw aanvraag. Wij bevestigen nooit een concrete datum per e-mail: ook als u een voorkeursdatum opgeeft, is de afspraak pas vast na de sms van onze planningsdienst. Of uw gewenste dag haalbaar is, kunnen wij u hier dus niet bevestigen. Past het voorgestelde moment niet, antwoord dan gewoon op de sms, dan zoeken we een ander moment.\n\nKunt u ons uw adres en contractnummer (CTR-...) bezorgen? Laat ook weten om welke ketel het gaat, want er staan meerdere toestellen op uw naam. Zo kan onze planningsdienst uw aanvraag en de sluitingsdagen van de bakkerij aan de juiste installatie koppelen.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 1125,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:06.135797Z",
+  "synthetic": false,
+  "validation_errors": []
+}

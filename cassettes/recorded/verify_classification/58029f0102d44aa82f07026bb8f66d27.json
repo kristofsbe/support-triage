@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6376e-05,
+  "input_hash": "f3c6de4dc3794750621873a78395b8819a8ae380fc59ee66a7e38b219554825b",
+  "input_preview": {
+    "body": "Hi,\n\nQuick question: what are the payment terms for your invoices? My account is with a Dutch bank — is a normal SEPA transfer fine, and what should I put as the reference?\n\nThanks,\nEmma",
+    "category": "invoice_billing",
+    "subject": "Payment terms"
+  },
+  "input_tokens": 628,
+  "key": "58029f0102d44aa82f07026bb8f66d27",
+  "latency_ms": 164,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.98
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:17.815797Z",
+  "synthetic": false,
+  "validation_errors": []
+}

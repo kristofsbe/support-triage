@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0005504,
+  "input_hash": "8c98a6c904038af79cda759c4c5ce2687acaaee78f6fba374bfd660fadfa4af3",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hoi,\n\nOns buitentoestel blaast soms een grote wolk stoom uit en maakt dan een sissend geluid, vooral 's ochtends als het vriest. Daarna werkt alles weer normaal en het huis is warm. Is dat normaal of ",
+    "from": "lotte.huysmans@inbox.example",
+    "from_name": "Lotte Huysmans",
+    "subject": "Stoom uit warmtepomp normaal?"
+  },
+  "input_tokens": 3194,
+  "key": "fdbcc563b4188065079acebc879e25a4",
+  "latency_ms": 3321,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "general_question",
+    "confidence": 0.7,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Lotte Huysmans",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "brand and model of the heat pump",
+      "whether any error code is displayed",
+      "installation address"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "The customer asks whether steam and a hissing sound from the outdoor heat pump unit on cold mornings is normal. The steam occurs briefly, the system then returns to normal, and the house stays warm, which is consistent with a defrost cycle rather than a fault. No safety signal is present, so this can be answered with general information, though the agent may want to confirm the brand and model."
+  },
+  "output_tokens": 462,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:57.230268Z",
+  "synthetic": false,
+  "validation_errors": []
+}

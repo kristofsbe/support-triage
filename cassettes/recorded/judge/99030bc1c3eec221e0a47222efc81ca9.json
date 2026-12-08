@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005282,
+  "input_hash": "4a7c3aab025b937d4a9f98a0f29ec43b2dca8b0897e86f5f7b813ad56444864a",
+  "input_preview": {
+    "cited": "['KB-EN-005']",
+    "crm": "Customer: Olivier Gilson; contract: basic (active); installations: ardenne_thermique AT-COMBI-28 (AT-NM-18031570-Y)",
+    "email": "Subject: Déménagement et contrat\n\nBonjour,\n\nNous déménageons fin février. Que se passe-t-il avec notre contrat d'entretien ? Peut-on le transférer à notre nouvelle adresse, ou au nouveau propriétaire ",
+    "reply": "Bonjour Olivier,\n\nMerci pour votre message et pour l'information concernant votre déménagement fin février.\n\nNos documents disponibles ne décrivent pas la procédure de transfert d'un contrat d'entreti"
+  },
+  "input_tokens": 1991,
+  "key": "99030bc1c3eec221e0a47222efc81ca9",
+  "latency_ms": 2345,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply honestly says the knowledge base does not cover contract transfer and asks for sensible details, but it cannot answer the transfer question and slightly oversteps by suggesting a phone line, since the article only mentions office hours and email for reporting breakdowns.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 130,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:44.579603Z",
+  "synthetic": false,
+  "validation_errors": []
+}

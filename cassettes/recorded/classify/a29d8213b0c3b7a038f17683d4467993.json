@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004949,
+  "input_hash": "5b9ff4f0b858788596b057b0b2a754cb0f83b9c5ef9127e366688668724df3ff",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hi,\n\nI'm considering adding a hybrid heat pump (your Noordwind Hybrid 5?) next to my existing gas boiler. Could you send me a quote? Ballpark figure would already help — roughly how much are we talkin",
+    "from": "d.thompson@mail.example",
+    "from_name": "David Thompson",
+    "subject": "Quote for hybrid heat pump"
+  },
+  "input_tokens": 3179,
+  "key": "a29d8213b0c3b7a038f17683d4467993",
+  "latency_ms": 2454,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "quote_request",
+    "confidence": 0.95,
+    "extracted": {
+      "address": "Kasteelstraat 18, 3090 Overijse",
+      "brand": "noordwind",
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "David Thompson",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "en",
+    "missing_info": [
+      "confirmation of exact heat pump model (email says Hybrid 5)",
+      "phone number",
+      "size of home or heating demand",
+      "existing gas boiler make and model",
+      "preferred installation timing"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "David Thompson asks for a quote and ballpark price for adding a hybrid heat pump, referred to as the Noordwind Hybrid 5, next to his existing gas boiler. He is located at Kasteelstraat 18, 3090 Overijse. The model name does not match the catalogue (NW-HY5 is the closest code), so the agent should confirm the exact product."
+  },
+  "output_tokens": 354,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:49:50.909683Z",
+  "synthetic": false,
+  "validation_errors": []
+}

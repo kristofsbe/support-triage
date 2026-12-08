@@ -1,0 +1,50 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004423,
+  "input_hash": "54f094bf505f677e8e7b50f7ca4048bed3ee83aef11db3c97205ec0036783956",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Goedenavond,\n\nIk zou mijn facturen voortaan graag via domiciliëring betalen in plaats van telkens over te schrijven. Hoe regel ik dat?\n\nMvg\nDirk Hermans",
+    "from": "dirk.hermans@vlaamsmail.example",
+    "from_name": "Dirk Hermans",
+    "subject": "Domiciliëring"
+  },
+  "input_tokens": 3148,
+  "key": "25d2e83b1952b993d421e926aae4ba85",
+  "latency_ms": 1912,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "invoice_billing",
+    "confidence": 0.95,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Dirk Hermans",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "customer number or contract number",
+      "IBAN for direct debit mandate"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer Dirk Hermans asks how to switch his invoice payments to direct debit (domiciliëring) instead of manual bank transfers. This is a routine billing question that can be answered with the standard direct debit setup information."
+  },
+  "output_tokens": 255,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:31.602687Z",
+  "synthetic": false,
+  "validation_errors": []
+}

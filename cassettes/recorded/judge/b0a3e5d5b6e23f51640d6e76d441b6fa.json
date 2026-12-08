@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.003722,
+  "input_hash": "1b94528f3d7812f9079a35d7c0e656b8347306cbca514d206391102afc1afb9f",
+  "input_preview": {
+    "cited": "[]",
+    "crm": "Customer: Gert Vandenberghe; contract: basic (expired); installations: ardenne_thermique AT-COMBI-28 (AT-NM-19075684-N)",
+    "email": "Subject: Procedure betwisting factuur\n\nGoeiedag,\n\nHoe werkt het eigenlijk als ik niet akkoord ga met een factuur van jullie? Ik wil eerst de procedure kennen voor ik iets indien.\n\nBedankt,\nGert Vanden",
+    "reply": "Goeiedag meneer Vandenberghe,\n\nBedankt voor uw vraag. Het spijt ons dat u het niet eens bent met een factuur. Wij begrijpen dat u eerst de procedure wil kennen.\n\nHelaas bevatten onze richtlijnen die i"
+  },
+  "input_tokens": 1251,
+  "key": "b0a3e5d5b6e23f51640d6e76d441b6fa",
+  "latency_ms": 1805,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 2,
+    "factual_accuracy": 3,
+    "overall": 3,
+    "rationale": "The reply honestly admits it has no procedure information (no articles cited), so it does not answer the question, and it avoids forbidden promises, but it invents a support email address and asks for invoice details although the customer only wanted to know the procedure first.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 122,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:38.393479Z",
+  "synthetic": false,
+  "validation_errors": []
+}

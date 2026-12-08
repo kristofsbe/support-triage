@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006104000000000001,
+  "input_hash": "8ceee8b215c1166069d8e3ae6e92fd56c11e3a40cb24c6832eb5b95e278d11df",
+  "input_preview": {
+    "body": "Hallo,\n\nWat zijn jullie openingsuren? En welk nummer moet ik bellen als de verwarming in het weekend uitvalt?\n\nMvg,\nWim Jacobs",
+    "category": "general_question",
+    "contact": "CUST-0021",
+    "language": "nl",
+    "subject": "Openingsuren en noodnummer"
+  },
+  "input_tokens": 3684,
+  "key": "f78846a60ecfe1720df31b34768b3c0a",
+  "latency_ms": 3856,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-004",
+      "KB-EN-005"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "General opening hours and emergency line question answered directly from KB-EN-004; premium weekend breakdown access confirmed by KB-EN-005. No action or time promised.",
+    "reply": "Beste meneer Jacobs,\n\nBedankt voor uw vraag. Onze klantendienst is bereikbaar van maandag tot vrijdag, van 08:00 tot 17:30. In het weekend en op Belgische feestdagen zijn wij gesloten.\n\nValt de verwarming in het weekend uit, dan kunt u ons 24/7 noodnummer bellen: 078 15 99 99. Als klant met een premium-contract kunt u via dit nummer ook een defect melden, zeven dagen per week. Gaat het om een gaslucht, een CO-alarm, water in de buurt van elektrische onderdelen, of brandgeur, rook of vonken, bel dan eerst 112 indien nodig en daarna ons noodnummer.\n\nVoor vragen die niet dringend zijn, kunt u ons mailen op support@calora.example of het klantenportaal gebruiken. Een e-mail wordt pas tijdens kantooruren behandeld.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 484,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:52.985849Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006479000000000001,
+  "input_hash": "926b79f8b568602613b4001bdd06176a2e401fca8f5e047f2605dd5b879e1b92",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Ge moogt iemand sturen, de warmtepomp (Geo 10) staat op E52 en da wil nie meer weg. Al twee keer uit en aan gezet. Huis is koud, we zitten hier met dikke truien. Nie gezellig in november.\n\nKevin\n0499 ",
+    "from": "kevin.debacker@inbox.example",
+    "from_name": "Kevin De Backer",
+    "subject": "E52!!"
+  },
+  "input_tokens": 3169,
+  "key": "235549114f0f92ee5a414b750b3df5ca",
+  "latency_ms": 4146,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.93,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": "E52",
+      "invoice_number": null,
+      "model": "Geo 10",
+      "name": "Kevin De Backer",
+      "phone": "0499 24 57 16",
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "brand confirmation",
+      "serial number",
+      "preferred visit date"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Kevin De Backer reports that his heat pump (listed as Geo 10) is showing error code E52, which indicates a blocked circulation pump, and it has not recovered after two resets. The house is cold in late November, so there is no heating. A technician visit is needed as soon as possible."
+  },
+  "output_tokens": 662,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:20.938804Z",
+  "synthetic": false,
+  "validation_errors": []
+}

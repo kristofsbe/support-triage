@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005602,
+  "input_hash": "ee249f542e08c367e1bac0cddd53b6dbf24787fa12894dc3859bede139297c56",
+  "input_preview": {
+    "cited": "['KB-EN-005']",
+    "crm": "Customer: Céline Leclercq; contract: premium (active); installations: noordwind NW-AQ12 (NW-2204-09442-0); polderlucht PL-D450 (PL-2022-028737-7)",
+    "email": "Subject: Contestation facture INV-2026-01120\n\nMadame, Monsieur,\n\nJe conteste la facture INV-2026-01120 relative au remplacement du débitmètre de ma pompe à chaleur le 20 novembre. J'ai un contrat prem",
+    "reply": "Bonjour Madame Leclercq,\n\nMerci pour votre message concernant la facture INV-2026-01120. Nous comprenons votre demande et nous avons bien pris note de votre contestation.\n\nLe contrat Premium couvre, s"
+  },
+  "input_tokens": 2101,
+  "key": "041fee4d8e985fd5b119505ce3e99ae0",
+  "latency_ms": 3373,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply acknowledges the dispute, correctly states that Premium covers parts and labour per KB-EN-005, and avoids promising a correction, refund or date, though asking for the serial number and invoice reference (already given) is slightly redundant and the NW-AQ12 model is assumed.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 140,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:20.449951Z",
+  "synthetic": false,
+  "validation_errors": []
+}

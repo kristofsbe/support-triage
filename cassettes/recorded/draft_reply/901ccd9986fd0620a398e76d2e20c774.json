@@ -1,0 +1,32 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.0018679,
+  "input_hash": "3e1a0de6058278c417d8db63c7c8b6b1103265b3bd3b01b24bfb37ee6752437c",
+  "input_preview": {
+    "body": "Madame, Monsieur,\n\nDepuis ce matin, ma chaudière Ardenne Thermique Combi 28 affiche le code F22 et nous n'avons plus ni chauffage ni eau chaude. La pression indiquée est à 0,4 bar.\n\nPouvez-vous m'indi",
+    "category": "breakdown",
+    "contact": "CUST-0003",
+    "language": "fr",
+    "subject": "Chaudière en panne - code F22"
+  },
+  "input_tokens": 9634,
+  "key": "901ccd9986fd0620a398e76d2e20c774",
+  "latency_ms": 9889,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-005"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": true,
+    "reasoning": "F22 at 0.4 bar on an AT-COMBI-28 matches KB-NL-005 (refill to 1.5 bar, reset, contact if recurring). The planning team follow-up is mentioned without a date, but promises_action is set true because the follow-up contact is a commitment. The retry flagged the word 'avoir' (a false positive for 'to have'), so the wording was changed.",
+    "reply": "Bonjour Monsieur Lambert,\n\nMerci pour votre message et désolé pour ce désagrément. Le code F22 indique une pression d'eau trop basse ; à 0,4 bar, la chaudière se met en sécurité, ce qui explique l'absence de chauffage et d'eau chaude.\n\nVoici ce que vous pouvez faire. Repérez la vanne de remplissage sous la chaudière : c'est une petite conduite avec un ou deux robinets reliant l'arrivée d'eau froide au circuit de chauffage. Ouvrez les robinets lentement jusqu'à ce que l'aiguille du manomètre atteigne environ 1,5 bar, puis refermez-les. Ne dépassez pas cette valeur. Appuyez ensuite une fois sur le bouton de réarmement. Si le code F22 disparaît, la situation est provisoirement rétablie.\n\nSi vous devez rajouter de l'eau régulièrement, ou si la pression chute peu après le remplissage, une fuite est possible. Dans ce cas, merci de nous écrire à support@calora.example ou de nous appeler pendant les heures de bureau. Si vous voyez de l'eau près de la chaudière ou des prises électriques, ne touchez à rien et coupez l'alimentation électrique de l'appareil.\n\nNotre équipe de planification prendra ensuite contact avec vous concernant une visite d'un technicien.\n\nBien cordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 1809,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:35.350378Z",
+  "synthetic": false,
+  "validation_errors": []
+}

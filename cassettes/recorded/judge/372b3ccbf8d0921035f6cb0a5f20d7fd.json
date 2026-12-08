@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.007186,
+  "input_hash": "7d4af98f706ba18a465a3247af365b55382753ce2e38137df6c597f5965c8cae",
+  "input_preview": {
+    "cited": "['KB-EN-007', 'KB-EN-004']",
+    "crm": "Customer: Luc Verstraete; contract: premium (active); installations: ardenne_thermique AT-CONDENSA-30 (AT-NM-19020062-T); polderlucht PL-D450 (PL-2021-009009-6)",
+    "email": "Subject: Onderhoud ketel en ventilatie bakkerij\n\nDag Calora,\n\nWe willen het jaarlijkse onderhoud van onze ketel en de ventilatie in de bakkerij laten doen. Hoe plannen we dat in? Liefst na 11 uur, wan",
+    "reply": "Beste meneer Verstraete,\n\nDank u voor uw bericht. Het jaarlijkse onderhoud is inbegrepen in uw Premium-contract, dus we plannen graag een bezoek voor de ketel en de ventilatie in de bakkerij.\n\nU kunt "
+  },
+  "input_tokens": 2778,
+  "key": "372b3ccbf8d0921035f6cb0a5f20d7fd",
+  "latency_ms": 4283,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 5,
+    "rationale": "The reply answers how to book maintenance, includes the after-11 preference, and follows KB-EN-007 on booking channels, the 4-8 week timeframe and SMS confirmation; the only small stretch is the claim that one visit covers both boiler and ventilation, since the KB says one service visit per year, though this is a minor point and no forbidden promises are made.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 163,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:57.364235Z",
+  "synthetic": false,
+  "validation_errors": []
+}

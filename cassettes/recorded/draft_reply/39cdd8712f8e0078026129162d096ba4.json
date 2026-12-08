@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.000632,
+  "input_hash": "f5671973c0d58fcadd4d4ea759ae3803a3df3120bc96fca77aefd3f4ad29852f",
+  "input_preview": {
+    "body": "Dag,\n\nIk ben klant bij jullie (privé, in Mechelen) maar stuur dit even vanop het werk. Wat is het nummer dat ik moet bellen als er buiten de kantooruren iets mis is met de warmtepomp?\n\nKoen Willems\nPr",
+    "category": "general_question",
+    "contact": "None",
+    "language": "nl",
+    "subject": "Noodnummer"
+  },
+  "input_tokens": 3675,
+  "key": "39cdd8712f8e0078026129162d096ba4",
+  "latency_ms": 3796,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-003",
+      "KB-EN-004"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Routine question answered directly from the opening hours and emergency line articles; no fault or safety signal described, so no action is promised. The Premium/Basic distinction is included since the customer's contract type is unknown.",
+    "reply": "Beste meneer Willems,\n\nBedankt voor uw bericht. Voor problemen met uw warmtepomp buiten de kantooruren kunt u ons 24/7 noodnummer bellen: 078 15 99 99. Dit nummer is dag en nacht bereikbaar, ook in het weekend en op feestdagen.\n\nVoor een gaslucht, een CO-alarm, water in de buurt van elektrische onderdelen of een brandlucht belt u eerst 112 als u in gevaar bent, en daarna ons noodnummer. Voor een gewone storing buiten de kantooruren kunt u ons noodnummer gebruiken als u een Premium-contract heeft; met een Basiscontract kunt u tijdens de kantooruren (maandag tot vrijdag, 08:00–17:30) bellen of mailen naar support@calora.example, dan nemen wij binnen 48 uur contact met u op.\n\nIndien u wilt, kunt u ons ook de contractnummer doorgeven, dan kunnen wij uw situatie sneller bekijken.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 529,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:46.536902Z",
+  "synthetic": false,
+  "validation_errors": []
+}

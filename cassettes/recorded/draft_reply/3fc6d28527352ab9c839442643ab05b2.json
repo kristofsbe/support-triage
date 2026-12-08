@@ -1,0 +1,33 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.001656,
+  "input_hash": "3f52c42c8380899442e6894a48d7aa05b858cf2e10304e54f45056730cd999a7",
+  "input_preview": {
+    "body": "Bonjour,\n\nJe souhaiterais planifier l'entretien annuel de ma chaudière, prévu dans mon contrat CTR-10009. Comment dois-je procéder ?\n\nBien à vous,\nPhilippe Renard",
+    "category": "maintenance_booking",
+    "contact": "CUST-0009",
+    "language": "fr",
+    "subject": "Entretien annuel"
+  },
+  "input_tokens": 7945,
+  "key": "3fc6d28527352ab9c839442643ab05b2",
+  "latency_ms": 9068,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007",
+      "KB-EN-004"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The articles explain the booking procedure but contain no available slots, so the reply says so honestly and points to the planning team and SMS confirmation. No date or outcome is promised.",
+    "reply": "Bonjour Monsieur Renard, merci pour votre message. Votre contrat comprend bien un entretien annuel de votre chaudière. Vous pouvez demander votre visite de trois manières : via le portail client, rubrique « Demander un entretien », où vous indiquez vos jours préférés ou vos contraintes ; par e-mail à support@calora.example en mentionnant votre nom, votre adresse et votre numéro de contrat CTR-10009 ; ou par téléphone pendant les heures de bureau, du lundi au vendredi. Je ne dispose pas ici de créneaux disponibles à vous proposer. Notre équipe planning organise les visites par tournées régionales, en général dans les 4 à 8 semaines suivant votre demande. La date et la plage horaire vous seront confirmées par SMS, car nous ne confirmons jamais un rendez-vous par e-mail. Si le créneau proposé ne vous convient pas, répondez simplement au SMS ou contactez-nous, et nous chercherons une autre date. Bien à vous, L'équipe Calora"
+  },
+  "output_tokens": 1723,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:41.030799Z",
+  "synthetic": false,
+  "validation_errors": []
+}

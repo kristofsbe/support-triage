@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006444,
+  "input_hash": "b2225778b645874502182a6f75d7f55f89d35bec7dd4b48a3f60b6be2b35c9b1",
+  "input_preview": {
+    "cited": "['KB-NL-005']",
+    "crm": "Customer: Jean-Pierre Lambert; contract: basic (active); installations: ardenne_thermique AT-COMBI-28 (AT-LG-18007595-B)",
+    "email": "Subject: Chaudière en panne - code F22\n\nMadame, Monsieur,\n\nDepuis ce matin, ma chaudière Ardenne Thermique Combi 28 affiche le code F22 et nous n'avons plus ni chauffage ni eau chaude. La pression ind",
+    "reply": "Bonjour Monsieur Lambert,\n\nMerci pour votre message. Le code F22 signifie que la pression d'eau de l'installation est trop basse. Avec 0,4 bar, c'est bien ce que votre chaudière indique. Voici la marc"
+  },
+  "input_tokens": 2412,
+  "key": "8aad91e9f1ded5a32299eee11b8d0021",
+  "latency_ms": 2711,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply is in French, gives the KB refill procedure for F22 on the AT-COMBI-28, and does not promise a visit or date; minor issues are the loose phrase 'c'est bien ce que votre chaudière indique' and the omission of the KB's 'more than once a month' contact guidance, plus a vague mention of a planning team not in the KB.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 162,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:11.188028Z",
+  "synthetic": false,
+  "validation_errors": []
+}

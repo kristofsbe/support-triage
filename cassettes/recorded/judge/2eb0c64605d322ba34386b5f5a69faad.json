@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005308,
+  "input_hash": "35204012515dbc7462dad1e7ffaabdbf6f4f7bd658e32c3b380ecbf286d36dae",
+  "input_preview": {
+    "cited": "['KB-EN-004']",
+    "crm": "Customer: Christine Collard; contract: basic (active); installations: ardenne_thermique AT-COMBI-28 (AT-LG-21038283-L)",
+    "email": "Subject: Communication structurée\n\nBonjour,\n\nJe voudrais payer la facture INV-2026-00733 par virement, mais je ne retrouve pas la communication structurée. Où se trouve-t-elle sur la facture ?\n\nMerci,",
+    "reply": "Bonjour Madame Collard,\n\nMerci pour votre message. Malheureusement, les informations dont je dispose ne décrivent pas la mise en page de nos factures. Je ne peux donc pas vous indiquer avec certitude "
+  },
+  "input_tokens": 1874,
+  "key": "2eb0c64605d322ba34386b5f5a69faad",
+  "latency_ms": 2455,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 2,
+    "factual_accuracy": 4,
+    "overall": 3,
+    "rationale": "The reply honestly admits it cannot say where the structured communication appears on the invoice and avoids guessing, and its pointers to the portal, phone during office hours, and email with the invoice number are supported by KB-EN-004, though it doesn't actually answer the question and the reference to a 'billing team' is a mild embellishment beyond the article.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 156,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:23.660580Z",
+  "synthetic": false,
+  "validation_errors": []
+}

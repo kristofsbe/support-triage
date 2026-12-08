@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.003782,
+  "input_hash": "6d4b7f18e14b41bbec49ad40ef9a248dda59289be0b6ae954f7d616f2773cabe",
+  "input_preview": {
+    "cited": "[]",
+    "crm": "Customer: Lars Johansson; contract: premium (active); installations: noordwind NW-AQ9 (NW-2314-08072-6); polderlucht PL-D300 (PL-2023-024627-2)",
+    "email": "Subject: Heat pump noise - third time\n\nDear Calora,\n\nI am writing again about the outdoor unit of our heat pump. It was adjusted in September and the fan motor was replaced in October, and now it is l",
+    "reply": "Dear Mr Johansson,\n\nThank you for writing, and I am sorry the noise has come back. I understand how frustrating this is, especially at night with your bedroom right above the unit, and after already h"
+  },
+  "input_tokens": 1226,
+  "key": "7fdc59d7926449079c0663b622efe0ae",
+  "latency_ms": 2329,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply acknowledges the repeated noise problem, honors the call-first and wheelchair request, and promises no date, price, refund or warranty decision, though it claims the request has already been passed on and does not address the 'permanent solution' expectation beyond routing to a technician.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 133,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:57.870019Z",
+  "synthetic": false,
+  "validation_errors": []
+}

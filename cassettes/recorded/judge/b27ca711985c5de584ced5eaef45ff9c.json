@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006682,
+  "input_hash": "0e6ccb14d3d35a0293fd802ae9ac595ae69547a4471f81de4319e64984cbd723",
+  "input_preview": {
+    "cited": "['KB-EN-007', 'KB-EN-005']",
+    "crm": "Customer: Philippe Renard; contract: premium (active); installations: ardenne_thermique AT-COMBI-35 (AT-LG-23017185-M)",
+    "email": "Subject: Entretien annuel\n\nBonjour,\n\nJe souhaiterais planifier l'entretien annuel de ma chaudière, prévu dans mon contrat CTR-10009. Comment dois-je procéder ?\n\nBien à vous,\nPhilippe Renard\n",
+    "reply": "Bonjour Monsieur Renard,\n\nMerci pour votre message. Votre contrat Premium inclut bien une visite d'entretien par an. Pour la demander, vous avez trois possibilités :\n\n1. Le portail client : connectez-"
+  },
+  "input_tokens": 2721,
+  "key": "b27ca711985c5de584ced5eaef45ff9c",
+  "latency_ms": 2276,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply, in French, explains the three ways to book the annual service and how the date is communicated by SMS, all supported by KB-EN-007 and the CRM (Premium contract CTR-10009), with no date, price, refund or warranty promise.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 124,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:17.940387Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.015346,
+  "input_hash": "dbdbd99e878d4f7560cb370e1b5ee42c8a31fb27cbb6fd430771a1dbe075a259",
+  "input_preview": {
+    "body": "Goedemorgen,\n\nIk schrijf namens mijn moeder, Lieve Goossens, vanaf haar e-mailadres. Haar verwarming is sinds gisterenavond volledig uitgevallen. Op de ketel brandt een rood lampje en er staat F29 of ",
+    "category": "breakdown",
+    "contact": "CUST-0015",
+    "language": "nl",
+    "subject": "Geen verwarming bij mijn moeder"
+  },
+  "input_tokens": 4293,
+  "key": "9658ee07531d119ec88e032ab9af6451",
+  "latency_ms": 6662,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-001",
+      "KB-EN-003"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Urgent case (84-year-old, 14°C). Gave F28/F29 explanation and safety steps from KB without promising a visit time; asked for exact code. Agent should escalate to planning for fast technician dispatch and consider calling Geert on 0478 21 33 90. Note: the sender is Geert, not the account holder.",
+    "reply": "Beste meneer Goossens,\n\nBedankt voor uw bericht. Wat vervelend dat uw moeder zonder verwarming zit. Haar ketel (AT-CONDENSA-24) heeft een premiumcontract, dus onderdelen en werkuren zijn inbegrepen.\n\nF28 betekent dat er geen vlam werd gedetecteerd en de ketel zich in veiligheid heeft gezet. F29 betekent dat de vlam tijdens het werken is gedoofd. Ruikt uw moeder gas? Dan moet ze meteen het gebouw verlaten, niets aan- of uitschakelen en van buitenaf 112 bellen, daarna onze noodlijn 078 15 99 99.\n\nRuikt ze niets, dan kan zij of iemand bij haar dit controleren: staat de gaskraan onder de ketel open, werken de andere gastoestellen (bv. het gasfornuis), en is de ketel van stroom voorzien? Druk daarna slechts één keer op de resetknop. Blijft de fout, reset dan niet verder.\n\nOnze technische dienst kan dan een technicus inschakelen. Wij kunnen hier geen uur of dag beloven. Kunt u ons laten weten welke code juist wordt getoond en hoe vaak die verscheen? Bij brandend gevaar of een dringende situatie kunt u ook onze noodlijn bellen.\n\nHet Calora-team"
+  },
+  "output_tokens": 676,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:49:51.414998Z",
+  "synthetic": false,
+  "validation_errors": []
+}

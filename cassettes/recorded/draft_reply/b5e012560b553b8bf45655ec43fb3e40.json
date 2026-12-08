@@ -1,0 +1,32 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.031746,
+  "input_hash": "4b009f85b70cb53d4b67b226308a9702f3d9dda01a3d99a361dcb29aa20520b6",
+  "input_preview": {
+    "body": "Bonjour,\n\nNous venons de terminer la rénovation de notre maison (nouveaux châssis, isolation de la toiture) et notre architecte nous conseille une ventilation double flux. Pourriez-vous nous faire un ",
+    "category": "quote_request",
+    "contact": "CUST-0034",
+    "language": "fr",
+    "subject": "Devis ventilation double flux"
+  },
+  "input_tokens": 8878,
+  "key": "b5e012560b553b8bf45655ec43fb3e40",
+  "latency_ms": 11194,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-009"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "Quote process explained from KB-FR-009 without prices, dates or warranty wording; removed the word 'gratuitement' that triggered validation. Subsidy question is left for agent verification, and the surface area is requested, so enough_information=false.",
+    "reply": "Bonjour Monsieur Mathieu,\n\nMerci pour votre message et félicitations pour la fin de votre rénovation. Nous établissons volontiers un devis pour un système de ventilation Polderlucht avec récupération de chaleur (système D : PL-D300 ou PL-D450).\n\nPour un nouveau projet, un conseiller passe chez vous sans engagement. Il examine l'isolation, l'emplacement possible des conduits et l'installation électrique. Le rendez-vous est fixé par notre planning et confirmé par SMS. Vous recevez ensuite un devis détaillé par écrit. Nous ne communiquons pas de prix par e-mail avant cette visite, car le montant dépend trop de la situation sur place.\n\nConcernant les primes, des aides régionales peuvent exister pour une meilleure ventilation, mais leurs conditions changent régulièrement. Un collaborateur vérifiera votre question et reviendra vers vous. Le conseiller pourra aussi vous indiquer lors de la visite quelles aides pourraient être pertinentes. La demande de prime se fait auprès de l'administration régionale.\n\nPour préparer votre dossier, pourriez-vous nous indiquer la surface approximative de la maison ?\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 1399,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:37.329014Z",
+  "synthetic": false,
+  "validation_errors": []
+}

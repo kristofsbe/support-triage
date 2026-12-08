@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00045910000000000005,
+  "input_hash": "e7b7c546c5095de40680f9efaa7cbcfe4737f7c5bc6077a37a0b63fed7b90e93",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Madame, Monsieur,\n\nJ'ai pris congé hier pour l'entretien annuel prévu entre 8h et 12h, confirmé par SMS. Personne n'est venu et personne ne m'a prévenu. J'ai attendu jusqu'à 14h.\n\nJe trouve cela inadm",
+    "from": "thierry.masson@courrier.example",
+    "from_name": "Thierry Masson",
+    "subject": "Technicien jamais venu"
+  },
+  "input_tokens": 3206,
+  "key": "0bdb58ae8882610b0e17d8044be6f196",
+  "latency_ms": 2115,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "complaint",
+    "confidence": 0.85,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Thierry Masson",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "address of the installation",
+      "brand and model of the installation",
+      "preferred new appointment date",
+      "original appointment date and reference"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Customer Thierry Masson reports that a technician did not show up for the annual service visit booked between 8:00 and 12:00 the previous day, with no notice given, and he waited until 14:00. He is angry, wants an explanation and a rescheduled appointment quickly."
+  },
+  "output_tokens": 277,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:19.180191Z",
+  "synthetic": false,
+  "validation_errors": []
+}

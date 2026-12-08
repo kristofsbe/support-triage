@@ -1,0 +1,50 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004359,
+  "input_hash": "df3a44626d9141f7d20cf718adef874a0cfea150502efd0ad2237ff7fdc07e0e",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nQuelle est exactement la différence entre le contrat basic et le contrat premium ? J'hésite à passer au premium à l'échéance de mon contrat actuel.\n\nCordialement,\nGrégoire Noël",
+    "from": "gregoire.noel@courrier.example",
+    "from_name": "Grégoire Noël",
+    "subject": "Basic ou premium ?"
+  },
+  "input_tokens": 3149,
+  "key": "054d5fb54859907e8d7157f6dac85624",
+  "latency_ms": 2038,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "general_question",
+    "confidence": 0.9,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Grégoire Noël",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "current contract type and expiry date",
+      "customer address or contract number to confirm current plan"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "The customer asks for the difference between the basic and premium service contracts and is considering switching to premium when their current contract expires. This is a general information question about contract options that can be answered from standard product information."
+  },
+  "output_tokens": 242,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:22.315460Z",
+  "synthetic": false,
+  "validation_errors": []
+}

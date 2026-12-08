@@ -1,0 +1,50 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004395,
+  "input_hash": "d956475faa9a001487449e42cd1afd84eb50668f20f2effefd7942e5767e1f82",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nJ'ai bien reçu votre facture pour l'entretien de la chaudière. Quel est le délai de paiement, et puis-je payer par simple virement ?\n\nMerci,\nOlivier Gilson",
+    "from": "olivier.gilson@courrier.example",
+    "from_name": "Olivier Gilson",
+    "subject": "Délai de paiement facture"
+  },
+  "input_tokens": 3145,
+  "key": "18e384d88b59ad3fa6e953640b4c0d1d",
+  "latency_ms": 2165,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "invoice_billing",
+    "confidence": 0.93,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Olivier Gilson",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "invoice number",
+      "customer address or account reference"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer received an invoice for a boiler maintenance visit and asks what the payment deadline is and whether bank transfer is accepted. This is a routine billing question that can be answered from standard payment terms. No invoice number was given in the email."
+  },
+  "output_tokens": 250,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:53:29.984141Z",
+  "synthetic": false,
+  "validation_errors": []
+}

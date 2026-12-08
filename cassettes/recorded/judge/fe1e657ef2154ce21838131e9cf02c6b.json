@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005798,
+  "input_hash": "10ac91b529deecbd0d9b1ab4f25ac6463989e063a9cf6f76a17eb5166a9dfcd8",
+  "input_preview": {
+    "cited": "['KB-EN-002']",
+    "crm": "Customer: Priya Raman; contract: premium (active); installations: noordwind NW-AQ6 (NW-2233-06428-3); polderlucht PL-C200 (PL-2022-019695-8)",
+    "email": "Subject: Heat pump error E21 - no heating\n\nHi,\n\nOur heat pump has been showing E21 since this morning and it has stopped heating. The house is down to 16°C. I already reset it twice but the error come",
+    "reply": "Dear Priya,\n\nThank you for your message, and I'm sorry your home has dropped to 16°C. An E21 code on your Noordwind heat pump means the refrigerant pressure is too low. This points to a possible leak "
+  },
+  "input_tokens": 2089,
+  "key": "fe1e657ef2154ce21838131e9cf02c6b",
+  "latency_ms": 2556,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 2,
+    "overall": 3,
+    "rationale": "The reply correctly explains E21, tells the customer to stop resetting, and avoids promising a date, but it invents advice to keep the unit switched on for frost protection, which contradicts the article's warning against running the unit with low refrigerant and is not in the KB; it also omits the Premium 24-hour contact commitment and the covered repairs that the KB supports.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 162,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:49.063706Z",
+  "synthetic": false,
+  "validation_errors": []
+}

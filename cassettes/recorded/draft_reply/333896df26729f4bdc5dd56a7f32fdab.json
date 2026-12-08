@@ -1,0 +1,32 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.0014818000000000001,
+  "input_hash": "94c64f2ff7760e86a727e0289eb2c5a589db76f491f7a31c9eeac7db2f27e498",
+  "input_preview": {
+    "body": "Beste,\n\nZie hieronder het verslag van jullie technieker. Ik dien hierbij mijn garantieaanvraag in voor de vervangen circulatiepomp. De warmtepomp is pas twee jaar oud.\n\nGroeten,\nRuben Smets\n\n---------",
+    "category": "warranty_claim",
+    "contact": "CUST-0041",
+    "language": "nl",
+    "subject": "Fwd: Verslag interventie - garantie"
+  },
+  "input_tokens": 9123,
+  "key": "333896df26729f4bdc5dd56a7f32fdab",
+  "latency_ms": 7234,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-001"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Warranty eligibility is a warranty-desk decision, so the reply only routes it there without promising an outcome. The KB does not cover warranty rules; the installation date conflict (CRM 2024-11-04 vs. customer's two years) is left for the warranty desk to verify.",
+    "reply": "Beste heer Smets,\n\nBedankt voor uw bericht en voor het doorsturen van het verslag van onze technieker. We begrijpen dat u een garantieaanvraag wil indienen voor de vervangen circulatiepomp van uw Noordwind Hybrid 5 (serienummer NW-2436-08757-1).\n\nDe garantiebeoordeling gebeurt door onze garantiedienst. Zij controleren de installatiedatum en of het onderdeel onder de fabrieksgarantie valt. Wij kunnen op dit moment niet zelf over de garantie beslissen en we kunnen u daarover ook geen termijn of resultaat beloven. De garantiedienst neemt zo snel mogelijk contact met u op.\n\nUit onze gegevens blijkt dat de warmtepomp al enige tijd geleden werd geïnstalleerd. Mocht u nog aankoop- of installatiedocumenten hebben die de installatiedatum bevestigen, dan kunt u die naar support@calora.example sturen. Dat helpt de garantiedienst bij de beoordeling.\n\nMet vriendelijke groeten,\n\nHet Calora-team"
+  },
+  "output_tokens": 1139,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:26.000405Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0089,
+  "input_hash": "9e0826baee2f8bff68426506240193b0f77d97113e7e988fa99419eea228676c",
+  "input_preview": {
+    "cited": "['KB-EN-007', 'KB-EN-005', 'KB-EN-004']",
+    "crm": "Customer: Amina Diallo; contract: basic (active); installations: ardenne_thermique AT-COMBI-28 (AT-LG-20084315-E)",
+    "email": "Subject: Entretien pas encore planifié\n\nBonjour,\n\nMon entretien annuel n'a pas encore été planifié cette année alors que j'ai un contrat basic (CTR-10040). Comment ça se passe ? Dois-je vous contacter",
+    "reply": "Bonjour Madame Diallo,\n\nMerci pour votre message. Votre contrat Basic inclut bien un entretien annuel. Vous pouvez demander votre visite de trois façons : via le portail client (rubrique « Demander un"
+  },
+  "input_tokens": 3485,
+  "key": "cfabb45762d52b1104e922bd97d6337d",
+  "latency_ms": 2989,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply correctly tells the customer to request the visit herself via portal, email or phone and accurately restates the 4-8 week window and SMS confirmation from KB-EN-007, but it never says outright 'you must contact us, we won't necessarily send a proposal', and the H07 paragraph is only marginally relevant (though accurate for her Ardenne Thermique boiler); the 4-8 weeks is a general KB timeframe, not a promised date.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 193,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:30.153034Z",
+  "synthetic": false,
+  "validation_errors": []
+}

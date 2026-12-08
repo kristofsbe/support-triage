@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00044740000000000003,
+  "input_hash": "63ceb089eb30cfa091e7cb63d225666eceefaa638ec7f34e153f16dd0ffdf644",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Dit is nu al de derde keer op twee maanden!!! Ik betaal voor een premium contract en er gebeurt niks. Belachelijk.\n\nBel me terug. Vandaag nog.\n\nBart",
+    "from": "bart.desmet@inbox.example",
+    "from_name": "Bart De Smet",
+    "subject": "WEER KAPOT"
+  },
+  "input_tokens": 3139,
+  "key": "755d32e64fee04117ada10e68cc877d2",
+  "latency_ms": 19002,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "complaint",
+    "confidence": 0.7,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Bart De Smet",
+      "phone": null,
+      "preferred_date": "2026-12-03",
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "device brand and model",
+      "description of the fault or error code",
+      "phone number for callback",
+      "address of installation",
+      "contract number"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Bart De Smet is angry that this is the third failure in two months despite a premium contract, and he asks for a callback today. No device, brand, model, or error code is given. The agent should call him back promptly and check the repeated-failure history."
+  },
+  "output_tokens": 267,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:49:29.368263Z",
+  "synthetic": false,
+  "validation_errors": []
+}

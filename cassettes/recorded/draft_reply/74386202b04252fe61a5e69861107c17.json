@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.000601,
+  "input_hash": "2f84dcf387ea7193b23b0edd38b48c9c010a763b22ede773546cd03e839dc105",
+  "input_preview": {
+    "body": "Hi Calora team,\n\nWe'd like to book the annual service for the heat pump and the ventilation system at our coworking space on Rue Royale. What's the best way to arrange this?\n\nBest,\nSam Patel\nFacilitie",
+    "category": "maintenance_booking",
+    "contact": "CUST-0056",
+    "language": "en",
+    "subject": "Annual service booking"
+  },
+  "input_tokens": 3705,
+  "key": "74386202b04252fe61a5e69861107c17",
+  "latency_ms": 3037,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007"
+    ],
+    "enough_information": false,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "Booking process is covered by KB-EN-007, but the appliance brand, model and serial numbers are missing, so the draft asks for them and gives no date. The reply does not commit to a date; the planning team will confirm via SMS.",
+    "reply": "Dear Sam,\n\nThank you for getting in touch about the annual service for the heat pump and the ventilation system at Brightdesk Coworking on Rue Royale. Your Premium contract includes one service visit per year, so this visit is covered.\n\nThe easiest way to book is through the customer portal: log in, choose \"Request maintenance\" and enter your preferred days or any restrictions. You can also reply to this email or write to support@calora.example, or call us Monday to Friday, 08:00–17:30.\n\nTo make sure the right technician comes, could you please send us the brand, model and serial number of both appliances? The serial numbers are on the rating plates. Please also let us know about any access instructions, such as parking, entry codes or building access.\n\nOur planning team usually schedules visits within 4 to 8 weeks of your request. The confirmed date and time window will be sent to you by text message (SMS), as we do not confirm appointments by email.\n\nKind regards,\nThe Calora team"
+  },
+  "output_tokens": 461,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:03.050170Z",
+  "synthetic": false,
+  "validation_errors": []
+}

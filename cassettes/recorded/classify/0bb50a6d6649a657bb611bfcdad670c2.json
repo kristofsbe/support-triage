@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00045460000000000005,
+  "input_hash": "ad51b8efe9b2e585362fa7bcded0d1d02f319a04b5df9f50da1dc24e4dd2caa6",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hallo,\n\nOp onze ketel staat sinds gisteren H07. Hij werkt wel nog gewoon. Wat betekent dat? Moet ik iets doen?\n\nGroeten,\nIlse Van Damme",
+    "from": "ilse.vandamme@inbox.example",
+    "from_name": "Ilse Van Damme",
+    "subject": "H07 op ketel"
+  },
+  "input_tokens": 3146,
+  "key": "0bb50a6d6649a657bb611bfcdad670c2",
+  "latency_ms": 2483,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "general_question",
+    "confidence": 0.85,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": "H07",
+      "invoice_number": null,
+      "model": null,
+      "name": "Ilse Van Damme",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "brand and model of the boiler",
+      "address of the installation",
+      "customer's preferred date for service visit"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer reports that her boiler displays error code H07 since yesterday but still operates normally, and asks what it means and whether action is needed. H07 is the annual service reminder for Ardenne Thermique boilers, so she should be advised that a maintenance visit is due and offered to book one."
+  },
+  "output_tokens": 280,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:23.990264Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004658,
+  "input_hash": "94dc38d7f3651db59d00be64ba377a59bc706a1165a9f88857ad42f2d714bc5e",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Dear Calora,\n\nI am writing again about the outdoor unit of our heat pump. It was adjusted in September and the fan motor was replaced in October, and now it is loud again, especially at night. Our bed",
+    "from": "lars.johansson@mail.example",
+    "from_name": "Lars Johansson",
+    "subject": "Heat pump noise - third time"
+  },
+  "input_tokens": 3208,
+  "key": "a2c532aa8eea45400f2da71280d0e351",
+  "latency_ms": 2198,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "complaint",
+    "confidence": 0.8,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Lars Johansson",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "en",
+    "missing_info": [
+      "phone number for callback",
+      "installation address",
+      "brand and model of heat pump",
+      "serial number",
+      "date of previous visits"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Customer Lars Johansson reports recurring loud noise from the outdoor heat pump unit, especially at night, after an adjustment in September and fan motor replacement in October. This is the third time, and he is angry and wants a permanent fix. He asks to be called before any visit is planned and notes he uses a wheelchair."
+  },
+  "output_tokens": 290,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:50.875195Z",
+  "synthetic": false,
+  "validation_errors": []
+}

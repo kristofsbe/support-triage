@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004536,
+  "input_hash": "873c1fad674d645baca8e42b297558d9a0d87f1ea182851d551cb0612668d084",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Goeiedag,\n\nHoe werkt het eigenlijk als ik niet akkoord ga met een factuur van jullie? Ik wil eerst de procedure kennen voor ik iets indien.\n\nBedankt,\nGert Vandenberghe",
+    "from": "gert.vandenberghe@vlaamsmail.example",
+    "from_name": "Gert Vandenberghe",
+    "subject": "Procedure betwisting factuur"
+  },
+  "input_tokens": 3166,
+  "key": "9e0752f83c4c9afeb694cf05cb4b285d",
+  "latency_ms": 2197,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "invoice_billing",
+    "confidence": 0.85,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Gert Vandenberghe",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "invoice number or amount being disputed",
+      "reason for disputing the invoice",
+      "customer contract or address"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Gert Vandenberghe asks what the procedure is for disputing an invoice from Calora before he submits anything. He has not named the invoice or the amount. A routine procedural answer can be sent, with the invoice details requested if he wants to proceed."
+  },
+  "output_tokens": 274,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:35.894154Z",
+  "synthetic": false,
+  "validation_errors": []
+}

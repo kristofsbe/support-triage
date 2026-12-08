@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.012784,
+  "input_hash": "ef6585a3b72035a2895b7c2098ee80a254fcb98ebb06c7931cd4fb05c345a67a",
+  "input_preview": {
+    "body": "Bonjour,\n\nLors de l'entretien annuel du 27 novembre, votre technicien a constaté une petite fuite à l'échangeur de chaleur de ma chaudière (Ardenne Thermique Combi 35, n° de série AT-LG-23047873-W, in",
+    "category": "warranty_claim",
+    "contact": "CUST-0031",
+    "language": "fr",
+    "subject": "Fuite échangeur - garantie ?"
+  },
+  "input_tokens": 3917,
+  "key": "eb60776403ffe322651835c6da75ff6c",
+  "latency_ms": 3783,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-003"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The KB has no article on the Ardenne Thermique heat exchanger warranty terms, so eligibility cannot be confirmed. The reply hands off to the warranty desk without promising an outcome or date, and adds the water/electrical safety note from KB-EN-003.",
+    "reply": "Bonjour Madame Delvaux,\n\nMerci pour votre message et pour les informations sur votre chaudière Ardenne Thermique Combi 35. Nous comprenons votre inquiétude concernant cette fuite à l'échangeur de chaleur.\n\nLes articles dont nous disposons ne contiennent malheureusement pas les conditions de la garantie de 5 ans sur l'échangeur de chaleur des chaudières Ardenne Thermique. Nous ne pouvons donc pas vous confirmer à ce stade si la réparation est couverte. Cette décision revient à notre service garantie, qui vérifiera votre dossier ainsi que les rapports d'entretien annuels et reviendra vers vous.\n\nPar mesure de sécurité, si vous constatez de l'eau à proximité de parties électriques, ne touchez pas à l'appareil et appelez notre ligne d'urgence au 078 15 99 99, disponible 24h/24.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 495,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:39.310446Z",
+  "synthetic": false,
+  "validation_errors": []
+}

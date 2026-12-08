@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006646,
+  "input_hash": "8bfdc8fa89053d091aa78461733c309c9d4a01b9854b202dfb4d7133fce91062",
+  "input_preview": {
+    "cited": "['KB-EN-004', 'KB-EN-006']",
+    "crm": "Customer: Emma Clarke; contract: none; installations: noordwind NW-AQ6 (NW-2134-10538-0); polderlucht PL-D450 (PL-2022-032025-1)",
+    "email": "Subject: Payment terms\n\nHi,\n\nQuick question: what are the payment terms for your invoices? My account is with a Dutch bank — is a normal SEPA transfer fine, and what should I put as the reference?\n\nTh",
+    "reply": "Hi Emma,\n\nThanks for your message. Unfortunately, the information I have available does not cover payment terms, whether transfers from a Dutch bank are accepted, or which payment reference to use, so"
+  },
+  "input_tokens": 2583,
+  "key": "9f072914492515055e516198227d73f6",
+  "latency_ms": 5725,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply honestly says the KB lacks payment terms, SEPA and reference details and does not invent them, and it correctly points to the portal, INV- numbers and office hours from KB-EN-004, but it cannot actually answer the question; the only slight stretch is the 'billing team' reference, which is not in the articles.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 148,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:21.500976Z",
+  "synthetic": false,
+  "validation_errors": []
+}

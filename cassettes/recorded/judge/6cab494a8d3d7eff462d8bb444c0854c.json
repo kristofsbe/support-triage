@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.007366,
+  "input_hash": "4d39153287132b46b8a3f5cd27d354b70d6f99cc91cbc35e7d2dce4a32928b46",
+  "input_preview": {
+    "cited": "['KB-EN-004', 'KB-EN-005']",
+    "crm": "Customer: Wim Jacobs; contract: premium (active); installations: noordwind NW-GEO10 (NW-2112-04647-0); polderlucht PL-D450 (PL-2021-014352-3)",
+    "email": "Subject: Openingsuren en noodnummer\n\nHallo,\n\nWat zijn jullie openingsuren? En welk nummer moet ik bellen als de verwarming in het weekend uitvalt?\n\nMvg,\nWim Jacobs\n",
+    "reply": "Beste meneer Jacobs,\n\nBedankt voor uw vraag. Onze klantendienst is bereikbaar van maandag tot vrijdag, van 08:00 tot 17:30. In het weekend en op Belgische feestdagen zijn wij gesloten.\n\nValt de verwar"
+  },
+  "input_tokens": 2708,
+  "key": "6cab494a8d3d7eff462d8bb444c0854c",
+  "latency_ms": 3012,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 5,
+    "rationale": "The reply gives the office hours and the 24/7 number 078 15 99 99, and correctly notes that premium contract holders can report breakdowns 7 days a week, all supported by KB-EN-004 and the CRM context; the only slight imprecision is the safety sentence, which implies calling 112 first for all listed hazards although the article says this only for a gas smell (and life-threatening situations), but this is minor and the tone is polite, concise and in Dutch.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 195,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:56.039805Z",
+  "synthetic": false,
+  "validation_errors": []
+}

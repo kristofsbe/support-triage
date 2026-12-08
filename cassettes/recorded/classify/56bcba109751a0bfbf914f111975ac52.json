@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006244000000000001,
+  "input_hash": "3d1c88b8537978289b2baafd6afada9f30929f4481be5932791b9b0c7e063c39",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hallo,\n\nOnze warmtepomp doet sinds vannacht helemaal niets meer, het scherm geeft E52. Het is nu 15 graden in huis en we hebben een baby van drie weken. Kan er vandaag nog iemand komen?\n\nFemke Aerts\n0",
+    "from": "femke.aerts@vlaamsmail.example",
+    "from_name": "Femke Aerts",
+    "subject": "Geen verwarming en een baby van 3 weken"
+  },
+  "input_tokens": 3184,
+  "key": "56bcba109751a0bfbf914f111975ac52",
+  "latency_ms": 4075,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.95,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": "E52",
+      "invoice_number": null,
+      "model": null,
+      "name": "Femke Aerts",
+      "phone": "0491 15 82 67",
+      "preferred_date": "vandaag",
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "brand and model confirmation",
+      "serial number",
+      "whether the house has any backup heating"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Customer reports her heat pump stopped working overnight, showing error code E52, and the house is at 15 degrees with a 3-week-old baby. She asks for a technician to come today. No gas, CO or electrical safety signal is mentioned, but the no-heat situation in December and the infant make this a priority to schedule quickly."
+  },
+  "output_tokens": 612,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:53:38.895425Z",
+  "synthetic": false,
+  "validation_errors": []
+}

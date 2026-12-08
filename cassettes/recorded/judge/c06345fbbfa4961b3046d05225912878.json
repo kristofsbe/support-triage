@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006368,
+  "input_hash": "46786fd39ec785f2dd648cec709bd3d35653f4e63c7b6812f1e0419307675885",
+  "input_preview": {
+    "cited": "['KB-FR-009']",
+    "crm": "Customer: Didier Mathieu; contract: none; installations: ardenne_thermique AT-COMBI-28 (AT-NM-18052668-F)",
+    "email": "Subject: Devis ventilation double flux\n\nBonjour,\n\nNous venons de terminer la rénovation de notre maison (nouveaux châssis, isolation de la toiture) et notre architecte nous conseille une ventilation d",
+    "reply": "Bonjour Monsieur Mathieu,\n\nMerci pour votre message et félicitations pour la fin de votre rénovation. Nous établissons volontiers un devis pour un système de ventilation Polderlucht avec récupération "
+  },
+  "input_tokens": 2399,
+  "key": "c06345fbbfa4961b3046d05225912878",
+  "latency_ms": 2560,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 5,
+    "rationale": "The reply addresses both the quote request and the subsidies question using only KB-FR-009 content (free visit, SMS confirmation, written quote, no price by email, regional aid handled by the administration), with only minor embellishments (a staff member will check the question; asking for surface area is consistent with the article's request for details), and it gives no forbidden promises.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 157,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:39.900081Z",
+  "synthetic": false,
+  "validation_errors": []
+}

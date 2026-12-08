@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0007079000000000001,
+  "input_hash": "043e523a221f1fe8d0cc08562d99ba9dc938607e0a8070364bfcd692efb6e022",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nLa chaudière de la salle (Ardenne Thermique Condensa 30) affiche F22 depuis ce matin et la salle est froide. J'ai remis de la pression mais elle redescend. Nous ouvrons à midi avec quarante ",
+    "from": "julien.fontaine@petitemarmite.example",
+    "from_name": "Julien Fontaine",
+    "subject": "Plus de chauffage au restaurant"
+  },
+  "input_tokens": 3204,
+  "key": "bfee237aff91d418a12e55e63370e149",
+  "latency_ms": 4298,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.95,
+    "extracted": {
+      "address": null,
+      "brand": "ardenne_thermique",
+      "company": "La Petite Marmite",
+      "contract_number": null,
+      "error_code": "F22",
+      "invoice_number": null,
+      "model": null,
+      "name": "Julien Fontaine",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "site address",
+      "exact model code (email says Condensa 30)",
+      "serial number",
+      "phone number for technician callback",
+      "whether boiler is still leaking water"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "The restaurant La Petite Marmite has no heating in its dining room since this morning because the Ardenne Thermique Condensa 30 boiler shows error F22 (water pressure too low). The customer topped up the pressure but it drops again, and the restaurant opens at noon with 40 reservations. Dispatch a technician quickly."
+  },
+  "output_tokens": 775,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:02.101468Z",
+  "synthetic": false,
+  "validation_errors": []
+}

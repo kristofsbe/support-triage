@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006008,
+  "input_hash": "975662c2560d62f9f1626951355c0145f0acd27fcb55b82c39df4e35424f7e31",
+  "input_preview": {
+    "body": "Goedenavond,\n\nIk zou mijn facturen voortaan graag via domiciliëring betalen in plaats van telkens over te schrijven. Hoe regel ik dat?\n\nMvg\nDirk Hermans",
+    "category": "invoice_billing",
+    "contact": "CUST-0028",
+    "language": "nl",
+    "subject": "Domiciliëring"
+  },
+  "input_tokens": 3858,
+  "key": "e499258fb65fe81a54be099e180f6d3d",
+  "latency_ms": 3652,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-007"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Direct debit setup is described in KB-FR-007 (French article, used for the nl reply). Invoice number is needed to process the request, so the customer is asked for it; activation timing is left to the billing team.",
+    "reply": "Beste meneer Hermans,\n\nBedankt voor uw vraag. U kunt een domiciliëring (SEPA) aanvragen via het klantenportaal of per e-mail. Het bedrag wordt dan automatisch van uw rekening afgeschreven.\n\nOm dit voor u in orde te brengen, hebben wij uw factuurnummer nodig (van de meest recente factuur, in het formaat INV-...). Stuur ons dat gerust mee. Wij bekijken uw aanvraag daarna en ons facturatieteam bezorgt u een bevestiging. Wij kunnen op dit moment nog geen datum voor de activering vastleggen; dat zal het facturatieteam u meedelen.\n\nMocht u ondertussen vragen hebben, dan helpen wij u graag verder.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 430,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:58.647728Z",
+  "synthetic": false,
+  "validation_errors": []
+}

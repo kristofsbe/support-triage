@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004509,
+  "input_hash": "52eb144b6df0546e6b05ce1d342f56fa8dcabaee01c89555ea29c4b7e9bdc957",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nNous déménageons fin février. Que se passe-t-il avec notre contrat d'entretien ? Peut-on le transférer à notre nouvelle adresse, ou au nouveau propriétaire de la maison ?\n\nMerci d'avance,\nOl",
+    "from": "olivier.gilson@courrier.example",
+    "from_name": "Olivier Gilson",
+    "subject": "Déménagement et contrat"
+  },
+  "input_tokens": 3169,
+  "key": "b5476cb4ba1e6bb30f3c24fc607f45f7",
+  "latency_ms": 2174,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "general_question",
+    "confidence": 0.9,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Olivier Gilson",
+      "phone": null,
+      "preferred_date": "fin février",
+      "serial": null
+    },
+    "language": "fr",
+    "missing_info": [
+      "current installation address",
+      "new address",
+      "contract number",
+      "installation brand and model"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Olivier Gilson is moving at the end of February and asks what happens to his maintenance contract and whether it can be transferred to the new address or to the new owner of the house. This is a general contract/moving question that can be answered from policy information, though the agent may need to confirm the details."
+  },
+  "output_tokens": 268,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:49:40.462246Z",
+  "synthetic": false,
+  "validation_errors": []
+}

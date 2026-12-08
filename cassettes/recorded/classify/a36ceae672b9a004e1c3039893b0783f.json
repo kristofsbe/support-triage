@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0005248,
+  "input_hash": "04c73091900764d42c3b7ba06ccd1fdccc4eaa69902aa5653fae6b9c330b0b8c",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Beste,\n\nZie hieronder het verslag van jullie technieker. Ik dien hierbij mijn garantieaanvraag in voor de vervangen circulatiepomp. De warmtepomp is pas twee jaar oud.\n\nGroeten,\nRuben Smets\n\n---------",
+    "from": "ruben.smets@inbox.example",
+    "from_name": "Ruben Smets",
+    "subject": "Fwd: Verslag interventie - garantie"
+  },
+  "input_tokens": 3463,
+  "key": "a36ceae672b9a004e1c3039893b0783f",
+  "latency_ms": 2528,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "warranty_claim",
+    "confidence": 0.9,
+    "extracted": {
+      "address": null,
+      "brand": "noordwind",
+      "company": null,
+      "contract_number": null,
+      "error_code": "E52",
+      "invoice_number": null,
+      "model": null,
+      "name": "Ruben Smets",
+      "phone": null,
+      "preferred_date": null,
+      "serial": "NW-2436-08757-1"
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation or purchase date",
+      "proof of purchase",
+      "installation address",
+      "model code (report says Noordwind Hybrid 5, not a catalogue model)",
+      "phone number"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer Ruben Smets forwards a technician's intervention report from 24 Nov 2026 and submits a warranty claim for the replaced circulation pump on his heat pump, which he says is only two years old. The report references error code E52 (circulation pump blocked) and a Noordwind Hybrid 5 with serial NW-2436-08757-1. An agent should verify warranty eligibility and the installation date."
+  },
+  "output_tokens": 357,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:52:05.289713Z",
+  "synthetic": false,
+  "validation_errors": []
+}

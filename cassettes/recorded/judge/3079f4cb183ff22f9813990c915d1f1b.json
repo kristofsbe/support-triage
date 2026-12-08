@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005116,
+  "input_hash": "6299ca78b434f186a6b3b9b0984a14b48d08d908a3071f57cc5e1840bef87cd1",
+  "input_preview": {
+    "cited": "['KB-EN-007']",
+    "crm": "Customer: Sam Patel; contract: premium (active); installations: noordwind NW-AQ12 (NW-2250-11771-3); polderlucht PL-D450 (PL-2022-035724-6)",
+    "email": "Subject: Annual service booking\n\nHi Calora team,\n\nWe'd like to book the annual service for the heat pump and the ventilation system at our coworking space on Rue Royale. What's the best way to arrange",
+    "reply": "Dear Sam,\n\nThank you for getting in touch about the annual service for the heat pump and the ventilation system at Brightdesk Coworking on Rue Royale. Your Premium contract includes one service visit "
+  },
+  "input_tokens": 1913,
+  "key": "3079f4cb183ff22f9813990c915d1f1b",
+  "latency_ms": 2548,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 3,
+    "overall": 4,
+    "rationale": "The reply answers the booking question accurately from KB-EN-007, but it asks for brand, model and serial numbers that the CRM already holds and claims 'one visit per year' covers both appliances, which the article does not say, so accuracy is slightly weakened.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 129,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:05.607964Z",
+  "synthetic": false,
+  "validation_errors": []
+}

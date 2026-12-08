@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.011746,
+  "input_hash": "74ff9413fa111bdbff5c25376a2dfb73857f557a1d3b509086c746df7456ac3b",
+  "input_preview": {
+    "body": "Bonjour,\n\nNous allons déménager au printemps. Comment se passe le transfert de notre contrat d'entretien ? Le nouveau propriétaire peut-il le reprendre ?\n\nMerci,\nSophie Delvaux",
+    "category": "general_question",
+    "contact": "CUST-0031",
+    "language": "fr",
+    "subject": "Déménagement"
+  },
+  "input_tokens": 3563,
+  "key": "e3bebbcc368b642ac2ccd4de00d4838c",
+  "latency_ms": 4406,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-005"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The KB has no article on transferring a contract when moving or on takeover by a new owner; only the cancellation notice period is mentioned. Asked for contract number, move date and whether the installation stays, for a human follow-up.",
+    "reply": "Bonjour Madame Delvaux,\n\nMerci pour votre message. Nous comprenons que votre déménagement approche.\n\nMalheureusement, les informations dont nous disposons ne décrivent pas la procédure de transfert d'un contrat d'entretien lors d'un déménagement, ni la possibilité pour le nouveau propriétaire de le reprendre. Nous ne voulons pas vous donner une réponse inexacte. Nous savons seulement que la résiliation d'un contrat est soumise au délai de préavis prévu dans ses conditions, que vous retrouvez dans votre contrat.\n\nPour que notre équipe puisse revenir vers vous avec une réponse précise, pourriez-vous nous indiquer votre numéro de contrat (CTR-…), la date prévue du déménagement et si votre installation reste dans le logement ou non ? Un membre de notre équipe vous répondra ensuite.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 462,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:53:52.256257Z",
+  "synthetic": false,
+  "validation_errors": []
+}

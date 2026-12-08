@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00043910000000000005,
+  "input_hash": "064cefd5ca1946480c0ba007d41620b51ec656c82ef3cbb15a13734ad8263e81",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Beste,\n\nHoe kan ik het jaarlijks onderhoud van onze warmtepomp en ventilatie inplannen?\n\nGroeten,\nStijn De Clercq",
+    "from": "stijn.declercq@inbox.example",
+    "from_name": "Stijn De Clercq",
+    "subject": "Jaarlijks onderhoud"
+  },
+  "input_tokens": 3136,
+  "key": "8c3a06b40c2ada4743ea8f1fa87fa031",
+  "latency_ms": 2219,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "maintenance_booking",
+    "confidence": 0.95,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Stijn De Clercq",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "brand and model of heat pump and ventilation unit",
+      "preferred date for service visit"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Stijn De Clercq asks how to schedule the annual maintenance of his heat pump and ventilation system. This is a routine booking request that can be handled with the standard booking process."
+  },
+  "output_tokens": 251,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:44.023241Z",
+  "synthetic": false,
+  "validation_errors": []
+}

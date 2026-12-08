@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.7888e-05,
+  "input_hash": "8e53d100713b43645937b6b18bf0f2e23a84baeb5c0fa191ab535cdc7fae42f5",
+  "input_preview": {
+    "body": "Bonjour,\n\nJ'aimerais passer à la domiciliation européenne (SEPA) pour mes factures d'entretien, plutôt que de faire un virement à chaque fois. Faut-il remplir un formulaire ? Et est-ce que cela s'appl",
+    "category": "invoice_billing",
+    "subject": "Passer à la domiciliation"
+  },
+  "input_tokens": 664,
+  "key": "8c20fe2bcc7ee34857a3cc8cc643ea3f",
+  "latency_ms": 155,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.98
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:17.200772Z",
+  "synthetic": false,
+  "validation_errors": []
+}

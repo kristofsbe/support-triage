@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.015044,
+  "input_hash": "3e1a0de6058278c417d8db63c7c8b6b1103265b3bd3b01b24bfb37ee6752437c",
+  "input_preview": {
+    "body": "Madame, Monsieur,\n\nDepuis ce matin, ma chaudière Ardenne Thermique Combi 28 affiche le code F22 et nous n'avons plus ni chauffage ni eau chaude. La pression indiquée est à 0,4 bar.\n\nPouvez-vous m'indi",
+    "category": "breakdown",
+    "contact": "CUST-0003",
+    "language": "fr",
+    "subject": "Chaudière en panne - code F22"
+  },
+  "input_tokens": 4287,
+  "key": "3e3c805bfc2264b28c0681acd4b34b80",
+  "latency_ms": 5899,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-005"
+    ],
+    "enough_information": true,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "KB-NL-005 covers F22 on AT-COMBI-28 with refill steps. Technician visit not promised and no date given; planning team should follow up given high priority in November. Serial number already supplied. The article lacks a standalone 'call urgently' route and mentions no emergency line, so I did not invent one.",
+    "reply": "Bonjour Monsieur Lambert,\n\nMerci pour votre message. Le code F22 signifie que la pression d'eau de l'installation est trop basse. Avec 0,4 bar, c'est bien ce que votre chaudière indique. Voici la marche à suivre, d'après notre guide pour votre AT-COMBI-28 :\n\n1. Baissez le chauffage et laissez si possible l'installation refroidir.\n2. Repérez le robinet de remplissage sous la chaudière, une courte conduite ou un flexible entre l'arrivée d'eau froide et le circuit de chauffage.\n3. Ouvrez lentement le ou les robinets jusqu'à ce que le manomètre indique environ 1,5 bar, puis refermez-les. Ne remplissez pas au-delà.\n4. Appuyez sur le bouton de réarmement : le message F22 devrait disparaître.\n\nSi vous ne savez pas lequel est le robinet de remplissage, ne touchez à rien. Si la pression rechute rapidement, ou si vous voyez de l'eau ou de l'humidité, contactez-nous. En cas d'eau près d'une prise ou du raccordement électrique, ne touchez à rien. Notre équipe de planification pourra alors examiner la suite avec vous. Je ne peux pas vous confirmer de visite ni de date pour l'instant.\n\nL'équipe Calora"
+  },
+  "output_tokens": 647,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:08.467059Z",
+  "synthetic": false,
+  "validation_errors": []
+}

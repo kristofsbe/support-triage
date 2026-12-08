@@ -1,0 +1,50 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004528,
+  "input_hash": "08eaffa860b9973f767c46cf12567c0c1e8ed3ca852188f34e2954d3bfd429ca",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hallo,\n\nIk heb gisteren factuur INV-2026-00412 ontvangen voor het onderhoud van onze ketel. Tegen wanneer moet die betaald zijn, en mag ik gewoon overschrijven via mijn bankapp?\n\nAlvast bedankt!\nSofie",
+    "from": "sofie.maes@vlaamsmail.example",
+    "from_name": "Sofie Maes",
+    "subject": "Vraag over factuur"
+  },
+  "input_tokens": 3178,
+  "key": "9f3184f61c7d6e69a945f38e8588f7ad",
+  "latency_ms": 18241,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "invoice_billing",
+    "confidence": 0.95,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": "INV-2026-00412",
+      "model": null,
+      "name": "Sofie Maes",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "payment due date for invoice",
+      "bank account details for transfer"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer Sofie Maes received invoice INV-2026-00412 for boiler maintenance and asks by when it must be paid and whether she can pay by bank transfer via her banking app. This is a routine billing question that can be answered with payment terms and transfer details."
+  },
+  "output_tokens": 270,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:49:28.599747Z",
+  "synthetic": false,
+  "validation_errors": []
+}

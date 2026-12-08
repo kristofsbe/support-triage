@@ -1,0 +1,32 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.027786,
+  "input_hash": "bdece98be87b3805ece13cfc7c8cdaa6d0748b5886a7258d92d48ba04caf07a7",
+  "input_preview": {
+    "body": "Hallo,\n\nOp onze ketel staat sinds gisteren H07. Hij werkt wel nog gewoon. Wat betekent dat? Moet ik iets doen?\n\nGroeten,\nIlse Van Damme",
+    "category": "general_question",
+    "contact": "CUST-0030",
+    "language": "nl",
+    "subject": "H07 op ketel"
+  },
+  "input_tokens": 8313,
+  "key": "cdccf7aed06c02b1b092c976ddcb5c34",
+  "latency_ms": 9901,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "H07 on Ardenne Thermique is an annual service reminder per KB-EN-007; the reply explains how to book without promising any date or price. The CRM shows the basic contract as expired, so I did not claim the visit is included; the agent may want to check contract status.",
+    "reply": "Beste mevrouw Van Damme,\n\nBedankt voor uw bericht. Op een Ardenne Thermique-ketel is de melding H07 gewoon een herinnering dat het jaarlijks onderhoud aan de beurt is. Het is dus geen storing: de ketel blijft normaal werken en u hoeft verder niets te doen, behalve een onderhoudsbezoek aan te vragen.\n\nU kunt dat doen via het klantenportaal (kies 'Onderhoud aanvragen'), per e-mail naar support@calora.example met uw naam, adres en contractnummer (CTR-...), of telefonisch tijdens de kantooruren, van maandag tot vrijdag van 08:00 tot 17:30. Vermeld gerust uw voorkeursdagen of dagen die niet passen.\n\nHet planningsteam bevestigt de afspraak nadien per sms. Per e-mail bevestigen wij nooit een vaste datum. Heeft u vragen over uw onderhoudscontract, vermeld die dan gerust in uw aanvraag, dan volgt ons team dat verder met u op.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 1116,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:33.946796Z",
+  "synthetic": false,
+  "validation_errors": []
+}

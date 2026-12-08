@@ -1,0 +1,54 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0008986,
+  "input_hash": "efaddc9dccbea35b421871d4c199108389816441f2ab9d7eb7059d06ce901f5b",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Goedemorgen,\n\nIk schrijf namens mijn moeder, Lieve Goossens, vanaf haar e-mailadres. Haar verwarming is sinds gisterenavond volledig uitgevallen. Op de ketel brandt een rood lampje en er staat F29 of ",
+    "from": "lieve.goossens@postbus.example",
+    "from_name": "Lieve Goossens",
+    "subject": "Geen verwarming bij mijn moeder"
+  },
+  "input_tokens": 3346,
+  "key": "360d96d16b09e3625157ff1a65839576",
+  "latency_ms": 6175,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.9,
+    "extracted": {
+      "address": "Groeningelaan 7, 8500 Kortrijk",
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": "F29 of F28",
+      "invoice_number": null,
+      "model": null,
+      "name": "Lieve Goossens",
+      "phone": "0478 21 33 90",
+      "preferred_date": "zo snel mogelijk",
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "boiler brand and model not stated",
+      "serial number",
+      "contract number",
+      "confirmation that there is no gas smell or CO alarm",
+      "whether the caller is authorised to act for the account holder",
+      "exact time window for the visit"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "An 84-year-old woman living alone has had no heating since the previous evening. The gas boiler shows a red light and error F29 or F28, which the caller could not read clearly, and the indoor temperature is 14 degrees. Her son, Geert Goossens, writes on her behalf from Antwerp, is available on Saturday, and asks for a technician as soon as possible."
+  },
+  "output_tokens": 1128,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:49:44.691053Z",
+  "synthetic": false,
+  "validation_errors": []
+}

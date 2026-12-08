@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006414,
+  "input_hash": "bc97a3f99659822723f70f8587adb17a33d43e50ec107fd44e4c39bbba73f9d1",
+  "input_preview": {
+    "cited": "['KB-EN-003']",
+    "crm": "Customer: Sophie Delvaux; contract: basic (active); installations: ardenne_thermique AT-COMBI-35 (AT-LG-23047873-W)",
+    "email": "Subject: Fuite échangeur - garantie ?\n\nBonjour,\n\nLors de l'entretien annuel du 27 novembre, votre technicien a constaté une petite fuite à l'échangeur de chaleur de ma chaudière (Ardenne Thermique Com",
+    "reply": "Bonjour Madame Delvaux,\n\nMerci pour votre message et pour les informations sur votre chaudière Ardenne Thermique Combi 35. Je comprends que la fuite constatée lors de l'entretien annuel vous inquiète."
+  },
+  "input_tokens": 2217,
+  "key": "a2da5232a4d557c45ab86cd005dc59a9",
+  "latency_ms": 2888,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply honestly says the warranty terms are not in the available articles, hands the question to the warranty team without promising a decision, and correctly gives the safety info from KB-EN-003 (water near the boiler, gas smell, A01, emergency line 078 15 99 99, 112) in French and in a courteous tone; it does not answer the warranty question directly, which is appropriate, and the claim that the report will be examined and the request forwarded is a process statement, not an invented fact.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 198,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:06.557089Z",
+  "synthetic": false,
+  "validation_errors": []
+}

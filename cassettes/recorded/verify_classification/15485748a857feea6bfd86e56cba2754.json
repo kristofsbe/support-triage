@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.625e-05,
+  "input_hash": "afbdb86f65c445d20ff12b301909b3f3ce18bcbb70f84b1adadc03e5999b9712",
+  "input_preview": {
+    "body": "Hallo,\n\nWat zijn jullie openingsuren? En welk nummer moet ik bellen als de verwarming in het weekend uitvalt?\n\nMvg,\nWim Jacobs",
+    "category": "general_question",
+    "subject": "Openingsuren en noodnummer"
+  },
+  "input_tokens": 625,
+  "key": "15485748a857feea6bfd86e56cba2754",
+  "latency_ms": 179,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.21
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:16.805579Z",
+  "synthetic": false,
+  "validation_errors": []
+}

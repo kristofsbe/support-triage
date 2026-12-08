@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6964e-05,
+  "input_hash": "902ce39d0ee5bb654e60862622d724adb2eea8074e941a27aab454032916413f",
+  "input_preview": {
+    "body": "Bonjour,\n\nJe voudrais payer la facture INV-2026-00733 par virement, mais je ne retrouve pas la communication structurée. Où se trouve-t-elle sur la facture ?\n\nMerci,\nChristine Collard",
+    "category": "invoice_billing",
+    "subject": "Communication structurée"
+  },
+  "input_tokens": 642,
+  "key": "42c975559fd0be64d4abf6357854cb91",
+  "latency_ms": 198,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.98
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:16.573294Z",
+  "synthetic": false,
+  "validation_errors": []
+}

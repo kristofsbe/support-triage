@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.007296,
+  "input_hash": "1b180a3ac88d0178d2cac9f8e1e39639226e589c785743aa1f62e6a9bc2ea837",
+  "input_preview": {
+    "cited": "['KB-EN-007', 'KB-EN-005']",
+    "crm": "Customer: Stijn De Clercq; contract: premium (active); installations: noordwind NW-AQ9 (NW-2033-05606-6); polderlucht PL-D300 (PL-2020-017229-2)",
+    "email": "Subject: Jaarlijks onderhoud\n\nBeste,\n\nHoe kan ik het jaarlijks onderhoud van onze warmtepomp en ventilatie inplannen?\n\nGroeten,\nStijn De Clercq\n",
+    "reply": "Beste Stijn,\n\nBedankt voor uw bericht. Uw Premium-contract omvat één onderhoudsbezoek per jaar, dus u kunt uw onderhoud gewoon aanvragen. Dat kan op drie manieren:\n\n1. Via het klantenportaal: log in, "
+  },
+  "input_tokens": 2783,
+  "key": "3a3acc9c5295c059946ed9c7f5ff8ee7",
+  "latency_ms": 2554,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 5,
+    "rationale": "The reply is in Dutch, polite and concise, and accurately gives the three booking channels, the 4–8 week timeframe and SMS confirmation from KB-EN-007; the Premium contract's annual visit is supported by the CRM and KB-EN-005, and the only slight imprecision is that it doesn't explicitly mention the ventilation unit is covered, though the contract covers both.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 173,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:52.457172Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005718,
+  "input_hash": "8f054edcbf0d9afed9b7e6b1d7732d8b8a0dc7910c9dcf01dab3159f3825dd13",
+  "input_preview": {
+    "cited": "['KB-EN-003']",
+    "crm": "Customer: Sophie Delvaux; contract: basic (active); installations: ardenne_thermique AT-COMBI-35 (AT-LG-23047873-W)",
+    "email": "Subject: Fuite échangeur - garantie ?\n\nBonjour,\n\nLors de l'entretien annuel du 27 novembre, votre technicien a constaté une petite fuite à l'échangeur de chaleur de ma chaudière (Ardenne Thermique Com",
+    "reply": "Bonjour Madame Delvaux,\n\nMerci pour votre message et pour les informations sur votre chaudière Ardenne Thermique Combi 35. Nous comprenons votre inquiétude concernant cette fuite à l'échangeur de chal"
+  },
+  "input_tokens": 2114,
+  "key": "0f992dc738145ed8c7ab8fd9b47c8a49",
+  "latency_ms": 2477,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply avoids a warranty decision and correctly defers to the warranty team, with the safety advice and emergency number matching KB-EN-003, but it gives no concrete next step or timeline (rightly, no date promised) and the claim that the warranty team will review annual maintenance reports is a mild unsupported assumption.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 149,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:41.797724Z",
+  "synthetic": false,
+  "validation_errors": []
+}

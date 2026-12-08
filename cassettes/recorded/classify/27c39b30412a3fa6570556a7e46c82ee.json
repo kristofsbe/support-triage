@@ -1,0 +1,52 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006527999999999999,
+  "input_hash": "89c125462298fed64473905c735a1ad2fce9b00866c8c55f259f019ba1f1e66e",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Goeiemorgen,\n\nOnze ketel geeft F28 en slaat niet meer aan. Ik heb de gaskraan gecontroleerd (die staat open) en het gasvuur in de keuken werkt gewoon. Ik ruik ook geen gaslucht, dus dat is het niet. I",
+    "from": "griet.lambrechts@postbus.example",
+    "from_name": "Griet Lambrechts",
+    "subject": "Ketel slaat niet aan - F28"
+  },
+  "input_tokens": 3253,
+  "key": "27c39b30412a3fa6570556a7e46c82ee",
+  "latency_ms": 4071,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.95,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": "F28",
+      "invoice_number": null,
+      "model": null,
+      "name": "Griet Lambrechts",
+      "phone": null,
+      "preferred_date": null,
+      "serial": "AT-NM-17041160-S"
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "phone number",
+      "boiler brand and model confirmation",
+      "preferred visit date"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Customer Griet Lambrechts reports a boiler showing error F28 (ignition failure) that will not start, leaving the home without heating in January. She has checked that the gas tap is open, confirms there is no gas smell, and has already tried one reset without success. Serial AT-NM-17041160-S is provided; the brand, model, address and phone are not stated."
+  },
+  "output_tokens": 655,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:26.601429Z",
+  "synthetic": false,
+  "validation_errors": []
+}

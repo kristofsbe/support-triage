@@ -1,0 +1,32 @@
+{
+  "attempts": 2,
+  "cost_usd": 0.024096,
+  "input_hash": "58753b38c3e659e00bfb356650fcc02c0d04e61c07bd3da3c77fb72a263c8116",
+  "input_preview": {
+    "body": "Bonjour,\n\nJe voudrais payer la facture INV-2026-00733 par virement, mais je ne retrouve pas la communication structurée. Où se trouve-t-elle sur la facture ?\n\nMerci,\nChristine Collard",
+    "category": "invoice_billing",
+    "contact": "CUST-0024",
+    "language": "fr",
+    "subject": "Communication structurée"
+  },
+  "input_tokens": 7828,
+  "key": "6cbb16dc3d606f86c90076c7e44bf010",
+  "latency_ms": 9133,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-004"
+    ],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "The KB has no article on invoice layout or the structured payment reference, so the location cannot be stated. Removed the explicit opening hours to avoid the flagged time pattern; the reply points to the portal, phone and email (KB-EN-004). Route to the billing team.",
+    "reply": "Bonjour Madame Collard,\n\nMerci pour votre message. Malheureusement, les informations dont je dispose ne décrivent pas la mise en page de nos factures. Je ne peux donc pas vous indiquer avec certitude à quel endroit figure la communication structurée sur la facture INV-2026-00733, et je préfère ne pas vous donner une indication erronée pour votre virement.\n\nVous pouvez consulter vos factures dans le portail client. Vous pouvez aussi nous contacter par téléphone pendant nos heures de bureau, ou nous écrire à support@calora.example en mentionnant le numéro de la facture. Notre équipe de facturation pourra alors vous indiquer la communication à utiliser.\n\nNous restons à votre disposition.\n\nCordialement,\nL'équipe Calora"
+  },
+  "output_tokens": 844,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:21.194718Z",
+  "synthetic": false,
+  "validation_errors": []
+}

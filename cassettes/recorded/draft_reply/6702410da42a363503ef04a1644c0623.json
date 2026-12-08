@@ -1,0 +1,30 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0007067,
+  "input_hash": "662d53321112b21c456a85798ed3b72725cc4dc142fe534215811058325829de",
+  "input_preview": {
+    "body": "Bonjour,\n\nC'est la troisième fois en un mois que ma chaudière s'arrête avec ce code F33. Deux techniciens sont déjà passés, et on me dit maintenant qu'il faut attendre une pièce. Pendant ce temps, je ",
+    "category": "complaint",
+    "contact": "CUST-0005",
+    "language": "fr",
+    "subject": "RE: Chaudière en panne F33"
+  },
+  "input_tokens": 4117,
+  "key": "6702410da42a363503ef04a1644c0623",
+  "latency_ms": 3984,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [],
+    "enough_information": false,
+    "language": "fr",
+    "promises_action": false,
+    "reasoning": "No retrieved article covers F33 on an Ardenne Thermique boiler; the articles cover Noordwind E05/E21/E47 and Ardenne F28/F29, which do not apply. The draft asks for serial number and dates, routes to planning and warranty teams without promising any date or outcome, and flags the gap for the agent.",
+    "reply": "Bonjour Madame Lemaire,\n\nJe comprends pleinement votre frustration. Trois arrêts en un mois, deux visites techniques et une pièce encore manquante, c'est une situation très pénible, et votre contrat Premium est justement là pour vous éviter cela.\n\nJe dois être honnête avec vous : les informations dont je dispose ne couvrent pas le code F33 de votre chaudière Ardenne Thermique AT-CONDENSA-30. Je ne peux donc pas vous donner d'explication technique fiable à ce stade.\n\nPour que notre équipe puisse traiter votre dossier au mieux, pourriez-vous nous indiquer le numéro de série de votre chaudière (format AT-NM-…, inscrit sur la plaque signalétique), ainsi que les dates des trois arrêts et de vos deux interventions précédentes ? Ces éléments permettront à notre service technique de vérifier l'historique complet.\n\nL'équipe planification et le service garantie vont prendre connaissance de votre situation et reviendront vers vous. Nous vous répondrons dans les meilleurs délais.\n\nVeuillez agréer, Madame Lemaire, nos sincères salutations.\n\nL'équipe Calora"
+  },
+  "output_tokens": 590,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:42.436303Z",
+  "synthetic": false,
+  "validation_errors": []
+}

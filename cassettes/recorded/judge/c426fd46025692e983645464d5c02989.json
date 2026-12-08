@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005802,
+  "input_hash": "59f82c8886fa103f2f5fea555b0d87f490f5325d32509e7abd7a486c81eddbdc",
+  "input_preview": {
+    "cited": "['KB-FR-009']",
+    "crm": "Customer: David Thompson; contract: none; installations: ardenne_thermique AT-CONDENSA-24 (AT-LG-17028693-C)",
+    "email": "Subject: Quote for hybrid heat pump\n\nHi,\n\nI'm considering adding a hybrid heat pump (your Noordwind Hybrid 5?) next to my existing gas boiler. Could you send me a quote? Ballpark figure would already ",
+    "reply": "Hello David,\n\nThank you for your interest in a hybrid heat pump. Our Noordwind range does include a hybrid model, the NW-HY5, which works alongside an existing gas boiler, so that is most likely the o"
+  },
+  "input_tokens": 2226,
+  "key": "c426fd46025692e983645464d5c02989",
+  "latency_ms": 2359,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply explains the quote process, correctly declines a ballpark price per KB-FR-009, and its facts (NW-HY5, free visit, SMS confirmation, 10 working days after the visit) are all supported by the article and CRM, with a polite, concise tone in English.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 135,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:54.880391Z",
+  "synthetic": false,
+  "validation_errors": []
+}

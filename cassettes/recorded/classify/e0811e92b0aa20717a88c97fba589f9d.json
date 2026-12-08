@@ -1,0 +1,50 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004328,
+  "input_hash": "8d4d92c0e7599f665e3a75fa89a2e9278bb84838c5e6aca07eca5b924bb3ac75",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hello,\n\nOut of curiosity: what personal data do you keep about us as customers, and for how long? And if we ever end the contract, how would we ask you to delete it?\n\nKind regards,\nPriya Raman",
+    "from": "priya.raman@mail.example",
+    "from_name": "Priya Raman",
+    "subject": "Personal data"
+  },
+  "input_tokens": 3128,
+  "key": "e0811e92b0aa20717a88c97fba589f9d",
+  "latency_ms": 2368,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "general_question",
+    "confidence": 0.85,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Priya Raman",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "en",
+    "missing_info": [
+      "customer account or contract number",
+      "address of the installation"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer asks what personal data Calora keeps about them, how long it is retained, and how to request deletion after contract termination. This is a privacy question that should be routed to the appropriate person to answer accurately under data protection rules."
+  },
+  "output_tokens": 240,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:42.319980Z",
+  "synthetic": false,
+  "validation_errors": []
+}

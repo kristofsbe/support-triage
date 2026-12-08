@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005678,
+  "input_hash": "5137d58dbd10beb8dec271b3ada864c165ee82b2ae153a7b47f9fc3988d77e58",
+  "input_preview": {
+    "cited": "['KB-FR-007']",
+    "crm": "Customer: Dirk Hermans; contract: basic (active); installations: noordwind NW-AQ12 (NW-2415-06154-9); polderlucht PL-D450 (PL-2024-018873-8)",
+    "email": "Subject: Domiciliëring\n\nGoedenavond,\n\nIk zou mijn facturen voortaan graag via domiciliëring betalen in plaats van telkens over te schrijven. Hoe regel ik dat?\n\nMvg\nDirk Hermans\n",
+    "reply": "Beste meneer Hermans,\n\nBedankt voor uw vraag. U kunt een domiciliëring (SEPA) aanvragen via het klantenportaal of per e-mail. Het bedrag wordt dan automatisch van uw rekening afgeschreven.\n\nOm dit voo"
+  },
+  "input_tokens": 2164,
+  "key": "fa41da1d11ba24b5cb9eafbf85957f22",
+  "latency_ms": 2190,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 3,
+    "overall": 3,
+    "rationale": "The reply correctly says SEPA direct debit can be requested via the customer portal or by e-mail and that the amount is then debited automatically, but it invents a requirement to supply an invoice number and promises a confirmation from the billing team, neither of which is in KB-FR-007.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 135,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:00.848881Z",
+  "synthetic": false,
+  "validation_errors": []
+}

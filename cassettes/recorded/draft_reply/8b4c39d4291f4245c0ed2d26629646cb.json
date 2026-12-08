@@ -1,0 +1,30 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.012074,
+  "input_hash": "c89c323e7fa4c5430e446665996220e814f0361bb3cb22b643670b0df6898e11",
+  "input_preview": {
+    "body": "Goedemiddag,\n\nGisteren is er een technieker van jullie langs geweest voor de warmtepomp. Het probleem is opgelost, daar niet van, maar hij is met zijn modderige schoenen door heel de gang en de woonka",
+    "category": "complaint",
+    "contact": "CUST-0053",
+    "language": "nl",
+    "subject": "Klacht over technieker"
+  },
+  "input_tokens": 3792,
+  "key": "8b4c39d4291f4245c0ed2d26629646cb",
+  "latency_ms": 5105,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Conduct complaint; no KB article covers it, so the reply apologises, says an agent will follow up without promising outcome or timing, and invites optional details. Agent must follow up personally.",
+    "reply": "Beste mevrouw Pauwels,\n\nBedankt voor uw bericht, en fijn om te horen dat het probleem met uw warmtepomp is opgelost. Het spijt ons dat het bezoek van onze technieker voor u niet prettig verliep. Modderige schoenen door uw gang en woonkamer, en een kortaf antwoord toen u hier iets van zei, is niet hoe wij onze klanten willen behandelen.\n\nWij hebben uw klacht genoteerd en een collega van ons team zal ze opvolgen. In de kennisbank vinden wij geen informatie over hoe klachten over technici worden behandeld, dus wij kunnen u hier nu geen concrete uitkomst of termijn over geven.\n\nHeeft u nog aanvullende details, zoals de naam van de technieker of het uur van het bezoek? Dan helpt u ons om uw klacht correct door te geven.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 449,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:17.069426Z",
+  "synthetic": false,
+  "validation_errors": []
+}

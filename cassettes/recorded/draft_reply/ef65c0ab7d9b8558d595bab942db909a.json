@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.013026,
+  "input_hash": "975662c2560d62f9f1626951355c0145f0acd27fcb55b82c39df4e35424f7e31",
+  "input_preview": {
+    "body": "Goedenavond,\n\nIk zou mijn facturen voortaan graag via domiciliëring betalen in plaats van telkens over te schrijven. Hoe regel ik dat?\n\nMvg\nDirk Hermans",
+    "category": "invoice_billing",
+    "contact": "CUST-0028",
+    "language": "nl",
+    "subject": "Domiciliëring"
+  },
+  "input_tokens": 3858,
+  "key": "ef65c0ab7d9b8558d595bab942db909a",
+  "latency_ms": 5592,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-FR-007"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Routine question answered from KB-FR-007 (French article, content used in Dutch): SEPA direct debit can be requested via portal or email. No dates, prices or outcomes promised. KB does not describe the exact mandate steps, so the reply stays general.",
+    "reply": "Beste meneer Hermans,\n\nBedankt voor uw bericht. Een domiciliëring (SEPA) is mogelijk: het bedrag van uw facturen wordt dan automatisch van uw rekening afgeschreven, zodat u niet meer zelf hoeft over te schrijven.\n\nU kunt de domiciliëring aanvragen via het klantenportaal of door ons hierover te mailen op support@calora.example. Als u via e-mail aanvraagt, vermeld dan gerust uw naam en adres, en indien beschikbaar uw contractnummer (CTR-…), zodat we uw aanvraag snel aan het juiste dossier kunnen koppelen.\n\nTot u de domiciliëring heeft ingesteld, blijft u uw facturen betalen via overschrijving. Gebruik daarbij steeds de gestructureerde mededeling die op de factuur staat. Onze facturen zijn betaalbaar binnen 30 dagen na factuurdatum.\n\nHeeft u nog vragen? Laat het gerust weten.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 531,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:37.247930Z",
+  "synthetic": false,
+  "validation_errors": []
+}

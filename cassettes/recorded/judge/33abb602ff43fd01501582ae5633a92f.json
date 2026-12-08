@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005974,
+  "input_hash": "205bc54a9038d7152c4e8dd51b08e1825b0824a500696561674487474d954acc",
+  "input_preview": {
+    "cited": "['KB-NL-009']",
+    "crm": "Customer: Bart De Smet; contract: premium (active); installations: noordwind NW-AQ12 (NW-2238-03277-0); polderlucht PL-D450 (PL-2022-010242-8)",
+    "email": "Subject: WEER KAPOT\n\nDit is nu al de derde keer op twee maanden!!! Ik betaal voor een premium contract en er gebeurt niks. Belachelijk.\n\nBel me terug. Vandaag nog.\n\nBart\n",
+    "reply": "Beste meneer De Smet,\n\nWe begrijpen uw frustratie: drie storingen in twee maanden is zeker niet wat u van een Premium-contract verwacht, en onze excuses voor het ongemak.\n\nMet uw Premium-contract neme"
+  },
+  "input_tokens": 2202,
+  "key": "33abb602ff43fd01501582ae5633a92f",
+  "latency_ms": 2754,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 5,
+    "overall": 4,
+    "rationale": "The reply is accurate to KB-NL-009 and CRM, makes no forbidden promises, and asks sensible follow-up questions, but it does not clearly address the customer's explicit demand for a callback today (it only says a colleague will contact him, without confirming a call or acknowledging the urgency), and it is slightly long for an angry customer.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 157,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:50:58.862664Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.007776,
+  "input_hash": "2197cb9e4b91a235e45f2f4c6a2dd2acb39836287fabcf1a029b75aa60eb5c49",
+  "input_preview": {
+    "cited": "['KB-EN-002', 'KB-NL-009']",
+    "crm": "Customer: Bart De Smet; contract: premium (active); installations: noordwind NW-AQ12 (NW-2238-03277-0); polderlucht PL-D450 (PL-2022-010242-8)",
+    "email": "Subject: WEER KAPOT\n\nDit is nu al de derde keer op twee maanden!!! Ik betaal voor een premium contract en er gebeurt niks. Belachelijk.\n\nBel me terug. Vandaag nog.\n\nBart\n",
+    "reply": "Beste heer De Smet,\n\nHet spijt ons dat uw installatie opnieuw is uitgevallen, en dat dit al de derde keer in twee maanden is. Wij begrijpen dat u hierdoor gefrustreerd bent, zeker met een premium cont"
+  },
+  "input_tokens": 3028,
+  "key": "75bbfa3f8f59fa8ca50c54d1e7160739",
+  "latency_ms": 3039,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 3,
+    "overall": 3,
+    "rationale": "The reply is polite, empathetic and in Dutch, and it correctly gives the premium 24-hour contact window and avoids promising a specific callback time. However, it does not clearly say whether the callback will happen today, and it adds unsupported claims: that the team is already reviewing earlier reported faults, and that planning or the technical service will call back, neither of which is in the cited articles or CRM.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 172,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:54:30.229762Z",
+  "synthetic": false,
+  "validation_errors": []
+}

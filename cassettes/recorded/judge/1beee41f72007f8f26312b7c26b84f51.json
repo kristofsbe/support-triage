@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.005386,
+  "input_hash": "bc50cff10145155e01ca3f163b918892b971094721b379705aca4ee1429f4803",
+  "input_preview": {
+    "cited": "['KB-EN-005']",
+    "crm": "Customer: Céline Leclercq; contract: premium (active); installations: noordwind NW-AQ12 (NW-2204-09442-0); polderlucht PL-D450 (PL-2022-028737-7)",
+    "email": "Subject: Contestation facture INV-2026-01120\n\nMadame, Monsieur,\n\nJe conteste la facture INV-2026-01120 relative au remplacement du débitmètre de ma pompe à chaleur le 20 novembre. J'ai un contrat prem",
+    "reply": "Bonjour Madame Leclercq,\n\nMerci pour votre message concernant la facture INV-2026-01120.\n\nNotre contrat Premium inclut, selon nos conditions, les pièces et la main-d'œuvre pour les réparations, et vot"
+  },
+  "input_tokens": 2033,
+  "key": "1beee41f72007f8f26312b7c26b84f51",
+  "latency_ms": 3590,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 5,
+    "overall": 5,
+    "rationale": "The reply is in French, polite and concise; it correctly confirms that the Premium contract includes parts and labour (KB-EN-005) and that the CRM shows it as active, and it appropriately refuses to promise a correction, referring the invoice to the billing team instead.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 132,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:09.246905Z",
+  "synthetic": false,
+  "validation_errors": []
+}

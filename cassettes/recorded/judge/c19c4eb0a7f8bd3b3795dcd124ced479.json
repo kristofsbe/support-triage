@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006054,
+  "input_hash": "e382a3514d4bc62303ffe51868b3d584d7afe1f7cadf286b3c36cb1505d03e92",
+  "input_preview": {
+    "cited": "['KB-FR-009']",
+    "crm": "Unknown sender (no CRM match).",
+    "email": "Subject: Offerte warmtepomp\n\nGoedenavond,\n\nOnze gasketel is ruim 20 jaar oud en we denken eraan om over te schakelen op een warmtepomp. Kunnen jullie eens langskomen voor een offerte? Het gaat om een ",
+    "reply": "Beste meneer Van Parys,\n\nBedankt voor uw bericht en uw interesse in een warmtepomp.\n\nVoor het vervangen van een gasketel door een warmtepomp komt een adviseur bij u langs voor een technisch bezoek, vr"
+  },
+  "input_tokens": 2277,
+  "key": "c19c4eb0a7f8bd3b3795dcd124ced479",
+  "latency_ms": 2734,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 4,
+    "rationale": "The reply answers the request well in Dutch and matches the KB on the free, non-binding visit, SMS confirmation and no upfront prices, with only minor flaws: 'op papier' slightly over-interprets 'par écrit', and it omits the 10-working-day quote timeline, though it makes no forbidden promises.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 150,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:17.058537Z",
+  "synthetic": false,
+  "validation_errors": []
+}

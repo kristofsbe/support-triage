@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.5956000000000004e-05,
+  "input_hash": "20b97f1cceb93fe96dcfc632154cd270cb03fd8cd7d7632fd9692808b47761db",
+  "input_preview": {
+    "body": "Beste,\n\nHoe kan ik het jaarlijks onderhoud van onze warmtepomp en ventilatie inplannen?\n\nGroeten,\nStijn De Clercq",
+    "category": "maintenance_booking",
+    "subject": "Jaarlijks onderhoud"
+  },
+  "input_tokens": 618,
+  "key": "61b9754cc6cebc1a8b029e7de48269a4",
+  "latency_ms": 192,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.99
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:17.215015Z",
+  "synthetic": false,
+  "validation_errors": []
+}

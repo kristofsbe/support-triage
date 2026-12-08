@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006031,
+  "input_hash": "201c10b9b9e5e21aa7fd8fe0231cde6e6923b0146863117c952ccf3df9b33919",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hi there,\n\nOur ventilation unit (Polderlucht D300) shows P1 on the little screen. I assume it's the filters? Can I swap them myself, and how do I reset the message afterwards?\n\nThanks,\nMichael",
+    "from": "michael.obrien@mail.example",
+    "from_name": "Michael O'Brien",
+    "subject": "P1 on ventilation unit"
+  },
+  "input_tokens": 3146,
+  "key": "9a8c1bbb68b487b6337f61f30a7e4350",
+  "latency_ms": 4008,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "general_question",
+    "confidence": 0.85,
+    "extracted": {
+      "address": null,
+      "brand": "polderlucht",
+      "company": null,
+      "contract_number": null,
+      "error_code": "P1",
+      "invoice_number": null,
+      "model": "D300",
+      "name": "Michael O'Brien",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "en",
+    "missing_info": [
+      "installation address",
+      "serial number",
+      "filter type or size needed for the unit"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Customer's Polderlucht D300 ventilation unit shows error P1, which the catalogue defines as a filter change due. He asks whether he can replace the filters himself and how to reset the message afterwards. This can be answered with general filter-change guidance."
+  },
+  "output_tokens": 577,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:50:57.790440Z",
+  "synthetic": false,
+  "validation_errors": []
+}

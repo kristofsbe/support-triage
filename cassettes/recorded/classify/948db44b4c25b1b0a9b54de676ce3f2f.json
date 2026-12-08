@@ -1,0 +1,51 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004441,
+  "input_hash": "83770e4f060eb8268b85944c25d6eafc4f9b9d6e77ead0db902619e2d772fb98",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Dag,\n\nHoe kan ik het jaarlijkse onderhoud van mijn hybride warmtepomp en de ketel inplannen?\n\nGroeten,\nJonas Desmet",
+    "from": "jonas.desmet@postbus.example",
+    "from_name": "Jonas Desmet",
+    "subject": "Onderhoud inplannen"
+  },
+  "input_tokens": 3136,
+  "key": "948db44b4c25b1b0a9b54de676ce3f2f",
+  "latency_ms": 2902,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "maintenance_booking",
+    "confidence": 0.93,
+    "extracted": {
+      "address": null,
+      "brand": null,
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Jonas Desmet",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "brand and model of heat pump and boiler",
+      "preferred date for service visit"
+    ],
+    "needs_human": false,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Jonas Desmet asks how to schedule the annual maintenance for his hybrid heat pump and boiler. No brand, model or address was given. Send him the booking options and ask for installation details to pre-fill the visit."
+  },
+  "output_tokens": 261,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:53:30.734472Z",
+  "synthetic": false,
+  "validation_errors": []
+}

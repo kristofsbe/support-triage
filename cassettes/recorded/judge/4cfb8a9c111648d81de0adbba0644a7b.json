@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00366,
+  "input_hash": "9663965f8d1de92c6ea2bd683cdf52adce583e7d03b9cd6db9b4f430e14e750e",
+  "input_preview": {
+    "cited": "[]",
+    "crm": "Customer: Emma Clarke; contract: none; installations: noordwind NW-AQ6 (NW-2134-10538-0); polderlucht PL-D450 (PL-2022-032025-1)",
+    "email": "Subject: Payment terms\n\nHi,\n\nQuick question: what are the payment terms for your invoices? My account is with a Dutch bank — is a normal SEPA transfer fine, and what should I put as the reference?\n\nTh",
+    "reply": "Hi Emma,\n\nThank you for your question. A normal SEPA transfer from a Dutch bank is fine, and you can pay your Calora invoices that way.\n\nThe payment terms and the exact reference to use are shown on e"
+  },
+  "input_tokens": 1080,
+  "key": "4cfb8a9c111648d81de0adbba0644a7b",
+  "latency_ms": 2589,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 2,
+    "overall": 3,
+    "rationale": "The reply is polite and honest that payment terms and the reference format are unconfirmed, but with no cited articles it still asserts unsupported facts (SEPA from a Dutch bank is fine, terms and reference are shown on each invoice, invoices carry an INV- number) and leaves the actual question mostly unanswered.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 150,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:26.540327Z",
+  "synthetic": false,
+  "validation_errors": []
+}

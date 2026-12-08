@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006617000000000001,
+  "input_hash": "bdece98be87b3805ece13cfc7c8cdaa6d0748b5886a7258d92d48ba04caf07a7",
+  "input_preview": {
+    "body": "Hallo,\n\nOp onze ketel staat sinds gisteren H07. Hij werkt wel nog gewoon. Wat betekent dat? Moet ik iets doen?\n\nGroeten,\nIlse Van Damme",
+    "category": "general_question",
+    "contact": "CUST-0030",
+    "language": "nl",
+    "subject": "H07 op ketel"
+  },
+  "input_tokens": 3687,
+  "key": "867d445b7cf302d83c4808d6c9b5a7dd",
+  "latency_ms": 4008,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "H07 is the annual service reminder per KB-EN-007; the customer should be advised to book a visit. No date or outcome is promised, and the planning team sends the confirmation by SMS. The contract is listed as expired in the CRM, which the article does not address, so the agent should verify whether a one-off service applies.",
+    "reply": "Beste mevrouw Van Damme,\n\nBedankt voor uw bericht. De melding H07 op uw Ardenne Thermique-ketel is een herinnering dat de jaarlijkse onderhoudsbeurt eraan komt. Het toestel blijft gewoon werken, u hoeft dus geen dringende actie te ondernemen.\n\nWij raden u aan het onderhoudsbezoek te laten plannen. Dat kan via het klantenportaal (kies \"Onderhoud aanvragen\"), per e-mail naar support@calora.example met uw naam, adres en contractnummer, of telefonisch op werkdagen tussen 08:00 en 17:30. Een bezoek wordt meestal binnen 4 tot 8 weken na uw aanvraag ingepland. De exacte datum en tijdvak ontvangt u per sms van ons planningsteam; wij bevestigen geen datum per e-mail.\n\nTijdens het bezoek wordt het toestel gereinigd en nagekeken, en ontvangt u een onderhoudsattest. Bewaar dit attest goed, want u heeft het nodig bij een eventuele garantieaanvraag.\n\nMet vriendelijke groet,\nHet Calora-team"
+  },
+  "output_tokens": 586,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:34.221116Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,32 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.01237,
+  "input_hash": "a9752eb0a826453a734411944c6f6fbf0344c8b47ed27f4dd2819ba36fab2b45",
+  "input_preview": {
+    "body": "Hi there,\n\nOur ventilation unit (Polderlucht D300) shows P1 on the little screen. I assume it's the filters? Can I swap them myself, and how do I reset the message afterwards?\n\nThanks,\nMichael",
+    "category": "general_question",
+    "contact": "CUST-0007",
+    "language": "en",
+    "subject": "P1 on ventilation unit"
+  },
+  "input_tokens": 3950,
+  "key": "a2b5559ef3a21ca56877ff03a3425dda",
+  "latency_ms": 3288,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-008"
+    ],
+    "enough_information": true,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "KB-EN-008 fully answers the question (P1 meaning, DIY steps, reset). No dates, prices or warranty decisions promised; only restated the warranty condition.",
+    "reply": "Hi Michael,\n\nYes, you're right: P1 on your Polderlucht PL-D300 means a filter change is due. It isn't a breakdown and the unit keeps running, but please replace the filters soon.\n\nYou can do it yourself:\n1. Switch off or unplug the unit.\n2. Open the filter hatch on the front.\n3. Remove both filters (supply and exhaust). Note which way they face, as shown by the arrow on the frame.\n4. Insert the new filters the same way round.\n5. Close the hatch and switch the unit back on.\n6. Hold the button for 5 seconds until P1 disappears.\n\nPlease use original Polderlucht filters and keep your receipts, since the extended 6-year warranty on the EC fans depends on filter replacement at least every 6 months with original filters. Never run the unit without filters.\n\nIf you can't find the filters or P1 stays on after the reset, email support@calora.example and we'll help.\n\nThe Calora team"
+  },
+  "output_tokens": 447,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:51:01.135702Z",
+  "synthetic": false,
+  "validation_errors": []
+}

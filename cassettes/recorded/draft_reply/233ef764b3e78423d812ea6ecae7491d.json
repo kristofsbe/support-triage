@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.013954,
+  "input_hash": "895896c9fe48b62b3fbc7bbe30a4cb0b6d8700d92970273f3708062917b64c51",
+  "input_preview": {
+    "body": "Goedemorgen,\n\nSinds vannacht staat er foutcode E47 op het display van onze warmtepomp (Noordwind Aqua 9, serienummer NW-2114-00387-6). De radiatoren zijn koud en we hebben geen verwarming meer. De dru",
+    "category": "breakdown",
+    "contact": "CUST-0001",
+    "language": "nl",
+    "subject": "Warmtepomp geeft E47"
+  },
+  "input_tokens": 4042,
+  "key": "233ef764b3e78423d812ea6ecae7491d",
+  "latency_ms": 5606,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-NL-003",
+      "KB-EN-001"
+    ],
+    "enough_information": false,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Pressure is OK, so the KB asks the customer to check strainer and valves and reset once before a technician is needed. Hot water status is still missing; no visit date promised. Planning team will follow up if E47 persists.",
+    "reply": "Beste meneer Peeters,\n\nBedankt voor uw bericht en de duidelijke gegevens. Vervelend dat u in deze koude periode zonder verwarming zit. Een druk van 1,4 bar valt inderdaad binnen de normale range van 1,0 tot 2,0 bar.\n\nVoor we een technieker nodig hebben, vragen we u nog twee dingen na te kijken. Controleer of het vuilfilter (strainer) in de leiding naar de warmtepomp niet verstopt is; sluit daarvoor eerst de kranen aan beide kanten en volg de handleiding. Kijk ook na of alle radiatorkranen en vloerverwarmingskringen open staan. Is alles in orde, reset de warmtepomp dan één keer. Schakel het toestel in de winter nooit volledig uit, want vorstschade valt niet onder de garantie.\n\nKomt E47 daarna terug, laat het ons dan weten via support@calora.example of telefonisch tijdens de kantooruren (maandag tot vrijdag, 08:00-17:30). Geef daarbij ook door of u nog warm water hebt. Als Premium-klant kunt u een storing ook in het weekend melden. Ons planningsteam neemt dan verder contact met u op.\n\nHet Calora-team"
+  },
+  "output_tokens": 587,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:49:36.271311Z",
+  "synthetic": false,
+  "validation_errors": []
+}

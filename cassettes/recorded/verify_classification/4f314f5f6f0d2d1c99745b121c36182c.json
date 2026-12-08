@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.6502e-05,
+  "input_hash": "532fc2745e7b4cfb40ca7cfd8991d41ba00a234e69f1b5ef1a337e63d563d101",
+  "input_preview": {
+    "body": "Bonjour,\n\nQuelle est exactement la différence entre le contrat basic et le contrat premium ? J'hésite à passer au premium à l'échéance de mon contrat actuel.\n\nCordialement,\nGrégoire Noël",
+    "category": "general_question",
+    "subject": "Basic ou premium ?"
+  },
+  "input_tokens": 631,
+  "key": "4f314f5f6f0d2d1c99745b121c36182c",
+  "latency_ms": 179,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.98
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:17.909228Z",
+  "synthetic": false,
+  "validation_errors": []
+}

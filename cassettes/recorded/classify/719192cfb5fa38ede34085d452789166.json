@@ -1,0 +1,53 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0004565,
+  "input_hash": "9f5d5c1149c8e7871eb5282c340a77041d8bfd2718f1e505b5f1d1b2edc93fcf",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Hallo,\n\nOnze warmtepomp staat sinds vanochtend op E12 en verwarmt niet meer. Ik heb gecontroleerd of de kranen van de vloerverwarming open staan en één keer gereset, maar de fout komt terug.\n\nHet seri",
+    "from": "annelies.verhoeven@postbus.example",
+    "from_name": "Annelies Verhoeven",
+    "subject": "warmtepomp E12"
+  },
+  "input_tokens": 3215,
+  "key": "719192cfb5fa38ede34085d452789166",
+  "latency_ms": 2148,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "breakdown",
+    "confidence": 0.93,
+    "extracted": {
+      "address": null,
+      "brand": "noordwind",
+      "company": null,
+      "contract_number": null,
+      "error_code": "E12",
+      "invoice_number": null,
+      "model": null,
+      "name": "Annelies Verhoeven",
+      "phone": null,
+      "preferred_date": null,
+      "serial": null
+    },
+    "language": "nl",
+    "missing_info": [
+      "installation address",
+      "model code",
+      "serial number",
+      "phone number",
+      "preferred visit date"
+    ],
+    "needs_human": true,
+    "priority": "high",
+    "safety_concern": false,
+    "sentiment": "negative",
+    "summary_en": "Customer reports a Noordwind heat pump showing error E12 (high pressure protection) since this morning, with no heating. She has checked the underfloor heating valves and reset the unit once, but the fault returned. She asks for a technician visit; serial number is not available."
+  },
+  "output_tokens": 270,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:53.655774Z",
+  "synthetic": false,
+  "validation_errors": []
+}

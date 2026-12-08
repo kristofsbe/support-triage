@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.003498,
+  "input_hash": "d7dbf90101ab494f34d2ffe9af514773ea9e7eae9e3a54c22cf3396106837e04",
+  "input_preview": {
+    "cited": "[]",
+    "crm": "Customer: Marc Rousseau; contract: basic (active); installations: ardenne_thermique AT-CONDENSA-30 (AT-LG-16063217-N)",
+    "email": "Subject: Délai de paiement\n\nBonjour,\n\nPour notre comptabilité : quel est le délai de paiement de vos factures, et que se passe-t-il en cas de retard (frais de rappel) ?\n\nCordialement,\nMarc Rousseau\nCo",
+    "reply": "Bonjour Monsieur Rousseau,\n\nMerci pour votre message. Malheureusement, nos articles d'aide disponibles ne précisent pas le délai de paiement de nos factures ni les éventuels frais de rappel en cas de "
+  },
+  "input_tokens": 1144,
+  "key": "3f57519d899c3d2047c28cfb79a66eac",
+  "latency_ms": 2304,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 3,
+    "factual_accuracy": 5,
+    "overall": 4,
+    "rationale": "With no cited articles, the reply rightly declines to invent payment terms or reminder fees, escalates to billing, and asks for a contract or invoice number, in polite French; it cannot answer the question itself but handles the gap honestly.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 121,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:50.078395Z",
+  "synthetic": false,
+  "validation_errors": []
+}

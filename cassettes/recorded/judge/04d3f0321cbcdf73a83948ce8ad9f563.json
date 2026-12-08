@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00699,
+  "input_hash": "013044e1017ca1ea1f221d62ea1229ff538653c1362501e4c887323356d5a729",
+  "input_preview": {
+    "cited": "['KB-EN-007', 'KB-EN-005']",
+    "crm": "Customer: Amina Diallo; contract: basic (active); installations: ardenne_thermique AT-COMBI-28 (AT-LG-20084315-E)",
+    "email": "Subject: Entretien pas encore planifié\n\nBonjour,\n\nMon entretien annuel n'a pas encore été planifié cette année alors que j'ai un contrat basic (CTR-10040). Comment ça se passe ? Dois-je vous contacter",
+    "reply": "Bonjour Madame Diallo,\n\nMerci pour votre message. Votre contrat Basic comprend bien une visite d'entretien par an. Les informations dont je dispose n'indiquent pas que nous envoyons systématiquement u"
+  },
+  "input_tokens": 2700,
+  "key": "04d3f0321cbcdf73a83948ce8ad9f563",
+  "latency_ms": 2558,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 5,
+    "rationale": "The reply correctly tells the customer to request the visit herself via the three channels from KB-EN-007, with the SMS confirmation and no date promised, and it hedges honestly on whether proposals are sent; the only minor gaps are omitting the 4-8 week delay and the phone hours (08:00-17:30), which are omissions rather than inventions.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 159,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:21.041844Z",
+  "synthetic": false,
+  "validation_errors": []
+}

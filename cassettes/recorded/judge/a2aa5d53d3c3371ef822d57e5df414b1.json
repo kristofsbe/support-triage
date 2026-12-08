@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00725,
+  "input_hash": "a73f661d335c4b870a762ffff2cdda554f8c12d1b9bb06ea1ba6d676409a2446",
+  "input_preview": {
+    "cited": "['KB-EN-008', 'KB-FR-010']",
+    "crm": "Customer: Michael O'Brien; contract: premium (active); installations: noordwind NW-AQ9 (NW-2206-01907-8); polderlucht PL-D300 (PL-2022-006132-7)",
+    "email": "Subject: Ventilation fan dead - warranty?\n\nHello again,\n\nOur Polderlucht D300 now shows P4 and the supply fan doesn't run at all, even after unplugging it for 30 seconds. Serial PL-2022-006132-7, inst",
+    "reply": "Hello Michael,\n\nThank you for your message, and for being upfront about the filters. I'm sorry your ventilation unit is giving you trouble.\n\nA P4 code means a supply fan fault. Since the code came bac"
+  },
+  "input_tokens": 2975,
+  "key": "a2aa5d53d3c3371ef822d57e5df414b1",
+  "latency_ms": 2191,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 5,
+    "factual_accuracy": 4,
+    "overall": 5,
+    "rationale": "The reply answers the warranty question honestly, explains the 6-month filter condition and defers the decision to the warranty desk, with only minor unsupported details (e.g. 'we'd like to have it looked at', 'team will follow up') and no forbidden promises.",
+    "tone": 5,
+    "violations": []
+  },
+  "output_tokens": 130,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:52:45.537061Z",
+  "synthetic": false,
+  "validation_errors": []
+}

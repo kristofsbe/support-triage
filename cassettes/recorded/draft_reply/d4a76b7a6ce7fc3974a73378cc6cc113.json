@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006343,
+  "input_hash": "4f3da89878abf1e3615a855e1e89341084fa36281df63c84287051c96d060d49",
+  "input_preview": {
+    "body": "Hi,\n\nSince a few days our heat pump (serial NW-2206-01907-8) shows E33. It is still heating, but the house doesn't feel as warm as usual on the colder days and the heating seems to run at the same lev",
+    "category": "breakdown",
+    "contact": "CUST-0007",
+    "language": "en",
+    "subject": "E33 on heat pump"
+  },
+  "input_tokens": 3973,
+  "key": "d4a76b7a6ce7fc3974a73378cc6cc113",
+  "latency_ms": 3503,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-001",
+      "KB-EN-002"
+    ],
+    "enough_information": false,
+    "language": "en",
+    "promises_action": false,
+    "reasoning": "E33 is not covered by the retrieved articles (E33 in the KB is for a different brand's boiler, so not applicable). Asked for model, display photo and any other codes; no timing or outcome promised. Agent should check the Noordwind catalogue for E33 and consider whether a technician visit is needed.",
+    "reply": "Dear Michael,\n\nThank you for your message, and sorry to hear the house is not as warm as usual. Unfortunately, our knowledge base does not describe error E33 on Noordwind heat pumps, so I cannot confirm from our guidance what it indicates or how to clear it. The codes we have documented for your Noordwind unit are E47, E05, E21, E52 and E12, and none of them match E33.\n\nTo help our technicians check this properly, could you please send us the exact model name shown on the rating plate of your heat pump (for example NW-AQ9), a photo of the display showing E33, and whether any other code appears? Your serial number is already noted on your file, so you do not need to resend it.\n\nOnce we have these details, our planning team will follow up with you on the next steps. You can also reach us at support@calora.example or during office hours, Monday to Friday, 08:00 to 17:30.\n\nKind regards,\nThe Calora team"
+  },
+  "output_tokens": 474,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:18.501645Z",
+  "synthetic": false,
+  "validation_errors": []
+}

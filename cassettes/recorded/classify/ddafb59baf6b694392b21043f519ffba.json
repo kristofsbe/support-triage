@@ -1,0 +1,54 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.00075,
+  "input_hash": "aee909115bd302a1fb0629bb2b31be75f4b4d397e62ad2860cb38a5b0bb4a4d7",
+  "input_preview": {
+    "attachment_types": "[]",
+    "attachments": "[]",
+    "body": "Bonjour,\n\nLors de l'entretien annuel du 27 novembre, votre technicien a constaté une petite fuite à l'échangeur de chaleur de ma chaudière (Ardenne Thermique Combi 35, n° de série AT-LG-23047873-W, in",
+    "from": "sophie.delvaux@courrier.example",
+    "from_name": "Sophie Delvaux",
+    "subject": "Fuite échangeur - garantie ?"
+  },
+  "input_tokens": 3265,
+  "key": "ddafb59baf6b694392b21043f519ffba",
+  "latency_ms": 4707,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "category": "warranty_claim",
+    "confidence": 0.85,
+    "extracted": {
+      "address": null,
+      "brand": "ardenne_thermique",
+      "company": null,
+      "contract_number": null,
+      "error_code": null,
+      "invoice_number": null,
+      "model": null,
+      "name": "Sophie Delvaux",
+      "phone": null,
+      "preferred_date": null,
+      "serial": "AT-LG-23047873-W"
+    },
+    "language": "fr",
+    "missing_info": [
+      "Confirmed model code (email says Combi 35)",
+      "Installation invoice or proof of purchase date",
+      "Service report from 27 November visit",
+      "Customer phone number",
+      "Installation address",
+      "Whether the leak is currently causing water loss or heating failure"
+    ],
+    "needs_human": true,
+    "priority": "normal",
+    "safety_concern": false,
+    "sentiment": "neutral",
+    "summary_en": "Sophie Delvaux reports a small leak at the heat exchanger of her Ardenne Thermique Combi 35 boiler, found during the annual service on 27 November, and asks whether the repair is covered by the 5-year heat exchanger warranty. The boiler was installed in October 2023 and serviced yearly by Calora. An agent should check warranty eligibility and the service record, then arrange the repair or reply."
+  },
+  "output_tokens": 847,
+  "prompt_name": "classify",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:51:35.464802Z",
+  "synthetic": false,
+  "validation_errors": []
+}

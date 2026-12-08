@@ -1,0 +1,33 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.0006645,
+  "input_hash": "4d30499ea75d44beeff7c39530aad89435b10e636997f0c85f24694f3c25b76f",
+  "input_preview": {
+    "body": "Beste,\n\nHoe kan ik het jaarlijks onderhoud van onze warmtepomp en ventilatie inplannen?\n\nGroeten,\nStijn De Clercq",
+    "category": "maintenance_booking",
+    "contact": "CUST-0025",
+    "language": "nl",
+    "subject": "Jaarlijks onderhoud"
+  },
+  "input_tokens": 3585,
+  "key": "dfdd77115c6d99c518082765846ca0bb",
+  "latency_ms": 4128,
+  "model": "anthropic:claude-haiku-5-5",
+  "output": {
+    "cited_article_ids": [
+      "KB-EN-007",
+      "KB-EN-005"
+    ],
+    "enough_information": true,
+    "language": "nl",
+    "promises_action": false,
+    "reasoning": "Standard maintenance booking question answered from KB-EN-007 and KB-EN-005; no date or outcome promised, and the planning team sends the SMS confirmation. Premium contract confirmed in CRM, so no info is missing.",
+    "reply": "Beste meneer De Clercq,\n\nBedankt voor uw bericht. Het jaarlijks onderhoud is inbegrepen in uw Premium-contract, dus u kunt het eenvoudig aanvragen. U kan dit op drie manieren doen: via de klantenportaal (kies \"Onderhoud aanvragen\" en geef uw voorkeursdagen of beperkingen door), per e-mail naar support@calora.example met uw naam, adres en contractnummer (CTR-...), of telefonisch tijdens de kantooruren, van maandag tot vrijdag, 08:00 tot 17:30.\n\nOnze planningsploeg organiseert de bezoeken in regionale rondes. Een onderhoudsbezoek gebeurt meestal binnen 4 tot 8 weken na uw aanvraag. De definitieve datum en het tijdvak ontvangt u per sms; we bevestigen geen specifieke datum per e-mail. Na het bezoek ontvangt u een onderhoudsattest, dat u goed moet bewaren voor eventuele garantieaanvragen.\n\nGelieve ervoor te zorgen dat de toestellen goed bereikbaar zijn en laat ons vooraf weten als er toegangsinstructies nodig zijn.\n\nMet vriendelijke groeten,\nHet Calora-team"
+  },
+  "output_tokens": 612,
+  "prompt_name": "draft_reply",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:09.794938Z",
+  "synthetic": false,
+  "validation_errors": []
+}

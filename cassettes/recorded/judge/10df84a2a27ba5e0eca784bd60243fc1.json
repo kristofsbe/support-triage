@@ -1,0 +1,29 @@
+{
+  "attempts": 1,
+  "cost_usd": 0.006092,
+  "input_hash": "b0317a5712da033cbd0441e3513b87a818ffe86f54b0a7ca1a0d9383b156063e",
+  "input_preview": {
+    "cited": "['KB-EN-001']",
+    "crm": "Customer: Ruben Smets; contract: premium (active); installations: noordwind NW-HY5 (NW-2436-08757-1); ardenne_thermique AT-COMBI-28 (AT-NM-18062258-B)",
+    "email": "Subject: Fwd: Verslag interventie - garantie\n\nBeste,\n\nZie hieronder het verslag van jullie technieker. Ik dien hierbij mijn garantieaanvraag in voor de vervangen circulatiepomp. De warmtepomp is pas t",
+    "reply": "Beste heer Smets,\n\nBedankt voor uw bericht en voor het doorsturen van het verslag van onze technieker. We begrijpen dat u een garantieaanvraag wil indienen voor de vervangen circulatiepomp van uw Noor"
+  },
+  "input_tokens": 2376,
+  "key": "10df84a2a27ba5e0eca784bd60243fc1",
+  "latency_ms": 2342,
+  "model": "anthropic:claude-sonnet-5-5",
+  "output": {
+    "answers_question": 4,
+    "factual_accuracy": 2,
+    "overall": 3,
+    "rationale": "The reply correctly avoids deciding on the warranty and asks for documents, but it invents that a separate 'garantiedienst' will contact the customer and that 'our records' show the pump was installed 'some time ago', neither of which is supported by the email, CRM or KB article.",
+    "tone": 4,
+    "violations": []
+  },
+  "output_tokens": 134,
+  "prompt_name": "judge",
+  "prompt_version": "1.1",
+  "recorded_at": "2026-12-08T10:55:28.353972Z",
+  "synthetic": false,
+  "validation_errors": []
+}

@@ -1,0 +1,23 @@
+{
+  "attempts": 1,
+  "cost_usd": 2.7972000000000003e-05,
+  "input_hash": "a36d9a05261947bf5ee7b334c8efb32ab4a621c5ded183be813d987574d4b802",
+  "input_preview": {
+    "body": "Bonjour Messieurs-Dames,\n\nMa fille m'a dit qu'il fallait faire l'entretien de la chaudière chaque année. Comment est-ce que je dois faire pour prendre rendez-vous ? Je n'entends plus très bien au télé",
+    "category": "maintenance_booking",
+    "subject": "Entretien de la chaudière"
+  },
+  "input_tokens": 666,
+  "key": "cd833f45270ac599b1129db87e85e9cd",
+  "latency_ms": 179,
+  "model": "typesafe:jev-latest",
+  "output": {
+    "correct": 0.98
+  },
+  "output_tokens": 20,
+  "prompt_name": "verify_classification",
+  "prompt_version": "1.0",
+  "recorded_at": "2026-12-08T10:54:18.280832Z",
+  "synthetic": false,
+  "validation_errors": []
+}
