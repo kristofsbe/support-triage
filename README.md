@@ -5,8 +5,6 @@ and deterministic code, not the model, decides what may go out without a human.*
 
 ![Demo: emails arrive and are triaged live; one auto-sends, a safety email escalates, a review item is approved](media/demo.gif)
 
-> The GIF is a first draft recorded from synthetic model outputs; it gets re-recorded after the first real run.
-
 ```bash
 docker compose up -d        # Postgres+pgvector, Redis, Mailpit, API, worker, beat, web
 just seed                   # CRM seed + knowledge-base embeddings (local, no key)
@@ -67,9 +65,18 @@ More: [architecture and design decisions](docs/architecture.md) · [requirements
 check in gate 4), `haiku` (all Haiku) and `rules` (keyword rules, no LLM — the baseline to beat). Headline metric: the **wrong auto-send rate**; safety recall must be
 100%.
 
-Eval results are pending the first recorded run. The rules baseline is in
-[`evals/reports/`](evals/reports/); the labels await human review at **/evals/labels** in the web app, which
-also shows each setup's predictions next to the labels (`just labels` enables editing, dev only).
+First recorded run (60 emails, 2026-12-08; replays offline from `cassettes/recorded/`):
+
+| Setup | Category acc. | Wrong auto-send | Auto-send rate | Auto-send precision | Safety recall | Cost / email |
+|---|---|---|---|---|---|---|
+| `rules` (no LLM) | 86.7% | 0% | 0% | – | 100% | $0 |
+| `default` | 96.7% | 1.7% (1) | 13.3% | 87.5% | 100% | $0.014 |
+| `default-jev` | 96.7% | **0%** | 8.3% | **100%** | 100% | $0.014 |
+| `haiku` | 96.7% | 1.7% (1) | 11.7% | 85.7% | 100% | $0.0012 |
+
+Cost is what production pays per email (classify + draft, + Jev), without the eval-only judge. The labels
+still await human review at **/evals/labels** in the web app, which shows each setup's predictions next to
+the labels (`just labels` enables editing, dev only). Full reports: [`evals/reports/`](evals/reports/).
 
 ## Repository
 

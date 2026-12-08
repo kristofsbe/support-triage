@@ -79,7 +79,11 @@ def render_markdown(r: dict[str, Any]) -> str:
         ("Reply language match", _pct(m["reply_language_match"])),
         ("Citation validity", _pct(m["citation_validity"])),
         ("`must_not` violations", str(m["must_not_violations"])),
-        ("Cost per email", _usd(m["cost_per_email_usd"])),
+        (
+            "Cost per email in production (classify + draft, + Jev)",
+            _usd(m.get("pipeline_cost_per_email_usd")),
+        ),
+        ("Cost per email incl. the eval-only judge", _usd(m["cost_per_email_usd"])),
         ("Total cost", _usd(m["total_cost_usd"])),
         (
             "Latency p50 / p95 (model time)",

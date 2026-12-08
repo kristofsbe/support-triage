@@ -42,6 +42,7 @@ class ItemResult:
     judge: dict[str, Any] | None = None
     error: str | None = None
     calls: list[Any] = field(default_factory=list, repr=False)
+    judge_cost_usd: float = 0.0
 
 
 def _norm_text(v: Any) -> str:
@@ -283,6 +284,10 @@ def compute(
             "must_not_violation_ids": {k: v for k, v in violations.items() if v},
             "judge": judge,
             "cost_per_email_usd": round(total_cost / n, 6) if n else None,
+            # what production pays per email: classify + draft (+ Jev), without the eval-only LLM judge
+            "pipeline_cost_per_email_usd": round(sum(r.cost_usd - r.judge_cost_usd for r in results) / n, 6)
+            if n
+            else None,
             "total_cost_usd": round(total_cost, 6),
             "latency_p50_ms": percentile(lat, 0.5),
             "latency_p95_ms": percentile(lat, 0.95),

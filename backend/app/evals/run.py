@@ -185,6 +185,7 @@ async def run_item(
     cost = sum(x.cost_usd for x in calls)
     model_ms = sum(x.latency_ms for x in calls)
     judge_out = None
+    judge_cost = 0.0
     if judge and draft and gateway.mode != "fake":
         try:
             email_txt = f"Subject: {payload['subject']}\n\n{payload['body']}"
@@ -211,6 +212,7 @@ async def run_item(
             )
             judge_out = score.model_dump()
             cost += jcost
+            judge_cost = jcost
         except Exception as exc:
             log.warning("eval.judge_failed", id=rec["id"], error=repr(exc)[:200])
     return ItemResult(
@@ -227,6 +229,7 @@ async def run_item(
         sources=[x.source for x in calls],
         judge=judge_out,
         calls=list(calls),
+        judge_cost_usd=judge_cost,
     )
 
 

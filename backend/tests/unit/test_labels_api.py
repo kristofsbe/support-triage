@@ -21,9 +21,12 @@ def dataset(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     d.mkdir()
     for name in ("emails.jsonl", "dataset_meta.json"):
         shutil.copy(DATASET / name, d / name)
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    shutil.copy(REPORTS / "2026-12-08-rules.json", reports)  # tests stay independent of other committed reports
     s = get_settings()
     monkeypatch.setattr(s, "eval_dataset_dir", d)
-    monkeypatch.setattr(s, "eval_reports_dir", REPORTS)
+    monkeypatch.setattr(s, "eval_reports_dir", reports)
     monkeypatch.setattr(s, "label_editing", True)
     monkeypatch.setattr(s, "label_reviewer", "tester")
     monkeypatch.setattr(s, "admin_password", None)
