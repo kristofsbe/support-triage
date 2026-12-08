@@ -47,7 +47,7 @@ failing gate. Thresholds and windows come from `backend/app/domain/policy.py`.
 | 1 | category is one of the auto-send categories (general question, maintenance booking, invoice) | `category_not_auto_sendable` |
 | 2 | not safety — by rules **or** model | `safety` |
 | 3 | sender matched in the CRM and not flagged vulnerable | `unknown_contact`, `vulnerable_contact` |
-| 4 | self-reported confidence ≥ the threshold (0.85, tuned from the eval threshold curve) | `low_confidence` |
+| 4 | the category is probably right: Jev's probability (TypeSafe, a yes/no decision model) ≥ its threshold, or — without a TypeSafe key — the classifier's self-reported confidence ≥ 0.85 | `low_confidence` |
 | 5 | model says no human needed, enough information, no promise | `needs_human`, `not_enough_information`, `promises_action` |
 | 6 | output validators passed (language, citations exist, no AI mention, no price/date/refund/warranty promise — a deterministic NL/FR/EN check) and ≥ 1 citation | `validation_failed`, `no_citations` |
 | 7 | no attachments | `has_attachments` |
@@ -134,8 +134,7 @@ fixtures with respx; **they have not been verified against a live org yet**.
 ## What I'd do in production
 
 - Replace parking-by-re-run with a durable workflow engine once there are multi-day waits or many human steps.
-- Calibrate confidence (e.g. a small logistic model on logged features) instead of trusting self-reported
-  confidence; tune the threshold per category from the curve.
+- Tune the Jev threshold per category on a pinned Jev version, from the calibration table in the eval reports.
 - Close the loop: turn `human_actions` diffs into new eval cases every week; alert when the wrong-auto-send
   rate or the review share drifts.
 - Shadow mode first: "suggest only" for a few weeks, compared with what agents did, before enabling auto-send

@@ -54,6 +54,8 @@ A few rules worth knowing:
   bulk mail); a model's "not support" verdict goes to low-priority review.
 - **Safety first.** A rule hit sends the safety template and escalates without waiting for the CRM or the
   model.
+- **A probability instead of a self-report.** With a TypeSafe key, gate 4 uses Jev's probability that the
+  proposed category is correct rather than the classifier's own confidence (threshold in `policy.py`).
 
 More: [architecture and design decisions](docs/architecture.md) · [requirements coverage](docs/requirements.md).
 
@@ -61,8 +63,8 @@ More: [architecture and design decisions](docs/architecture.md) · [requirements
 
 `just eval <setup>` runs the 60 labelled emails (45% NL, 35% FR, 20% EN, with hard cases such as a casual
 "smells a bit like gas, no rush" or a prompt injection) through the real workflow and writes
-`evals/reports/`. Setups: `default` (Haiku classify + Sonnet reply), `haiku` (all Haiku) and `rules` (keyword
-rules, no LLM — the baseline to beat). Headline metric: the **wrong auto-send rate**; safety recall must be
+`evals/reports/`. Setups: `default` (Haiku classify + Sonnet reply), `default-jev` (the same, with the Jev
+check in gate 4), `haiku` (all Haiku) and `rules` (keyword rules, no LLM — the baseline to beat). Headline metric: the **wrong auto-send rate**; safety recall must be
 100%.
 
 Eval results are pending the first recorded run. The rules baseline is in
