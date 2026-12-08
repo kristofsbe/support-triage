@@ -1,0 +1,9 @@
+# Default rules, plus one narrow allowlist: cassette files carry a 32-hex cassette key (a sha256 prefix of
+# model + prompt version + input hash), which the generic-api-key rule mistakes for a secret.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "cassette keys are content hashes, not secrets"
+regexTarget = "line"
+regexes = ['''^\s*"key": "[0-9a-f]{32}",?$''']
