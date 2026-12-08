@@ -87,6 +87,24 @@ def payload_for(t: TicketRow) -> dict[str, Any]:
     }
 
 
+def context_for(t: TicketRow, event_payload: dict[str, Any]) -> TaskContext:
+    """The workflow context for one run of a ticket.
+
+    Besides the email, it carries what humans changed since the last run: the pending review decision,
+    the agent's category/priority reassignment (which must reach the CRM case), and whether the ticket
+    is already parked (so a re-run doesn't reset its SLA deadline)."""
+    payload = payload_for(t)
+    payload["headers"] = event_payload.get("headers", {})
+    payload["html"] = event_payload.get("html")
+    meta: dict[str, Any] = {
+        "overrides": {k: v for k, v in (("category", t.category), ("priority", t.priority)) if v},
+        "already_parked": t.status in ("awaiting_review", "escalated"),
+    }
+    if t.pending_decision:
+        meta["human_decision"] = t.pending_decision
+    return TaskContext(run_id=str(t.id), payload=payload, meta=meta)
+
+
 async def run_ticket(engine: AsyncEngine, ticket_id: str, *, gateway: LlmGateway | None = None) -> RunOutcome:
     settings = get_settings()
     sm = async_sessionmaker(engine, expire_on_commit=False)
@@ -104,9 +122,7 @@ async def run_ticket(engine: AsyncEngine, ticket_id: str, *, gateway: LlmGateway
                     await s.execute(select(InboundEventRow).where(InboundEventRow.id == t.event_id))
                 ).scalar_one()
                 tsettings = await load_triage_settings(s)
-                payload = payload_for(t)
-                payload["headers"] = ev.payload.get("headers", {})
-                payload["html"] = ev.payload.get("html")
+                ctx = context_for(t, ev.payload)
                 decision = t.pending_decision
                 trace_id = t.trace_id or trace_id_for(ticket_id)
                 if t.trace_id is None:
@@ -120,9 +136,6 @@ async def run_ticket(engine: AsyncEngine, ticket_id: str, *, gateway: LlmGateway
                 mailer=SmtpMailer(settings, sm),
                 sink=SqlSink(sm, trace_id),
                 decision=to_decision_config(tsettings),
-            )
-            ctx = TaskContext(
-                run_id=ticket_id, payload=payload, meta={"human_decision": decision} if decision else {}
             )
             store = (
                 CrashingStepStore(sm, settings.crash_after_node)

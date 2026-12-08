@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import uuid
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -177,3 +178,28 @@ async def test_safety_email_template_and_escalation(api, db, worker_factory) -> 
     assert d["category"] == "safety" and d["priority"] == "urgent" and "safety_template_sent" in d["hints"]
     assert await wait_for(lambda: mailpit_count(t)) == 1
     assert d["draft_reply"] is None
+
+
+async def test_reassignment_reaches_crm_and_rerun_keeps_sla(api, db, worker_factory) -> None:  # type: ignore[no-untyped-def]
+    worker_factory()
+    t = token()
+    r = await api.post("/v1/events/email", json=email(t, subject="E47", body=BREAKDOWN))
+    tid = r.json()["ticket_id"]
+    await wait_for(lambda: _status_in(api, tid, {"awaiting_review"}))
+    due = (await api.get(f"/v1/tickets/{tid}")).json()["sla_due_at"]
+    # a re-run of the parked ticket (e.g. a redelivered task) must not reset its SLA deadline
+    from app.worker.tasks import triage_ticket
+
+    triage_ticket.delay(tid)  # pyright: ignore[reportFunctionMemberAccess]
+    await asyncio.sleep(4)
+    assert (await api.get(f"/v1/tickets/{tid}")).json()["sla_due_at"] == due
+    # the agent's reassignment must reach the CRM case
+    p = await api.patch(f"/v1/tickets/{tid}", json={"category": "complaint", "priority": "urgent"})
+    assert p.status_code == 200
+    await api.post(f"/v1/tickets/{tid}/decision", json={"action": "reject"})
+    await wait_for(lambda: _status_in(api, tid, {"closed"}))
+    fields = await db.fetchval("SELECT fields FROM crm_cases WHERE fields->>'subject' LIKE $1", f"%{t}%")
+    import json as _json
+
+    f = _json.loads(fields) if isinstance(fields, str) else fields
+    assert f["category"] == "complaint" and f["priority"] == "urgent" and f["ai_status"] == "Rejected"
