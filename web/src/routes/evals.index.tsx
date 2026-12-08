@@ -1,5 +1,5 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { FlaskConical } from "lucide-react";
 import { useState } from "react";
 import { evalReportQuery, evalReportsQuery } from "#/api/queries";
@@ -10,7 +10,7 @@ import { ReportDetail } from "#/components/evals/report-detail";
 import { Section } from "#/components/section";
 import { Skeleton } from "#/components/ui/skeleton";
 
-export const Route = createFileRoute("/evals")({ component: EvalsPage });
+export const Route = createFileRoute("/evals/")({ component: EvalsPage });
 
 function EmptyState() {
 	return (
@@ -26,6 +26,18 @@ function EmptyState() {
 				</p>
 			</div>
 		</div>
+	);
+}
+
+function LabelsLink() {
+	return (
+		<Link
+			to="/evals/labels"
+			className="text-sm font-medium text-primary hover:underline"
+			data-testid="labels-link"
+		>
+			Review labels →
+		</Link>
 	);
 }
 
@@ -56,14 +68,20 @@ function EvalsPage() {
 				/>
 			</div>
 		);
-	if (!list.data.length) return <EmptyState />;
+	if (!list.data.length)
+		return (
+			<div className="p-5 text-right">
+				<LabelsLink />
+				<EmptyState />
+			</div>
+		);
 
 	const failed = list.data.filter((_, i) => details[i]?.error);
 	const firstError = details.find((d) => d.error)?.error;
 
 	return (
 		<div className="mx-auto max-w-[1600px] space-y-5 p-5" data-testid="evals-page">
-			<Section title="Model comparison" bodyClassName="p-0">
+			<Section title="Model comparison" bodyClassName="p-0" actions={<LabelsLink />}>
 				{failed.length > 0 && (
 					<ErrorBanner
 						className="m-3"

@@ -10,11 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as EvalsRouteImport } from './routes/evals'
 import { Route as KbRouteImport } from './routes/kb'
-import { Route as LabelsRouteImport } from './routes/labels'
+import { Route as PolicyRouteImport } from './routes/policy'
 import { Route as ReviewRouteImport } from './routes/review'
-import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as EvalsIndexRouteImport } from './routes/evals.index'
+import { Route as EvalsLabelsRouteImport } from './routes/evals.labels'
 import { Route as TicketsIdRouteImport } from './routes/tickets.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -22,19 +22,14 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EvalsRoute = EvalsRouteImport.update({
-  id: '/evals',
-  path: '/evals',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const KbRoute = KbRouteImport.update({
   id: '/kb',
   path: '/kb',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LabelsRoute = LabelsRouteImport.update({
-  id: '/labels',
-  path: '/labels',
+const PolicyRoute = PolicyRouteImport.update({
+  id: '/policy',
+  path: '/policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReviewRoute = ReviewRouteImport.update({
@@ -42,9 +37,14 @@ const ReviewRoute = ReviewRouteImport.update({
   path: '/review',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+const EvalsIndexRoute = EvalsIndexRouteImport.update({
+  id: '/evals/',
+  path: '/evals/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvalsLabelsRoute = EvalsLabelsRouteImport.update({
+  id: '/evals/labels',
+  path: '/evals/labels',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TicketsIdRoute = TicketsIdRouteImport.update({
@@ -55,70 +55,70 @@ const TicketsIdRoute = TicketsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/evals': typeof EvalsRoute
   '/kb': typeof KbRoute
-  '/labels': typeof LabelsRoute
+  '/policy': typeof PolicyRoute
   '/review': typeof ReviewRoute
-  '/settings': typeof SettingsRoute
+  '/evals/labels': typeof EvalsLabelsRoute
   '/tickets/$id': typeof TicketsIdRoute
+  '/evals/': typeof EvalsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/evals': typeof EvalsRoute
   '/kb': typeof KbRoute
-  '/labels': typeof LabelsRoute
+  '/policy': typeof PolicyRoute
   '/review': typeof ReviewRoute
-  '/settings': typeof SettingsRoute
+  '/evals/labels': typeof EvalsLabelsRoute
   '/tickets/$id': typeof TicketsIdRoute
+  '/evals': typeof EvalsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/evals': typeof EvalsRoute
   '/kb': typeof KbRoute
-  '/labels': typeof LabelsRoute
+  '/policy': typeof PolicyRoute
   '/review': typeof ReviewRoute
-  '/settings': typeof SettingsRoute
+  '/evals/labels': typeof EvalsLabelsRoute
   '/tickets/$id': typeof TicketsIdRoute
+  '/evals/': typeof EvalsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/evals'
     | '/kb'
-    | '/labels'
+    | '/policy'
     | '/review'
-    | '/settings'
+    | '/evals/labels'
     | '/tickets/$id'
+    | '/evals/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/evals'
     | '/kb'
-    | '/labels'
+    | '/policy'
     | '/review'
-    | '/settings'
+    | '/evals/labels'
     | '/tickets/$id'
+    | '/evals'
   id:
     | '__root__'
     | '/'
-    | '/evals'
     | '/kb'
-    | '/labels'
+    | '/policy'
     | '/review'
-    | '/settings'
+    | '/evals/labels'
     | '/tickets/$id'
+    | '/evals/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  EvalsRoute: typeof EvalsRoute
   KbRoute: typeof KbRoute
-  LabelsRoute: typeof LabelsRoute
+  PolicyRoute: typeof PolicyRoute
   ReviewRoute: typeof ReviewRoute
-  SettingsRoute: typeof SettingsRoute
+  EvalsLabelsRoute: typeof EvalsLabelsRoute
   TicketsIdRoute: typeof TicketsIdRoute
+  EvalsIndexRoute: typeof EvalsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -130,13 +130,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/evals': {
-      id: '/evals'
-      path: '/evals'
-      fullPath: '/evals'
-      preLoaderRoute: typeof EvalsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/kb': {
       id: '/kb'
       path: '/kb'
@@ -144,11 +137,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KbRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/labels': {
-      id: '/labels'
-      path: '/labels'
-      fullPath: '/labels'
-      preLoaderRoute: typeof LabelsRouteImport
+    '/policy': {
+      id: '/policy'
+      path: '/policy'
+      fullPath: '/policy'
+      preLoaderRoute: typeof PolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/review': {
@@ -158,11 +151,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
+    '/evals/': {
+      id: '/evals/'
+      path: '/evals'
+      fullPath: '/evals/'
+      preLoaderRoute: typeof EvalsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evals/labels': {
+      id: '/evals/labels'
+      path: '/evals/labels'
+      fullPath: '/evals/labels'
+      preLoaderRoute: typeof EvalsLabelsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tickets/$id': {
@@ -177,12 +177,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  EvalsRoute: EvalsRoute,
   KbRoute: KbRoute,
-  LabelsRoute: LabelsRoute,
+  PolicyRoute: PolicyRoute,
   ReviewRoute: ReviewRoute,
-  SettingsRoute: SettingsRoute,
+  EvalsLabelsRoute: EvalsLabelsRoute,
   TicketsIdRoute: TicketsIdRoute,
+  EvalsIndexRoute: EvalsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

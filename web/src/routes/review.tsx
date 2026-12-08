@@ -3,7 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { CheckCircle2, ExternalLink, ShieldAlert } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { keys, reviewQuery, settingsQuery, ticketQuery } from "#/api/queries";
+import { keys, policyQuery, reviewQuery, ticketQuery } from "#/api/queries";
 import type { TicketDetail, TicketSummary } from "#/api/types";
 import {
 	CategoryBadge,
@@ -90,7 +90,7 @@ function Preview({
 	handleRef: React.RefObject<DraftEditorHandle | null>;
 }) {
 	const { data: t, error, refetch, isFetching } = useQuery(ticketQuery(id));
-	const { data: settings } = useQuery(settingsQuery());
+	const { data: policy } = useQuery(policyQuery());
 	const [article, setArticle] = useState<string | null>(null);
 	if (!t && error)
 		return (
@@ -137,7 +137,7 @@ function Preview({
 				<ReasonChips reasons={t.reasons ?? []} hints={t.hints} />
 				<div className="flex items-center gap-3">
 					<span className="text-xs text-muted-foreground">Confidence</span>
-					<ConfidenceBar value={t.confidence} threshold={settings?.auto_send_threshold} className="w-56" />
+					<ConfidenceBar value={t.confidence} threshold={policy?.auto_send_threshold} className="w-56" />
 				</div>
 				{t.summary_en && <p className="text-[13px] leading-relaxed text-foreground/85">{t.summary_en}</p>}
 			</Section>

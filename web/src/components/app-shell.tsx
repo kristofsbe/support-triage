@@ -9,14 +9,13 @@ import {
 	Monitor,
 	Moon,
 	Play,
-	Settings,
+	ScrollText,
 	Sun,
-	Tags,
 	Thermometer,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { toast } from "sonner";
-import { keys, logout, meQuery, playDemo, reviewQuery, settingsQuery } from "#/api/queries";
+import { keys, logout, meQuery, playDemo, policyQuery, reviewQuery } from "#/api/queries";
 import type { MeResponse } from "#/api/types";
 import { Button } from "#/components/ui/button";
 import {
@@ -36,8 +35,7 @@ const NAV = [
 	{ to: "/review", label: "Review", icon: ListChecks },
 	{ to: "/kb", label: "Knowledge base", icon: BookOpen },
 	{ to: "/evals", label: "Evals", icon: FlaskConical },
-	{ to: "/labels", label: "Labels", icon: Tags },
-	{ to: "/settings", label: "Settings", icon: Settings },
+	{ to: "/policy", label: "Policy", icon: ScrollText },
 ] as const;
 
 const TITLES: [RegExp, string][] = [
@@ -45,9 +43,9 @@ const TITLES: [RegExp, string][] = [
 	[/^\/review/, "Review queue"],
 	[/^\/tickets\//, "Ticket"],
 	[/^\/kb/, "Knowledge base"],
+	[/^\/evals\/labels/, "Eval labels"],
 	[/^\/evals/, "Evals"],
-	[/^\/labels/, "Eval labels"],
-	[/^\/settings/, "Settings"],
+	[/^\/policy/, "Policy"],
 ];
 
 function ReviewCount() {
@@ -154,7 +152,7 @@ const MODE_HELP: Record<string, string> = {
 };
 
 function ModeBadge() {
-	const { data } = useQuery(settingsQuery());
+	const { data } = useQuery(policyQuery());
 	if (!data) return null;
 	return (
 		<Tooltip>
@@ -175,7 +173,7 @@ function ModeBadge() {
 }
 
 function PlayDemoButton() {
-	const { data } = useQuery(settingsQuery());
+	const { data } = useQuery(policyQuery());
 	const m = useMutation({
 		mutationFn: playDemo,
 		onSuccess: (r) =>

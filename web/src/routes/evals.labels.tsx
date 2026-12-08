@@ -36,7 +36,7 @@ const asList = (v: unknown): string[] | undefined => {
 	return out.length ? out : undefined;
 };
 
-export const Route = createFileRoute("/labels")({
+export const Route = createFileRoute("/evals/labels")({
 	validateSearch: (s: Record<string, unknown>): LabelSearch => ({
 		id: typeof s.id === "string" && s.id ? s.id : undefined,
 		unreviewed: s.unreviewed === true || s.unreviewed === "true" || s.unreviewed === 1 ? true : undefined,
@@ -54,7 +54,7 @@ const SHORTCUTS: [string, string][] = [
 	["esc", "leave field"],
 ];
 
-const READ_ONLY_HINT = "Read-only. Start the API with `just labels` to edit.";
+const READ_ONLY_HINT = "Read-only. Run `just labels` to enable editing (dev only).";
 
 function ReadOnlyBanner() {
 	return (
@@ -65,8 +65,9 @@ function ReadOnlyBanner() {
 		>
 			<Lock className="size-3.5 shrink-0" />
 			<span>
-				<span className="font-semibold">Read-only.</span> Start the API with{" "}
-				<code className="rounded bg-amber-500/15 px-1 py-px font-mono text-xs">just labels</code> to edit.
+				<span className="font-semibold">Read-only.</span> Run{" "}
+				<code className="rounded bg-amber-500/15 px-1 py-px font-mono text-xs">just labels</code> to enable
+				editing (dev only).
 			</span>
 		</div>
 	);
@@ -187,7 +188,7 @@ function patchList(prev: LabelList | undefined, d: LabelDetail): LabelList | und
 
 function LabelsPage() {
 	const search = Route.useSearch();
-	const navigate = useNavigate({ from: "/labels" });
+	const navigate = useNavigate({ from: "/evals/labels" });
 	const qc = useQueryClient();
 	const list = useQuery(labelsQuery());
 	const meta = useQuery(labelMetaQuery());

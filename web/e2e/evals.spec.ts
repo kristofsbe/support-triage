@@ -20,6 +20,9 @@ test("navigation: sidebar links and header", async ({ page }) => {
 	await page.getByTestId("kb-hit").first().click();
 	await expect(page.getByTestId("kb-sheet")).toBeVisible();
 	await page.keyboard.press("Escape");
-	await page.getByRole("link", { name: "Settings" }).click();
-	await expect(page.getByTestId("threshold-input")).toBeVisible();
+	await page.getByRole("link", { name: "Policy" }).click();
+	await expect(page.getByTestId("policy-threshold")).toBeVisible();
+	await page.getByRole("link", { name: "Evals" }).click();
+	await page.getByTestId("labels-link").click();
+	await expect(page).toHaveURL(/\/evals\/labels/);
 });

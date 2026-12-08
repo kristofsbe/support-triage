@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ApiError } from "#/api/client";
-import { keys, reassign, settingsQuery, ticketQuery } from "#/api/queries";
+import { keys, policyQuery, reassign, ticketQuery } from "#/api/queries";
 import { CATEGORIES, type Category, PRIORITIES, type Priority, type TicketDetail } from "#/api/types";
 import { CategoryBadge, Flags, PriorityIndicator, SlaTimer, StatusChip } from "#/components/badges";
 import { ErrorBanner } from "#/components/error-banner";
@@ -100,7 +100,7 @@ function TicketView({ id }: { id: string }) {
 			return false;
 		},
 	});
-	const { data: settings } = useQuery(settingsQuery());
+	const { data: policy } = useQuery(policyQuery());
 	const [article, setArticle] = useState<string | null>(null);
 	const decision = useDecision({ onSuccess: () => setPending(true) });
 
@@ -166,7 +166,7 @@ function TicketView({ id }: { id: string }) {
 					<EmailPanel ticket={t} />
 				</div>
 				<div className="space-y-4">
-					<AiPanel ticket={t} threshold={settings?.auto_send_threshold} />
+					<AiPanel ticket={t} threshold={policy?.auto_send_threshold} />
 					<CrmCard ticket={t} />
 					<DraftEditor
 						key={`${t.id}-${t.draft_reply ?? ""}`}

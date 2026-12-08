@@ -125,8 +125,8 @@ function toGif(frames: { file: string; ts: number }[], out: string) {
 }
 
 test("record demo media", async ({ browser, request }) => {
-	const settings = await (await request.get(`${API}/v1/settings`)).json();
-	expect(settings.demo_mode, "backend must run with DEMO_MODE=true").toBe(true);
+	const policy = await (await request.get(`${API}/v1/policy`)).json();
+	expect(policy.demo_mode, "backend must run with DEMO_MODE=true").toBe(true);
 
 	mkdirSync(MEDIA, { recursive: true });
 	rmSync(TMP, { recursive: true, force: true });

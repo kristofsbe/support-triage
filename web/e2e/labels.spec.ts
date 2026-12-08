@@ -2,7 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { API } from "./helpers";
 
 /**
- * The label-review screen against mocked `/v1/labels*` endpoints: the real API is never asked to write
+ * The label-review screen against mocked `/v1/evals/labels*` endpoints: the real API is never asked to write
  * `evals/dataset/`, and the tests don't depend on LABEL_EDITING.
  */
 
@@ -153,11 +153,11 @@ async function mockLabels(
 		contentType: "application/json",
 		body: JSON.stringify(body),
 	});
-	await page.route(/\/v1\/labels(\/|\?|$)/, async (route) => {
+	await page.route(/\/v1\/evals\/labels(\/|\?|$)/, async (route) => {
 		const req = route.request();
 		const url = new URL(req.url());
 		if (!url.href.startsWith(API)) return route.fallback();
-		const path = url.pathname.replace(/^\/v1\/labels\/?/, "");
+		const path = url.pathname.replace(/^\/v1\/evals\/labels\/?/, "");
 		const method = req.method();
 		if (method === "GET" && path === "")
 			return route.fulfill(
@@ -249,7 +249,7 @@ const item = (page: Page, id: string) => page.locator(`[data-testid="label-item"
 
 test("labels: progress, j/k navigation and c confirms", async ({ page }) => {
 	const m = await mockLabels(page);
-	await page.goto("/labels");
+	await page.goto("/evals/labels");
 	await expect(page.getByTestId("label-progress-text")).toHaveText("0 / 2 reviewed");
 	await expect(page.getByTestId("shortcut-legend")).toContainText("confirm");
 	await expect(item(page, "eval-901")).toHaveAttribute("data-selected", "true");
@@ -282,7 +282,7 @@ test("labels: progress, j/k navigation and c confirms", async ({ page }) => {
 
 test("labels: shortcuts are ignored while typing", async ({ page }) => {
 	const m = await mockLabels(page);
-	await page.goto("/labels");
+	await page.goto("/evals/labels");
 	await page.getByTestId("label-notes").click();
 	await page.keyboard.press("j");
 	await page.keyboard.press("c");
@@ -292,7 +292,7 @@ test("labels: shortcuts are ignored while typing", async ({ page }) => {
 
 test("labels: editing a field enables Save changes and PUTs the edited labels", async ({ page }) => {
 	const m = await mockLabels(page);
-	await page.goto("/labels?id=eval-901");
+	await page.goto("/evals/labels?id=eval-901");
 	const save = page.getByTestId("label-save");
 	await expect(save).toBeDisabled();
 	await expect(page.getByTestId("label-confirm")).toBeEnabled();
@@ -321,7 +321,7 @@ test("labels: editing a field enables Save changes and PUTs the edited labels", 
 
 test("labels: predictions highlight disagreements live against the form", async ({ page }) => {
 	await mockLabels(page);
-	await page.goto("/labels?id=eval-901");
+	await page.goto("/evals/labels?id=eval-901");
 	await expect(item(page, "eval-901").getByTestId("label-item-disagree")).toBeVisible();
 	await expect(item(page, "eval-902").getByTestId("label-item-disagree")).toHaveCount(0);
 
@@ -347,9 +347,9 @@ test("labels: predictions highlight disagreements live against the form", async 
 
 test("labels: read-only mode shows the banner and no write buttons", async ({ page }) => {
 	const m = await mockLabels(page, { editing: false });
-	await page.goto("/labels");
+	await page.goto("/evals/labels");
 	await expect(page.getByTestId("labels-readonly-banner")).toContainText(
-		"Read-only. Start the API with just labels to edit.",
+		"Read-only. Run just labels to enable editing (dev only).",
 	);
 	await expect(page.getByTestId("label-detail")).toBeVisible();
 	await expect(page.getByTestId("label-confirm")).toHaveCount(0);
@@ -364,7 +364,7 @@ test("labels: read-only mode shows the banner and no write buttons", async ({ pa
 
 test("labels: a 403 on write switches to read-only", async ({ page }) => {
 	await mockLabels(page, { forbidWrites: true });
-	await page.goto("/labels");
+	await page.goto("/evals/labels");
 	await expect(page.getByTestId("labels-readonly-banner")).toHaveCount(0);
 	await page.getByTestId("label-confirm").click();
 	await expect(page.getByTestId("labels-readonly-banner")).toBeVisible();
