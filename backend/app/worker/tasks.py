@@ -144,6 +144,9 @@ def ingest_demo_email(raw: dict[str, Any]) -> str:
         async with sm() as s:
             res = await ingest_email(s, InboundEmail.model_validate(raw), source="demo")
         if res.created:
+            from app.services.events import publish_event
+
+            await publish_event("ticket.created", {"ticket_id": str(res.ticket_id)})
             triage_ticket.delay(str(res.ticket_id))
         return str(res.ticket_id)
 
