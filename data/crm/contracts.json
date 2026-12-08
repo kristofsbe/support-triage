@@ -1,0 +1,432 @@
+[
+  {
+    "id": "CTR-10001",
+    "account_id": "ACC-0001",
+    "type": "premium",
+    "start_date": "2024-01-01",
+    "end_date": "2026-12-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10002",
+    "account_id": "ACC-0002",
+    "type": "basic",
+    "start_date": "2023-04-01",
+    "end_date": "2027-03-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10003",
+    "account_id": "ACC-0003",
+    "type": "basic",
+    "start_date": "2022-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10004",
+    "account_id": "ACC-0004",
+    "type": "basic",
+    "start_date": "2021-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10005",
+    "account_id": "ACC-0005",
+    "type": "premium",
+    "start_date": "2023-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10006",
+    "account_id": "ACC-0006",
+    "type": "basic",
+    "start_date": "2024-03-01",
+    "end_date": "2027-02-28",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10007",
+    "account_id": "ACC-0007",
+    "type": "premium",
+    "start_date": "2022-05-01",
+    "end_date": "2027-04-30",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10008",
+    "account_id": "ACC-0008",
+    "type": "basic",
+    "start_date": "2020-07-01",
+    "end_date": "2027-06-30",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10009",
+    "account_id": "ACC-0009",
+    "type": "premium",
+    "start_date": "2024-03-01",
+    "end_date": "2027-02-28",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10010",
+    "account_id": "ACC-0010",
+    "type": "premium",
+    "start_date": "2023-11-01",
+    "end_date": "2027-10-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10011",
+    "account_id": "ACC-0011",
+    "type": "premium",
+    "start_date": "2022-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10012",
+    "account_id": "ACC-0013",
+    "type": "premium",
+    "start_date": "2023-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10013",
+    "account_id": "ACC-0014",
+    "type": "premium",
+    "start_date": "2021-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10014",
+    "account_id": "ACC-0016",
+    "type": "basic",
+    "start_date": "2022-09-01",
+    "end_date": "2027-08-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10015",
+    "account_id": "ACC-0018",
+    "type": "basic",
+    "start_date": "2022-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10016",
+    "account_id": "ACC-0019",
+    "type": "basic",
+    "start_date": "2021-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10017",
+    "account_id": "ACC-0020",
+    "type": "premium",
+    "start_date": "2021-06-01",
+    "end_date": "2027-05-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10018",
+    "account_id": "ACC-0021",
+    "type": "premium",
+    "start_date": "2022-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10019",
+    "account_id": "ACC-0023",
+    "type": "basic",
+    "start_date": "2022-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10020",
+    "account_id": "ACC-0024",
+    "type": "premium",
+    "start_date": "2021-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10021",
+    "account_id": "ACC-0026",
+    "type": "basic",
+    "start_date": "2023-02-01",
+    "end_date": "2027-01-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10022",
+    "account_id": "ACC-0027",
+    "type": "basic",
+    "start_date": "2024-07-01",
+    "end_date": "2027-06-30",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10023",
+    "account_id": "ACC-0028",
+    "type": "premium",
+    "start_date": "2022-11-01",
+    "end_date": "2027-10-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10024",
+    "account_id": "ACC-0029",
+    "type": "basic",
+    "start_date": "2019-07-01",
+    "end_date": "2026-06-30",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "expired"
+  },
+  {
+    "id": "CTR-10025",
+    "account_id": "ACC-0030",
+    "type": "basic",
+    "start_date": "2023-11-01",
+    "end_date": "2027-10-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10026",
+    "account_id": "ACC-0031",
+    "type": "premium",
+    "start_date": "2023-05-01",
+    "end_date": "2027-04-30",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10027",
+    "account_id": "ACC-0032",
+    "type": "basic",
+    "start_date": "2023-10-01",
+    "end_date": "2027-09-30",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10028",
+    "account_id": "ACC-0035",
+    "type": "premium",
+    "start_date": "2020-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10029",
+    "account_id": "ACC-0037",
+    "type": "premium",
+    "start_date": "2023-07-01",
+    "end_date": "2027-06-30",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10030",
+    "account_id": "ACC-0039",
+    "type": "basic",
+    "start_date": "2021-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10031",
+    "account_id": "ACC-0040",
+    "type": "premium",
+    "start_date": "2024-12-01",
+    "end_date": "2027-11-30",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10032",
+    "account_id": "ACC-0041",
+    "type": "basic",
+    "start_date": "2020-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10033",
+    "account_id": "ACC-0042",
+    "type": "premium",
+    "start_date": "2021-05-01",
+    "end_date": "2027-04-30",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10034",
+    "account_id": "ACC-0043",
+    "type": "premium",
+    "start_date": "2022-04-01",
+    "end_date": "2027-03-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10035",
+    "account_id": "ACC-0044",
+    "type": "premium",
+    "start_date": "2022-10-01",
+    "end_date": "2027-09-30",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10036",
+    "account_id": "ACC-0049",
+    "type": "basic",
+    "start_date": "2020-01-01",
+    "end_date": "2025-12-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "expired"
+  },
+  {
+    "id": "CTR-10037",
+    "account_id": "ACC-0052",
+    "type": "premium",
+    "start_date": "2021-09-01",
+    "end_date": "2027-08-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10038",
+    "account_id": "ACC-0053",
+    "type": "basic",
+    "start_date": "2021-01-01",
+    "end_date": "2026-09-30",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "expired"
+  },
+  {
+    "id": "CTR-10039",
+    "account_id": "ACC-0054",
+    "type": "premium",
+    "start_date": "2023-03-01",
+    "end_date": "2027-02-28",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10040",
+    "account_id": "ACC-0055",
+    "type": "basic",
+    "start_date": "2021-01-01",
+    "end_date": "2027-12-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10041",
+    "account_id": "ACC-0056",
+    "type": "premium",
+    "start_date": "2025-04-01",
+    "end_date": "2028-03-31",
+    "annual_service": true,
+    "response_time_hours": 24,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10042",
+    "account_id": "ACC-0057",
+    "type": "basic",
+    "start_date": "2025-02-01",
+    "end_date": "2028-01-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  },
+  {
+    "id": "CTR-10043",
+    "account_id": "ACC-0058",
+    "type": "basic",
+    "start_date": "2022-08-01",
+    "end_date": "2027-07-31",
+    "annual_service": true,
+    "response_time_hours": 48,
+    "status": "active"
+  }
+]

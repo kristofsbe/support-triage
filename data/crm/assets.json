@@ -1,0 +1,917 @@
+[
+  {
+    "id": "AST-0001",
+    "account_id": "ACC-0001",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ9",
+    "serial": "NW-2114-00387-6",
+    "install_date": "2021-05-17",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0002",
+    "account_id": "ACC-0001",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D300",
+    "serial": "PL-2021-002022-6",
+    "install_date": "2021-05-17",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0003",
+    "account_id": "ACC-0002",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-LG-19005677-B",
+    "install_date": "2019-03-12",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0004",
+    "account_id": "ACC-0002",
+    "brand_id": "polderlucht",
+    "model_code": "PL-C200",
+    "serial": "PL-2019-002844-7",
+    "install_date": "2019-03-12",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0005",
+    "account_id": "ACC-0003",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-LG-18007595-B",
+    "install_date": "2018-10-23",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0006",
+    "account_id": "ACC-0004",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-24",
+    "serial": "AT-NM-16008554-N",
+    "install_date": "2016-05-30",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0007",
+    "account_id": "ACC-0004",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D300",
+    "serial": "PL-2020-004077-0",
+    "install_date": "2020-09-14",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0008",
+    "account_id": "ACC-0005",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-30",
+    "serial": "AT-NM-17010472-T",
+    "install_date": "2017-11-08",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0009",
+    "account_id": "ACC-0006",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-35",
+    "serial": "AT-LG-20011431-V",
+    "install_date": "2021-02-22",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0010",
+    "account_id": "ACC-0006",
+    "brand_id": "polderlucht",
+    "model_code": "PL-C200",
+    "serial": "PL-2020-005310-4",
+    "install_date": "2021-02-22",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0011",
+    "account_id": "ACC-0007",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ9",
+    "serial": "NW-2206-01907-8",
+    "install_date": "2022-04-11",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0012",
+    "account_id": "ACC-0007",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D300",
+    "serial": "PL-2022-006132-7",
+    "install_date": "2022-04-11",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0013",
+    "account_id": "ACC-0008",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ6",
+    "serial": "NW-2014-02181-3",
+    "install_date": "2020-06-03",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0014",
+    "account_id": "ACC-0008",
+    "brand_id": "polderlucht",
+    "model_code": "PL-C200",
+    "serial": "PL-2020-006954-8",
+    "install_date": "2020-06-03",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0015",
+    "account_id": "ACC-0009",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-35",
+    "serial": "AT-LG-23017185-M",
+    "install_date": "2024-02-19",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0016",
+    "account_id": "ACC-0010",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ12",
+    "serial": "NW-2331-02592-4",
+    "install_date": "2023-10-02",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0017",
+    "account_id": "ACC-0010",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D450",
+    "serial": "PL-2023-008187-7",
+    "install_date": "2023-10-02",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0018",
+    "account_id": "ACC-0011",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-30",
+    "serial": "AT-NM-19020062-T",
+    "install_date": "2019-08-26",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0019",
+    "account_id": "ACC-0011",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D450",
+    "serial": "PL-2021-009009-6",
+    "install_date": "2021-03-15",
+    "site": {
+      "street": "Brugsesteenweg 210",
+      "postal_code": "9000",
+      "city": "Gent",
+      "region": "Flanders"
+    },
+    "status": "active"
+  },
+  {
+    "id": "AST-0020",
+    "account_id": "ACC-0012",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-NM-19021980-E",
+    "install_date": "2020-01-27",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0021",
+    "account_id": "ACC-0013",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ12",
+    "serial": "NW-2238-03277-0",
+    "install_date": "2022-11-21",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0022",
+    "account_id": "ACC-0013",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D450",
+    "serial": "PL-2022-010242-8",
+    "install_date": "2022-11-21",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0023",
+    "account_id": "ACC-0014",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-24",
+    "serial": "AT-LG-16024857-W",
+    "install_date": "2016-11-14",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0024",
+    "account_id": "ACC-0015",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-NM-19025816-U",
+    "install_date": "2019-06-17",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0025",
+    "account_id": "ACC-0015",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D300",
+    "serial": "PL-2019-011475-9",
+    "install_date": "2019-06-17",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0026",
+    "account_id": "ACC-0016",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-35",
+    "serial": "AT-NM-22027734-G",
+    "install_date": "2022-08-29",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0027",
+    "account_id": "ACC-0017",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-24",
+    "serial": "AT-LG-17028693-C",
+    "install_date": "2017-04-10",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0028",
+    "account_id": "ACC-0018",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ9",
+    "serial": "NW-2127-04236-0",
+    "install_date": "2021-09-06",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0029",
+    "account_id": "ACC-0018",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D300",
+    "serial": "PL-2021-013119-7",
+    "install_date": "2021-09-06",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0030",
+    "account_id": "ACC-0019",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-NM-18031570-Y",
+    "install_date": "2018-12-03",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0031",
+    "account_id": "ACC-0020",
+    "brand_id": "noordwind",
+    "model_code": "NW-GEO10",
+    "serial": "NW-2112-04647-0",
+    "install_date": "2021-05-25",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0032",
+    "account_id": "ACC-0020",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D450",
+    "serial": "PL-2021-014352-3",
+    "install_date": "2021-05-25",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0033",
+    "account_id": "ACC-0021",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-30",
+    "serial": "AT-LG-18034447-W",
+    "install_date": "2018-03-19",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0034",
+    "account_id": "ACC-0021",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-NM-20035406-W",
+    "install_date": "2020-09-07",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0035",
+    "account_id": "ACC-0022",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ9",
+    "serial": "NW-2403-05195-0",
+    "install_date": "2024-03-18",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0036",
+    "account_id": "ACC-0022",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D300",
+    "serial": "PL-2024-015996-0",
+    "install_date": "2024-03-18",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0037",
+    "account_id": "ACC-0023",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-LG-21038283-L",
+    "install_date": "2021-11-15",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0038",
+    "account_id": "ACC-0024",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ9",
+    "serial": "NW-2033-05606-6",
+    "install_date": "2020-10-12",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0039",
+    "account_id": "ACC-0024",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D300",
+    "serial": "PL-2020-017229-2",
+    "install_date": "2020-10-12",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0040",
+    "account_id": "ACC-0025",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-24",
+    "serial": "AT-NM-17041160-S",
+    "install_date": "2017-09-25",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0041",
+    "account_id": "ACC-0026",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-35",
+    "serial": "AT-LG-22042119-C",
+    "install_date": "2023-01-16",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0042",
+    "account_id": "ACC-0027",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ12",
+    "serial": "NW-2415-06154-9",
+    "install_date": "2024-06-10",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0043",
+    "account_id": "ACC-0027",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D450",
+    "serial": "PL-2024-018873-8",
+    "install_date": "2024-06-10",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0044",
+    "account_id": "ACC-0028",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ6",
+    "serial": "NW-2233-06428-3",
+    "install_date": "2022-10-17",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0045",
+    "account_id": "ACC-0028",
+    "brand_id": "polderlucht",
+    "model_code": "PL-C200",
+    "serial": "PL-2022-019695-8",
+    "install_date": "2022-10-17",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0046",
+    "account_id": "ACC-0029",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-30",
+    "serial": "AT-NM-18046914-V",
+    "install_date": "2018-05-07",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0047",
+    "account_id": "ACC-0030",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-35",
+    "serial": "AT-LG-23047873-W",
+    "install_date": "2023-10-09",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0048",
+    "account_id": "ACC-0031",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ12",
+    "serial": "NW-2308-06976-7",
+    "install_date": "2023-04-24",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0049",
+    "account_id": "ACC-0031",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D450",
+    "serial": "PL-2023-021339-7",
+    "install_date": "2023-04-24",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0050",
+    "account_id": "ACC-0032",
+    "brand_id": "noordwind",
+    "model_code": "NW-HY5",
+    "serial": "NW-2329-07250-3",
+    "install_date": "2023-09-18",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0051",
+    "account_id": "ACC-0032",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-24",
+    "serial": "AT-LG-16051709-R",
+    "install_date": "2016-10-03",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0052",
+    "account_id": "ACC-0033",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-NM-18052668-F",
+    "install_date": "2019-01-21",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0053",
+    "account_id": "ACC-0034",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-LG-21053627-H",
+    "install_date": "2021-03-08",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0054",
+    "account_id": "ACC-0035",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-24",
+    "serial": "AT-NM-16054586-D",
+    "install_date": "2016-08-22",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0055",
+    "account_id": "ACC-0036",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-35",
+    "serial": "AT-LG-21055545-K",
+    "install_date": "2022-01-31",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0056",
+    "account_id": "ACC-0037",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ9",
+    "serial": "NW-2314-08072-6",
+    "install_date": "2023-06-05",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0057",
+    "account_id": "ACC-0037",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D300",
+    "serial": "PL-2023-024627-2",
+    "install_date": "2023-06-05",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0058",
+    "account_id": "ACC-0038",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ9",
+    "serial": "NW-2141-08346-X",
+    "install_date": "2021-12-13",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0059",
+    "account_id": "ACC-0038",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D450",
+    "serial": "PL-2021-025449-4",
+    "install_date": "2021-12-13",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0060",
+    "account_id": "ACC-0039",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-NM-20060340-D",
+    "install_date": "2020-10-19",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0061",
+    "account_id": "ACC-0040",
+    "brand_id": "noordwind",
+    "model_code": "NW-HY5",
+    "serial": "NW-2436-08757-1",
+    "install_date": "2024-11-04",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0062",
+    "account_id": "ACC-0040",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-NM-18062258-B",
+    "install_date": "2018-06-11",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0063",
+    "account_id": "ACC-0041",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-30",
+    "serial": "AT-LG-16063217-N",
+    "install_date": "2016-09-12",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0064",
+    "account_id": "ACC-0042",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ6",
+    "serial": "NW-2107-09168-4",
+    "install_date": "2021-04-19",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0065",
+    "account_id": "ACC-0042",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D300",
+    "serial": "PL-2021-027915-2",
+    "install_date": "2021-04-19",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0066",
+    "account_id": "ACC-0043",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ12",
+    "serial": "NW-2204-09442-0",
+    "install_date": "2022-03-28",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0067",
+    "account_id": "ACC-0043",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D450",
+    "serial": "PL-2022-028737-7",
+    "install_date": "2022-03-28",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0068",
+    "account_id": "ACC-0044",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ12",
+    "serial": "NW-2229-09716-4",
+    "install_date": "2022-09-19",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0069",
+    "account_id": "ACC-0044",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D450",
+    "serial": "PL-2022-029559-4",
+    "install_date": "2022-09-19",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0070",
+    "account_id": "ACC-0045",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-30",
+    "serial": "AT-NM-19069930-C",
+    "install_date": "2019-11-25",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0071",
+    "account_id": "ACC-0045",
+    "brand_id": "polderlucht",
+    "model_code": "PL-C200",
+    "serial": "PL-2019-030381-6",
+    "install_date": "2020-02-10",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0072",
+    "account_id": "ACC-0046",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-24",
+    "serial": "AT-NM-17071848-E",
+    "install_date": "2017-12-04",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0073",
+    "account_id": "ACC-0047",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ9",
+    "serial": "NW-2338-10401-3",
+    "install_date": "2023-11-20",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0074",
+    "account_id": "ACC-0048",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ6",
+    "serial": "NW-2134-10538-0",
+    "install_date": "2021-10-25",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0075",
+    "account_id": "ACC-0048",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D450",
+    "serial": "PL-2022-032025-1",
+    "install_date": "2022-05-16",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0076",
+    "account_id": "ACC-0049",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-NM-19075684-N",
+    "install_date": "2019-09-30",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0077",
+    "account_id": "ACC-0050",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ6",
+    "serial": "NW-2216-10949-5",
+    "install_date": "2022-06-20",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0078",
+    "account_id": "ACC-0051",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ9",
+    "serial": "NW-2430-11086-5",
+    "install_date": "2024-09-23",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0079",
+    "account_id": "ACC-0051",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D450",
+    "serial": "PL-2024-033669-1",
+    "install_date": "2024-09-23",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0080",
+    "account_id": "ACC-0052",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-35",
+    "serial": "AT-NM-21079520-G",
+    "install_date": "2021-08-16",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0081",
+    "account_id": "ACC-0052",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D300",
+    "serial": "PL-2021-034491-5",
+    "install_date": "2021-08-16",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0082",
+    "account_id": "ACC-0053",
+    "brand_id": "noordwind",
+    "model_code": "NW-GEO10",
+    "serial": "NW-2037-11634-9",
+    "install_date": "2020-11-09",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0083",
+    "account_id": "ACC-0054",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ12",
+    "serial": "NW-2250-11771-3",
+    "install_date": "2023-02-13",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0084",
+    "account_id": "ACC-0054",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D450",
+    "serial": "PL-2022-035724-6",
+    "install_date": "2023-02-13",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0085",
+    "account_id": "ACC-0055",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-LG-20084315-E",
+    "install_date": "2020-04-27",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0086",
+    "account_id": "ACC-0056",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-COMBI-28",
+    "serial": "AT-NM-18085274-G",
+    "install_date": "2018-09-17",
+    "site": null,
+    "status": "replaced"
+  },
+  {
+    "id": "AST-0087",
+    "account_id": "ACC-0056",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ9",
+    "serial": "NW-2502-12319-4",
+    "install_date": "2025-03-10",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0088",
+    "account_id": "ACC-0057",
+    "brand_id": "ardenne_thermique",
+    "model_code": "AT-CONDENSA-30",
+    "serial": "AT-NM-16087192-E",
+    "install_date": "2017-02-13",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0089",
+    "account_id": "ACC-0057",
+    "brand_id": "noordwind",
+    "model_code": "NW-HY5",
+    "serial": "NW-2447-12593-3",
+    "install_date": "2025-01-20",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0090",
+    "account_id": "ACC-0058",
+    "brand_id": "noordwind",
+    "model_code": "NW-AQ12",
+    "serial": "NW-2218-12730-X",
+    "install_date": "2022-07-04",
+    "site": null,
+    "status": "active"
+  },
+  {
+    "id": "AST-0091",
+    "account_id": "ACC-0058",
+    "brand_id": "polderlucht",
+    "model_code": "PL-D450",
+    "serial": "PL-2022-038601-3",
+    "install_date": "2022-07-04",
+    "site": null,
+    "status": "active"
+  }
+]

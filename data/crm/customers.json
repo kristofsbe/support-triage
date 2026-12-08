@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "CUST-0001",
+    "account_id": "ACC-0001",
+    "account_name": "Familie Peeters",
+    "account_type": "residential",
+    "first_name": "Jan",
+    "last_name": "Peeters",
+    "email": "jan.peeters@inbox.example",
+    "phone": "+32 475 12 34 56",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Kerkstraat 12",
+      "postal_code": "9000",
+      "city": "Gent",
+      "region": "Flanders"
+    },
+    "customer_since": "2021-04-25"
+  },
+  {
+    "id": "CUST-0002",
+    "account_id": "ACC-0002",
+    "account_name": "Familie Van den Broeck",
+    "account_type": "residential",
+    "first_name": "Els",
+    "last_name": "Van den Broeck",
+    "email": "els.vandenbroeck@vlaamsmail.example",
+    "phone": "+32 3 218 44 71",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Grote Steenweg 188",
+      "postal_code": "2600",
+      "city": "Antwerpen",
+      "region": "Flanders"
+    },
+    "customer_since": "2019-02-17"
+  },
+  {
+    "id": "CUST-0003",
+    "account_id": "ACC-0003",
+    "account_name": "Famille Lambert",
+    "account_type": "residential",
+    "first_name": "Jean-Pierre",
+    "last_name": "Lambert",
+    "email": "jp.lambert@courrier.example",
+    "phone": "+32 476 58 20 13",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Rue du Bailli 61",
+      "postal_code": "1050",
+      "city": "Ixelles",
+      "region": "Brussels"
+    },
+    "customer_since": "2018-09-29"
+  },
+  {
+    "id": "CUST-0004",
+    "account_id": "ACC-0004",
+    "account_name": "Familie Janssens",
+    "account_type": "residential",
+    "first_name": "Pieter",
+    "last_name": "Janssens",
+    "email": "pieter.janssens@postbus.example",
+    "phone": "+32 16 23 85 09",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Naamsestraat 140",
+      "postal_code": "3000",
+      "city": "Leuven",
+      "region": "Flanders"
+    },
+    "customer_since": "2016-05-05"
+  },
+  {
+    "id": "CUST-0005",
+    "account_id": "ACC-0005",
+    "account_name": "Famille Lemaire",
+    "account_type": "residential",
+    "first_name": "Isabelle",
+    "last_name": "Lemaire",
+    "email": "isabelle.lemaire@courrier.example",
+    "phone": "+32 2 374 61 28",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Avenue de Fré 27",
+      "postal_code": "1180",
+      "city": "Uccle",
+      "region": "Brussels"
+    },
+    "customer_since": "2017-10-13"
+  },
+  {
+    "id": "CUST-0006",
+    "account_id": "ACC-0006",
+    "account_name": "Familie Maes",
+    "account_type": "residential",
+    "first_name": "Sofie",
+    "last_name": "Maes",
+    "email": "sofie.maes@vlaamsmail.example",
+    "phone": "+32 486 31 77 40",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Langestraat 54",
+      "postal_code": "8000",
+      "city": "Brugge",
+      "region": "Flanders"
+    },
+    "customer_since": "2021-01-26"
+  },
+  {
+    "id": "CUST-0007",
+    "account_id": "ACC-0007",
+    "account_name": "O'Brien household",
+    "account_type": "residential",
+    "first_name": "Michael",
+    "last_name": "O'Brien",
+    "email": "michael.obrien@mail.example",
+    "phone": "+32 470 92 15 66",
+    "language": "en",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Hertogenweg 9",
+      "postal_code": "3080",
+      "city": "Tervuren",
+      "region": "Flanders"
+    },
+    "customer_since": "2022-03-14"
+  },
+  {
+    "id": "CUST-0008",
+    "account_id": "ACC-0008",
+    "account_name": "Familie Willems",
+    "account_type": "residential",
+    "first_name": "Koen",
+    "last_name": "Willems",
+    "email": "koen.willems@inbox.example",
+    "phone": "+32 15 41 27 93",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Leopoldstraat 33",
+      "postal_code": "2800",
+      "city": "Mechelen",
+      "region": "Flanders"
+    },
+    "customer_since": "2020-05-05"
+  },
+  {
+    "id": "CUST-0009",
+    "account_id": "ACC-0009",
+    "account_name": "Famille Renard",
+    "account_type": "residential",
+    "first_name": "Philippe",
+    "last_name": "Renard",
+    "email": "philippe.renard@courrier.example",
+    "phone": "+32 2 771 09 54",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Avenue Georges Henri 302",
+      "postal_code": "1200",
+      "city": "Woluwe-Saint-Lambert",
+      "region": "Brussels"
+    },
+    "customer_since": "2024-01-20"
+  },
+  {
+    "id": "CUST-0010",
+    "account_id": "ACC-0010",
+    "account_name": "Familie Claes",
+    "account_type": "residential",
+    "first_name": "An",
+    "last_name": "Claes",
+    "email": "an.claes@postbus.example",
+    "phone": "+32 494 60 18 27",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Kuringersteenweg 211",
+      "postal_code": "3500",
+      "city": "Hasselt",
+      "region": "Flanders"
+    },
+    "customer_since": "2023-09-01"
+  },
+  {
+    "id": "CUST-0011",
+    "account_id": "ACC-0011",
+    "account_name": "Bakkerij De Gouden Korst",
+    "account_type": "business",
+    "first_name": "Luc",
+    "last_name": "Verstraete",
+    "email": "luc@goudenkorst.example",
+    "phone": "+32 9 225 63 10",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Sint-Pietersnieuwstraat 77",
+      "postal_code": "9000",
+      "city": "Gent",
+      "region": "Flanders"
+    },
+    "customer_since": "2019-07-25"
+  },
+  {
+    "id": "CUST-0012",
+    "account_id": "ACC-0011",
+    "account_name": "Bakkerij De Gouden Korst",
+    "account_type": "business",
+    "first_name": "Mieke",
+    "last_name": "Verstraete",
+    "email": "mieke@goudenkorst.example",
+    "phone": "+32 9 225 63 11",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Sint-Pietersnieuwstraat 77",
+      "postal_code": "9000",
+      "city": "Gent",
+      "region": "Flanders"
+    },
+    "customer_since": "2020-08-27"
+  },
+  {
+    "id": "CUST-0013",
+    "account_id": "ACC-0012",
+    "account_name": "Famille Lejeune",
+    "account_type": "residential",
+    "first_name": "Nathalie",
+    "last_name": "Lejeune",
+    "email": "nathalie.lejeune@mail.example",
+    "phone": "+32 477 24 90 38",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Rue Josaphat 118",
+      "postal_code": "1030",
+      "city": "Schaerbeek",
+      "region": "Brussels"
+    },
+    "customer_since": "2019-12-24"
+  },
+  {
+    "id": "CUST-0014",
+    "account_id": "ACC-0013",
+    "account_name": "Familie De Smet",
+    "account_type": "residential",
+    "first_name": "Bart",
+    "last_name": "De Smet",
+    "email": "bart.desmet@inbox.example",
+    "phone": "+32 498 13 52 74",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Gentsesteenweg 402",
+      "postal_code": "9300",
+      "city": "Aalst",
+      "region": "Flanders"
+    },
+    "customer_since": "2022-10-17"
+  },
+  {
+    "id": "CUST-0015",
+    "account_id": "ACC-0014",
+    "account_name": "Familie Goossens",
+    "account_type": "residential",
+    "first_name": "Lieve",
+    "last_name": "Goossens",
+    "email": "lieve.goossens@postbus.example",
+    "phone": "+32 56 21 48 07",
+    "language": "nl",
+    "vulnerable": true,
+    "vulnerable_note": "elderly (84), lives alone",
+    "address": {
+      "street": "Groeningelaan 7",
+      "postal_code": "8500",
+      "city": "Kortrijk",
+      "region": "Flanders"
+    },
+    "customer_since": "2016-10-09"
+  },
+  {
+    "id": "CUST-0016",
+    "account_id": "ACC-0015",
+    "account_name": "Famille Benali",
+    "account_type": "residential",
+    "first_name": "Fatima",
+    "last_name": "Benali",
+    "email": "fatima.benali@courrier.example",
+    "phone": "+32 487 66 02 19",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Rue Wayez 95",
+      "postal_code": "1070",
+      "city": "Anderlecht",
+      "region": "Brussels"
+    },
+    "customer_since": "2019-05-11"
+  },
+  {
+    "id": "CUST-0017",
+    "account_id": "ACC-0016",
+    "account_name": "Familie Wouters",
+    "account_type": "residential",
+    "first_name": "Tom",
+    "last_name": "Wouters",
+    "email": "tom.wouters@vlaamsmail.example",
+    "phone": "+32 471 85 39 62",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Mercatorstraat 45",
+      "postal_code": "9100",
+      "city": "Sint-Niklaas",
+      "region": "Flanders"
+    },
+    "customer_since": "2022-07-22"
+  },
+  {
+    "id": "CUST-0018",
+    "account_id": "ACC-0017",
+    "account_name": "Thompson household",
+    "account_type": "residential",
+    "first_name": "David",
+    "last_name": "Thompson",
+    "email": "d.thompson@mail.example",
+    "phone": "+32 2 687 30 45",
+    "language": "en",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Kasteelstraat 18",
+      "postal_code": "3090",
+      "city": "Overijse",
+      "region": "Flanders"
+    },
+    "customer_since": "2017-03-02"
+  },
+  {
+    "id": "CUST-0019",
+    "account_id": "ACC-0018",
+    "account_name": "Familie Mertens",
+    "account_type": "residential",
+    "first_name": "Katrien",
+    "last_name": "Mertens",
+    "email": "katrien.mertens@inbox.example",
+    "phone": "+32 3 480 72 16",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Antwerpsestraat 73",
+      "postal_code": "2500",
+      "city": "Lier",
+      "region": "Flanders"
+    },
+    "customer_since": "2021-07-28"
+  },
+  {
+    "id": "CUST-0020",
+    "account_id": "ACC-0019",
+    "account_name": "Famille Gilson",
+    "account_type": "residential",
+    "first_name": "Olivier",
+    "last_name": "Gilson",
+    "email": "olivier.gilson@courrier.example",
+    "phone": "+32 478 40 81 25",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Rue des Atrébates 52",
+      "postal_code": "1040",
+      "city": "Etterbeek",
+      "region": "Brussels"
+    },
+    "customer_since": "2018-10-23"
+  },
+  {
+    "id": "CUST-0021",
+    "account_id": "ACC-0020",
+    "account_name": "Familie Jacobs",
+    "account_type": "residential",
+    "first_name": "Wim",
+    "last_name": "Jacobs",
+    "email": "wim.jacobs@postbus.example",
+    "phone": "+32 14 41 96 30",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Steenweg op Gierle 89",
+      "postal_code": "2300",
+      "city": "Turnhout",
+      "region": "Flanders"
+    },
+    "customer_since": "2021-04-13"
+  },
+  {
+    "id": "CUST-0022",
+    "account_id": "ACC-0021",
+    "account_name": "Restaurant La Petite Marmite",
+    "account_type": "business",
+    "first_name": "Julien",
+    "last_name": "Fontaine",
+    "email": "julien.fontaine@petitemarmite.example",
+    "phone": "+32 2 512 47 86",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Rue des Chartreux 23",
+      "postal_code": "1000",
+      "city": "Bruxelles",
+      "region": "Brussels"
+    },
+    "customer_since": "2018-02-04"
+  },
+  {
+    "id": "CUST-0023",
+    "account_id": "ACC-0022",
+    "account_name": "Familie Vermeulen",
+    "account_type": "residential",
+    "first_name": "Hilde",
+    "last_name": "Vermeulen",
+    "email": "hilde.vermeulen@vlaamsmail.example",
+    "phone": "+32 51 20 37 84",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Meensesteenweg 166",
+      "postal_code": "8800",
+      "city": "Roeselare",
+      "region": "Flanders"
+    },
+    "customer_since": "2024-02-03"
+  },
+  {
+    "id": "CUST-0024",
+    "account_id": "ACC-0023",
+    "account_name": "Famille Collard",
+    "account_type": "residential",
+    "first_name": "Christine",
+    "last_name": "Collard",
+    "email": "christine.collard@mail.example",
+    "phone": "+32 2 343 18 92",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Avenue Van Volxem 214",
+      "postal_code": "1190",
+      "city": "Forest",
+      "region": "Brussels"
+    },
+    "customer_since": "2021-10-01"
+  },
+  {
+    "id": "CUST-0025",
+    "account_id": "ACC-0024",
+    "account_name": "Familie De Clercq",
+    "account_type": "residential",
+    "first_name": "Stijn",
+    "last_name": "De Clercq",
+    "email": "stijn.declercq@inbox.example",
+    "phone": "+32 479 27 64 05",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Oudegemse Baan 31",
+      "postal_code": "9200",
+      "city": "Dendermonde",
+      "region": "Flanders"
+    },
+    "customer_since": "2020-08-27"
+  },
+  {
+    "id": "CUST-0026",
+    "account_id": "ACC-0025",
+    "account_name": "Familie Lambrechts",
+    "account_type": "residential",
+    "first_name": "Griet",
+    "last_name": "Lambrechts",
+    "email": "griet.lambrechts@postbus.example",
+    "phone": "+32 55 31 60 48",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Ronseweg 58",
+      "postal_code": "9700",
+      "city": "Oudenaarde",
+      "region": "Flanders"
+    },
+    "customer_since": "2017-08-09"
+  },
+  {
+    "id": "CUST-0027",
+    "account_id": "ACC-0026",
+    "account_name": "Famille Masson",
+    "account_type": "residential",
+    "first_name": "Thierry",
+    "last_name": "Masson",
+    "email": "thierry.masson@courrier.example",
+    "phone": "+32 485 17 93 20",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Rue Léon Theodor 140",
+      "postal_code": "1090",
+      "city": "Jette",
+      "region": "Brussels"
+    },
+    "customer_since": "2022-11-29"
+  },
+  {
+    "id": "CUST-0028",
+    "account_id": "ACC-0027",
+    "account_name": "Familie Hermans",
+    "account_type": "residential",
+    "first_name": "Dirk",
+    "last_name": "Hermans",
+    "email": "dirk.hermans@vlaamsmail.example",
+    "phone": "+32 89 35 21 70",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Hasseltweg 120",
+      "postal_code": "3600",
+      "city": "Genk",
+      "region": "Flanders"
+    },
+    "customer_since": "2024-04-22"
+  },
+  {
+    "id": "CUST-0029",
+    "account_id": "ACC-0028",
+    "account_name": "Raman household",
+    "account_type": "residential",
+    "first_name": "Priya",
+    "last_name": "Raman",
+    "email": "priya.raman@mail.example",
+    "phone": "+32 468 22 71 39",
+    "language": "en",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Tervuursesteenweg 47",
+      "postal_code": "3001",
+      "city": "Leuven",
+      "region": "Flanders"
+    },
+    "customer_since": "2022-08-28"
+  },
+  {
+    "id": "CUST-0030",
+    "account_id": "ACC-0029",
+    "account_name": "Familie Van Damme",
+    "account_type": "residential",
+    "first_name": "Ilse",
+    "last_name": "Van Damme",
+    "email": "ilse.vandamme@inbox.example",
+    "phone": "+32 54 33 82 16",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Brakelsesteenweg 25",
+      "postal_code": "9400",
+      "city": "Ninove",
+      "region": "Flanders"
+    },
+    "customer_since": "2018-03-17"
+  },
+  {
+    "id": "CUST-0031",
+    "account_id": "ACC-0030",
+    "account_name": "Famille Delvaux",
+    "account_type": "residential",
+    "first_name": "Sophie",
+    "last_name": "Delvaux",
+    "email": "sophie.delvaux@courrier.example",
+    "phone": "+32 2 660 54 37",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Boulevard du Souverain 88",
+      "postal_code": "1160",
+      "city": "Auderghem",
+      "region": "Brussels"
+    },
+    "customer_since": "2023-08-18"
+  },
+  {
+    "id": "CUST-0032",
+    "account_id": "ACC-0031",
+    "account_name": "Tandartsenpraktijk Dijlezicht",
+    "account_type": "business",
+    "first_name": "Evelien",
+    "last_name": "Hendrickx",
+    "email": "evelien@tandarts-dijlezicht.example",
+    "phone": "+32 15 20 91 44",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Hoogstraat 12",
+      "postal_code": "2800",
+      "city": "Mechelen",
+      "region": "Flanders"
+    },
+    "customer_since": "2023-03-02"
+  },
+  {
+    "id": "CUST-0033",
+    "account_id": "ACC-0032",
+    "account_name": "Familie Desmet",
+    "account_type": "residential",
+    "first_name": "Jonas",
+    "last_name": "Desmet",
+    "email": "jonas.desmet@postbus.example",
+    "phone": "+32 497 50 36 81",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Diksmuidseweg 64",
+      "postal_code": "8900",
+      "city": "Ieper",
+      "region": "Flanders"
+    },
+    "customer_since": "2016-08-10"
+  },
+  {
+    "id": "CUST-0034",
+    "account_id": "ACC-0033",
+    "account_name": "Famille Mathieu",
+    "account_type": "residential",
+    "first_name": "Didier",
+    "last_name": "Mathieu",
+    "email": "didier.mathieu@mail.example",
+    "phone": "+32 10 22 79 61",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Chaussée de Bruxelles 145",
+      "postal_code": "1300",
+      "city": "Wavre",
+      "region": "Wallonia"
+    },
+    "customer_since": "2018-11-27"
+  },
+  {
+    "id": "CUST-0035",
+    "account_id": "ACC-0034",
+    "account_name": "Familie El Amrani",
+    "account_type": "residential",
+    "first_name": "Yasmina",
+    "last_name": "El Amrani",
+    "email": "yasmina.elamrani@inbox.example",
+    "phone": "+32 489 71 24 53",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Turnhoutsebaan 233",
+      "postal_code": "2140",
+      "city": "Antwerpen",
+      "region": "Flanders"
+    },
+    "customer_since": "2021-01-11"
+  },
+  {
+    "id": "CUST-0036",
+    "account_id": "ACC-0035",
+    "account_name": "Famille Hubert",
+    "account_type": "residential",
+    "first_name": "Monique",
+    "last_name": "Hubert",
+    "email": "monique.hubert@courrier.example",
+    "phone": "+32 2 672 30 18",
+    "language": "fr",
+    "vulnerable": true,
+    "vulnerable_note": "elderly (89), lives alone, hard of hearing",
+    "address": {
+      "street": "Avenue des Archiducs 41",
+      "postal_code": "1170",
+      "city": "Watermael-Boitsfort",
+      "region": "Brussels"
+    },
+    "customer_since": "2016-06-26"
+  },
+  {
+    "id": "CUST-0037",
+    "account_id": "ACC-0036",
+    "account_name": "Familie Yilmaz",
+    "account_type": "residential",
+    "first_name": "Mehmet",
+    "last_name": "Yilmaz",
+    "email": "mehmet.yilmaz@vlaamsmail.example",
+    "phone": "+32 484 39 15 70",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Antwerpsesteenweg 310",
+      "postal_code": "9040",
+      "city": "Gent",
+      "region": "Flanders"
+    },
+    "customer_since": "2021-12-04"
+  },
+  {
+    "id": "CUST-0038",
+    "account_id": "ACC-0037",
+    "account_name": "Johansson household",
+    "account_type": "residential",
+    "first_name": "Lars",
+    "last_name": "Johansson",
+    "email": "lars.johansson@mail.example",
+    "phone": "+32 2 779 46 02",
+    "language": "en",
+    "vulnerable": true,
+    "vulnerable_note": "wheelchair user, limited mobility",
+    "address": {
+      "street": "Avenue de Tervueren 276",
+      "postal_code": "1150",
+      "city": "Woluwe-Saint-Pierre",
+      "region": "Brussels"
+    },
+    "customer_since": "2023-04-07"
+  },
+  {
+    "id": "CUST-0039",
+    "account_id": "ACC-0038",
+    "account_name": "Familie Verhoeven",
+    "account_type": "residential",
+    "first_name": "Annelies",
+    "last_name": "Verhoeven",
+    "email": "annelies.verhoeven@postbus.example",
+    "phone": "+32 474 08 63 29",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Lierseweg 97",
+      "postal_code": "2200",
+      "city": "Herentals",
+      "region": "Flanders"
+    },
+    "customer_since": "2021-10-14"
+  },
+  {
+    "id": "CUST-0040",
+    "account_id": "ACC-0039",
+    "account_name": "Famille Haddad",
+    "account_type": "residential",
+    "first_name": "Karim",
+    "last_name": "Haddad",
+    "email": "karim.haddad@courrier.example",
+    "phone": "+32 488 52 70 14",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Chaussée de Gand 410",
+      "postal_code": "1080",
+      "city": "Molenbeek-Saint-Jean",
+      "region": "Brussels"
+    },
+    "customer_since": "2020-09-28"
+  },
+  {
+    "id": "CUST-0041",
+    "account_id": "ACC-0040",
+    "account_name": "Familie Smets",
+    "account_type": "residential",
+    "first_name": "Ruben",
+    "last_name": "Smets",
+    "email": "ruben.smets@inbox.example",
+    "phone": "+32 14 59 32 87",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Pas 118",
+      "postal_code": "2440",
+      "city": "Geel",
+      "region": "Flanders"
+    },
+    "customer_since": "2018-05-20"
+  },
+  {
+    "id": "CUST-0042",
+    "account_id": "ACC-0041",
+    "account_name": "Pharmacie du Parvis",
+    "account_type": "business",
+    "first_name": "Hélène",
+    "last_name": "Rousseau",
+    "email": "helene@pharmacieduparvis.example",
+    "phone": "+32 2 538 26 41",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Parvis de Saint-Gilles 19",
+      "postal_code": "1060",
+      "city": "Saint-Gilles",
+      "region": "Brussels"
+    },
+    "customer_since": "2016-08-20"
+  },
+  {
+    "id": "CUST-0043",
+    "account_id": "ACC-0041",
+    "account_name": "Pharmacie du Parvis",
+    "account_type": "business",
+    "first_name": "Marc",
+    "last_name": "Rousseau",
+    "email": "compta@pharmacieduparvis.example",
+    "phone": "+32 2 538 26 42",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Parvis de Saint-Gilles 19",
+      "postal_code": "1060",
+      "city": "Saint-Gilles",
+      "region": "Brussels"
+    },
+    "customer_since": "2017-09-23"
+  },
+  {
+    "id": "CUST-0044",
+    "account_id": "ACC-0042",
+    "account_name": "Familie Coppens",
+    "account_type": "residential",
+    "first_name": "Marleen",
+    "last_name": "Coppens",
+    "email": "marleen.coppens@vlaamsmail.example",
+    "phone": "+32 16 81 47 25",
+    "language": "nl",
+    "vulnerable": true,
+    "vulnerable_note": "home oxygen concentrator (medical equipment at home)",
+    "address": {
+      "street": "Leuvenselaan 202",
+      "postal_code": "3300",
+      "city": "Tienen",
+      "region": "Flanders"
+    },
+    "customer_since": "2021-03-25"
+  },
+  {
+    "id": "CUST-0045",
+    "account_id": "ACC-0043",
+    "account_name": "Famille Leclercq",
+    "account_type": "residential",
+    "first_name": "Céline",
+    "last_name": "Leclercq",
+    "email": "celine.leclercq@mail.example",
+    "phone": "+32 56 84 19 63",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Rue de Tourcoing 71",
+      "postal_code": "7700",
+      "city": "Mouscron",
+      "region": "Wallonia"
+    },
+    "customer_since": "2022-03-02"
+  },
+  {
+    "id": "CUST-0046",
+    "account_id": "ACC-0044",
+    "account_name": "Familie Van Acker",
+    "account_type": "residential",
+    "first_name": "Frederik",
+    "last_name": "Van Acker",
+    "email": "frederik.vanacker@postbus.example",
+    "phone": "+32 9 386 52 14",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Tolpoortstraat 39",
+      "postal_code": "9800",
+      "city": "Deinze",
+      "region": "Flanders"
+    },
+    "customer_since": "2022-08-23"
+  },
+  {
+    "id": "CUST-0047",
+    "account_id": "ACC-0045",
+    "account_name": "Café 't Pleintje",
+    "account_type": "business",
+    "first_name": "Steven",
+    "last_name": "Mortier",
+    "email": "steven@pleintje.example",
+    "phone": "+32 50 34 18 92",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Zand 8",
+      "postal_code": "8000",
+      "city": "Brugge",
+      "region": "Flanders"
+    },
+    "customer_since": "2019-10-28"
+  },
+  {
+    "id": "CUST-0048",
+    "account_id": "ACC-0046",
+    "account_name": "Famille Wauters",
+    "account_type": "residential",
+    "first_name": "Antoine",
+    "last_name": "Wauters",
+    "email": "antoine.wauters@courrier.example",
+    "phone": "+32 2 395 63 07",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Rue d'Hoves 36",
+      "postal_code": "7850",
+      "city": "Enghien",
+      "region": "Wallonia"
+    },
+    "customer_since": "2017-11-05"
+  },
+  {
+    "id": "CUST-0049",
+    "account_id": "ACC-0047",
+    "account_name": "Familie Huysmans",
+    "account_type": "residential",
+    "first_name": "Lotte",
+    "last_name": "Huysmans",
+    "email": "lotte.huysmans@inbox.example",
+    "phone": "+32 493 46 81 52",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Leuvensesteenweg 517",
+      "postal_code": "1930",
+      "city": "Zaventem",
+      "region": "Flanders"
+    },
+    "customer_since": "2023-10-21"
+  },
+  {
+    "id": "CUST-0050",
+    "account_id": "ACC-0048",
+    "account_name": "Clarke household",
+    "account_type": "residential",
+    "first_name": "Emma",
+    "last_name": "Clarke",
+    "email": "emma.clarke@mail.example",
+    "phone": "+32 472 63 05 98",
+    "language": "en",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Coupure Links 140",
+      "postal_code": "9000",
+      "city": "Gent",
+      "region": "Flanders"
+    },
+    "customer_since": "2021-09-24"
+  },
+  {
+    "id": "CUST-0051",
+    "account_id": "ACC-0049",
+    "account_name": "Familie Vandenberghe",
+    "account_type": "residential",
+    "first_name": "Gert",
+    "last_name": "Vandenberghe",
+    "email": "gert.vandenberghe@vlaamsmail.example",
+    "phone": "+32 56 60 27 39",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Stationsstraat 81",
+      "postal_code": "8790",
+      "city": "Waregem",
+      "region": "Flanders"
+    },
+    "customer_since": "2019-08-29"
+  },
+  {
+    "id": "CUST-0052",
+    "account_id": "ACC-0050",
+    "account_name": "Famille Simon",
+    "account_type": "residential",
+    "first_name": "Aurélie",
+    "last_name": "Simon",
+    "email": "aurelie.simon@courrier.example",
+    "phone": "+32 479 81 46 30",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Rue de la Victoire 155",
+      "postal_code": "1060",
+      "city": "Saint-Gilles",
+      "region": "Brussels"
+    },
+    "customer_since": "2022-05-18"
+  },
+  {
+    "id": "CUST-0053",
+    "account_id": "ACC-0051",
+    "account_name": "Familie Pauwels",
+    "account_type": "residential",
+    "first_name": "Sarah",
+    "last_name": "Pauwels",
+    "email": "sarah.pauwels@postbus.example",
+    "phone": "+32 2 251 70 63",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Mechelsesteenweg 66",
+      "postal_code": "1800",
+      "city": "Vilvoorde",
+      "region": "Flanders"
+    },
+    "customer_since": "2024-08-20"
+  },
+  {
+    "id": "CUST-0054",
+    "account_id": "ACC-0052",
+    "account_name": "Famille Dumont",
+    "account_type": "residential",
+    "first_name": "Bernard",
+    "last_name": "Dumont",
+    "email": "bernard.dumont@mail.example",
+    "phone": "+32 2 354 92 18",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Drève des Chasseurs 12",
+      "postal_code": "1410",
+      "city": "Waterloo",
+      "region": "Wallonia"
+    },
+    "customer_since": "2021-07-12"
+  },
+  {
+    "id": "CUST-0055",
+    "account_id": "ACC-0053",
+    "account_name": "Familie De Backer",
+    "account_type": "residential",
+    "first_name": "Kevin",
+    "last_name": "De Backer",
+    "email": "kevin.debacker@inbox.example",
+    "phone": "+32 499 24 57 16",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Zelebaan 143",
+      "postal_code": "9160",
+      "city": "Lokeren",
+      "region": "Flanders"
+    },
+    "customer_since": "2020-10-04"
+  },
+  {
+    "id": "CUST-0056",
+    "account_id": "ACC-0054",
+    "account_name": "Brightdesk Coworking",
+    "account_type": "business",
+    "first_name": "Sam",
+    "last_name": "Patel",
+    "email": "sam.patel@brightdesk.example",
+    "phone": "+32 2 808 41 75",
+    "language": "en",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Rue Royale 150",
+      "postal_code": "1000",
+      "city": "Bruxelles",
+      "region": "Brussels"
+    },
+    "customer_since": "2023-01-07"
+  },
+  {
+    "id": "CUST-0057",
+    "account_id": "ACC-0055",
+    "account_name": "Famille Diallo",
+    "account_type": "residential",
+    "first_name": "Amina",
+    "last_name": "Diallo",
+    "email": "amina.diallo@courrier.example",
+    "phone": "+32 465 30 92 48",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Avenue Émile Bockstael 207",
+      "postal_code": "1020",
+      "city": "Bruxelles",
+      "region": "Brussels"
+    },
+    "customer_since": "2020-03-20"
+  },
+  {
+    "id": "CUST-0058",
+    "account_id": "ACC-0056",
+    "account_name": "Familie Aerts",
+    "account_type": "residential",
+    "first_name": "Femke",
+    "last_name": "Aerts",
+    "email": "femke.aerts@vlaamsmail.example",
+    "phone": "+32 491 15 82 67",
+    "language": "nl",
+    "vulnerable": true,
+    "vulnerable_note": "newborn baby (born November 2026)",
+    "address": {
+      "street": "Schaffensestraat 28",
+      "postal_code": "3290",
+      "city": "Diest",
+      "region": "Flanders"
+    },
+    "customer_since": "2018-08-09"
+  },
+  {
+    "id": "CUST-0059",
+    "account_id": "ACC-0057",
+    "account_name": "Garage Van Hecke",
+    "account_type": "business",
+    "first_name": "Patrick",
+    "last_name": "Van Hecke",
+    "email": "patrick@garagevanhecke.example",
+    "phone": "+32 9 348 75 20",
+    "language": "nl",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Industrieweg 14",
+      "postal_code": "9160",
+      "city": "Lokeren",
+      "region": "Flanders"
+    },
+    "customer_since": "2017-01-04"
+  },
+  {
+    "id": "CUST-0060",
+    "account_id": "ACC-0058",
+    "account_name": "Famille Noël",
+    "account_type": "residential",
+    "first_name": "Grégoire",
+    "last_name": "Noël",
+    "email": "gregoire.noel@courrier.example",
+    "phone": "+32 2 731 58 46",
+    "language": "fr",
+    "vulnerable": false,
+    "vulnerable_note": null,
+    "address": {
+      "street": "Avenue de la Fauconnerie 9",
+      "postal_code": "1950",
+      "city": "Kraainem",
+      "region": "Flanders"
+    },
+    "customer_since": "2022-05-24"
+  }
+]

@@ -1,0 +1,422 @@
+[
+  {
+    "id": "TCK-00001",
+    "contact_id": "CUST-0058",
+    "account_id": "ACC-0056",
+    "created_at": "2025-02-03T13:00:00+01:00",
+    "subject": "Offerte vervanging ketel",
+    "category": "quote_request",
+    "status": "closed",
+    "summary": "Offerte voor Noordwind Aqua 9 ter vervanging van Ardenne Combi 28 aanvaard."
+  },
+  {
+    "id": "TCK-00002",
+    "contact_id": "CUST-0053",
+    "account_id": "ACC-0051",
+    "created_at": "2025-10-07T10:00:00+02:00",
+    "subject": "Offerte warmtepomp",
+    "category": "quote_request",
+    "status": "closed",
+    "summary": "Offerte opgemaakt en aanvaard. Installatie Noordwind Aqua 9 gepland in september."
+  },
+  {
+    "id": "TCK-00003",
+    "contact_id": "CUST-0036",
+    "account_id": "ACC-0035",
+    "created_at": "2025-11-04T10:30:00+01:00",
+    "subject": "Entretien annuel",
+    "category": "maintenance_booking",
+    "status": "closed",
+    "summary": "Entretien annuel de la chaudière effectué. Cliente malentendante: préfère être contactée par écrit ou via sa fille."
+  },
+  {
+    "id": "TCK-00004",
+    "contact_id": "CUST-0015",
+    "account_id": "ACC-0014",
+    "created_at": "2025-12-09T08:14:00+01:00",
+    "subject": "Ketel valt uit",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "Ardenne Condensa 24 in storing (F29). Technieker ter plaatse op dezelfde dag, thermokoppel gereinigd. Klant is 84 en woont alleen: prioriteit gegeven."
+  },
+  {
+    "id": "TCK-00005",
+    "contact_id": "CUST-0044",
+    "account_id": "ACC-0042",
+    "created_at": "2026-01-12T07:58:00+01:00",
+    "subject": "Geen verwarming",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "Noordwind Aqua 6 E47: filter verstopt. Technieker binnen 4 uur ter plaatse (zuurstofconcentrator in huis). Opgelost."
+  },
+  {
+    "id": "TCK-00006",
+    "contact_id": "CUST-0011",
+    "account_id": "ACC-0011",
+    "created_at": "2026-01-19T06:55:00+01:00",
+    "subject": "Ketel bakkerij valt uit",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "Ardenne Condensa 30 F22: lek aan vulkraan hersteld."
+  },
+  {
+    "id": "TCK-00007",
+    "contact_id": "CUST-0049",
+    "account_id": "ACC-0047",
+    "created_at": "2026-01-26T08:10:00+01:00",
+    "subject": "Warmtepomp maakt geluid",
+    "category": "general_question",
+    "status": "closed",
+    "summary": "Klant vroeg naar ontdooigeluid. Uitleg gegeven."
+  },
+  {
+    "id": "TCK-00008",
+    "contact_id": "CUST-0013",
+    "account_id": "ACC-0012",
+    "created_at": "2026-02-11T18:40:00+01:00",
+    "subject": "Module CO",
+    "category": "general_question",
+    "status": "closed",
+    "summary": "Question sur le module CO optionnel de la chaudière Combi 28. Module installé lors de la visite suivante."
+  },
+  {
+    "id": "TCK-00009",
+    "contact_id": "CUST-0007",
+    "account_id": "ACC-0007",
+    "created_at": "2026-02-17T14:05:00+01:00",
+    "subject": "Annual service heat pump and ventilation",
+    "category": "maintenance_booking",
+    "status": "closed",
+    "summary": "Annual service of Noordwind Aqua 9 and Polderlucht D300 done. Customer advised to replace ventilation filters every 6 months."
+  },
+  {
+    "id": "TCK-00010",
+    "contact_id": "CUST-0001",
+    "account_id": "ACC-0001",
+    "created_at": "2026-03-02T09:40:00+01:00",
+    "subject": "Jaarlijks onderhoud warmtepomp",
+    "category": "maintenance_booking",
+    "status": "closed",
+    "summary": "Jaarlijks onderhoud uitgevoerd op Noordwind Aqua 9 en Polderlucht D300. Geen opmerkingen."
+  },
+  {
+    "id": "TCK-00011",
+    "contact_id": "CUST-0009",
+    "account_id": "ACC-0009",
+    "created_at": "2026-03-03T09:20:00+01:00",
+    "subject": "Facture entretien",
+    "category": "invoice_billing",
+    "status": "closed",
+    "summary": "Le client a demandé un duplicata de facture. Envoyé via le portail client."
+  },
+  {
+    "id": "TCK-00012",
+    "contact_id": "CUST-0056",
+    "account_id": "ACC-0054",
+    "created_at": "2026-03-09T10:20:00+01:00",
+    "subject": "Ventilation filters",
+    "category": "general_question",
+    "status": "closed",
+    "summary": "Customer asked where to buy original Polderlucht filters. Sent info."
+  },
+  {
+    "id": "TCK-00013",
+    "contact_id": "CUST-0023",
+    "account_id": "ACC-0022",
+    "created_at": "2026-03-20T11:22:00+01:00",
+    "subject": "Vraag over premies",
+    "category": "general_question",
+    "status": "closed",
+    "summary": "Klant vroeg naar premies voor warmtepompen. Algemene info en link naar overheidswebsite bezorgd."
+  },
+  {
+    "id": "TCK-00014",
+    "contact_id": "CUST-0029",
+    "account_id": "ACC-0028",
+    "created_at": "2026-04-08T16:10:00+02:00",
+    "subject": "Question about invoice",
+    "category": "invoice_billing",
+    "status": "closed",
+    "summary": "Customer asked for structured communication for INV-2026-00198. Answered with payment details."
+  },
+  {
+    "id": "TCK-00015",
+    "contact_id": "CUST-0021",
+    "account_id": "ACC-0020",
+    "created_at": "2026-05-06T10:00:00+02:00",
+    "subject": "Onderhoud geo-warmtepomp",
+    "category": "maintenance_booking",
+    "status": "closed",
+    "summary": "Jaarlijks onderhoud Noordwind Geo 10 en Polderlucht D450 uitgevoerd."
+  },
+  {
+    "id": "TCK-00016",
+    "contact_id": "CUST-0032",
+    "account_id": "ACC-0031",
+    "created_at": "2026-05-28T12:00:00+02:00",
+    "subject": "Onderhoud praktijk",
+    "category": "maintenance_booking",
+    "status": "closed",
+    "summary": "Onderhoud warmtepomp en ventilatie uitgevoerd buiten de consultatie-uren."
+  },
+  {
+    "id": "TCK-00017",
+    "contact_id": "CUST-0034",
+    "account_id": "ACC-0033",
+    "created_at": "2026-06-02T13:30:00+02:00",
+    "subject": "Demande de contrat d'entretien",
+    "category": "general_question",
+    "status": "closed",
+    "summary": "Le client s'est renseigné sur les contrats basic et premium. Pas de suite pour l'instant."
+  },
+  {
+    "id": "TCK-00018",
+    "contact_id": "CUST-0047",
+    "account_id": "ACC-0045",
+    "created_at": "2026-06-16T15:30:00+02:00",
+    "subject": "Ventilatie café",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "Polderlucht C200 P5: ventilator gereinigd, opnieuw werkend."
+  },
+  {
+    "id": "TCK-00019",
+    "contact_id": "CUST-0052",
+    "account_id": "ACC-0050",
+    "created_at": "2026-07-14T10:45:00+02:00",
+    "subject": "Plus d'eau chaude",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "Noordwind Aqua 6 E52 (circulateur bloqué). Pompe débloquée lors de la visite du 17/07. Facturé hors contrat."
+  },
+  {
+    "id": "TCK-00020",
+    "contact_id": "CUST-0060",
+    "account_id": "ACC-0058",
+    "created_at": "2026-08-25T11:45:00+02:00",
+    "subject": "Bruit pompe à chaleur",
+    "category": "general_question",
+    "status": "closed",
+    "summary": "Question sur le bruit pendant le dégivrage. Expliqué que c'est normal."
+  },
+  {
+    "id": "TCK-00021",
+    "contact_id": "CUST-0054",
+    "account_id": "ACC-0052",
+    "created_at": "2026-09-08T09:30:00+02:00",
+    "subject": "Entretien chaudière et ventilation",
+    "category": "maintenance_booking",
+    "status": "closed",
+    "summary": "Entretien annuel effectué. Filtres de ventilation remplacés."
+  },
+  {
+    "id": "TCK-00022",
+    "contact_id": "CUST-0003",
+    "account_id": "ACC-0003",
+    "created_at": "2026-09-14T15:00:00+02:00",
+    "subject": "Entretien annuel",
+    "category": "maintenance_booking",
+    "status": "closed",
+    "summary": "Entretien annuel Combi 28 effectué."
+  },
+  {
+    "id": "TCK-00023",
+    "contact_id": "CUST-0038",
+    "account_id": "ACC-0037",
+    "created_at": "2026-09-22T11:15:00+02:00",
+    "subject": "Outdoor unit noise",
+    "category": "complaint",
+    "status": "closed",
+    "summary": "Customer complained about humming noise of the Noordwind Aqua 9 outdoor unit. Anti-vibration feet adjusted."
+  },
+  {
+    "id": "TCK-00024",
+    "contact_id": "CUST-0019",
+    "account_id": "ACC-0018",
+    "created_at": "2026-10-01T08:40:00+02:00",
+    "subject": "Onderhoud warmtepomp",
+    "category": "maintenance_booking",
+    "status": "closed",
+    "summary": "Jaarlijks onderhoud Noordwind Aqua 9 en Polderlucht D300 uitgevoerd."
+  },
+  {
+    "id": "TCK-00025",
+    "contact_id": "CUST-0014",
+    "account_id": "ACC-0013",
+    "created_at": "2026-10-15T08:20:00+02:00",
+    "subject": "Warmtepomp in storing",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "Noordwind Aqua 12 E12. Druk bijgevuld en ventiel vrijgemaakt. Opgelost."
+  },
+  {
+    "id": "TCK-00026",
+    "contact_id": "CUST-0022",
+    "account_id": "ACC-0021",
+    "created_at": "2026-10-20T11:00:00+02:00",
+    "subject": "Facture pièces chaudière",
+    "category": "invoice_billing",
+    "status": "closed",
+    "summary": "Question sur la facture de remplacement d'une électrode. Réglé."
+  },
+  {
+    "id": "TCK-00027",
+    "contact_id": "CUST-0038",
+    "account_id": "ACC-0037",
+    "created_at": "2026-10-27T09:40:00+01:00",
+    "subject": "Noise again after repair",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "Fan bearing noise on outdoor unit. Fan motor replaced under warranty."
+  },
+  {
+    "id": "TCK-00028",
+    "contact_id": "CUST-0014",
+    "account_id": "ACC-0013",
+    "created_at": "2026-11-05T19:02:00+01:00",
+    "subject": "Opnieuw E12",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "Opnieuw E12 op Noordwind Aqua 12. Expansievat gecontroleerd en bijgeregeld."
+  },
+  {
+    "id": "TCK-00029",
+    "contact_id": "CUST-0004",
+    "account_id": "ACC-0004",
+    "created_at": "2026-11-10T15:12:00+01:00",
+    "subject": "Offerte vervanging ketel door warmtepomp",
+    "category": "quote_request",
+    "status": "open",
+    "summary": "Klant wil oude Ardenne Condensa 24 vervangen door een warmtepomp. Plaatsbezoek nog in te plannen door verkoop."
+  },
+  {
+    "id": "TCK-00030",
+    "contact_id": "CUST-0005",
+    "account_id": "ACC-0005",
+    "created_at": "2026-11-18T08:30:00+01:00",
+    "subject": "Chaudière en panne F33",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "Ardenne Condensa 30 F33. Sortie de fumée dégagée (nid). Remise en service."
+  },
+  {
+    "id": "TCK-00031",
+    "contact_id": "CUST-0045",
+    "account_id": "ACC-0043",
+    "created_at": "2026-11-20T14:35:00+01:00",
+    "subject": "Panne pompe à chaleur",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "Noordwind Aqua 12 E47: débitmètre remplacé. Pièce facturée sur INV-2026-01120."
+  },
+  {
+    "id": "TCK-00032",
+    "contact_id": "CUST-0038",
+    "account_id": "ACC-0037",
+    "created_at": "2026-11-20T17:20:00+01:00",
+    "subject": "Heat pump still very loud",
+    "category": "complaint",
+    "status": "open",
+    "summary": "Customer reports the outdoor unit is loud again, especially at night. Customer uses a wheelchair: visit must be planned with him."
+  },
+  {
+    "id": "TCK-00033",
+    "contact_id": "CUST-0003",
+    "account_id": "ACC-0003",
+    "created_at": "2026-11-23T08:20:00+01:00",
+    "subject": "Chaudière en panne - code F22",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "Combi 28 F22, pression 0,4 bar. Installation remise à 1,5 bar et purgée. Aucune fuite visible."
+  },
+  {
+    "id": "TCK-00034",
+    "contact_id": "CUST-0041",
+    "account_id": "ACC-0040",
+    "created_at": "2026-11-24T13:40:00+01:00",
+    "subject": "E52 op hybride warmtepomp",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "Noordwind Hybrid 5 E52: circulatiepomp vervangen. Klant mag garantieaanvraag indienen."
+  },
+  {
+    "id": "TCK-00035",
+    "contact_id": "CUST-0031",
+    "account_id": "ACC-0030",
+    "created_at": "2026-11-27T09:00:00+01:00",
+    "subject": "Entretien annuel",
+    "category": "maintenance_booking",
+    "status": "closed",
+    "summary": "Entretien annuel avec analyse de combustion effectué. Fuite légère constatée à l'échangeur de chaleur, à suivre."
+  },
+  {
+    "id": "TCK-00036",
+    "contact_id": "CUST-0014",
+    "account_id": "ACC-0013",
+    "created_at": "2026-11-28T07:45:00+01:00",
+    "subject": "Derde keer E12 - geen verwarming",
+    "category": "breakdown",
+    "status": "open",
+    "summary": "Derde storing E12 in twee maanden. Wachten op onderdeel (drukschakelaar). Klant ontevreden."
+  },
+  {
+    "id": "TCK-00037",
+    "contact_id": "CUST-0018",
+    "account_id": "ACC-0017",
+    "created_at": "2026-11-30T09:15:00+01:00",
+    "subject": "Boiler not starting",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "Ardenne Condensa 24 F29: ignition electrode cleaned. 45 min on site. Invoiced (no contract)."
+  },
+  {
+    "id": "TCK-00038",
+    "contact_id": "CUST-0027",
+    "account_id": "ACC-0026",
+    "created_at": "2026-11-30T10:10:00+01:00",
+    "subject": "Entretien annuel chaudière",
+    "category": "maintenance_booking",
+    "status": "open",
+    "summary": "Entretien planifié le 14/12 entre 8h et 12h, confirmé par SMS."
+  },
+  {
+    "id": "TCK-00039",
+    "contact_id": "CUST-0003",
+    "account_id": "ACC-0003",
+    "created_at": "2026-12-01T07:35:00+01:00",
+    "subject": "F22 à nouveau",
+    "category": "breakdown",
+    "status": "closed",
+    "summary": "F22 revenu. Soupape de sécurité remplacée, pression stable lors du départ du technicien."
+  },
+  {
+    "id": "TCK-00040",
+    "contact_id": "CUST-0025",
+    "account_id": "ACC-0024",
+    "created_at": "2026-12-01T09:05:00+01:00",
+    "subject": "Foutcode E33 warmtepomp",
+    "category": "breakdown",
+    "status": "open",
+    "summary": "Noordwind Aqua 9 toont E33 (buitenvoeler). Toestel draait op vaste stooklijn. Technieker nog in te plannen."
+  },
+  {
+    "id": "TCK-00041",
+    "contact_id": "CUST-0005",
+    "account_id": "ACC-0005",
+    "created_at": "2026-12-02T07:50:00+01:00",
+    "subject": "F33 à nouveau",
+    "category": "breakdown",
+    "status": "open",
+    "summary": "F33 réapparu. Pressostat d'air à remplacer, pièce commandée."
+  },
+  {
+    "id": "TCK-00042",
+    "contact_id": "CUST-0046",
+    "account_id": "ACC-0044",
+    "created_at": "2026-12-03T08:25:00+01:00",
+    "subject": "Warmtepomp maakt veel lawaai en verwarmt niet",
+    "category": "breakdown",
+    "status": "open",
+    "summary": "Noordwind Aqua 12: technieker stelde compressordefect vast. Back-upweerstand ingeschakeld. Garantie te bekijken."
+  }
+]
