@@ -99,9 +99,9 @@ services:
     build:
       context: .
       dockerfile: docker/web.Dockerfile
-    image: support-triage-web:dev
       args:
         VITE_API_URL: http://localhost:8100  # the browser talks to the API directly
+    image: support-triage-web:dev
     ports:
       - "127.0.0.1:3100:3100"
     depends_on:
