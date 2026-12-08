@@ -15,11 +15,13 @@ A node raises `Park` to stop the workflow without completing (e.g. waiting for a
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import time
 from abc import ABC, abstractmethod
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
+from contextlib import AbstractContextManager
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any, ClassVar, Literal, Protocol
@@ -198,11 +200,18 @@ class StepFailed(Exception):
 
 
 class Workflow[D]:
-    def __init__(self, schema: WorkflowSchema, store: StepStore, max_steps: int = 50) -> None:
+    def __init__(
+        self,
+        schema: WorkflowSchema,
+        store: StepStore,
+        max_steps: int = 50,
+        span_factory: Callable[[str], AbstractContextManager[Any]] | None = None,
+    ) -> None:
         schema.validate()
         self.schema = schema
         self.store = store
         self.max_steps = max_steps
+        self.span_factory = span_factory or (lambda _name: contextlib.nullcontext())
 
     async def run(self, ctx: TaskContext, deps: D) -> WorkflowResult:
         existing = await self.store.load(ctx.run_id)
@@ -237,7 +246,8 @@ class Workflow[D]:
         t0 = time.perf_counter()
         ihash = node.input_hash(ctx)
         try:
-            result = await node.run(ctx, deps)
+            with self.span_factory(node.name):
+                result = await node.run(ctx, deps)
         except Park as park:
             out = park.output.model_dump(mode="json") if park.output is not None else {"reason": park.reason}
             await self.store.save(

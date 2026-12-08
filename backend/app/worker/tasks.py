@@ -1,0 +1,171 @@
+# pyright: reportUntypedFunctionDecorator=false, reportFunctionMemberAccess=false
+"""Celery tasks. Each task runs its async body in a fresh event loop with a NullPool engine."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+from collections.abc import Awaitable, Callable
+from datetime import UTC, datetime, timedelta
+from typing import Any
+
+from sqlalchemy import delete, select
+from sqlalchemy.exc import DBAPIError, OperationalError
+from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker
+
+from app.core.db import make_engine
+from app.core.logging import get_logger
+from app.core.settings import REPO_ROOT, get_settings
+from app.core.tables import InboundEventRow, TicketRow
+from app.llm.gateway import PermanentLlmError, TransientLlmError
+from app.services.runner import TicketLocked, run_ticket
+from app.services.sql_store import SqlSink
+from app.worker.celery_app import celery_app
+from app.workflow.engine import StepFailed
+
+log = get_logger(__name__)
+
+TRANSIENT = (TransientLlmError, TicketLocked, OperationalError, ConnectionError, TimeoutError)
+
+
+def _run[T](fn: Callable[[AsyncEngine], Awaitable[T]]) -> T:
+    async def main() -> T:
+        engine = make_engine(pooled=False)
+        try:
+            return await fn(engine)
+        finally:
+            await engine.dispose()
+
+    return asyncio.run(main())
+
+
+def _unwrap(exc: BaseException) -> BaseException:
+    return exc.cause if isinstance(exc, StepFailed) else exc
+
+
+@celery_app.task(name="app.worker.tasks.ping")
+def ping() -> str:
+    return "pong"
+
+
+@celery_app.task(
+    bind=True,
+    name="app.worker.tasks.triage_ticket",
+    max_retries=5,
+    retry_backoff=True,
+    retry_backoff_max=300,
+    retry_jitter=True,
+)
+def triage_ticket(self: Any, ticket_id: str) -> dict[str, Any]:
+    """Runs (or resumes) the triage workflow. Completed nodes are skipped, so redelivery is safe."""
+    try:
+        out = _run(lambda engine: run_ticket(engine, ticket_id))
+    except Exception as exc:
+        cause = _unwrap(exc)
+        if isinstance(cause, TRANSIENT) or (isinstance(cause, DBAPIError) and cause.connection_invalidated):
+            log.warning(
+                "task.retry", ticket_id=ticket_id, error=repr(cause)[:300], retries=self.request.retries
+            )
+            if self.request.retries >= self.max_retries:
+                _run(lambda engine: _mark_failed(engine, ticket_id, repr(cause)))
+                raise
+            raise self.retry(exc=cause, countdown=None) from cause
+        log.error(
+            "task.failed",
+            ticket_id=ticket_id,
+            error=repr(cause)[:500],
+            permanent=isinstance(cause, PermanentLlmError),
+        )
+        _run(lambda engine: _mark_failed(engine, ticket_id, repr(cause)))
+        raise
+    return {"ticket_id": ticket_id, "status": out.result.status, "executed": out.result.executed}
+
+
+async def _mark_failed(engine: AsyncEngine, ticket_id: str, error: str) -> None:
+    from uuid import UUID
+
+    sink = SqlSink(async_sessionmaker(engine))
+    await sink.update_ticket(UUID(ticket_id), status="failed", error=error[:2000])
+    await sink.publish("ticket.failed", UUID(ticket_id), {})
+
+
+@celery_app.task(name="app.worker.tasks.sla_sweep_task")
+def sla_sweep_task() -> list[str]:
+    from app.services.events import publish_event
+    from app.services.sla import sla_sweep
+
+    async def body(engine: AsyncEngine) -> list[str]:
+        sm = async_sessionmaker(engine, expire_on_commit=False)
+        async with sm() as s:
+            ids = await sla_sweep(s, get_settings(), datetime.now(UTC))
+        for tid in ids:
+            await publish_event("ticket.sla_escalated", {"ticket_id": tid})
+        return ids
+
+    ids = _run(body)
+    if ids:
+        log.info("sla.escalated", count=len(ids))
+    return ids
+
+
+@celery_app.task(name="app.worker.tasks.retention_task")
+def retention_task() -> int:
+    """BR12: delete closed/sent tickets (and their events) older than RETENTION_DAYS."""
+
+    async def body(engine: AsyncEngine) -> int:
+        cutoff = datetime.now(UTC) - timedelta(days=get_settings().retention_days)
+        sm = async_sessionmaker(engine)
+        async with sm() as s:
+            rows = (
+                await s.execute(
+                    select(TicketRow.id, TicketRow.event_id).where(
+                        TicketRow.received_at < cutoff, TicketRow.status.in_(("closed", "sent", "auto_sent"))
+                    )
+                )
+            ).all()
+            if rows:
+                await s.execute(delete(TicketRow).where(TicketRow.id.in_([r.id for r in rows])))
+                await s.execute(
+                    delete(InboundEventRow).where(InboundEventRow.id.in_([r.event_id for r in rows]))
+                )
+            await s.commit()
+            return len(rows)
+
+    return _run(body)
+
+
+@celery_app.task(name="app.worker.tasks.ingest_demo_email")
+def ingest_demo_email(raw: dict[str, Any]) -> str:
+    from app.domain.models import InboundEmail
+    from app.services.ingest import ingest_email
+
+    async def body(engine: AsyncEngine) -> str:
+        sm = async_sessionmaker(engine, expire_on_commit=False)
+        async with sm() as s:
+            res = await ingest_email(s, InboundEmail.model_validate(raw), source="demo")
+        if res.created:
+            triage_ticket.delay(str(res.ticket_id))
+        return str(res.ticket_id)
+
+    return _run(body)
+
+
+def load_demo_emails() -> list[dict[str, Any]]:
+    path = REPO_ROOT / "data" / "demo_emails.jsonl"
+    return [
+        json.loads(line)["input"] for line in path.read_text(encoding="utf-8").splitlines() if line.strip()
+    ]
+
+
+def schedule_demo(interval_s: float = 2.0, run_tag: str | None = None) -> int:
+    """Play the 20-email demo script: one email every `interval_s` seconds, dated 'now'."""
+    emails = load_demo_emails()
+    tag = run_tag or datetime.now(UTC).strftime("%H%M%S")
+    for i, e in enumerate(emails):
+        e = dict(e)
+        e["received_at"] = (datetime.now(UTC) + timedelta(seconds=i * interval_s)).isoformat()
+        mid = e["message_id"].strip("<>")
+        e["message_id"] = f"<{tag}.{mid}>"
+        e.setdefault("headers", {})["X-Demo-Fixture"] = f"<{mid}>"
+        ingest_demo_email.apply_async(args=[e], countdown=i * interval_s)
+    return len(emails)

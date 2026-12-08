@@ -17,7 +17,7 @@ from app.workflow.agent_node import AgentNode
 from app.workflow.engine import Node, RouterNode, TaskContext
 from app.workflows.triage.deps import TriageDeps
 from app.workflows.triage.fake_reply import fake_reply
-from app.workflows.triage.nodes._common import email, ticket_id
+from app.workflows.triage.nodes._common import email, fixture_id, ticket_id
 from app.workflows.triage.nodes.classify import ClassifyNode, llm_meta
 from app.workflows.triage.nodes.intake import CrmLookupNode, NormaliseNode
 from app.workflows.triage.outputs import (
@@ -156,7 +156,7 @@ class DraftReplyNode(AgentNode[TriageDeps]):
                 "contact": crm.contact.id if crm.contact else None,
             },
             fake=fake,
-            fixture_id=e.message_id,
+            fixture_id=fixture_id(ctx),
             tools=KB_TOOLS,
             deps=deps.kb,
             validator=make_validator(lang, known),

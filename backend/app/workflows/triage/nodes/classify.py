@@ -15,7 +15,7 @@ from app.llm.prompts import load_prompt
 from app.workflow.agent_node import AgentNode
 from app.workflow.engine import RouterNode, TaskContext
 from app.workflows.triage.deps import TriageDeps
-from app.workflows.triage.nodes._common import email, received_at, ticket_id
+from app.workflows.triage.nodes._common import email, fixture_id, received_at, ticket_id
 from app.workflows.triage.nodes.intake import CrmLookupNode, NormaliseNode, SafetyRuleNode
 from app.workflows.triage.outputs import (
     ClassifyOut,
@@ -71,7 +71,6 @@ class ClassifyNode(AgentNode[TriageDeps]):
             "subject": e.subject,
             "body": n.text_for_llm,
             "attachments": [a["filename"] for a in attachments],
-            "received_date": e.received_at[:10],
         }
 
         def fake() -> Classification:
@@ -92,7 +91,7 @@ class ClassifyNode(AgentNode[TriageDeps]):
             user=user,
             cassette_input=cassette_input,
             fake=fake,
-            fixture_id=e.message_id,
+            fixture_id=fixture_id(ctx),
         )
 
     async def audit(self, ctx: TaskContext, deps: TriageDeps, result: LlmResult[Any]) -> None:
