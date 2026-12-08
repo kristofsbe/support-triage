@@ -12,6 +12,7 @@ inputs = st.builds(
     contact_matched=st.booleans(),
     contact_vulnerable=st.booleans(),
     confidence=st.floats(min_value=0, max_value=1),
+    confidence_source=st.sampled_from(["self_reported", "jev"]),
     needs_human=st.booleans(),
     enough_information=st.booleans(),
     promises_action=st.booleans(),
@@ -25,6 +26,7 @@ configs = st.builds(
     DecisionConfig,
     auto_send_categories=st.frozensets(st.sampled_from([c.value for c in Category])),
     threshold=st.floats(min_value=0, max_value=1),
+    jev_threshold=st.floats(min_value=0, max_value=1),
 )
 
 # Each "worsening" makes exactly one more gate fail (or keeps it failing).
@@ -85,7 +87,7 @@ def test_reasons_are_exactly_failing_gates(x: DecisionInput, cfg: DecisionConfig
         expected.add(Reason.unknown_contact)
     elif x.contact_vulnerable:
         expected.add(Reason.vulnerable_contact)
-    if x.confidence < cfg.threshold:
+    if x.confidence < (cfg.jev_threshold if x.confidence_source == "jev" else cfg.threshold):
         expected.add(Reason.low_confidence)
     if x.needs_human:
         expected.add(Reason.needs_human)

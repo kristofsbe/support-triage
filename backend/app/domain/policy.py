@@ -15,8 +15,12 @@ from app.domain.models import Category, Priority
 AUTO_SEND_CATEGORIES: frozenset[str] = frozenset(
     {Category.general_question, Category.maintenance_booking, Category.invoice_billing}
 )
-#: Minimum self-reported model confidence for auto-send. Tune from the eval threshold curve.
+#: Minimum self-reported model confidence for auto-send (used when no Jev probability is available).
 AUTO_SEND_THRESHOLD = 0.85
+#: Minimum Jev probability that the proposed category is correct (gate 4 when the Jev check ran).
+#: Jev answers a yes/no question with a probability instead of a self-report. Starting value; tune it on the
+#: eval calibration table against a pinned Jev version.
+JEV_CATEGORY_THRESHOLD = 0.85
 #: Another open ticket from the same contact within this window sends the email to a human.
 REPEAT_CONTACT_DAYS = 7
 

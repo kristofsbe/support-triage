@@ -115,6 +115,14 @@ class DraftOut(BaseModel):
     skipped: bool = False
 
 
+class VerifyOut(BaseModel):
+    """Jev's probability that the proposed category is right (None when the check did not run)."""
+
+    probability: float | None = None
+    skipped: str | None = None
+    llm: LlmMeta | None = None
+
+
 class DecideOut(BaseModel):
     route: Literal["auto_send", "review"]
     decision: Decision

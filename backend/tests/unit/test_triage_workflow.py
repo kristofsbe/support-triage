@@ -325,3 +325,68 @@ async def test_short_safety_email_uses_rule_language(deps: TriageDeps) -> None:
     await run(deps, p)
     sent = list(deps.mailer.sent.values())  # type: ignore[attr-defined]
     assert sent and "gaskraan" in sent[0].body
+
+
+INVOICE_DRAFT = {
+    "reply": "Beste Jan,\n\nOnze facturen zijn betaalbaar binnen 30 dagen, ook via domiciliëring.\n\nMet vriendelijke groeten,\nHet Calora-team",
+    "language": "nl",
+    "cited_article_ids": ["KB-NL-006"],
+    "promises_action": False,
+    "enough_information": True,
+    "reasoning": "Payment terms from KB-NL-006.",
+}
+
+
+@pytest.mark.parametrize(("jev", "route"), [(0.97, "completed"), (0.40, "parked")])
+async def test_jev_probability_replaces_self_reported_confidence(
+    deps: TriageDeps, crm: JsonCrm, jev: float, route: str
+) -> None:
+    c = contact(crm)
+    p = make_payload(
+        from_email=c.email,
+        subject="Factuur betalen",
+        body="Hoe kan ik mijn factuur betalen met domiciliëring?",
+    )
+    deps.llm.fixtures = FixtureBook(
+        {
+            p["message_id"]: {
+                "classify": confident_invoice(),
+                "draft_reply": INVOICE_DRAFT,
+                "verify_classification": {"correct": jev},
+            }
+        }
+    )
+    res = await run(deps, p)
+    assert res.status == route
+    t = ticket(deps, p)
+    assert t["reasons"] == ([] if jev > 0.9 else ["low_confidence"])  # self-reported was 0.95 either way
+
+
+async def test_jev_skipped_for_categories_that_never_auto_send(deps: TriageDeps, crm: JsonCrm) -> None:
+    p = make_payload(from_email=contact(crm).email, subject="E47", body="Onze warmtepomp geeft E47.")
+    before = len(deps.llm.calls)
+    wf = Workflow(TRIAGE_SCHEMA, MemoryStepStore())
+    ctx = TaskContext(run_id=p["ticket_id"], payload=p)
+    await wf.run(ctx, deps)
+    assert ctx.outputs["verify_classification"]["skipped"] == "category never auto-sends"
+    assert [x.prompt_name for x in deps.llm.calls[before:]] == ["classify", "draft_reply"]
+
+
+async def test_jev_without_key_falls_back_to_self_reported(deps: TriageDeps, crm: JsonCrm) -> None:
+    from app.triage.nodes.reply import VerifyClassificationNode
+    from app.triage.outputs import VerifyOut
+
+    c = contact(crm)
+    p = make_payload(from_email=c.email, subject="Factuur", body="Hoe betaal ik mijn factuur?")
+    deps.llm.fixtures = FixtureBook(
+        {p["message_id"]: {"classify": confident_invoice(), "draft_reply": INVOICE_DRAFT}}
+    )
+    ctx = TaskContext(run_id=p["ticket_id"], payload=p)
+    await Workflow(TRIAGE_SCHEMA, MemoryStepStore()).run(ctx, deps)
+    # in fake mode without a Jev fixture the check yields no probability → gate 4 used the self-report
+    assert ctx.outputs["decide"]["inputs"]["confidence_source"] == "self_reported"
+    # in live mode without TYPESAFE_API_KEY the node doesn't call the model at all
+    deps.llm.mode = "live"
+    deps.settings.typesafe_api_key = None
+    out = await VerifyClassificationNode().run(ctx, deps)
+    assert isinstance(out, VerifyOut) and out.skipped == "no TYPESAFE_API_KEY"

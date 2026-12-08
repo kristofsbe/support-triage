@@ -258,7 +258,9 @@ class LlmGateway:
         model = self.model_factory(call.model)
         output_mode = self.settings.llm_output_mode
         output_spec: Any = (
-            NativeOutput(call.output_type)
+            call.output_type  # a decision model (Jev) answers the output fields as typed questions
+            if call.model.startswith("typesafe:")
+            else NativeOutput(call.output_type)
             if output_mode == "native"
             else ToolOutput(call.output_type)
             if output_mode == "tool"
@@ -323,6 +325,8 @@ class LlmGateway:
 
     # ------------------------------------------------------------------ helpers
     def _settings_for(self, call: LlmCall[Any]) -> dict[str, Any]:
+        if call.model.startswith("typesafe:"):
+            return dict(call.model_settings)
         s: dict[str, Any] = {"max_tokens": 4096}
         if call.model.startswith("anthropic:"):
             s["anthropic_effort"] = "low" if "haiku" in call.model else "medium"
@@ -366,6 +370,20 @@ class LlmGateway:
                 api_key=key.get_secret_value(), max_retries=0, timeout=self.settings.llm_timeout_s
             )
             return AnthropicModel(name, provider=AnthropicProvider(anthropic_client=client))
+        if provider == "typesafe":
+            from pydantic_ai.models.typesafe import TypeSafeModel
+            from pydantic_ai.providers.typesafe import TypeSafeProvider
+            from typesafe_sdk import AsyncTypeSafeClient, RetryPolicy
+
+            key = self.settings.typesafe_api_key
+            if key is None:
+                raise PermanentLlmError("TYPESAFE_API_KEY is not set")
+            client = AsyncTypeSafeClient(
+                api_key=key.get_secret_value(),
+                retry=RetryPolicy(max_retries=0),  # retries live in Celery (NF3)
+                timeout=self.settings.llm_timeout_s,
+            )
+            return TypeSafeModel(name, provider=TypeSafeProvider(typesafe_client=client))
         if provider == "test":
             from pydantic_ai.models.test import TestModel
 

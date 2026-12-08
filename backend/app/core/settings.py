@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     anthropic_api_key: SecretStr | None = None
     classify_model: str = "anthropic:claude-haiku-5-5"
     reply_model: str = "anthropic:claude-sonnet-5-5"
+    # Jev (TypeSafe) checks the proposed category with a calibrated probability; off when no key is set
+    typesafe_api_key: SecretStr | None = None
+    verify_model: str = "typesafe:jev-latest"
     judge_model: str = "anthropic:claude-sonnet-5-5"
     cassette_dir: Path = REPO_ROOT / "cassettes"
     cassette_sets: list[str] = Field(default_factory=lambda: ["recorded", "synthetic"])

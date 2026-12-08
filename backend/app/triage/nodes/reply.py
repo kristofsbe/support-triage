@@ -9,9 +9,10 @@ from typing import Any, ClassVar, Literal
 
 from pydantic import BaseModel
 
+from app.core.logging import get_logger
 from app.domain.decide import DecisionInput, decide
-from app.domain.models import DraftReply, ReplyLanguage, Route
-from app.domain.policy import AUTO_SEND_THRESHOLD, output_trusted
+from app.domain.models import CategoryCheck, DraftReply, ReplyLanguage, Route
+from app.domain.policy import AUTO_SEND_CATEGORIES, AUTO_SEND_THRESHOLD, UNTRUSTED_SOURCES, output_trusted
 from app.domain.promise_check import check_promises, mentions_ai
 from app.engine.agent_node import AgentNode
 from app.engine.workflow import Node, RouterNode, TaskContext
@@ -29,8 +30,11 @@ from app.triage.outputs import (
     DraftOut,
     NormaliseOut,
     RetrieveOut,
+    VerifyOut,
 )
 from app.triage.paths import PROMPTS_DIR
+
+log = get_logger(__name__)
 
 LANG_NAMES = {"nl": "Dutch (Flemish)", "fr": "French", "en": "English"}
 
@@ -159,6 +163,59 @@ class DraftReplyNode(AgentNode[TriageDeps]):
         return out
 
 
+class VerifyClassificationNode(AgentNode[TriageDeps]):
+    """Jev (TypeSafe) answers one yes/no question — "is the proposed category correct?" — with a probability.
+
+    Gate 4 used to rely on the classifier's self-reported confidence; when this check ran, its probability
+    replaces that number and code applies `JEV_CATEGORY_THRESHOLD`. It only runs for categories that could be
+    auto-sent at all. Without a TYPESAFE_API_KEY (live/record) or when disabled, it is skipped and gate 4
+    falls back to the self-reported confidence."""
+
+    name = "verify_classification"
+
+    async def run(self, ctx: TaskContext, deps: TriageDeps) -> BaseModel:
+        c = ctx.require(ClassifyNode, ClassifyOut)
+        if not deps.use_jev:
+            return VerifyOut(skipped="disabled")
+        if c.category.value not in AUTO_SEND_CATEGORIES:
+            return VerifyOut(skipped="category never auto-sends")
+        if deps.llm.mode in ("live", "record") and deps.settings.typesafe_api_key is None:
+            log.warning(
+                "jev.skipped", reason="TYPESAFE_API_KEY not set; gate 4 uses self-reported confidence"
+            )
+            return VerifyOut(skipped="no TYPESAFE_API_KEY")
+        return await super().run(ctx, deps)
+
+    async def build_call(self, ctx: TaskContext, deps: TriageDeps) -> LlmCall[Any]:
+        c = ctx.require(ClassifyNode, ClassifyOut)
+        n = ctx.require(NormaliseNode, NormaliseOut)
+        prompt = load_prompt(PROMPTS_DIR / "verify_classification.j2")
+        subject = subject_for_llm(ctx, deps)
+        system, user = prompt.render(category=c.category.value, subject=subject, body=n.text_for_llm)
+        return LlmCall(
+            node=self.name,
+            prompt=prompt,
+            model=deps.settings.verify_model,
+            output_type=CategoryCheck,
+            system=system,
+            user=user,
+            cassette_input={"subject": subject, "body": n.text_for_llm, "category": c.category.value},
+            # no heuristic stand-in for a calibrated probability: the fake echoes the self-report, and its
+            # `fake` source makes handle() ignore it, so gate 4 falls back to the self-reported confidence
+            fake=lambda: CategoryCheck(correct=c.raw.confidence),
+            fixture_id=fixture_id(ctx),
+        )
+
+    async def audit(self, ctx: TaskContext, deps: TriageDeps, result: LlmResult[Any]) -> None:
+        await deps.sink.record_ai_call(ticket_id(ctx), self.name, result)
+
+    async def handle(self, ctx: TaskContext, deps: TriageDeps, result: LlmResult[Any]) -> BaseModel:
+        check: CategoryCheck = result.output
+        if result.source in UNTRUSTED_SOURCES:
+            return VerifyOut(skipped=f"no Jev answer ({result.source})", llm=llm_meta(result))
+        return VerifyOut(probability=check.correct, llm=llm_meta(result))
+
+
 class DecideNode(RouterNode[TriageDeps]):
     name = "decide"
     routes: ClassVar = {"auto_send": "crm_write", "review": "review"}
@@ -168,6 +225,8 @@ class DecideNode(RouterNode[TriageDeps]):
         c = ctx.require(ClassifyNode, ClassifyOut)
         crm = ctx.require(CrmLookupNode, CrmLookupOut)
         d = ctx.require(DraftReplyNode, DraftOut)
+        v = ctx.get(VerifyClassificationNode, VerifyOut)
+        jev = v.probability if v and v.probability is not None else None
         draft = d.draft
         contact = crm.context.contact
         x = DecisionInput(
@@ -176,7 +235,8 @@ class DecideNode(RouterNode[TriageDeps]):
             safety_model="model" in c.safety_sources,
             contact_matched=crm.context.matched,
             contact_vulnerable=bool(contact and contact.vulnerable),
-            confidence=c.raw.confidence,
+            confidence=jev if jev is not None else c.raw.confidence,
+            confidence_source="jev" if jev is not None else "self_reported",
             needs_human=c.raw.needs_human,
             enough_information=bool(draft and draft.enough_information),
             promises_action=bool(draft is None or draft.promises_action),
@@ -185,7 +245,12 @@ class DecideNode(RouterNode[TriageDeps]):
             has_attachments=bool(e.attachments),
             open_recent_tickets=len(crm.open_recent_ids),
             output_trusted=output_trusted(
-                [c.llm.source, d.llm.source if d.llm else None], demo_mode=deps.settings.demo_mode
+                [
+                    c.llm.source,
+                    d.llm.source if d.llm else None,
+                    v.llm.source if jev is not None and v and v.llm else None,
+                ],
+                demo_mode=deps.settings.demo_mode,
             ),
         )
         decision = decide(x)

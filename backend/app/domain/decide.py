@@ -7,11 +7,12 @@ every gate passes, otherwise `review` with one reason code per failing gate.
 from __future__ import annotations
 
 from enum import StrEnum
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
 from app.domain.models import Category, Route
-from app.domain.policy import AUTO_SEND_CATEGORIES, AUTO_SEND_THRESHOLD
+from app.domain.policy import AUTO_SEND_CATEGORIES, AUTO_SEND_THRESHOLD, JEV_CATEGORY_THRESHOLD
 
 
 class Reason(StrEnum):
@@ -46,6 +47,8 @@ class DecisionInput(BaseModel):
     contact_matched: bool = False
     contact_vulnerable: bool = False
     confidence: float = Field(default=0.0, ge=0, le=1)
+    #: where `confidence` comes from: the classifier's self-report, or Jev's probability that the category is right
+    confidence_source: Literal["self_reported", "jev"] = "self_reported"
     needs_human: bool = True
     enough_information: bool = False
     promises_action: bool = True
@@ -63,6 +66,7 @@ class DecisionConfig(BaseModel):
 
     auto_send_categories: frozenset[str] = AUTO_SEND_CATEGORIES
     threshold: float = Field(default=AUTO_SEND_THRESHOLD, ge=0, le=1)
+    jev_threshold: float = Field(default=JEV_CATEGORY_THRESHOLD, ge=0, le=1)
 
 
 class Decision(BaseModel):
@@ -81,7 +85,7 @@ def failing_gates(x: DecisionInput, cfg: DecisionConfig) -> list[Reason]:
         r.append(Reason.unknown_contact)
     elif x.contact_vulnerable:
         r.append(Reason.vulnerable_contact)
-    if x.confidence < cfg.threshold:
+    if x.confidence < (cfg.jev_threshold if x.confidence_source == "jev" else cfg.threshold):
         r.append(Reason.low_confidence)
     if x.needs_human:
         r.append(Reason.needs_human)

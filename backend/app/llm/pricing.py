@@ -20,6 +20,8 @@ PRICES: dict[str, Price] = {
     "claude-haiku-5-5": Price(input=0.10, output=0.50, cache_read=0.01, cache_write=0.125),
     "claude-sonnet-5-5": Price(input=2.00, output=10.00, cache_read=0.10, cache_write=2.50),
     "claude-opus-5-5": Price(input=4.00, output=20.00, cache_read=0.20, cache_write=5.00),
+    # TypeSafe Jev (decision model): input tokens only (genai-prices, 2026-12-08)
+    "jev": Price(input=0.042, output=0.0, cache_read=0.0, cache_write=0.0),
 }
 
 USD_TO_EUR = 0.92
@@ -33,7 +35,8 @@ def model_key(model: str) -> str:
 def cost_usd(
     model: str, input_tokens: int, output_tokens: int, cache_read: int = 0, cache_write: int = 0
 ) -> float:
-    p = PRICES.get(model_key(model))
+    key = model_key(model)
+    p = PRICES.get("jev" if key.startswith("jev") else key)
     if p is None:
         return 0.0
     uncached = max(input_tokens - cache_read - cache_write, 0)

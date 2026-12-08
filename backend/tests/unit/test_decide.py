@@ -66,3 +66,10 @@ def test_warranty_with_attachment_hint() -> None:
     d = decide(good(category=Category.warranty_claim, has_attachments=True))
     assert Hint.handoff_claim_intake in d.hints
     assert d.route == Route.review
+
+
+def test_jev_probability_uses_its_own_threshold() -> None:
+    cfg = DecisionConfig(threshold=0.85, jev_threshold=0.7)
+    assert decide(good(confidence=0.75, confidence_source="jev"), cfg).route == Route.auto_send
+    assert decide(good(confidence=0.75), cfg).route == Route.review  # self-reported needs 0.85
+    assert decide(good(confidence=0.6, confidence_source="jev"), cfg).reasons == [Reason.low_confidence]

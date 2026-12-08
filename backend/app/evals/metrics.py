@@ -172,7 +172,10 @@ def compute(
     curve = []
     for i in range(50, 100):
         t = i / 100
-        cfg = DecisionConfig(threshold=t, **({"auto_send_categories": categories} if categories else {}))
+        # one curve over whichever confidence gate 4 used (self-reported, or Jev's probability)
+        cfg = DecisionConfig(threshold=t, jev_threshold=t)
+        if categories:
+            cfg = cfg.model_copy(update={"auto_send_categories": categories})
         auto = []
         for r in ok:
             if r.decision_inputs is not None and decide(r.decision_inputs, cfg).route == Route.auto_send:

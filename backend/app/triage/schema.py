@@ -13,7 +13,7 @@ from app.triage.nodes.outbound import (
     SafetyTemplateNode,
     SendReplyNode,
 )
-from app.triage.nodes.reply import DecideNode, DraftReplyNode, RetrieveNode
+from app.triage.nodes.reply import DecideNode, DraftReplyNode, RetrieveNode, VerifyClassificationNode
 
 _NODES = [
     GuardNode(),
@@ -27,6 +27,7 @@ _NODES = [
     EscalateNode(),
     RetrieveNode(),
     DraftReplyNode(),
+    VerifyClassificationNode(),
     DecideNode(),
     ReviewNode(),
     CrmWriteNode(),
@@ -44,7 +45,8 @@ TRIAGE_SCHEMA = WorkflowSchema(
         "safety_template": "escalate",
         "escalate": "review",
         "retrieve": "draft_reply",
-        "draft_reply": "decide",
+        "draft_reply": "verify_classification",
+        "verify_classification": "decide",
         "send_reply": None,
         "close": None,
     },

@@ -253,3 +253,54 @@ async def test_output_modes_build(tmp_path: Path) -> None:
             s, mode="live", fixtures=FixtureBook(), model_factory=lambda _m: FunctionModel(fn)
         ).run(call())
         assert r.output.category == out.category, mode
+
+
+async def test_typesafe_jev_returns_a_probability(tmp_path: Path) -> None:
+    """The real TypeSafeModel mapping, with only the SDK's HTTP call stubbed: a bounded float field comes back
+    as Jev's raw probability, retries are off in the SDK client, and cost is computed from input tokens."""
+    from types import SimpleNamespace
+
+    from pydantic_ai.models.typesafe import TypeSafeModel
+    from pydantic_ai.providers.typesafe import TypeSafeProvider
+    from typesafe_sdk import NoulAnswer
+
+    from app.domain.models import CategoryCheck
+
+    seen: dict[str, object] = {}
+
+    class StubClient:
+        _config = SimpleNamespace(base_url="https://stub.invalid")
+
+        async def system_one(self, state, questions, **kw):  # type: ignore[no-untyped-def]
+            seen["questions"] = questions
+            return SimpleNamespace(
+                answers={k: NoulAnswer(noul=0.37) for k in questions},
+                model="jev-1.13.0",
+                usage=SimpleNamespace(input_tokens=1000, output_tokens=0),
+                request_id="r1",
+            )
+
+    prompt = load_prompt(PROMPTS_DIR / "verify_classification.j2")
+    system, user = prompt.render(category="invoice_billing", subject="Factuur", body="Hoe betaal ik?")
+    gw = LlmGateway(
+        settings(tmp_path),
+        mode="live",
+        fixtures=FixtureBook(),
+        model_factory=lambda _m: TypeSafeModel(
+            "jev-latest", provider=TypeSafeProvider(typesafe_client=StubClient())
+        ),  # type: ignore[arg-type]
+    )
+    c: LlmCall[CategoryCheck] = LlmCall(
+        node="verify_classification",
+        prompt=prompt,
+        model="typesafe:jev-latest",
+        output_type=CategoryCheck,
+        system=system,
+        user=user,
+        cassette_input={"x": 1},
+        fake=lambda: CategoryCheck(correct=0.0),
+    )
+    r = await gw.run(c)
+    assert r.output.correct == pytest.approx(0.37)
+    assert list(seen["questions"]) == ["correct"]  # type: ignore[call-overload]
+    assert r.cost_usd == pytest.approx(1000 * 0.042 / 1_000_000)

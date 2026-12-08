@@ -127,6 +127,14 @@ class Classification(BaseModel):
     missing_info: list[str] = Field(default_factory=list)
 
 
+class CategoryCheck(BaseModel):
+    """Check one triage decision for a customer support email."""
+
+    correct: float = Field(
+        ge=0, le=1, description="Is the proposed category the correct category for this email?"
+    )
+
+
 class DraftReply(BaseModel):
     reply: str = Field(description="The reply to the customer, in the customer's language")
     language: ReplyLanguage
