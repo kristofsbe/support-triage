@@ -72,7 +72,6 @@ function makeItems(): Item[] {
 					setup: "rules",
 					report: "2026-12-08-rules",
 					llm_mode: "none (rules)",
-					synthetic: true,
 					category: "complaint",
 					priority: "high",
 					language: "nl",
@@ -325,8 +324,7 @@ test("labels: predictions highlight disagreements live against the form", async 
 	await expect(item(page, "eval-901").getByTestId("label-item-disagree")).toBeVisible();
 	await expect(item(page, "eval-902").getByTestId("label-item-disagree")).toHaveCount(0);
 
-	const panel = page.getByTestId("predictions-panel");
-	await expect(panel.getByTestId("prediction-synthetic")).toBeVisible();
+	await expect(page.getByTestId("predictions-panel")).toBeVisible();
 	const cat = page.getByTestId("pred-rules-category");
 	await expect(cat).toHaveAttribute("data-disagree", "true");
 	await expect(cat).toContainText("Complaint");

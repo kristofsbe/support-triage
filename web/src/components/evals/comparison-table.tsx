@@ -2,7 +2,6 @@ import type { EvalReport } from "#/api/types";
 import { formatMs, formatPct, formatUsd } from "#/lib/format";
 import { SETUP_LABELS } from "#/lib/labels";
 import { cn } from "#/lib/utils";
-import { SyntheticBadge } from "./synthetic-badge";
 
 const th =
 	"h-8 whitespace-nowrap px-3 text-right text-[11px] font-medium uppercase tracking-wide text-muted-foreground";
@@ -66,16 +65,7 @@ export function ComparisonTable({
 		{ key: "p50", label: "p50", pick: (r) => r.metrics.latency_p50_ms, fmt: formatMs, lower: true },
 		{ key: "p95", label: "p95", pick: (r) => r.metrics.latency_p95_ms, fmt: formatMs, lower: true },
 	];
-	const bests = Object.fromEntries(
-		cols.map((c) => [
-			c.key,
-			best(
-				reports.filter((r) => !r.synthetic),
-				c.pick,
-				c.lower,
-			),
-		]),
-	);
+	const bests = Object.fromEntries(cols.map((c) => [c.key, best(reports, c.pick, c.lower)]));
 	return (
 		<div className="overflow-x-auto">
 			<table className="w-full" data-testid="comparison-table">
@@ -122,7 +112,6 @@ export function ComparisonTable({
 									) : (
 										<span className="text-[13px] font-medium">{r.setup}</span>
 									)}
-									{r.synthetic && <SyntheticBadge />}
 								</div>
 								<div className="text-[11px] text-muted-foreground">
 									{r.description ?? SETUP_LABELS[r.setup] ?? ""} · <span className="font-mono">{r.name}</span>
@@ -136,7 +125,7 @@ export function ComparisonTable({
 							<td className={td}>{r.n}</td>
 							{cols.map((c) => {
 								const v = c.pick(r);
-								const isBest = !r.synthetic && v !== undefined && v !== null && v === bests[c.key];
+								const isBest = v !== undefined && v !== null && v === bests[c.key];
 								return (
 									<td
 										key={c.key}

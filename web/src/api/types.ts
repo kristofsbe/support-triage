@@ -133,7 +133,6 @@ export interface EvalReport {
 	description?: string;
 	created?: string;
 	llm_mode?: string;
-	synthetic?: boolean;
 	subset?: string;
 	n: number;
 	labels_reviewed_by_human?: boolean;

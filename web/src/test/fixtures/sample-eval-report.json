@@ -4,7 +4,6 @@
 	"description": "Sample data for component tests only \u2014 not a real run",
 	"created": "2026-12-01T00:00:00Z",
 	"llm_mode": "fake",
-	"synthetic": true,
 	"subset": "smoke",
 	"n": 60,
 	"labels_reviewed_by_human": false,

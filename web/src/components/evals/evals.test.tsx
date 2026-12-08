@@ -10,23 +10,21 @@ import { FieldAccuracyChart } from "./field-accuracy-chart";
 import { ReportDetail } from "./report-detail";
 import { ThresholdCurveChart } from "./threshold-curve-chart";
 
-// Fixture is clearly-labelled SAMPLE data (synthetic: true) used only for these component tests.
+// Fixture is clearly-labelled SAMPLE data, used only for these component tests.
 const report = sample as unknown as EvalReport;
 
 describe("sample fixture", () => {
-	it("is marked as synthetic sample data", () => {
+	it("is clearly labelled sample data", () => {
 		expect(report.setup).toBe("SAMPLE");
-		expect(report.synthetic).toBe(true);
 		expect(report.description).toMatch(/not a real run/);
 	});
 });
 
 describe("ComparisonTable", () => {
-	it("shows one row per report with the synthetic badge", () => {
+	it("shows one row per report", () => {
 		render(<ComparisonTable reports={[report]} />);
 		const row = screen.getByTestId("comparison-row");
 		expect(within(row).getByText("SAMPLE")).toBeInTheDocument();
-		expect(within(row).getByTestId("synthetic-badge")).toHaveTextContent(/not a result/i);
 		expect(within(row).getByText("93.3%")).toBeInTheDocument();
 		expect(within(row).getByText("$0.0040")).toBeInTheDocument();
 		expect(within(row).getByText("2.1 s")).toBeInTheDocument();
@@ -92,9 +90,8 @@ describe("charts", () => {
 });
 
 describe("ReportDetail", () => {
-	it("renders headline metrics, every chart and the synthetic badge", () => {
+	it("renders headline metrics and every chart", () => {
 		render(<ReportDetail report={report} all={[report]} />);
-		expect(screen.getByTestId("synthetic-badge")).toBeInTheDocument();
 		expect(screen.getAllByText("Wrong auto-send rate").length).toBeGreaterThan(0);
 		expect(screen.getByTestId("confusion-matrix")).toBeInTheDocument();
 		expect(screen.getByTestId("field-accuracy-chart")).toBeInTheDocument();

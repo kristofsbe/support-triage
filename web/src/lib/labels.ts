@@ -35,11 +35,6 @@ export const REASON_LABELS: Record<string, { label: string; description: string 
 	no_citations: { label: "No KB citation", description: "The draft cites no knowledge-base article." },
 	has_attachments: { label: "Has attachments", description: "Attachments are reviewed by a human." },
 	repeat_contact: { label: "Repeat contact", description: "Customer has another open ticket recently." },
-	untrusted_model_output: {
-		label: "Untrusted model output",
-		description:
-			"Produced by the heuristic fake LLM or synthetic fixtures outside demo mode; never auto-sent.",
-	},
 	model_only_not_support: {
 		label: "Model says not support",
 		description:

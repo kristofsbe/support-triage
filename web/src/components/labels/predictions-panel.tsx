@@ -1,4 +1,4 @@
-import { FlaskConical, ScanSearch } from "lucide-react";
+import { ScanSearch } from "lucide-react";
 import type { ReactNode } from "react";
 import type { LabelPrediction } from "#/api/types";
 import { CategoryBadge, LanguagePill, PriorityIndicator } from "#/components/badges";
@@ -56,15 +56,6 @@ function SetupHeader({ p }: { p: LabelPrediction }) {
 				{p.report}
 				{p.llm_mode ? ` · ${p.llm_mode}` : ""}
 			</div>
-			{p.synthetic && (
-				<span
-					data-testid="prediction-synthetic"
-					title="Synthetic / fake-mode report: these predictions say nothing about model quality."
-					className="inline-flex items-center gap-1 rounded border border-amber-500/40 bg-amber-500/12 px-1 py-px font-mono text-[10px] font-semibold uppercase text-amber-800 dark:text-amber-300"
-				>
-					<FlaskConical className="size-2.5" /> synthetic
-				</span>
-			)}
 		</div>
 	);
 }

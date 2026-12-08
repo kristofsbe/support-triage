@@ -6,7 +6,6 @@ import { CalibrationChart } from "./calibration-chart";
 import { ConfusionMatrix } from "./confusion-matrix";
 import { CostLatency } from "./cost-latency";
 import { FieldAccuracyChart } from "./field-accuracy-chart";
-import { SyntheticBadge } from "./synthetic-badge";
 import { ThresholdCurveChart } from "./threshold-curve-chart";
 
 function Headline({
@@ -35,7 +34,6 @@ export function ReportDetail({ report, all }: { report: EvalReport; all: EvalRep
 		<div className="space-y-4" data-testid="report-detail">
 			<div className="flex flex-wrap items-center gap-2">
 				<h2 className="text-base font-semibold">{report.setup}</h2>
-				{report.synthetic && <SyntheticBadge />}
 				<span className="text-xs text-muted-foreground">
 					{report.description} · {report.n} emails · {report.subset ?? "full"} ·{" "}
 					{formatDateTime(report.created)}

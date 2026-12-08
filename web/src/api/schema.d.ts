@@ -538,11 +538,6 @@ export interface components {
             wrong_auto_send_rate: number | null;
             /** Cost Per Email Usd */
             cost_per_email_usd: number | null;
-            /**
-             * Synthetic
-             * @default false
-             */
-            synthetic: boolean;
         };
         /**
          * ExpectedLabels
@@ -923,11 +918,6 @@ export interface components {
             report: string;
             /** Llm Mode */
             llm_mode?: string | null;
-            /**
-             * Synthetic
-             * @default false
-             */
-            synthetic: boolean;
             /** Category */
             category?: string | null;
             /** Priority */

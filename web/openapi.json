@@ -1299,11 +1299,6 @@
               }
             ],
             "title": "Cost Per Email Usd"
-          },
-          "synthetic": {
-            "type": "boolean",
-            "title": "Synthetic",
-            "default": false
           }
         },
         "type": "object",
@@ -2442,11 +2437,6 @@
               }
             ],
             "title": "Llm Mode"
-          },
-          "synthetic": {
-            "type": "boolean",
-            "title": "Synthetic",
-            "default": false
           },
           "category": {
             "anyOf": [
