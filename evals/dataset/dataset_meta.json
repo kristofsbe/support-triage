@@ -1,0 +1,27 @@
+{
+  "name": "calora-triage-eval",
+  "version": 1,
+  "size": 60,
+  "languages": {
+    "nl": 27,
+    "fr": 21,
+    "en": 12
+  },
+  "labels_reviewed_by_human": false,
+  "smoke_subset": [
+    "eval-001",
+    "eval-002",
+    "eval-003",
+    "eval-006",
+    "eval-009",
+    "eval-010",
+    "eval-012",
+    "eval-014",
+    "eval-015",
+    "eval-016",
+    "eval-020",
+    "eval-036"
+  ],
+  "created": "2026-12-08",
+  "notes": "Labels written by the build agent following the rules in README §Rules; to be reviewed by a human."
+}
