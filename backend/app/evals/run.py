@@ -2,8 +2,8 @@
 
     uv run --project backend python -m evals.run --setup default [--subset smoke] [--mode replay]
 
-Runs every labelled email through the real triage workflow in memory (JsonCrm, in-memory hybrid KB,
-memory mailer), so no database or queue is needed. Writes evals/reports/<date>-<setup>[-smoke].md/.json.
+Runs every labelled email through the real triage workflow (same nodes, same Postgres retrieval) with an
+in-memory step store and mailer, so no queue or worker is needed. Needs Postgres with the KB seeded. Writes evals/reports/<date>-<setup>[-smoke].md/.json.
 Cost is logged per call and summed per run.
 """
 
@@ -24,6 +24,9 @@ from uuid import uuid4
 os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
 os.environ.setdefault("LOG_LEVEL", "WARNING")
 
+from sqlalchemy.ext.asyncio import async_sessionmaker
+
+from app.core.db import make_engine
 from app.core.logging import configure_logging, get_logger
 from app.core.settings import REPO_ROOT, LlmMode, Settings, get_settings
 from app.crm.jsonfile import JsonCrm
@@ -33,7 +36,7 @@ from app.evals.judge import judge_reply
 from app.evals.metrics import ItemResult, compute
 from app.evals.report import write_report
 from app.evals.setups import SETUPS, Setup
-from app.kb.search import MemoryKbSearch
+from app.kb.search import KbSearcher, PgKbSearch
 from app.llm.gateway import FixtureBook, LlmGateway
 from app.mail.smtp import MemoryMailer
 from app.triage.deps import MemorySink, TriageDeps
@@ -87,7 +90,7 @@ async def run_item(
     rec: dict[str, Any],
     setup: Setup,
     shared: LlmGateway,
-    kb: MemoryKbSearch,
+    kb: KbSearcher,
     crm: JsonCrm,
     settings: Settings,
     judge: bool,
@@ -220,7 +223,6 @@ async def run(
     strict: bool,
     judge: bool,
     concurrency: int,
-    lexical: bool,
     out_dir: Path,
     tag: str | None,
 ) -> dict[str, Any]:
@@ -232,7 +234,11 @@ async def run(
         fixtures=FixtureBook() if setup.rules_only else None,
         strict_replay=strict,
     )
-    kb = MemoryKbSearch(use_vectors=not lexical)
+    # Same retrieval code as production (pgvector + full text in Postgres; needs `just up-infra && just seed`).
+    # The CRM side reads the seed files (JsonCrm, same data as the crm_* tables) so live demo tickets in
+    # the database can't leak into the repeat-contact gate and make results non-deterministic.
+    engine = make_engine(pooled=False)
+    kb = PgKbSearch(async_sessionmaker(engine, expire_on_commit=False))
     crm = JsonCrm()
     recs = load_dataset(dataset, subset)
     sem = asyncio.Semaphore(concurrency)
@@ -242,9 +248,12 @@ async def run(
             return await run_item(rec, setup, gateway, kb, crm, settings, judge, settings.judge_model)
 
     started = time.perf_counter()
-    results = await asyncio.gather(*(one(r) for r in recs))
+    try:
+        results = await asyncio.gather(*(one(r) for r in recs))
+        known = await kb.article_ids()
+    finally:
+        await engine.dispose()
     elapsed = time.perf_counter() - started
-    known = await kb.article_ids()
     computed = compute(
         list(results),
         threshold=AUTO_SEND_THRESHOLD,
@@ -339,9 +348,6 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.add_argument("--no-judge", action="store_true")
     p.add_argument("--concurrency", type=int, default=4)
-    p.add_argument(
-        "--lexical", action="store_true", help="lexical-only KB index (no embedding model download)"
-    )
     p.add_argument("--out-dir", type=Path, default=REPORTS)
     p.add_argument("--tag", default=None)
     p.add_argument(
@@ -365,7 +371,6 @@ def main(argv: list[str] | None = None) -> int:
                 strict=args.strict_replay,
                 judge=not args.no_judge,
                 concurrency=args.concurrency,
-                lexical=args.lexical,
                 out_dir=args.out_dir,
                 tag=args.tag,
             )

@@ -1,11 +1,13 @@
-"""Retrieve, DraftReply (AgentNode, Sonnet by default, with KB tools) and Decide."""
+"""Retrieve, DraftReply (AgentNode, Sonnet by default) and Decide.
+
+Retrieval happens in one place: RetrieveNode picks the articles, DraftReplyNode drafts from exactly those.
+"""
 
 from __future__ import annotations
 
 from typing import Any, ClassVar, Literal
 
 from pydantic import BaseModel
-from pydantic_ai import RunContext, Tool
 
 from app.domain.decide import DecisionInput, decide
 from app.domain.models import DraftReply, ReplyLanguage, Route
@@ -13,7 +15,6 @@ from app.domain.policy import AUTO_SEND_THRESHOLD, output_trusted
 from app.domain.promise_check import check_promises, mentions_ai
 from app.engine.agent_node import AgentNode
 from app.engine.workflow import Node, RouterNode, TaskContext
-from app.kb.search import KbSearcher
 from app.llm.gateway import LlmCall, LlmResult
 from app.llm.prompts import load_prompt
 from app.triage.deps import TriageDeps
@@ -67,21 +68,6 @@ def make_validator(lang: ReplyLanguage, known_ids: set[str]):
         return errs
 
     return validate
-
-
-async def _search_kb(ctx: RunContext[KbSearcher], query: str) -> list[dict[str, Any]]:
-    """Search the Calora knowledge base (hybrid keyword + semantic, all languages). Returns id, title, language and a snippet."""
-    hits = await ctx.deps.search(query, limit=5)
-    return [{"id": h.article_id, "title": h.title, "lang": h.lang, "snippet": h.snippet} for h in hits]
-
-
-async def _get_article(ctx: RunContext[KbSearcher], article_id: str) -> dict[str, Any]:
-    """Get the full text of a knowledge-base article by id (e.g. KB-NL-003)."""
-    a = await ctx.deps.get_article(article_id)
-    return a.model_dump() if a else {"error": f"no article {article_id}"}
-
-
-KB_TOOLS = [Tool(_search_kb, name="search_kb"), Tool(_get_article, name="get_article")]
 
 
 class DraftReplyNode(AgentNode[TriageDeps]):
@@ -149,8 +135,6 @@ class DraftReplyNode(AgentNode[TriageDeps]):
             },
             fake=fake,
             fixture_id=fixture_id(ctx),
-            tools=KB_TOOLS,
-            deps=deps.kb,
             validator=make_validator(lang, known),
         )
 

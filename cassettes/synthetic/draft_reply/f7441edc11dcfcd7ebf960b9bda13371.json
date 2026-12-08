@@ -10,7 +10,7 @@
     "subject": "Geen verwarming - E47"
   },
   "input_tokens": 0,
-  "key": "7b1f956b7dffb394b61382f32735a491",
+  "key": "f7441edc11dcfcd7ebf960b9bda13371",
   "latency_ms": 0,
   "model": "anthropic:claude-sonnet-5-5",
   "output": {
@@ -25,7 +25,7 @@
   },
   "output_tokens": 0,
   "prompt_name": "draft_reply",
-  "prompt_version": "1.0",
+  "prompt_version": "1.1",
   "recorded_at": "2026-12-08T00:00:00Z",
   "synthetic": true,
   "validation_errors": []

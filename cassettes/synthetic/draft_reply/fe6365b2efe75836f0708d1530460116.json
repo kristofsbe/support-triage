@@ -10,7 +10,7 @@
     "subject": "Betalen via domiciliëring"
   },
   "input_tokens": 0,
-  "key": "d9b36287b6f2f85041e9c07625d1e025",
+  "key": "fe6365b2efe75836f0708d1530460116",
   "latency_ms": 0,
   "model": "anthropic:claude-sonnet-5-5",
   "output": {
@@ -25,7 +25,7 @@
   },
   "output_tokens": 0,
   "prompt_name": "draft_reply",
-  "prompt_version": "1.0",
+  "prompt_version": "1.1",
   "recorded_at": "2026-12-08T00:00:00Z",
   "synthetic": true,
   "validation_errors": []

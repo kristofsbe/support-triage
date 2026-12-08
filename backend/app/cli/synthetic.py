@@ -8,11 +8,14 @@ from __future__ import annotations
 
 import shutil
 
+from sqlalchemy.ext.asyncio import async_sessionmaker
+
+from app.core.db import make_engine
 from app.core.settings import get_settings
 from app.crm.jsonfile import JsonCrm
 from app.evals.run import load_dataset, run_item
 from app.evals.setups import SETUPS
-from app.kb.search import MemoryKbSearch
+from app.kb.search import PgKbSearch
 from app.llm.gateway import LlmGateway
 
 
@@ -26,14 +29,20 @@ async def build_synthetic_cassettes() -> int:
     if not gw.fixtures.entries:
         print("no fixtures found in cassettes/synthetic/_fixtures")
         return 1
-    kb, crm = MemoryKbSearch(use_vectors=False), JsonCrm()
+    engine = make_engine(pooled=False)
+    kb, crm = PgKbSearch(async_sessionmaker(engine, expire_on_commit=False)), JsonCrm()
     recs = load_dataset("demo", "full")
     calls = []
-    for rec in recs:
-        item = await run_item(rec, SETUPS["default"], gw, kb, crm, s, judge=False, judge_model=s.judge_model)
-        if item.error:
-            print(f"{rec['id']}: {item.error}")
-        calls += item.calls
+    try:
+        for rec in recs:
+            item = await run_item(
+                rec, SETUPS["default"], gw, kb, crm, s, judge=False, judge_model=s.judge_model
+            )
+            if item.error:
+                print(f"{rec['id']}: {item.error}")
+            calls += item.calls
+    finally:
+        await engine.dispose()
     # keep only cassettes backed by a hand-written fixture (drop heuristic fakes)
     fixture_sources = sum(1 for c in calls if c.source == "fixture")
     for c in calls:

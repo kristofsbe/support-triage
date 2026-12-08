@@ -10,7 +10,7 @@
     "subject": "Offerte warmtepomp nieuwbouw"
   },
   "input_tokens": 0,
-  "key": "d43e5ffa0da11dd8596c21270c436b28",
+  "key": "4c1eae2353ea353effca0f6652d2b742",
   "latency_ms": 0,
   "model": "anthropic:claude-sonnet-5-5",
   "output": {
@@ -25,7 +25,7 @@
   },
   "output_tokens": 0,
   "prompt_name": "draft_reply",
-  "prompt_version": "1.0",
+  "prompt_version": "1.1",
   "recorded_at": "2026-12-08T00:00:00Z",
   "synthetic": true,
   "validation_errors": []

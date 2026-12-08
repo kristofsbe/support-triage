@@ -10,7 +10,7 @@
     "subject": "Heat pump showing E05 now and then"
   },
   "input_tokens": 0,
-  "key": "5b4e36f8715993bc9b96620dd0833ece",
+  "key": "0613bdfb6fd013dd94f43492d181258d",
   "latency_ms": 0,
   "model": "anthropic:claude-sonnet-5-5",
   "output": {
@@ -25,7 +25,7 @@
   },
   "output_tokens": 0,
   "prompt_name": "draft_reply",
-  "prompt_version": "1.0",
+  "prompt_version": "1.1",
   "recorded_at": "2026-12-08T00:00:00Z",
   "synthetic": true,
   "validation_errors": []

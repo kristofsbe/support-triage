@@ -1,5 +1,6 @@
 from app.kb.ingest import Article, chunk_article, load_articles, parse_article
-from app.kb.search import MemoryKbSearch, rrf_merge, to_or_tsquery
+from app.kb.search import rrf_merge, to_or_tsquery
+from tests.fakes import MemoryKbSearch
 
 
 def test_parse_article() -> None:

@@ -11,15 +11,15 @@ os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
 
 from app.core.settings import Settings
 from app.crm.jsonfile import JsonCrm
-from app.kb.search import MemoryKbSearch
 from app.llm.gateway import FixtureBook, LlmGateway
 from app.mail.smtp import MemoryMailer
 from app.triage.deps import MemorySink, TriageDeps
+from tests.fakes import MemoryKbSearch
 
 
 @pytest.fixture(scope="session")
 def kb() -> MemoryKbSearch:
-    return MemoryKbSearch(use_vectors=False)
+    return MemoryKbSearch()
 
 
 @pytest.fixture(scope="session")

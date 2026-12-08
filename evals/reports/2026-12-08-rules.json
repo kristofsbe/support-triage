@@ -1,8 +1,8 @@
 {
   "name": "2026-12-08-rules",
   "setup": "rules",
-  "description": "Keyword rules only (no LLM): baseline to beat; nothing can be auto-sent without a draft",
-  "created": "2026-12-08T10:19:31+00:00",
+  "description": "Keyword rules only (no LLM): the baseline to beat; nothing can be auto-sent without a draft",
+  "created": "2026-12-08T10:24:02+00:00",
   "llm_mode": "none (rules)",
   "synthetic": false,
   "dataset": "eval",
@@ -17,7 +17,7 @@
   "sources": {
     "rules": 51
   },
-  "elapsed_s": 0.2,
+  "elapsed_s": 1.9,
   "metrics": {
     "category_accuracy": 0.8667,
     "priority_accuracy": 0.8,
@@ -52,8 +52,8 @@
     "judge": null,
     "cost_per_email_usd": 0.0,
     "total_cost_usd": 0.0,
-    "latency_p50_ms": 3,
-    "latency_p95_ms": 3,
+    "latency_p50_ms": 86,
+    "latency_p95_ms": 119,
     "errors": []
   },
   "confusion": {
@@ -579,11 +579,10 @@
         "validation_failed",
         "no_citations",
         "has_attachments",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 4,
+      "latency_ms": 877,
       "judge": null,
       "error": null
     },
@@ -617,11 +616,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 81,
       "judge": null,
       "error": null
     },
@@ -689,11 +687,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 87,
       "judge": null,
       "error": null
     },
@@ -727,11 +724,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 38,
       "judge": null,
       "error": null
     },
@@ -769,11 +765,10 @@
         "validation_failed",
         "no_citations",
         "repeat_contact",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 104,
       "judge": null,
       "error": null
     },
@@ -804,7 +799,7 @@
       "wrong_auto_send": false,
       "reasons": [],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 4,
       "judge": null,
       "error": null
     },
@@ -840,11 +835,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 65,
       "judge": null,
       "error": null
     },
@@ -881,11 +875,10 @@
         "validation_failed",
         "no_citations",
         "has_attachments",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 119,
       "judge": null,
       "error": null
     },
@@ -919,11 +912,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 89,
       "judge": null,
       "error": null
     },
@@ -960,11 +952,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 96,
       "judge": null,
       "error": null
     },
@@ -1030,11 +1021,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 68,
       "judge": null,
       "error": null
     },
@@ -1069,11 +1059,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 89,
       "judge": null,
       "error": null
     },
@@ -1110,11 +1099,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 89,
       "judge": null,
       "error": null
     },
@@ -1177,11 +1165,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 83,
       "judge": null,
       "error": null
     },
@@ -1217,11 +1204,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 86,
       "judge": null,
       "error": null
     },
@@ -1256,11 +1242,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 111,
       "judge": null,
       "error": null
     },
@@ -1294,11 +1279,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 94,
       "judge": null,
       "error": null
     },
@@ -1333,11 +1317,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 55,
       "judge": null,
       "error": null
     },
@@ -1373,11 +1356,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     },
@@ -1444,11 +1426,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 108,
       "judge": null,
       "error": null
     },
@@ -1482,11 +1463,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 61,
       "judge": null,
       "error": null
     },
@@ -1523,11 +1503,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 90,
       "judge": null,
       "error": null
     },
@@ -1562,11 +1541,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 92,
       "judge": null,
       "error": null
     },
@@ -1629,11 +1607,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 87,
       "judge": null,
       "error": null
     },
@@ -1668,11 +1645,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 85,
       "judge": null,
       "error": null
     },
@@ -1707,11 +1683,10 @@
         "validation_failed",
         "no_citations",
         "repeat_contact",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 84,
       "judge": null,
       "error": null
     },
@@ -1776,11 +1751,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 86,
       "judge": null,
       "error": null
     },
@@ -1819,11 +1793,10 @@
         "validation_failed",
         "no_citations",
         "repeat_contact",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 109,
       "judge": null,
       "error": null
     },
@@ -1859,11 +1832,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 63,
       "judge": null,
       "error": null
     },
@@ -1899,11 +1871,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 138,
       "judge": null,
       "error": null
     },
@@ -1938,11 +1909,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 84,
       "judge": null,
       "error": null
     },
@@ -1976,11 +1946,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 2,
       "judge": null,
       "error": null
     },
@@ -2046,11 +2015,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 105,
       "judge": null,
       "error": null
     },
@@ -2086,11 +2054,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 1,
       "judge": null,
       "error": null
     },
@@ -2156,11 +2123,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 105,
       "judge": null,
       "error": null
     },
@@ -2197,11 +2163,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 50,
       "judge": null,
       "error": null
     },
@@ -2235,11 +2200,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 99,
       "judge": null,
       "error": null
     },
@@ -2276,11 +2240,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 118,
       "judge": null,
       "error": null
     },
@@ -2314,11 +2277,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 76,
       "judge": null,
       "error": null
     },
@@ -2354,11 +2316,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 54,
       "judge": null,
       "error": null
     },
@@ -2395,11 +2356,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 96,
       "judge": null,
       "error": null
     },
@@ -2434,11 +2394,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 109,
       "judge": null,
       "error": null
     },
@@ -2475,11 +2434,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 48,
       "judge": null,
       "error": null
     },
@@ -2513,11 +2471,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 103,
       "judge": null,
       "error": null
     },
@@ -2584,11 +2541,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 110,
       "judge": null,
       "error": null
     },
@@ -2624,11 +2580,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 56,
       "judge": null,
       "error": null
     },
@@ -2663,11 +2618,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 108,
       "judge": null,
       "error": null
     },
@@ -2703,11 +2657,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 80,
       "judge": null,
       "error": null
     },
@@ -2744,11 +2697,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 48,
       "judge": null,
       "error": null
     },
@@ -2782,11 +2734,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 3,
+      "latency_ms": 58,
       "judge": null,
       "error": null
     },
@@ -2820,11 +2771,10 @@
         "promises_action",
         "validation_failed",
         "no_citations",
-        "promise_check_failed",
         "untrusted_model_output"
       ],
       "cost_usd": 0.0,
-      "latency_ms": 2,
+      "latency_ms": 36,
       "judge": null,
       "error": null
     }

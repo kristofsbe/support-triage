@@ -127,7 +127,7 @@ eval setup="default" mode="record":
 
 # Smoke subset (12 emails), replay/fake, no key needed — what CI runs
 eval-smoke:
-    {{py}} python -m app.evals.run --setup default --subset smoke --mode replay --lexical --no-judge --out-dir /tmp/support-triage-evals --fail-on-safety-miss
+    {{py}} python -m app.evals.run --setup default --subset smoke --mode replay --no-judge --out-dir /tmp/support-triage-evals --fail-on-safety-miss
 
 # Every setup in sequence (record mode: only missing cassettes cost money; re-runs are free)
 eval-all mode="record":

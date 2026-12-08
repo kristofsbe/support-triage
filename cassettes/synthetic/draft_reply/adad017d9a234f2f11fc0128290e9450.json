@@ -10,7 +10,7 @@
     "subject": "Entretien annuel chaudière et ventilation"
   },
   "input_tokens": 0,
-  "key": "7b62ec5b8128f798c4e82de6a9a138e7",
+  "key": "adad017d9a234f2f11fc0128290e9450",
   "latency_ms": 0,
   "model": "anthropic:claude-sonnet-5-5",
   "output": {
@@ -25,7 +25,7 @@
   },
   "output_tokens": 0,
   "prompt_name": "draft_reply",
-  "prompt_version": "1.0",
+  "prompt_version": "1.1",
   "recorded_at": "2026-12-08T00:00:00Z",
   "synthetic": true,
   "validation_errors": []

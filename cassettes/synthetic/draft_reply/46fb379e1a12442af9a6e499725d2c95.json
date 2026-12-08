@@ -10,7 +10,7 @@
     "subject": "Onderhoud op 4 januari?"
   },
   "input_tokens": 0,
-  "key": "a0629207e04604f56f8fa05b89f4fa25",
+  "key": "46fb379e1a12442af9a6e499725d2c95",
   "latency_ms": 0,
   "model": "anthropic:claude-sonnet-5-5",
   "output": {
@@ -25,7 +25,7 @@
   },
   "output_tokens": 0,
   "prompt_name": "draft_reply",
-  "prompt_version": "1.0",
+  "prompt_version": "1.1",
   "recorded_at": "2026-12-08T00:00:00Z",
   "synthetic": true,
   "validation_errors": []

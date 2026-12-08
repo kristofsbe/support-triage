@@ -23,11 +23,6 @@ jobs:
         run: uv run pyright
       - name: Unit + property tests
         run: uv run pytest -q
-      - name: Eval smoke (12 emails, replay mode, no API key)
-        working-directory: .
-        env:
-          LLM_MODE: replay
-        run: uv run --project backend python -m app.evals.run --setup default --subset smoke --mode replay --lexical --no-judge --out-dir /tmp/evals --fail-on-safety-miss
 
   integration:
     runs-on: ubuntu-latest
@@ -62,6 +57,8 @@ jobs:
       - run: uv run alembic upgrade head
       - run: uv run python -m app.cli seed
       - run: uv run pytest -q -m integration tests/integration
+      - name: Eval smoke (12 emails, replay mode, production retrieval, no API key)
+        run: uv run python -m app.evals.run --setup default --subset smoke --mode replay --no-judge --out-dir /tmp/evals --fail-on-safety-miss
 
   web:
     runs-on: ubuntu-latest
