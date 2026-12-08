@@ -1,13 +1,6 @@
 import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { api, unwrap } from "./client";
-import type {
-	Category,
-	DecisionRequest,
-	EvalReport,
-	ExpectedLabels,
-	Priority,
-	SettingsUpdate,
-} from "./types";
+import type { Category, DecisionRequest, EvalReport, ExpectedLabels, Priority } from "./types";
 
 export interface TicketFilters {
 	status?: string[];
@@ -25,7 +18,7 @@ export const keys = {
 	ticketAll: ["ticket"] as const,
 	ticket: (id: string) => ["ticket", id] as const,
 	metrics: ["metrics"] as const,
-	settings: ["settings"] as const,
+	policy: ["policy"] as const,
 	me: ["me"] as const,
 	kbArticles: ["kb", "articles"] as const,
 	kbArticle: (id: string) => ["kb", "article", id] as const,
@@ -77,10 +70,10 @@ export const ticketQuery = (id: string) =>
 export const metricsQuery = () =>
 	queryOptions({ queryKey: keys.metrics, queryFn: () => unwrap(api.GET("/v1/metrics")) });
 
-export const settingsQuery = () =>
+export const policyQuery = () =>
 	queryOptions({
-		queryKey: keys.settings,
-		queryFn: () => unwrap(api.GET("/v1/settings")),
+		queryKey: keys.policy,
+		queryFn: () => unwrap(api.GET("/v1/policy")),
 		staleTime: 60_000,
 	});
 
@@ -129,19 +122,19 @@ export const evalReportQuery = (name: string) =>
 	});
 
 export const labelsQuery = () =>
-	queryOptions({ queryKey: keys.labelList, queryFn: () => unwrap(api.GET("/v1/labels")) });
+	queryOptions({ queryKey: keys.labelList, queryFn: () => unwrap(api.GET("/v1/evals/labels")) });
 
 export const labelMetaQuery = () =>
 	queryOptions({
 		queryKey: keys.labelMeta,
-		queryFn: () => unwrap(api.GET("/v1/labels/meta")),
+		queryFn: () => unwrap(api.GET("/v1/evals/labels/meta")),
 		staleTime: 5 * 60_000,
 	});
 
 export const labelQuery = (id: string) =>
 	queryOptions({
 		queryKey: keys.label(id),
-		queryFn: () => unwrap(api.GET("/v1/labels/{item_id}", { params: { path: { item_id: id } } })),
+		queryFn: () => unwrap(api.GET("/v1/evals/labels/{item_id}", { params: { path: { item_id: id } } })),
 	});
 
 // ---- mutations (plain functions; components wrap them in useMutation)
@@ -167,8 +160,6 @@ export const reassign = (id: string, body: { category?: Category; priority?: Pri
 		}),
 	);
 
-export const saveSettings = (body: SettingsUpdate) => unwrap(api.PUT("/v1/settings", { body }));
-
 export const playDemo = () => unwrap(api.POST("/v1/demo/play", { params: { query: { interval_s: 2 } } }));
 
 export const login = (password: string) => unwrap(api.POST("/v1/auth/login", { body: { password } }));
@@ -177,8 +168,8 @@ export const logout = () => unwrap(api.POST("/v1/auth/logout"));
 
 /** Mark an eval item's labels as reviewed without changes (403 unless the API runs with LABEL_EDITING=true). */
 export const confirmLabel = (id: string) =>
-	unwrap(api.POST("/v1/labels/{item_id}/confirm", { params: { path: { item_id: id } } }));
+	unwrap(api.POST("/v1/evals/labels/{item_id}/confirm", { params: { path: { item_id: id } } }));
 
 /** Save edited labels (marks the item reviewed; 422 on invalid values, 403 when editing is off). */
 export const saveLabel = (id: string, expected: ExpectedLabels) =>
-	unwrap(api.PUT("/v1/labels/{item_id}", { params: { path: { item_id: id } }, body: { expected } }));
+	unwrap(api.PUT("/v1/evals/labels/{item_id}", { params: { path: { item_id: id } }, body: { expected } }));

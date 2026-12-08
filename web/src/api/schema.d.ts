@@ -204,17 +204,16 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/settings": {
+    "/v1/policy": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Get App Settings */
-        get: operations["get_app_settings_v1_settings_get"];
-        /** Put App Settings */
-        put: operations["put_app_settings_v1_settings_put"];
+        /** Get Policy */
+        get: operations["get_policy_v1_policy_get"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -256,6 +255,81 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/evals/labels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Labels */
+        get: operations["list_labels_v1_evals_labels_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/evals/labels/meta": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Label Meta */
+        get: operations["label_meta_v1_evals_labels_meta_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/evals/labels/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Label */
+        get: operations["get_label_v1_evals_labels__item_id__get"];
+        /**
+         * Save Label
+         * @description Save edited labels and mark the item reviewed (the diff goes to label_history.jsonl).
+         */
+        put: operations["save_label_v1_evals_labels__item_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/evals/labels/{item_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirm Label
+         * @description Mark the labels as reviewed without changes.
+         */
+        post: operations["confirm_label_v1_evals_labels__item_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/demo/play": {
         parameters: {
             query?: never;
@@ -287,81 +361,6 @@ export interface paths {
         get: operations["stream_v1_stream_get"];
         put?: never;
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/labels": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Labels */
-        get: operations["list_labels_v1_labels_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/labels/meta": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Label Meta */
-        get: operations["label_meta_v1_labels_meta_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/labels/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Label */
-        get: operations["get_label_v1_labels__item_id__get"];
-        /**
-         * Save Label
-         * @description Save edited labels and mark the item reviewed (the diff goes to label_history.jsonl).
-         */
-        put: operations["save_label_v1_labels__item_id__put"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/labels/{item_id}/confirm": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Confirm Label
-         * @description Mark the labels as reviewed without changes.
-         */
-        post: operations["confirm_label_v1_labels__item_id__confirm_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -885,6 +884,37 @@ export interface components {
             /** Sent At */
             sent_at: string | null;
         };
+        /** PolicyOut */
+        PolicyOut: {
+            /** Auto Send Threshold */
+            auto_send_threshold: number;
+            /** Auto Send Categories */
+            auto_send_categories: components["schemas"]["Category"][];
+            /** Repeat Contact Days */
+            repeat_contact_days: number;
+            /** Sla Review Seconds */
+            sla_review_seconds: number;
+            /** Sla Urgent Seconds */
+            sla_urgent_seconds: number;
+            /** Demo Mode */
+            demo_mode: boolean;
+            /** Llm Mode */
+            llm_mode: string;
+            /** Crm Backend */
+            crm_backend: string;
+            /** Pii Masking */
+            pii_masking: boolean;
+            /** Retention Days */
+            retention_days: number;
+            /** Classify Model */
+            classify_model: string;
+            /** Reply Model */
+            reply_model: string;
+            /** Auth Enabled */
+            auth_enabled: boolean;
+            /** Label Editing */
+            label_editing: boolean;
+        };
         /** Prediction */
         Prediction: {
             /** Setup */
@@ -933,42 +963,6 @@ export interface components {
         /** SaveLabelsRequest */
         SaveLabelsRequest: {
             expected: components["schemas"]["ExpectedLabels"];
-        };
-        /** SettingsOut */
-        SettingsOut: {
-            /** Auto Send Threshold */
-            auto_send_threshold: number;
-            /** Auto Send Categories */
-            auto_send_categories: components["schemas"]["Category"][];
-            /** All Categories */
-            all_categories: components["schemas"]["Category"][];
-            /** Demo Mode */
-            demo_mode: boolean;
-            /** Llm Mode */
-            llm_mode: string;
-            /** Crm Backend */
-            crm_backend: string;
-            /** Sla Review Seconds */
-            sla_review_seconds: number;
-            /** Sla Urgent Seconds */
-            sla_urgent_seconds: number;
-            /** Pii Masking */
-            pii_masking: boolean;
-            /** Retention Days */
-            retention_days: number;
-            /** Classify Model */
-            classify_model: string;
-            /** Reply Model */
-            reply_model: string;
-            /** Auth Enabled */
-            auth_enabled: boolean;
-        };
-        /** SettingsUpdate */
-        SettingsUpdate: {
-            /** Auto Send Threshold */
-            auto_send_threshold: number;
-            /** Auto Send Categories */
-            auto_send_categories: components["schemas"]["Category"][];
         };
         /** StepOut */
         StepOut: {
@@ -1550,7 +1544,7 @@ export interface operations {
             };
         };
     };
-    get_app_settings_v1_settings_get: {
+    get_policy_v1_policy_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -1565,40 +1559,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SettingsOut"];
-                };
-            };
-        };
-    };
-    put_app_settings_v1_settings_put: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SettingsUpdate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SettingsOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["PolicyOut"];
                 };
             };
         };
@@ -1643,6 +1604,143 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_labels_v1_evals_labels_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabelList"];
+                };
+            };
+        };
+    };
+    label_meta_v1_evals_labels_meta_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabelMeta"];
+                };
+            };
+        };
+    };
+    get_label_v1_evals_labels__item_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabelDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_label_v1_evals_labels__item_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveLabelsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabelDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_label_v1_evals_labels__item_id__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabelDetail"];
                 };
             };
             /** @description Validation Error */
@@ -1703,143 +1801,6 @@ export interface operations {
                 };
                 content: {
                     "text/event-stream": unknown;
-                };
-            };
-        };
-    };
-    list_labels_v1_labels_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LabelList"];
-                };
-            };
-        };
-    };
-    label_meta_v1_labels_meta_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LabelMeta"];
-                };
-            };
-        };
-    };
-    get_label_v1_labels__item_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LabelDetail"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    save_label_v1_labels__item_id__put: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SaveLabelsRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LabelDetail"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    confirm_label_v1_labels__item_id__confirm_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LabelDetail"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

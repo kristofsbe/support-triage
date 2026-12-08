@@ -578,59 +578,20 @@
         }
       }
     },
-    "/v1/settings": {
+    "/v1/policy": {
       "get": {
         "tags": [
-          "settings"
+          "policy"
         ],
-        "summary": "Get App Settings",
-        "operationId": "get_app_settings_v1_settings_get",
+        "summary": "Get Policy",
+        "operationId": "get_policy_v1_policy_get",
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SettingsOut"
-                }
-              }
-            }
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "settings"
-        ],
-        "summary": "Put App Settings",
-        "operationId": "put_app_settings_v1_settings_put",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SettingsUpdate"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SettingsOut"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
+                  "$ref": "#/components/schemas/PolicyOut"
                 }
               }
             }
@@ -707,93 +668,13 @@
         }
       }
     },
-    "/v1/demo/play": {
-      "post": {
-        "tags": [
-          "demo"
-        ],
-        "summary": "Play Demo",
-        "operationId": "play_demo_v1_demo_play_post",
-        "parameters": [
-          {
-            "name": "interval_s",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "number",
-              "default": 2.0,
-              "title": "Interval S"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DemoResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/stream": {
-      "get": {
-        "tags": [
-          "stream"
-        ],
-        "summary": "Stream",
-        "description": "Live ticket events (Redis pub/sub \u2192 SSE). The web app invalidates its queries on each event.",
-        "operationId": "stream_v1_stream_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "text/event-stream": {
-                "itemSchema": {
-                  "type": "object",
-                  "properties": {
-                    "data": {
-                      "type": "string"
-                    },
-                    "event": {
-                      "type": "string"
-                    },
-                    "id": {
-                      "type": "string"
-                    },
-                    "retry": {
-                      "type": "integer",
-                      "minimum": 0
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/labels": {
+    "/v1/evals/labels": {
       "get": {
         "tags": [
           "labels"
         ],
         "summary": "List Labels",
-        "operationId": "list_labels_v1_labels_get",
+        "operationId": "list_labels_v1_evals_labels_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -808,13 +689,13 @@
         }
       }
     },
-    "/v1/labels/meta": {
+    "/v1/evals/labels/meta": {
       "get": {
         "tags": [
           "labels"
         ],
         "summary": "Label Meta",
-        "operationId": "label_meta_v1_labels_meta_get",
+        "operationId": "label_meta_v1_evals_labels_meta_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -829,13 +710,13 @@
         }
       }
     },
-    "/v1/labels/{item_id}": {
+    "/v1/evals/labels/{item_id}": {
       "get": {
         "tags": [
           "labels"
         ],
         "summary": "Get Label",
-        "operationId": "get_label_v1_labels__item_id__get",
+        "operationId": "get_label_v1_evals_labels__item_id__get",
         "parameters": [
           {
             "name": "item_id",
@@ -876,7 +757,7 @@
         ],
         "summary": "Save Label",
         "description": "Save edited labels and mark the item reviewed (the diff goes to label_history.jsonl).",
-        "operationId": "save_label_v1_labels__item_id__put",
+        "operationId": "save_label_v1_evals_labels__item_id__put",
         "parameters": [
           {
             "name": "item_id",
@@ -922,14 +803,14 @@
         }
       }
     },
-    "/v1/labels/{item_id}/confirm": {
+    "/v1/evals/labels/{item_id}/confirm": {
       "post": {
         "tags": [
           "labels"
         ],
         "summary": "Confirm Label",
         "description": "Mark the labels as reviewed without changes.",
-        "operationId": "confirm_label_v1_labels__item_id__confirm_post",
+        "operationId": "confirm_label_v1_evals_labels__item_id__confirm_post",
         "parameters": [
           {
             "name": "item_id",
@@ -958,6 +839,86 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/demo/play": {
+      "post": {
+        "tags": [
+          "demo"
+        ],
+        "summary": "Play Demo",
+        "operationId": "play_demo_v1_demo_play_post",
+        "parameters": [
+          {
+            "name": "interval_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 2,
+              "title": "Interval S"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stream": {
+      "get": {
+        "tags": [
+          "stream"
+        ],
+        "summary": "Stream",
+        "description": "Live ticket events (Redis pub/sub → SSE). The web app invalidates its queries on each event.",
+        "operationId": "stream_v1_stream_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/event-stream": {
+                "itemSchema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "string"
+                    },
+                    "event": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "retry": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
                 }
               }
             }
@@ -2380,6 +2341,87 @@
         ],
         "title": "OutboundOut"
       },
+      "PolicyOut": {
+        "properties": {
+          "auto_send_threshold": {
+            "type": "number",
+            "title": "Auto Send Threshold"
+          },
+          "auto_send_categories": {
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            },
+            "type": "array",
+            "title": "Auto Send Categories"
+          },
+          "repeat_contact_days": {
+            "type": "integer",
+            "title": "Repeat Contact Days"
+          },
+          "sla_review_seconds": {
+            "type": "integer",
+            "title": "Sla Review Seconds"
+          },
+          "sla_urgent_seconds": {
+            "type": "integer",
+            "title": "Sla Urgent Seconds"
+          },
+          "demo_mode": {
+            "type": "boolean",
+            "title": "Demo Mode"
+          },
+          "llm_mode": {
+            "type": "string",
+            "title": "Llm Mode"
+          },
+          "crm_backend": {
+            "type": "string",
+            "title": "Crm Backend"
+          },
+          "pii_masking": {
+            "type": "boolean",
+            "title": "Pii Masking"
+          },
+          "retention_days": {
+            "type": "integer",
+            "title": "Retention Days"
+          },
+          "classify_model": {
+            "type": "string",
+            "title": "Classify Model"
+          },
+          "reply_model": {
+            "type": "string",
+            "title": "Reply Model"
+          },
+          "auth_enabled": {
+            "type": "boolean",
+            "title": "Auth Enabled"
+          },
+          "label_editing": {
+            "type": "boolean",
+            "title": "Label Editing"
+          }
+        },
+        "type": "object",
+        "required": [
+          "auto_send_threshold",
+          "auto_send_categories",
+          "repeat_contact_days",
+          "sla_review_seconds",
+          "sla_urgent_seconds",
+          "demo_mode",
+          "llm_mode",
+          "crm_backend",
+          "pii_masking",
+          "retention_days",
+          "classify_model",
+          "reply_model",
+          "auth_enabled",
+          "label_editing"
+        ],
+        "title": "PolicyOut"
+      },
       "Prediction": {
         "properties": {
           "setup": {
@@ -2554,108 +2596,6 @@
           "expected"
         ],
         "title": "SaveLabelsRequest"
-      },
-      "SettingsOut": {
-        "properties": {
-          "auto_send_threshold": {
-            "type": "number",
-            "title": "Auto Send Threshold"
-          },
-          "auto_send_categories": {
-            "items": {
-              "$ref": "#/components/schemas/Category"
-            },
-            "type": "array",
-            "title": "Auto Send Categories"
-          },
-          "all_categories": {
-            "items": {
-              "$ref": "#/components/schemas/Category"
-            },
-            "type": "array",
-            "title": "All Categories"
-          },
-          "demo_mode": {
-            "type": "boolean",
-            "title": "Demo Mode"
-          },
-          "llm_mode": {
-            "type": "string",
-            "title": "Llm Mode"
-          },
-          "crm_backend": {
-            "type": "string",
-            "title": "Crm Backend"
-          },
-          "sla_review_seconds": {
-            "type": "integer",
-            "title": "Sla Review Seconds"
-          },
-          "sla_urgent_seconds": {
-            "type": "integer",
-            "title": "Sla Urgent Seconds"
-          },
-          "pii_masking": {
-            "type": "boolean",
-            "title": "Pii Masking"
-          },
-          "retention_days": {
-            "type": "integer",
-            "title": "Retention Days"
-          },
-          "classify_model": {
-            "type": "string",
-            "title": "Classify Model"
-          },
-          "reply_model": {
-            "type": "string",
-            "title": "Reply Model"
-          },
-          "auth_enabled": {
-            "type": "boolean",
-            "title": "Auth Enabled"
-          }
-        },
-        "type": "object",
-        "required": [
-          "auto_send_threshold",
-          "auto_send_categories",
-          "all_categories",
-          "demo_mode",
-          "llm_mode",
-          "crm_backend",
-          "sla_review_seconds",
-          "sla_urgent_seconds",
-          "pii_masking",
-          "retention_days",
-          "classify_model",
-          "reply_model",
-          "auth_enabled"
-        ],
-        "title": "SettingsOut"
-      },
-      "SettingsUpdate": {
-        "properties": {
-          "auto_send_threshold": {
-            "type": "number",
-            "maximum": 1.0,
-            "minimum": 0.0,
-            "title": "Auto Send Threshold"
-          },
-          "auto_send_categories": {
-            "items": {
-              "$ref": "#/components/schemas/Category"
-            },
-            "type": "array",
-            "title": "Auto Send Categories"
-          }
-        },
-        "type": "object",
-        "required": [
-          "auto_send_threshold",
-          "auto_send_categories"
-        ],
-        "title": "SettingsUpdate"
       },
       "StepOut": {
         "properties": {
@@ -2880,7 +2820,7 @@
           "cost_usd": {
             "type": "number",
             "title": "Cost Usd",
-            "default": 0.0
+            "default": 0
           },
           "reasons": {
             "items": {
@@ -3315,7 +3255,7 @@
           "cost_usd": {
             "type": "number",
             "title": "Cost Usd",
-            "default": 0.0
+            "default": 0
           },
           "reasons": {
             "items": {
