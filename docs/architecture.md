@@ -39,7 +39,7 @@ the engine in `backend/app/engine/`; every business rule in `backend/app/domain/
 ## The model proposes, code decides
 
 `backend/app/domain/decide.py` is a pure function, unit- and property-tested (Hypothesis). A reply is
-auto-sent only if **all** nine gates pass; otherwise it goes to the review queue with one reason code per
+auto-sent only if **all** eight gates pass; otherwise it goes to the review queue with one reason code per
 failing gate. Thresholds and windows come from `backend/app/domain/policy.py`.
 
 | # | Gate | Reason code |
@@ -52,7 +52,6 @@ failing gate. Thresholds and windows come from `backend/app/domain/policy.py`.
 | 6 | output validators passed (language, citations exist, no AI mention, no price/date/refund/warranty promise — a deterministic NL/FR/EN check) and ≥ 1 citation | `validation_failed`, `no_citations` |
 | 7 | no attachments | `has_attachments` |
 | 8 | no other open ticket from this contact in the last 7 days | `repeat_contact` |
-| 9 | real model output — not the heuristic fake used on a replay cache miss, nor synthetic fixtures outside demo mode | `untrusted_model_output` |
 
 Checked properties: never auto-sends when safety is flagged; never to an unknown contact; adding a failing
 gate never turns `review` into `auto_send`; reason codes are exactly the failing gates.
@@ -96,8 +95,9 @@ bounces, bulk mail). When the model says `not_support` (spam, sales), the email 
 - **Crash recovery is tested for real:** the integration suite SIGKILLs the whole worker right after the CRM
   write, starts a new one, and asserts one ticket, one CRM case and one email.
 - **LLM gateway** (`backend/app/llm/gateway.py`): PydanticAI with structured output.
-  `LLM_MODE=live | record | replay | fake`. Cassettes are keyed by (model, prompt name + version, hash of the
-  inputs), so changing a prompt version invalidates its recordings; record mode only pays for missing ones.
+  `LLM_MODE=live | record | replay`. Cassettes are keyed by (model, prompt name + version, hash of the
+  inputs), so changing a prompt version invalidates its recordings; record mode only pays for missing ones,
+  and in replay a missing cassette is an error (no silent stand-in output).
 
 ## Operations
 

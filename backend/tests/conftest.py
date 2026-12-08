@@ -6,15 +6,13 @@ from uuid import uuid4
 
 import pytest
 
-os.environ.setdefault("LLM_MODE", "fake")
 os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
 
 from app.core.settings import Settings
 from app.crm.jsonfile import JsonCrm
-from app.llm.gateway import FixtureBook, LlmGateway
 from app.mail.smtp import MemoryMailer
 from app.triage.deps import MemorySink, TriageDeps
-from tests.fakes import MemoryKbSearch
+from tests.fakes import MemoryKbSearch, ScriptedGateway
 
 
 @pytest.fixture(scope="session")
@@ -29,9 +27,14 @@ def crm() -> JsonCrm:
 
 @pytest.fixture
 def settings(tmp_path) -> Settings:
-    return Settings(
-        llm_mode="fake", cassette_dir=tmp_path / "cassettes", anthropic_api_key=None, _env_file=None
-    )  # type: ignore[call-arg]
+    return Settings(  # type: ignore[call-arg]
+        llm_mode="live",
+        demo_mode=True,
+        cassette_dir=tmp_path / "cassettes",
+        anthropic_api_key=None,
+        typesafe_api_key=None,
+        _env_file=None,
+    )
 
 
 @pytest.fixture
@@ -40,7 +43,7 @@ def deps(settings, kb, crm) -> TriageDeps:
         settings=settings,
         crm=crm,
         kb=kb,
-        llm=LlmGateway(settings, mode="fake", fixtures=FixtureBook()),
+        llm=ScriptedGateway(settings),
         mailer=MemoryMailer(),
         sink=MemorySink(),
     )

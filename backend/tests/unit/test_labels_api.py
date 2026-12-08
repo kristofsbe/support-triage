@@ -23,7 +23,9 @@ def dataset(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         shutil.copy(DATASET / name, d / name)
     reports = tmp_path / "reports"
     reports.mkdir()
-    shutil.copy(REPORTS / "2026-12-08-rules.json", reports)  # tests stay independent of other committed reports
+    shutil.copy(
+        REPORTS / "2026-12-08-rules.json", reports
+    )  # tests stay independent of other committed reports
     s = get_settings()
     monkeypatch.setattr(s, "eval_dataset_dir", d)
     monkeypatch.setattr(s, "eval_reports_dir", reports)

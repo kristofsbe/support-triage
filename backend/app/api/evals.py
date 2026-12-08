@@ -25,7 +25,6 @@ def _report_summary(path_name: str, data: dict[str, Any]) -> EvalReportSummary:
         category_accuracy=m.get("category_accuracy"),
         wrong_auto_send_rate=m.get("wrong_auto_send_rate"),
         cost_per_email_usd=m.get("cost_per_email_usd"),
-        synthetic=bool(data.get("synthetic", False)),
     )
 
 

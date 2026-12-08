@@ -30,12 +30,6 @@ def render_markdown(r: dict[str, Any]) -> str:
     lines: list[str] = []
     lines.append(f"# Eval report — {r['setup']} ({r['subset']})")
     lines.append("")
-    if r.get("synthetic"):
-        lines.append(
-            "> **SYNTHETIC / FAKE MODE — NOT A RESULT.** The model outputs came from the heuristic fake or"
-        )
-        lines.append("> hand-written fixtures. This report only proves the pipeline runs end to end.")
-        lines.append("")
     if not r.get("labels_reviewed_by_human"):
         lines.append(
             "> Labels were written by the build agent and have **not been reviewed by a human yet**."

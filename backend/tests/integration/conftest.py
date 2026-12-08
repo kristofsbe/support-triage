@@ -22,6 +22,7 @@ BACKEND = Path(__file__).resolve().parents[2]
 ADMIN_DSN = os.environ.get("TEST_PG_ADMIN_DSN", "postgresql://triage:triage@localhost:5441/postgres")
 TEST_DB = "triage_test"
 QUEUE = f"triage-test-{os.getpid()}"
+CASSETTES = Path(f"/tmp/support-triage-it-cassettes-{os.getpid()}")
 
 TEST_ENV = {
     "DATABASE_URL": f"postgresql+asyncpg://triage:triage@localhost:5441/{TEST_DB}",
@@ -30,7 +31,8 @@ TEST_ENV = {
     "BROKER_VISIBILITY_TIMEOUT": "5",
     "BROKER_RESTORE_INTERVAL": "1",
     "BROKER_RESTORE_THROTTLE": "1",
-    "LLM_MODE": "fake",
+    "LLM_MODE": "replay",  # the worker only replays cassettes that each test pre-records (no network)
+    "CASSETTE_DIR": str(CASSETTES),
     "DEMO_MODE": "true",
     "SMTP_HOST": "localhost",
     "SMTP_PORT": "1125",
@@ -193,3 +195,52 @@ async def clean_tickets(test_database: str) -> None:
         )
     finally:
         await conn.close()
+
+
+async def prerecord(email_payload: dict[str, Any], script: dict[str, dict[str, Any]] | None = None) -> None:
+    """Record the cassettes a worker will replay for this email: run the same triage workflow in-process with
+    the scripted (offline) gateway in record mode. Keys are computed exactly as in production."""
+    from uuid import uuid4
+
+    from pydantic import SecretStr
+
+    from app.core.settings import Settings
+    from app.crm.jsonfile import JsonCrm
+    from app.engine import MemoryStepStore, TaskContext, Workflow
+    from app.llm.cassettes import CassetteStore
+    from app.mail.smtp import MemoryMailer
+    from app.triage.deps import MemorySink, TriageDeps
+    from app.triage.schema import TRIAGE_SCHEMA
+    from tests.fakes import MemoryKbSearch, ScriptedGateway
+
+    settings = Settings(  # type: ignore[call-arg]
+        llm_mode="record",
+        cassette_dir=CASSETTES,
+        demo_mode=True,
+        typesafe_api_key=SecretStr("unused"),
+        _env_file=None,
+    )
+    mid = email_payload["message_id"]
+    gw = ScriptedGateway(settings, mode="record", store=CassetteStore(CASSETTES), script={mid: script or {}})
+    deps = TriageDeps(
+        settings=settings,
+        crm=JsonCrm(),
+        kb=MemoryKbSearch(),
+        llm=gw,
+        mailer=MemoryMailer(),
+        sink=MemorySink(),
+    )
+    payload = {
+        "ticket_id": str(uuid4()),
+        "message_id": mid,
+        "from_email": email_payload["from_email"].lower(),
+        "from_name": email_payload.get("from_name"),
+        "subject": email_payload.get("subject", ""),
+        "body": email_payload.get("body", ""),
+        "attachments": email_payload.get("attachments", []),
+        "headers": email_payload.get("headers", {}),
+        "received_at": email_payload["received_at"],
+    }
+    await Workflow(TRIAGE_SCHEMA, MemoryStepStore()).run(
+        TaskContext(run_id=payload["ticket_id"], payload=payload), deps
+    )

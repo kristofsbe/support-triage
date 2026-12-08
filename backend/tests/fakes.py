@@ -55,3 +55,77 @@ class MemoryKbSearch:
 
     async def article_ids(self) -> set[str]:
         return set(self.articles)
+
+
+# --------------------------------------------------------------------------- scripted model calls
+from datetime import UTC, datetime  # noqa: E402
+from typing import Any  # noqa: E402
+
+from pydantic import BaseModel  # noqa: E402
+
+from app.core.settings import Settings  # noqa: E402
+from app.domain.models import Category, CategoryCheck, DraftReply  # noqa: E402
+from app.domain.rules_classifier import classify_by_rules  # noqa: E402
+from app.llm.cassettes import CassetteStore  # noqa: E402
+from app.llm.gateway import LlmCall, LlmGateway, LlmResult  # noqa: E402
+
+ROUTINE = {Category.general_question, Category.maintenance_booking, Category.invoice_billing}
+SIGN = {
+    "nl": "Met vriendelijke groeten,\nHet Calora-team",
+    "fr": "Cordialement,\nL'équipe Calora",
+    "en": "Kind regards,\nThe Calora team",
+}
+
+
+def default_output(call: LlmCall[Any]) -> BaseModel:
+    """Deterministic stand-in answers so workflow tests run without a model."""
+    ci = call.cassette_input
+    if call.prompt.name == "classify":
+        return classify_by_rules(
+            subject=ci["subject"],
+            body=ci["body"],
+            from_name=ci.get("from_name"),
+            received_at=datetime(2026, 12, 8, tzinfo=UTC),
+            has_attachments=bool(ci.get("attachments")),
+        )
+    if call.prompt.name == "draft_reply":
+        lang = ci["language"]
+        routine = Category(ci["category"]) in ROUTINE
+        return DraftReply(
+            reply=f"Bedankt voor uw bericht. Een collega bekijkt uw vraag.\n\n{SIGN[lang]}",
+            language=lang,
+            cited_article_ids=["KB-NL-001"],
+            promises_action=False,
+            enough_information=routine,
+            reasoning="scripted test reply",
+        )
+    if call.prompt.name == "verify_classification":
+        return CategoryCheck(correct=0.99)
+    raise LookupError(f"no default output for {call.prompt.name}")
+
+
+class ScriptedGateway(LlmGateway):
+    """An LlmGateway whose 'model' is a script: per email (Message-ID) and prompt name, else `default_output`.
+    In record mode it writes real cassettes, so integration tests can pre-record what a worker replays."""
+
+    def __init__(
+        self,
+        settings: Settings,
+        *,
+        mode: str = "live",
+        store: CassetteStore | None = None,
+        script: dict[str, dict[str, dict[str, Any]]] | None = None,
+    ) -> None:
+        super().__init__(settings, mode=mode, store=store, model_factory=lambda _m: None)  # type: ignore[arg-type]
+        self.script = script or {}
+
+    async def _live(self, call: LlmCall[Any], base: dict[str, Any]) -> LlmResult[Any]:
+        raw = self.script.get(call.ref or "", {}).get(call.prompt.name)
+        output = call.output_type.model_validate(raw) if raw is not None else default_output(call)
+        errors = call.validator(output) if call.validator else []
+        return LlmResult(
+            output=output,
+            source="record" if self.mode == "record" else "live",
+            validation_errors=errors,
+            **base,
+        )

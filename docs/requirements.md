@@ -9,7 +9,7 @@
 | BR3 | CRM match; unknown senders flagged, never auto-replied | CrmLookupNode, gate 3 |
 | BR4 | reply in the customer's language, grounded, cited, no promises, versioned tone rules | DraftReplyNode, validators, `triage/prompts/draft_reply.j2` |
 | BR5 | safety: rules **or** model → fixed template + escalation | SafetyRuleNode, SafetyTemplateNode, EscalateNode |
-| BR6 | auto-send only when every gate passes | `domain/decide.py` (9 gates) |
+| BR6 | auto-send only when every gate passes | `domain/decide.py` (8 gates) |
 | BR7 | approve / edit / reject / reassign, stored with a diff | `/v1/tickets/{id}/decision`, `PATCH /v1/tickets/{id}` |
 | BR8 | SLA escalation (4 h / 15 min; demo 2 min / 30 s) | `domain/policy.py`, `services/sla.py`, Celery beat |
 | BR9 | idempotent on Message-ID, no double reply or CRM case | unique keys, outbox, upserts, persisted steps |

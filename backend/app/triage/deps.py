@@ -78,5 +78,4 @@ class TriageDeps:
     clock: Callable[[], datetime] = _utcnow
     classify_model: str | None = None
     reply_model: str | None = None
-    skip_draft: bool = False  # rules-only eval setup
     use_jev: bool = True  # the Jev category check (skipped anyway without a TYPESAFE_API_KEY)

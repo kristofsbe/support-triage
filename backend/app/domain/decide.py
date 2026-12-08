@@ -28,7 +28,6 @@ class Reason(StrEnum):
     no_citations = "no_citations"  # gate 6
     has_attachments = "has_attachments"  # gate 7
     repeat_contact = "repeat_contact"  # gate 8
-    untrusted_model_output = "untrusted_model_output"  # gate 9
     # not a gate: the router sends a model-only not_support verdict to low-priority review
     model_only_not_support = "model_only_not_support"
 
@@ -56,9 +55,6 @@ class DecisionInput(BaseModel):
     citations: int = 0
     has_attachments: bool = False
     open_recent_tickets: int = 0
-    # False when the classification/draft came from the heuristic fake (e.g. a replay cache miss) or from
-    # hand-written synthetic fixtures outside demo mode: such output may never be sent without a human.
-    output_trusted: bool = True
 
 
 class DecisionConfig(BaseModel):
@@ -101,8 +97,6 @@ def failing_gates(x: DecisionInput, cfg: DecisionConfig) -> list[Reason]:
         r.append(Reason.has_attachments)
     if x.open_recent_tickets > 0:
         r.append(Reason.repeat_contact)
-    if not x.output_trusted:
-        r.append(Reason.untrusted_model_output)
     return r
 
 

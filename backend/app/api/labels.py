@@ -21,7 +21,6 @@ class Prediction(BaseModel):
     setup: str
     report: str
     llm_mode: str | None = None
-    synthetic: bool = False
     category: str | None = None
     priority: str | None = None
     language: str | None = None

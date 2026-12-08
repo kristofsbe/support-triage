@@ -28,7 +28,9 @@ def _mask(v: str) -> str:
 
 async def check_anthropic(s: Settings) -> Check:
     if s.anthropic_api_key is None or not s.anthropic_api_key.get_secret_value():
-        return Check("anthropic key", WARN, "ANTHROPIC_API_KEY not set — only LLM_MODE=fake/replay will work")
+        return Check(
+            "anthropic key", WARN, "ANTHROPIC_API_KEY not set — only LLM_MODE=replay (cassettes) works"
+        )
     key = s.anthropic_api_key.get_secret_value()
     models = sorted(
         {
@@ -155,23 +157,9 @@ def check_langfuse(s: Settings) -> Check:
 def check_cassettes(s: Settings) -> list[Check]:
     from app.llm.cassettes import CassetteStore
 
-    store = CassetteStore(s.cassette_dir, s.cassette_sets)
-    rec = store.count("recorded")
-    syn = sum(1 for p in (s.cassette_dir / "synthetic").rglob("*.json") if "_fixtures" not in p.parts)
-    fixtures = s.cassette_dir / "synthetic" / "_fixtures"
-    out = [
-        Check(
-            "cassettes: synthetic",
-            OK if syn else WARN,
-            f"{syn} files (+ {len(list(fixtures.glob('*.json'))) if fixtures.exists() else 0} fixture files) — hand-written, demo only",
-        ),
-        Check(
-            "cassettes: recorded",
-            OK if rec else WARN,
-            f"{rec} files" + ("" if rec else " — run `just record` (needs the key)"),
-        ),
-    ]
-    return out
+    n = CassetteStore(s.cassette_dir).count()
+    detail = f"{n} recorded model outputs" + ("" if n else " — run `just record` (needs the key)")
+    return [Check("cassettes", OK if n else WARN, detail)]
 
 
 def check_evals() -> list[Check]:

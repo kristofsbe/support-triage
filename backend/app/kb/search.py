@@ -3,7 +3,7 @@ fusion. Exact tokens such as error codes (E47) and model numbers (NW-AQ9) are fo
 cross-language meaning by the vector side.
 
 `PgKbSearch` is the only implementation the app uses (production and evals); unit tests use a small
-in-memory fake with the same `KbSearcher` contract.
+in-memory stand-in with the same `KbSearcher` contract.
 """
 
 from __future__ import annotations

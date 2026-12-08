@@ -1,8 +1,6 @@
-"""Cassettes: recorded model outputs keyed by (model, prompt name+version, input hash).
+"""Cassettes: recorded model outputs keyed by (model, prompt name + version, input hash).
 
-Layout: `<cassette_dir>/<set>/<prompt_name>/<key>.json`. Sets are searched in order
-(default: `recorded` first, then `synthetic`). `synthetic` holds hand-written outputs that make the
-demo work without an API key; `recorded` holds real model outputs written in record mode.
+Layout: `<cassette_dir>/<prompt_name>/<key>.json`, written in record mode and read in replay mode.
 """
 
 from __future__ import annotations
@@ -35,32 +33,26 @@ class Cassette(BaseModel):
     latency_ms: int = 0
     attempts: int = 1
     validation_errors: list[str] = Field(default_factory=list)
-    synthetic: bool = False
     recorded_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
 class CassetteStore:
-    def __init__(self, root: Path, sets: list[str]) -> None:
+    def __init__(self, root: Path) -> None:
         self.root = root
-        self.sets = sets
 
-    def path(self, set_name: str, prompt_name: str, key: str) -> Path:
-        return self.root / set_name / prompt_name / f"{key}.json"
+    def path(self, prompt_name: str, key: str) -> Path:
+        return self.root / prompt_name / f"{key}.json"
 
-    def get(self, prompt_name: str, key: str) -> tuple[str, Cassette] | None:
-        for s in self.sets:
-            p = self.path(s, prompt_name, key)
-            if p.exists():
-                return s, Cassette.model_validate_json(p.read_text(encoding="utf-8"))
-        return None
+    def get(self, prompt_name: str, key: str) -> Cassette | None:
+        p = self.path(prompt_name, key)
+        return Cassette.model_validate_json(p.read_text(encoding="utf-8")) if p.exists() else None
 
-    def put(self, set_name: str, cassette: Cassette) -> Path:
-        p = self.path(set_name, cassette.prompt_name, cassette.key)
+    def put(self, cassette: Cassette) -> Path:
+        p = self.path(cassette.prompt_name, cassette.key)
         p.parent.mkdir(parents=True, exist_ok=True)
         data = cassette.model_dump(mode="json")
         p.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         return p
 
-    def count(self, set_name: str) -> int:
-        d = self.root / set_name
-        return sum(1 for _ in d.rglob("*.json")) if d.exists() else 0
+    def count(self) -> int:
+        return sum(1 for _ in self.root.glob("*/*.json")) if self.root.exists() else 0

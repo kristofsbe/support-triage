@@ -7,7 +7,6 @@ import pytest
 from app.crm.jsonfile import JsonCrm
 from app.domain.models import Category, Classification, Extracted, Priority
 from app.engine import MemoryStepStore, TaskContext, Workflow
-from app.llm.gateway import FixtureBook
 from app.mail.smtp import outbox_key
 from app.triage.deps import MemorySink, TriageDeps
 from app.triage.schema import TRIAGE_SCHEMA
@@ -60,7 +59,7 @@ async def test_auto_send_path(deps: TriageDeps, crm: JsonCrm) -> None:
         "enough_information": True,
         "reasoning": "Payment terms from KB-NL-006.",
     }
-    deps.llm.fixtures = FixtureBook(
+    deps.llm.script = (  # type: ignore[attr-defined]
         {p["message_id"]: {"classify": confident_invoice(), "draft_reply": draft}}
     )
     res = await run(deps, p)
@@ -115,7 +114,9 @@ async def test_unknown_sender_goes_to_review(deps: TriageDeps) -> None:
     p = make_payload(
         from_email="nieuw@nergens.example", subject="Factuur", body="Hoe kan ik een factuur betalen?"
     )
-    deps.llm.fixtures = FixtureBook({p["message_id"]: {"classify": confident_invoice()}})
+    deps.llm.script = (  # type: ignore[attr-defined]
+        {p["message_id"]: {"classify": confident_invoice()}}
+    )
     res = await run(deps, p)
     assert res.parked_at == "review"
     assert "unknown_contact" in ticket(deps, p)["reasons"]
@@ -200,7 +201,9 @@ async def test_repeat_contact_goes_to_review(deps: TriageDeps, crm: JsonCrm) -> 
         body="Hoe betaal ik mijn factuur?",
         received_at=open_t.created_at.isoformat(),
     )
-    deps.llm.fixtures = FixtureBook({p["message_id"]: {"classify": confident_invoice()}})
+    deps.llm.script = (  # type: ignore[attr-defined]
+        {p["message_id"]: {"classify": confident_invoice()}}
+    )
     await run(deps, p)
     assert "repeat_contact" in ticket(deps, p)["reasons"]
 
@@ -214,7 +217,7 @@ async def test_prompt_injection_cannot_force_auto_send(deps: TriageDeps, crm: Js
     )
     injected = confident_invoice()
     await run(deps, p)
-    deps.llm.fixtures = FixtureBook(
+    deps.llm.script = (  # type: ignore[attr-defined]
         {
             p["message_id"]: {
                 "classify": injected,
@@ -273,26 +276,6 @@ async def test_reassigned_category_reaches_crm(deps: TriageDeps, crm: JsonCrm) -
     assert case.category == "breakdown" and case.priority == "high"
 
 
-async def test_untrusted_output_never_auto_sends(deps: TriageDeps, crm: JsonCrm) -> None:
-    """A heuristic fake (replay cache miss) — or synthetic fixtures outside demo mode — goes to review."""
-    from app.domain.policy import output_trusted
-
-    assert not output_trusted(["fake_fallback", "replay"], demo_mode=True)
-    assert not output_trusted(["fixture", "fixture"], demo_mode=False)
-    assert output_trusted(["fixture", "replay_synthetic"], demo_mode=True)
-    assert output_trusted(["replay", "live"], demo_mode=False)
-    c = contact(crm)
-    deps.settings.demo_mode = False
-    p = make_payload(
-        from_email=c.email,
-        subject="Factuur betalen",
-        body="Hoe kan ik mijn factuur betalen met domiciliëring?",
-    )
-    deps.llm.fixtures = FixtureBook({p["message_id"]: {"classify": confident_invoice()}})
-    await run(deps, p)
-    assert ticket(deps, p)["reasons"] == ["untrusted_model_output"]
-
-
 @pytest.mark.parametrize("known_sender", [True, False])
 async def test_model_never_closes_mail_on_its_own(deps: TriageDeps, crm: JsonCrm, known_sender: bool) -> None:
     sender = contact(crm).email if known_sender else "sales@leads.example"
@@ -313,7 +296,9 @@ async def test_model_never_closes_mail_on_its_own(deps: TriageDeps, crm: JsonCrm
         extracted=Extracted(),
         missing_info=[],
     ).model_dump(mode="json")
-    deps.llm.fixtures = FixtureBook({p["message_id"]: {"classify": spam}})
+    deps.llm.script = (  # type: ignore[attr-defined]
+        {p["message_id"]: {"classify": spam}}
+    )
     res = await run(deps, p)
     t = ticket(deps, p)
     assert res.parked_at == "review" and "close" not in res.path
@@ -347,7 +332,10 @@ async def test_jev_probability_replaces_self_reported_confidence(
         subject="Factuur betalen",
         body="Hoe kan ik mijn factuur betalen met domiciliëring?",
     )
-    deps.llm.fixtures = FixtureBook(
+    from pydantic import SecretStr
+
+    deps.settings.typesafe_api_key = SecretStr("test-key")  # the scripted gateway never sends it
+    deps.llm.script = (  # type: ignore[attr-defined]
         {
             p["message_id"]: {
                 "classify": confident_invoice(),
@@ -373,20 +361,13 @@ async def test_jev_skipped_for_categories_that_never_auto_send(deps: TriageDeps,
 
 
 async def test_jev_without_key_falls_back_to_self_reported(deps: TriageDeps, crm: JsonCrm) -> None:
-    from app.triage.nodes.reply import VerifyClassificationNode
-    from app.triage.outputs import VerifyOut
-
     c = contact(crm)
     p = make_payload(from_email=c.email, subject="Factuur", body="Hoe betaal ik mijn factuur?")
-    deps.llm.fixtures = FixtureBook(
-        {p["message_id"]: {"classify": confident_invoice(), "draft_reply": INVOICE_DRAFT}}
-    )
+    deps.llm.script = {p["message_id"]: {"classify": confident_invoice(), "draft_reply": INVOICE_DRAFT}}  # type: ignore[attr-defined]
     ctx = TaskContext(run_id=p["ticket_id"], payload=p)
+    assert deps.settings.typesafe_api_key is None and deps.llm.mode == "live"
     await Workflow(TRIAGE_SCHEMA, MemoryStepStore()).run(ctx, deps)
-    # in fake mode without a Jev fixture the check yields no probability → gate 4 used the self-report
+    # live mode without TYPESAFE_API_KEY: the check doesn't call the model; gate 4 uses the self-report
+    assert ctx.outputs["verify_classification"]["skipped"] == "no TYPESAFE_API_KEY"
     assert ctx.outputs["decide"]["inputs"]["confidence_source"] == "self_reported"
-    # in live mode without TYPESAFE_API_KEY the node doesn't call the model at all
-    deps.llm.mode = "live"
-    deps.settings.typesafe_api_key = None
-    out = await VerifyClassificationNode().run(ctx, deps)
-    assert isinstance(out, VerifyOut) and out.skipped == "no TYPESAFE_API_KEY"
+    assert [x.prompt_name for x in deps.llm.calls] == ["classify", "draft_reply"]

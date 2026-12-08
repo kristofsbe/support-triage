@@ -1,7 +1,7 @@
-"""Keyword baseline classifier (eval setup `rules`), also used as the heuristic fake LLM.
+"""Keyword baseline classifier: the eval setup `rules`, which the LLM setups must beat.
 
-Deliberately simple: weighted keyword hits per category in NL/FR/EN plus regex extraction. It gives the
-LLM setups something honest to beat, and makes the fake mode produce plausible, deterministic output.
+Deliberately simple: weighted keyword hits per category in NL/FR/EN plus regex extraction, so the LLM
+setups have an honest baseline to beat.
 """
 
 from __future__ import annotations

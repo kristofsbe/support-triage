@@ -6,8 +6,6 @@ not runtime-editable: a threshold that drives automatic replies to customers sho
 
 from __future__ import annotations
 
-from collections.abc import Iterable
-
 from app.domain.models import Category, Priority
 
 # --- auto-send gates (see decide.py) -------------------------------------------------------------------
@@ -23,22 +21,6 @@ AUTO_SEND_THRESHOLD = 0.85
 JEV_CATEGORY_THRESHOLD = 0.85
 #: Another open ticket from the same contact within this window sends the email to a human.
 REPEAT_CONTACT_DAYS = 7
-
-# --- trust in model output ------------------------------------------------------------------------------
-#: Heuristic stand-ins (e.g. a replay cache miss): never sent without a human.
-UNTRUSTED_SOURCES = frozenset({"fake", "fake_fallback"})
-#: Hand-written synthetic outputs: allowed to auto-send only in demo mode.
-SYNTHETIC_SOURCES = frozenset({"fixture", "replay_synthetic"})
-
-
-def output_trusted(sources: Iterable[str | None], *, demo_mode: bool) -> bool:
-    """Real model output (live, or a replayed recording) is trusted; the heuristic fake never is;
-    hand-written synthetic fixtures only in demo mode."""
-    present = {s for s in sources if s}
-    if present & UNTRUSTED_SOURCES:
-        return False
-    return demo_mode or not (present & SYNTHETIC_SOURCES)
-
 
 # --- SLA (BR8) ------------------------------------------------------------------------------------------
 SLA_REVIEW_SECONDS = 4 * 3600

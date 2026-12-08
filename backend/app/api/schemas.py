@@ -185,7 +185,6 @@ class EvalReportSummary(BaseModel):
     category_accuracy: float | None
     wrong_auto_send_rate: float | None
     cost_per_email_usd: float | None
-    synthetic: bool = False
 
 
 class DemoResponse(BaseModel):

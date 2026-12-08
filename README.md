@@ -25,7 +25,7 @@ is, who sent it and what the answer is — while a CO alarm waits in the same qu
 flowchart LR
     M[Email] --> A[API<br/>one ticket per Message-ID]
     A --> W[Worker: triage workflow<br/>guard · safety rules · CRM · classify · retrieve · draft]
-    W --> D{decide<br/>pure function, 9 gates}
+    W --> D{decide<br/>pure function, 8 gates}
     D -->|all gates pass| S[Auto-send + CRM case]
     D -->|any gate fails| R[Review queue<br/>web UI, approve / edit / reject]
     R --> S
@@ -47,7 +47,7 @@ that one mechanism).
 
 A few rules worth knowing:
 - **The model proposes, code decides.** Auto-send only for routine categories, known non-vulnerable senders,
-  confident and validated drafts with citations, no attachments, no repeat contact, and real model output.
+  confident and validated drafts with citations, no attachments and no repeat contact.
 - **Nothing disappears without a human.** Only the deterministic guard closes mail (auto-replies, bounces,
   bulk mail); a model's "not support" verdict goes to low-priority review.
 - **Safety first.** A rule hit sends the safety template and escalates without waiting for the CRM or the
@@ -86,7 +86,7 @@ backend/app/   domain/ (rules) · triage/ (workflow nodes, prompts) · engine/ �
 web/           TanStack Start UI (React 19, TypeScript, Tailwind, shadcn/ui)
 evals/         labelled dataset and committed reports
 data/          fictional brands, CRM seed, 30 KB articles (NL/FR/EN), demo script
-cassettes/     recorded model outputs (synthetic/ = hand-written placeholders until the first real run)
+cassettes/     recorded model outputs: the demo and the evals replay offline from these
 ```
 
 Stack: Python 3.13, FastAPI, Celery + Redis, Postgres + pgvector, PydanticAI (Claude), fastembed;

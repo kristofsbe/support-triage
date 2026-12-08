@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.integration.conftest import email, mailpit_count, wait_for
+from tests.integration.conftest import email, mailpit_count, prerecord, wait_for
 
 pytestmark = pytest.mark.integration
 
@@ -30,6 +30,7 @@ async def test_ingest_to_ticket_and_idempotent_repost(api, db, worker_factory) -
     worker_factory()
     t = token()
     payload = email(t, subject="Vraag", body=BREAKDOWN)
+    await prerecord(payload)
     r1 = await api.post("/v1/events/email", json=payload)
     assert r1.status_code == 202 and r1.json()["created"]
     tid = r1.json()["ticket_id"]
@@ -60,7 +61,9 @@ async def _status_in(api, tid: str, statuses: set[str]) -> str | None:  # type: 
 async def test_review_approve_send(api, db, worker_factory) -> None:  # type: ignore[no-untyped-def]
     worker_factory()
     t = token()
-    r = await api.post("/v1/events/email", json=email(t, subject="E47", body=BREAKDOWN))
+    payload = email(t, subject="E47", body=BREAKDOWN)
+    await prerecord(payload)
+    r = await api.post("/v1/events/email", json=payload)
     tid = r.json()["ticket_id"]
     await wait_for(lambda: _status_in(api, tid, {"awaiting_review"}))
     review = (await api.get("/v1/review")).json()
@@ -84,10 +87,9 @@ async def test_crash_between_nodes_resumes_without_duplicates(api, db, worker_fa
     start a fresh worker, and check: one ticket, one CRM case, one email in Mailpit."""
     t = token()
     payload = email(t, subject="Factuur", body=INVOICE_Q)
-    # a confident synthetic classification makes the ticket take the auto-send path (crm_write → send_reply)
-    fixtures = Path("/tmp") / f"st-fixtures-{t}"
-    _write_fixture(fixtures, payload["message_id"])
-    crashing = worker_factory({"CRASH_AFTER_NODE": "crm_write", "CASSETTE_DIR": str(fixtures)})
+    # a confident classification and a clean draft make the ticket take the auto-send path (crm_write → send_reply)
+    crashing = worker_factory({"CRASH_AFTER_NODE": "crm_write"})
+    await prerecord(payload, _auto_send_script())
     r = await api.post("/v1/events/email", json=payload)
     tid = r.json()["ticket_id"]
     marker = Path(f"/tmp/support-triage-crash-{tid}")
@@ -95,7 +97,7 @@ async def test_crash_between_nodes_resumes_without_duplicates(api, db, worker_fa
     await wait_for(lambda: _true(not crashing.alive()), timeout=15)
     assert await ticket_status(api, tid) == "processing"  # stopped mid-workflow
     assert await mailpit_count(t) == 0
-    worker_factory({"CASSETTE_DIR": str(fixtures)})  # restart; the unacked task is redelivered
+    worker_factory()  # restart; the unacked task is redelivered
     await wait_for(lambda: _status_in(api, tid, {"auto_sent"}), timeout=90)
     assert await db.fetchval("SELECT count(*) FROM tickets WHERE message_id = $1", payload["message_id"]) == 1
     assert await db.fetchval("SELECT count(*) FROM crm_cases WHERE fields->>'subject' LIKE $1", f"%{t}%") == 1
@@ -108,9 +110,7 @@ async def _true(v: bool) -> bool:
     return v
 
 
-def _write_fixture(root: Path, message_id: str) -> None:
-    import json
-
+def _auto_send_script() -> dict[str, dict[str, object]]:
     from app.domain.models import Category, Classification, Extracted, Priority
 
     c = Classification(
@@ -133,16 +133,15 @@ def _write_fixture(root: Path, message_id: str) -> None:
         "enough_information": True,
         "reasoning": "Payment terms from KB-NL-006.",
     }
-    d = root / "synthetic" / "_fixtures"
-    d.mkdir(parents=True, exist_ok=True)
-    fixtures = {message_id: {"classify": c.model_dump(mode="json"), "draft_reply": draft}}
-    (d / "it.json").write_text(json.dumps({"fixtures": fixtures}))
+    return {"classify": c.model_dump(mode="json"), "draft_reply": draft}
 
 
 async def test_sla_escalation_with_fast_clock(api, db, worker_factory) -> None:  # type: ignore[no-untyped-def]
     worker_factory()
     t = token()
-    r = await api.post("/v1/events/email", json=email(t, subject="E47", body=BREAKDOWN))
+    payload = email(t, subject="E47", body=BREAKDOWN)
+    await prerecord(payload)
+    r = await api.post("/v1/events/email", json=payload)
     tid = r.json()["ticket_id"]
     await wait_for(lambda: _status_in(api, tid, {"awaiting_review"}))
     before = (await api.get(f"/v1/tickets/{tid}")).json()
@@ -183,7 +182,9 @@ async def test_safety_email_template_and_escalation(api, db, worker_factory) -> 
 async def test_reassignment_reaches_crm_and_rerun_keeps_sla(api, db, worker_factory) -> None:  # type: ignore[no-untyped-def]
     worker_factory()
     t = token()
-    r = await api.post("/v1/events/email", json=email(t, subject="E47", body=BREAKDOWN))
+    payload = email(t, subject="E47", body=BREAKDOWN)
+    await prerecord(payload)
+    r = await api.post("/v1/events/email", json=payload)
     tid = r.json()["ticket_id"]
     await wait_for(lambda: _status_in(api, tid, {"awaiting_review"}))
     due = (await api.get(f"/v1/tickets/{tid}")).json()["sla_due_at"]

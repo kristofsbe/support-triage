@@ -11,7 +11,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
-LlmMode = Literal["live", "replay", "record", "fake"]
+LlmMode = Literal["live", "record", "replay"]
 
 
 class Settings(BaseSettings):
@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     mailpit_api_url: str = "http://localhost:8125"
 
     # LLM
-    llm_mode: LlmMode = "fake"
+    llm_mode: LlmMode = "replay"
     anthropic_api_key: SecretStr | None = None
     # pinned (and deliberately not named ANTHROPIC_BASE_URL) so an ambient base URL from a developer tool is never used
     anthropic_api_url: str = "https://api.anthropic.com"
@@ -52,7 +52,6 @@ class Settings(BaseSettings):
     verify_model: str = "typesafe:jev-latest"
     judge_model: str = "anthropic:claude-sonnet-5-5"
     cassette_dir: Path = REPO_ROOT / "cassettes"
-    cassette_sets: list[str] = Field(default_factory=lambda: ["recorded", "synthetic"])
     llm_timeout_s: float = 60.0
     # How PydanticAI asks for structured output: native JSON-schema output (default), a tool call, or a prompt.
     llm_output_mode: Literal["native", "tool", "prompted"] = "native"

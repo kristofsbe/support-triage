@@ -21,12 +21,6 @@ def received_at(ctx: TaskContext) -> datetime:
     return datetime.fromisoformat(email(ctx).received_at)
 
 
-def fixture_id(ctx: TaskContext) -> str:
-    """Synthetic fixtures are keyed by the original demo Message-ID (the demo player re-tags message ids)."""
-    e = email(ctx)
-    return e.headers.get("X-Demo-Fixture") or e.message_id
-
-
 def subject_for_llm(ctx: TaskContext, deps: Any) -> str:
     """The subject as sent to the model (PII-masked when PII_MASKING=true)."""
     from app.mail.parse import mask_pii

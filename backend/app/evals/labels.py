@@ -149,7 +149,6 @@ class LabelStore:
                         "setup": setup,
                         "report": rep["_name"],
                         "llm_mode": rep.get("llm_mode"),
-                        "synthetic": bool(rep.get("synthetic")),
                         "category": got.get("category"),
                         "priority": got.get("priority"),
                         "language": got.get("language"),

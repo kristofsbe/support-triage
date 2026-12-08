@@ -2,28 +2,22 @@
 
 Modes (`LLM_MODE`):
 - `live`   – call the model through PydanticAI.
-- `record` – call the model and write a cassette (cassettes that already exist in the record set are
-             replayed, so re-running a record pass only pays for new inputs; `force_record` re-records).
-- `replay` – read the cassette for (model, prompt version, input hash); on a miss fall back to `fake`
-             (logged, source=`fake_fallback`) unless `strict_replay` is set.
-- `fake`   – deterministic output: a hand-written synthetic fixture for known demo emails, otherwise
-             the node's heuristic fake. Never touches the network.
+- `record` – like live, and write a cassette. Cassettes that already exist are replayed, so re-running a
+             record pass only pays for new inputs (`force_record` re-records).
+- `replay` – read the cassette for (model, prompt version, input hash). A miss is an error: replay means
+             "exactly what was recorded", so the demo and the evals run offline and deterministically.
 
-Retries are NOT done here (NF3): the Anthropic/OpenAI clients are built with `max_retries=0`, transient
-errors are raised as `TransientLlmError`, and Celery's `autoretry_for` retries the whole task.
-The only in-gateway retry is the output-validator retry (PydanticAI `ModelRetry`, max 1), which is a
-quality retry, not a transport retry.
+Retries are NOT done here (NF3): the model clients are built with `max_retries=0`, transient errors are raised
+as `TransientLlmError`, and the Celery task retries. The only in-gateway retry is the output-validator retry
+(PydanticAI `ModelRetry`, max 1), which is a quality retry, not a transport retry.
 """
 
 from __future__ import annotations
 
-import json
 import os
 import time
-from collections.abc import Awaitable, Callable, Sequence
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
-from pathlib import Path
 from typing import Any, Literal
 
 from pydantic import BaseModel
@@ -39,7 +33,7 @@ os.environ.setdefault("PYDANTIC_AI_NO_BANNER", "1")
 
 log = get_logger(__name__)
 
-Source = Literal["live", "record", "replay", "replay_synthetic", "fake", "fake_fallback", "fixture"]
+Source = Literal["live", "record", "replay"]
 
 
 class TransientLlmError(Exception):
@@ -62,10 +56,7 @@ class LlmCall[T: BaseModel]:
     system: str
     user: str
     cassette_input: dict[str, Any]
-    fake: Callable[[], T]
-    fixture_id: str | None = None
-    tools: Sequence[Any] = ()
-    deps: Any = None
+    ref: str | None = None  # the email's Message-ID, for logs
     validator: Validator | None = None
     model_settings: dict[str, Any] = field(default_factory=dict)
 
@@ -87,30 +78,7 @@ class LlmResult[T: BaseModel]:
     validation_errors: list[str] = field(default_factory=list)
 
 
-class FixtureBook:
-    """Hand-written synthetic outputs, keyed by fixture id (the email's Message-ID) and prompt name."""
-
-    def __init__(self, entries: dict[str, dict[str, dict[str, Any]]] | None = None) -> None:
-        self.entries = entries or {}
-
-    @classmethod
-    def load_dir(cls, directory: Path) -> FixtureBook:
-        entries: dict[str, dict[str, dict[str, Any]]] = {}
-        if directory.exists():
-            for p in sorted(directory.glob("*.json")):
-                data = json.loads(p.read_text(encoding="utf-8"))
-                for fid, prompts in data.get("fixtures", {}).items():
-                    entries.setdefault(fid, {}).update(prompts)
-        return cls(entries)
-
-    def get(self, fixture_id: str | None, prompt_name: str) -> dict[str, Any] | None:
-        if fixture_id is None:
-            return None
-        return self.entries.get(fixture_id, {}).get(prompt_name)
-
-
 ModelFactory = Callable[[str], Any]
-AgentRunner = Callable[[LlmCall[Any]], Awaitable[tuple[BaseModel, int, int, int, int, int]]]
 
 
 class LlmGateway:
@@ -120,25 +88,13 @@ class LlmGateway:
         *,
         mode: LlmMode | None = None,
         store: CassetteStore | None = None,
-        fixtures: FixtureBook | None = None,
         model_factory: ModelFactory | None = None,
-        record_set: str = "recorded",
-        fake_record_set: str | None = None,
-        strict_replay: bool = False,
         force_record: bool = False,
     ) -> None:
         self.settings = settings
         self.mode: LlmMode = mode or settings.llm_mode
-        self.store = store or CassetteStore(settings.cassette_dir, settings.cassette_sets)
-        self.fixtures = (
-            fixtures
-            if fixtures is not None
-            else FixtureBook.load_dir(settings.cassette_dir / "synthetic" / "_fixtures")
-        )
+        self.store = store or CassetteStore(settings.cassette_dir)
         self.model_factory = model_factory or self._default_model_factory
-        self.record_set = record_set
-        self.fake_record_set = fake_record_set
-        self.strict_replay = strict_replay
         self.force_record = force_record
         self.calls: list[LlmResult[Any]] = []
 
@@ -153,26 +109,26 @@ class LlmGateway:
             "input_hash": ihash,
             "cassette_key": key,
         }
-        if self.mode == "fake":
-            res = self._fake(call, base)
-            if self.fake_record_set:
-                self._write(self.fake_record_set, call, res, synthetic=True)
+        cached = (
+            None
+            if self.mode == "live" or (self.mode == "record" and self.force_record)
+            else self._replay(call, base)
+        )
+        if cached is not None:
+            res = cached
         elif self.mode == "replay":
-            res = self._replay(call, base) or self._miss(call, base)
-        elif (
-            self.mode == "record"
-            and not self.force_record
-            and (cached := self._replay(call, base, sets=[self.record_set]))
-        ):
-            res = cached  # record mode only calls the model for cassettes that don't exist yet
-        else:  # live / record
+            raise PermanentLlmError(
+                f"no cassette for {call.prompt.ref} (key {key}, email {call.ref}): record it with LLM_MODE=record"
+            )
+        else:  # live, or record with a missing cassette
             res = await self._live(call, base)
             if self.mode == "record":
-                self._write(self.record_set, call, res, synthetic=False)
+                self._write(call, res)
         self.calls.append(res)
         log.info(
             "llm.call",
             node=call.node,
+            ref=call.ref,
             source=res.source,
             model=res.model,
             prompt=call.prompt.ref,
@@ -185,37 +141,15 @@ class LlmGateway:
         return res
 
     # ------------------------------------------------------------------ modes
-    def _fake[T: BaseModel](self, call: LlmCall[T], base: dict[str, Any]) -> LlmResult[T]:
-        t0 = time.perf_counter()
-        fixture = self.fixtures.get(call.fixture_id, call.prompt.name)
-        if fixture is not None:
-            output = call.output_type.model_validate(fixture)
-            source: Source = "fixture"
-        else:
-            output = call.fake()
-            source = "fake"
-        errors = call.validator(output) if call.validator else []
-        return LlmResult(
-            output=output,
-            source=source,
-            latency_ms=int((time.perf_counter() - t0) * 1000),
-            validation_errors=errors,
-            **base,
-        )
-
-    def _replay[T: BaseModel](
-        self, call: LlmCall[T], base: dict[str, Any], sets: list[str] | None = None
-    ) -> LlmResult[T] | None:
-        store = CassetteStore(self.store.root, sets) if sets else self.store
-        found = store.get(call.prompt.name, base["cassette_key"])
-        if found is None:
+    def _replay[T: BaseModel](self, call: LlmCall[T], base: dict[str, Any]) -> LlmResult[T] | None:
+        c = self.store.get(call.prompt.name, base["cassette_key"])
+        if c is None:
             return None
-        set_name, c = found
         output = call.output_type.model_validate(c.output)
         errors = call.validator(output) if call.validator else c.validation_errors
         return LlmResult(
             output=output,
-            source="replay_synthetic" if (c.synthetic or set_name == "synthetic") else "replay",
+            source="replay",
             input_tokens=c.input_tokens,
             output_tokens=c.output_tokens,
             cost_usd=c.cost_usd,
@@ -224,14 +158,6 @@ class LlmGateway:
             validation_errors=errors,
             **base,
         )
-
-    def _miss[T: BaseModel](self, call: LlmCall[T], base: dict[str, Any]) -> LlmResult[T]:
-        if self.strict_replay:
-            raise PermanentLlmError(f"no cassette for {call.prompt.ref} key={base['cassette_key']}")
-        log.warning("llm.replay_miss", node=call.node, prompt=call.prompt.ref, key=base["cassette_key"])
-        res = self._fake(call, base)
-        res.source = "fake_fallback" if res.source == "fake" else res.source
-        return res
 
     async def _live[T: BaseModel](self, call: LlmCall[T], base: dict[str, Any]) -> LlmResult[T]:
         import pydantic_ai
@@ -270,8 +196,7 @@ class LlmGateway:
             model,
             output_type=output_spec,
             instructions=call.system,
-            tools=list(call.tools),
-            retries={"output": 1, "tools": 1},
+            retries={"output": 1},
             defer_model_check=True,
         )
         errors_seen: list[str] = []
@@ -292,7 +217,6 @@ class LlmGateway:
         try:
             result = await agent.run(
                 call.user,
-                deps=call.deps,
                 model_settings=self._settings_for(call),  # pyright: ignore[reportArgumentType]
                 timeout=self.settings.llm_timeout_s,
             )
@@ -333,28 +257,24 @@ class LlmGateway:
         s.update(call.model_settings)
         return s
 
-    def _write(self, set_name: str, call: LlmCall[Any], res: LlmResult[Any], *, synthetic: bool) -> None:
-        cassette = Cassette(
-            key=res.cassette_key,
-            model=res.model,
-            prompt_name=res.prompt_name,
-            prompt_version=res.prompt_version,
-            input_hash=res.input_hash,
-            input_preview={k: (str(v)[:200]) for k, v in call.cassette_input.items()},
-            output=res.output.model_dump(mode="json"),
-            input_tokens=res.input_tokens,
-            output_tokens=res.output_tokens,
-            cost_usd=res.cost_usd,
-            latency_ms=res.latency_ms,
-            attempts=res.attempts,
-            validation_errors=res.validation_errors,
-            synthetic=synthetic,
+    def _write(self, call: LlmCall[Any], res: LlmResult[Any]) -> None:
+        self.store.put(
+            Cassette(
+                key=res.cassette_key,
+                model=res.model,
+                prompt_name=res.prompt_name,
+                prompt_version=res.prompt_version,
+                input_hash=res.input_hash,
+                input_preview={k: (str(v)[:200]) for k, v in call.cassette_input.items()},
+                output=res.output.model_dump(mode="json"),
+                input_tokens=res.input_tokens,
+                output_tokens=res.output_tokens,
+                cost_usd=res.cost_usd,
+                latency_ms=res.latency_ms,
+                attempts=res.attempts,
+                validation_errors=res.validation_errors,
+            )
         )
-        if synthetic:
-            # synthetic cassettes are rebuilt from fixtures; fixed values keep rebuilds diff-free
-            cassette.recorded_at = datetime(2026, 12, 8, tzinfo=UTC)
-            cassette.latency_ms = 0
-        self.store.put(set_name, cassette)
 
     def _default_model_factory(self, model: str) -> Any:
         provider, _, name = model.partition(":")
@@ -365,7 +285,9 @@ class LlmGateway:
 
             key = self.settings.anthropic_api_key
             if key is None:
-                raise PermanentLlmError("ANTHROPIC_API_KEY is not set (use LLM_MODE=replay or fake)")
+                raise PermanentLlmError(
+                    "ANTHROPIC_API_KEY is not set (use LLM_MODE=replay to run from cassettes)"
+                )
             client = AsyncAnthropic(
                 api_key=key.get_secret_value(),
                 base_url=self.settings.anthropic_api_url,
@@ -387,8 +309,4 @@ class LlmGateway:
                 timeout=self.settings.llm_timeout_s,
             )
             return TypeSafeModel(name, provider=TypeSafeProvider(typesafe_client=client))
-        if provider == "test":
-            from pydantic_ai.models.test import TestModel
-
-            return TestModel()
         raise PermanentLlmError(f"unknown model provider in {model!r}")

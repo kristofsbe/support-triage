@@ -16,7 +16,7 @@ class HasGateway(Protocol):
 
 
 class AgentNode[D: HasGateway](Node[D]):
-    """Subclasses build the call (prompt, model, inputs, fake) and turn the result into the node output.
+    """Subclasses build the call (prompt, model, inputs) and turn the result into the node output.
     The engine attributes the call's cost and tokens to this step."""
 
     @abstractmethod

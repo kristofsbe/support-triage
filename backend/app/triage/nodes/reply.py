@@ -12,15 +12,14 @@ from pydantic import BaseModel
 from app.core.logging import get_logger
 from app.domain.decide import DecisionInput, decide
 from app.domain.models import CategoryCheck, DraftReply, ReplyLanguage, Route
-from app.domain.policy import AUTO_SEND_CATEGORIES, AUTO_SEND_THRESHOLD, UNTRUSTED_SOURCES, output_trusted
+from app.domain.policy import AUTO_SEND_CATEGORIES, AUTO_SEND_THRESHOLD
 from app.domain.promise_check import check_promises, mentions_ai
 from app.engine.agent_node import AgentNode
 from app.engine.workflow import Node, RouterNode, TaskContext
 from app.llm.gateway import LlmCall, LlmResult
 from app.llm.prompts import load_prompt
 from app.triage.deps import TriageDeps
-from app.triage.fake_reply import fake_reply
-from app.triage.nodes._common import email, fixture_id, reply_language, subject_for_llm, ticket_id
+from app.triage.nodes._common import email, reply_language, subject_for_llm, ticket_id
 from app.triage.nodes.classify import ClassifyNode, llm_meta
 from app.triage.nodes.intake import CrmLookupNode, NormaliseNode
 from app.triage.outputs import (
@@ -77,13 +76,6 @@ def make_validator(lang: ReplyLanguage, known_ids: set[str]):
 class DraftReplyNode(AgentNode[TriageDeps]):
     name = "draft_reply"
 
-    async def run(self, ctx: TaskContext, deps: TriageDeps) -> BaseModel:
-        if deps.skip_draft:
-            return DraftOut(
-                draft=None, validators_passed=False, expected_language=reply_language(ctx), skipped=True
-            )
-        return await super().run(ctx, deps)
-
     async def build_call(self, ctx: TaskContext, deps: TriageDeps) -> LlmCall[Any]:
         c = ctx.require(ClassifyNode, ClassifyOut)
         crm = ctx.require(CrmLookupNode, CrmLookupOut).context
@@ -117,11 +109,6 @@ class DraftReplyNode(AgentNode[TriageDeps]):
             body=n.text_for_llm,
         )
         known = await deps.kb.article_ids()
-        top = (r.hits[0].article_id, r.hits[0].title) if r.hits else None
-        first_name = crm.contact.first_name if crm.contact else None
-
-        def fake() -> DraftReply:
-            return fake_reply(language=lang, category=c.category, name=first_name, top_article=top)
 
         return LlmCall(
             node=self.name,
@@ -137,8 +124,7 @@ class DraftReplyNode(AgentNode[TriageDeps]):
                 "language": lang,
                 "contact": crm.contact.id if crm.contact else None,
             },
-            fake=fake,
-            fixture_id=fixture_id(ctx),
+            ref=email(ctx).message_id,
             validator=make_validator(lang, known),
         )
 
@@ -200,10 +186,7 @@ class VerifyClassificationNode(AgentNode[TriageDeps]):
             system=system,
             user=user,
             cassette_input={"subject": subject, "body": n.text_for_llm, "category": c.category.value},
-            # no heuristic stand-in for a calibrated probability: the fake echoes the self-report, and its
-            # `fake` source makes handle() ignore it, so gate 4 falls back to the self-reported confidence
-            fake=lambda: CategoryCheck(correct=c.raw.confidence),
-            fixture_id=fixture_id(ctx),
+            ref=email(ctx).message_id,
         )
 
     async def audit(self, ctx: TaskContext, deps: TriageDeps, result: LlmResult[Any]) -> None:
@@ -211,8 +194,6 @@ class VerifyClassificationNode(AgentNode[TriageDeps]):
 
     async def handle(self, ctx: TaskContext, deps: TriageDeps, result: LlmResult[Any]) -> BaseModel:
         check: CategoryCheck = result.output
-        if result.source in UNTRUSTED_SOURCES:
-            return VerifyOut(skipped=f"no Jev answer ({result.source})", llm=llm_meta(result))
         return VerifyOut(probability=check.correct, llm=llm_meta(result))
 
 
@@ -244,14 +225,6 @@ class DecideNode(RouterNode[TriageDeps]):
             citations=len(draft.cited_article_ids) if draft else 0,
             has_attachments=bool(e.attachments),
             open_recent_tickets=len(crm.open_recent_ids),
-            output_trusted=output_trusted(
-                [
-                    c.llm.source,
-                    d.llm.source if d.llm else None,
-                    v.llm.source if jev is not None and v and v.llm else None,
-                ],
-                demo_mode=deps.settings.demo_mode,
-            ),
         )
         decision = decide(x)
         await deps.sink.update_ticket(

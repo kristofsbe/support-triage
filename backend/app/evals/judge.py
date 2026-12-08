@@ -37,9 +37,6 @@ async def judge_reply(
             articles.append({"id": a.id, "body": a.body})
     system, user = prompt.render(email=email, reply=reply, articles=articles, crm_context=crm_context)
 
-    def fake() -> JudgeScore:
-        raise RuntimeError("the judge has no fake; skip it in fake mode")
-
     res = await gateway.run(
         LlmCall(
             node="judge",
@@ -49,7 +46,6 @@ async def judge_reply(
             system=system,
             user=user,
             cassette_input={"email": email, "reply": reply, "cited": cited, "crm": crm_context},
-            fake=fake,
         )
     )
     return res.output, res.cost_usd

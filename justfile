@@ -102,10 +102,6 @@ gitleaks:
 
 # --- LLM, cassettes and evals ------------------------------------------------------------
 
-# Rebuild cassettes/synthetic from the hand-written fixtures (no key needed)
-synth-cassettes:
-    {{py}} python -m app.cli synth-cassettes
-
 # Record real cassettes (needs ANTHROPIC_API_KEY): default setup on the eval set + the demo script
 record mode="record":
     {{py}} python -m app.evals.run --setup default --mode {{mode}}
@@ -115,7 +111,7 @@ record mode="record":
 eval setup="default" mode="record":
     {{py}} python -m app.evals.run --setup {{setup}} --mode {{mode}}
 
-# Smoke subset (12 emails), replay/fake, no key needed — what CI runs
+# Smoke subset (12 emails) from the recorded cassettes, no key needed — what CI runs
 eval-smoke:
     {{py}} python -m app.evals.run --setup default --subset smoke --mode replay --no-judge --out-dir /tmp/support-triage-evals --fail-on-safety-miss
 

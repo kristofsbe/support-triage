@@ -241,6 +241,5 @@ def schedule_demo(interval_s: float = 2.0, run_tag: str | None = None) -> int:
         e["received_at"] = (datetime.now(UTC) + timedelta(seconds=i * interval_s)).isoformat()
         mid = e["message_id"].strip("<>")
         e["message_id"] = f"<{tag}.{mid}>"
-        e.setdefault("headers", {})["X-Demo-Fixture"] = f"<{mid}>"
         ingest_demo_email.apply_async(args=[e], countdown=i * interval_s)
     return len(emails)

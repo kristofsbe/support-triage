@@ -9,13 +9,12 @@ from pydantic import BaseModel
 from app.domain.brands import load_brands
 from app.domain.models import Category, Classification
 from app.domain.priority_rules import apply_priority_rules
-from app.domain.rules_classifier import classify_by_rules
 from app.engine.agent_node import AgentNode
 from app.engine.workflow import RouterNode, TaskContext
 from app.llm.gateway import LlmCall, LlmResult
 from app.llm.prompts import load_prompt
 from app.triage.deps import TriageDeps
-from app.triage.nodes._common import email, fixture_id, received_at, subject_for_llm, ticket_id
+from app.triage.nodes._common import email, received_at, subject_for_llm, ticket_id
 from app.triage.nodes.intake import CrmLookupNode, NormaliseNode, SafetyRuleNode
 from app.triage.outputs import (
     ClassifyOut,
@@ -75,15 +74,6 @@ class ClassifyNode(AgentNode[TriageDeps]):
             "attachments": [a["filename"] for a in attachments],
         }
 
-        def fake() -> Classification:
-            return classify_by_rules(
-                subject=e.subject,
-                body=n.text,
-                from_name=e.from_name,
-                received_at=received_at(ctx),
-                has_attachments=bool(e.attachments),
-            )
-
         return LlmCall(
             node=self.name,
             prompt=prompt,
@@ -92,8 +82,7 @@ class ClassifyNode(AgentNode[TriageDeps]):
             system=system,
             user=user,
             cassette_input=cassette_input,
-            fake=fake,
-            fixture_id=fixture_id(ctx),
+            ref=e.message_id,
         )
 
     async def audit(self, ctx: TaskContext, deps: TriageDeps, result: LlmResult[Any]) -> None:

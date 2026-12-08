@@ -115,7 +115,6 @@ def main(argv: list[str] | None = None) -> int:
     d = sub.add_parser("play-demo", help="play the 20-email demo script through the queue")
     d.add_argument("--interval", type=float, default=2.0)
     sub.add_parser("doctor", help="check keys, services, seed, cassettes and the eval setup")
-    sub.add_parser("synth-cassettes", help="rebuild cassettes/synthetic from the hand-written fixtures")
     e = sub.add_parser("env", help="merge API keys from a shared env file into .env (never printed)")
     e.add_argument("src")
     e.add_argument("dst")
@@ -140,10 +139,6 @@ def main(argv: list[str] | None = None) -> int:
         from app.cli.doctor import run_doctor
 
         return asyncio.run(run_doctor())
-    elif args.cmd == "synth-cassettes":
-        from app.cli.synthetic import build_synthetic_cassettes
-
-        return asyncio.run(build_synthetic_cassettes())
     elif args.cmd == "env":
         from app.cli.env import merge_env
 

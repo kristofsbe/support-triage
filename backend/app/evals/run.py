@@ -30,14 +30,20 @@ from app.core.db import make_engine
 from app.core.logging import configure_logging, get_logger
 from app.core.settings import REPO_ROOT, LlmMode, Settings, get_settings
 from app.crm.jsonfile import JsonCrm
+from app.domain.guard import check_guard
+from app.domain.models import Category
 from app.domain.policy import AUTO_SEND_CATEGORIES, AUTO_SEND_THRESHOLD
+from app.domain.priority_rules import apply_priority_rules
+from app.domain.rules_classifier import classify_by_rules
+from app.domain.safety_rules import check_safety
 from app.engine import MemoryStepStore, TaskContext, Workflow
 from app.evals.judge import judge_reply
 from app.evals.metrics import ItemResult, compute
 from app.evals.report import write_report
 from app.evals.setups import SETUPS, Setup
 from app.kb.search import KbSearcher, PgKbSearch
-from app.llm.gateway import FixtureBook, LlmGateway
+from app.llm.gateway import LlmGateway
+from app.mail.parse import language_hint, normalise
 from app.mail.smtp import MemoryMailer
 from app.triage.deps import MemorySink, TriageDeps
 from app.triage.outputs import ClassifyOut, CrmLookupOut, DecideOut, DraftOut, EscalateOut, GuardOut
@@ -96,17 +102,10 @@ async def run_item(
     judge: bool,
     judge_model: str,
 ) -> ItemResult:
-    # one gateway per item (sharing cassettes and fixtures) so concurrent items don't mix up their calls
-    gateway = LlmGateway(
-        settings,
-        mode=shared.mode,
-        store=shared.store,
-        fixtures=shared.fixtures,
-        model_factory=shared.model_factory,
-        record_set=shared.record_set,
-        fake_record_set=shared.fake_record_set,
-        strict_replay=shared.strict_replay,
-    )
+    if setup.rules_only:
+        return await rules_item(rec, crm)
+    # one gateway per item (sharing the cassettes) so concurrent items don't mix up their calls
+    gateway = LlmGateway(settings, mode=shared.mode, store=shared.store, model_factory=shared.model_factory)
     payload = payload_from(rec)
     deps = TriageDeps(
         settings=settings,
@@ -115,9 +114,8 @@ async def run_item(
         llm=gateway,
         mailer=MemoryMailer(),
         sink=MemorySink(),
-        classify_model=None if setup.rules_only else setup.classify,
-        reply_model=None if setup.rules_only else setup.reply,
-        skip_draft=setup.rules_only,
+        classify_model=setup.classify,
+        reply_model=setup.reply,
         use_jev=setup.use_jev,
     )
     store = MemoryStepStore()
@@ -186,7 +184,7 @@ async def run_item(
     model_ms = sum(x.latency_ms for x in calls)
     judge_out = None
     judge_cost = 0.0
-    if judge and draft and gateway.mode != "fake":
+    if judge and draft:
         try:
             email_txt = f"Subject: {payload['subject']}\n\n{payload['body']}"
             ctx_crm = crm_out.context if crm_out else None
@@ -233,26 +231,86 @@ async def run_item(
     )
 
 
+async def rules_item(rec: dict[str, Any], crm: JsonCrm) -> ItemResult:
+    """The `rules` baseline: the deterministic guard, safety rules and keyword classifier, no LLM and no draft
+    (so it can never auto-send). It is the bar the model setups have to clear."""
+    i, exp = rec["input"], rec["expected"]
+    lookup = await crm.lookup(i["from_email"])
+    contact_id = lookup.contact.id if lookup.contact else None
+    text = f"{i.get('subject', '')}\n{normalise(i.get('body', ''))}"
+    guard = check_guard(
+        from_email=i["from_email"],
+        subject=i.get("subject", ""),
+        headers=i.get("headers", {}),
+        own_addresses={get_settings().support_address},
+    )
+    if guard.stop:
+        got: dict[str, Any] = {
+            "category": "not_support",
+            "priority": "low",
+            "route": "close",
+            "safety": False,
+            "language": language_hint(text),
+            "contact_id": contact_id,
+        }
+        return ItemResult(
+            rec["id"], exp.get("language", "?"), exp, got, {}, None, None, [], 0.0, 0, sources=["rules"]
+        )
+    c = classify_by_rules(
+        subject=i.get("subject", ""),
+        body=normalise(i.get("body", "")),
+        from_name=i.get("from_name"),
+        received_at=datetime.fromisoformat(i["received_at"]),
+        has_attachments=bool(i.get("attachments")),
+    )
+    safety = check_safety(f"{i.get('subject', '')}\n{i.get('body', '')}").triggered or c.safety_concern
+    category = Category.safety if safety else c.category
+    pr = apply_priority_rules(
+        model_priority=c.priority,
+        category=category,
+        safety=safety,
+        text=text,
+        received_at=datetime.fromisoformat(i["received_at"]),
+        vulnerable=bool(lookup.contact and lookup.contact.vulnerable),
+    )
+    got = {
+        "category": category.value,
+        "priority": pr.priority.value,
+        "language": c.language,
+        "sentiment": c.sentiment,
+        "safety": safety,
+        "route": "review",
+        "confidence": c.confidence,
+        "contact_id": contact_id,
+    }
+    return ItemResult(
+        rec["id"],
+        exp.get("language", "?"),
+        exp,
+        got,
+        c.extracted.model_dump(),
+        None,
+        None,
+        [],
+        0.0,
+        0,
+        sources=["rules"],
+    )
+
+
 async def run(
     setup: Setup,
     *,
     subset: str,
     dataset: str,
     mode: LlmMode,
-    strict: bool,
     judge: bool,
     concurrency: int,
     out_dir: Path,
     tag: str | None,
 ) -> dict[str, Any]:
     settings = get_settings()
-    eff_mode: LlmMode = "fake" if setup.rules_only else mode
-    gateway = LlmGateway(
-        settings,
-        mode=eff_mode,
-        fixtures=FixtureBook() if setup.rules_only else None,
-        strict_replay=strict,
-    )
+    gateway = LlmGateway(settings, mode=mode)
     # Same retrieval code as production (pgvector + full text in Postgres; needs `just up-infra && just seed`).
     # The CRM side reads the seed files (JsonCrm, same data as the crm_* tables) so live demo tickets in
     # the database can't leak into the repeat-contact gate and make results non-deterministic.
@@ -280,10 +338,6 @@ async def run(
         categories=AUTO_SEND_CATEGORIES,
     )
     sources = Counter(("rules" if setup.rules_only else s) for r in results for s in r.sources)
-    synthetic = (not setup.rules_only) and (
-        eff_mode == "fake"
-        or any(s in ("fake", "fixture", "fake_fallback", "replay_synthetic") for s in sources)
-    )
     meta = json.loads(META.read_text(encoding="utf-8")) if META.exists() else {}
     date = datetime.now(UTC).strftime("%Y-%m-%d")
     name = (
@@ -297,8 +351,7 @@ async def run(
         "setup": setup.name,
         "description": setup.description,
         "created": datetime.now(UTC).isoformat(timespec="seconds"),
-        "llm_mode": "none (rules)" if setup.rules_only else eff_mode,
-        "synthetic": synthetic,
+        "llm_mode": "none (rules)" if setup.rules_only else mode,
         "dataset": dataset,
         "subset": subset,
         "n": len(results),
@@ -306,7 +359,7 @@ async def run(
         "models": {
             "classify": setup.classify,
             "reply": setup.reply,
-            "judge": settings.judge_model if judge and eff_mode != "fake" else None,
+            "judge": settings.judge_model if judge and not setup.rules_only else None,
         },
         "sources": dict(sources),
         "elapsed_s": round(elapsed, 1),
@@ -344,7 +397,7 @@ async def run(
     _, mpath = write_report(report, out_dir)
     m = report["metrics"]
     print(
-        f"[{setup.name}] n={report['n']} mode={report['llm_mode']}{' SYNTHETIC' if synthetic else ''} "
+        f"[{setup.name}] n={report['n']} mode={report['llm_mode']} "
         f"cat={m['category_accuracy']} wrong_auto={m['wrong_auto_send_rate']} safety_recall={m['safety_recall']} "
         f"auto={m['auto_send_share']} cost=${m['total_cost_usd']:.4f} ({m['cost_per_email_usd']}/email) -> {mpath}"
     )
@@ -357,14 +410,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--setup", default="default", choices=[*sorted(SETUPS), "all"])
     p.add_argument("--subset", default="full", choices=["full", "smoke"])
     p.add_argument("--dataset", default="eval", choices=["eval", "demo"])
-    p.add_argument(
-        "--mode", default=None, choices=["live", "record", "replay", "fake"], help="defaults to LLM_MODE"
-    )
-    p.add_argument(
-        "--strict-replay",
-        action="store_true",
-        help="fail on a missing cassette instead of falling back to the fake",
-    )
+    p.add_argument("--mode", default=None, choices=["live", "record", "replay"], help="defaults to LLM_MODE")
     p.add_argument("--no-judge", action="store_true")
     p.add_argument("--concurrency", type=int, default=4)
     p.add_argument("--out-dir", type=Path, default=REPORTS)
@@ -387,7 +433,6 @@ def main(argv: list[str] | None = None) -> int:
                 subset=args.subset,
                 dataset=args.dataset,
                 mode=mode,
-                strict=args.strict_replay,
                 judge=not args.no_judge,
                 concurrency=args.concurrency,
                 out_dir=args.out_dir,
