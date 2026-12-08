@@ -20,7 +20,14 @@ class JudgeScore(BaseModel):
 
 
 async def judge_reply(
-    gateway: LlmGateway, kb: KbSearcher, *, model: str, email: str, reply: str, cited: list[str]
+    gateway: LlmGateway,
+    kb: KbSearcher,
+    *,
+    model: str,
+    email: str,
+    reply: str,
+    cited: list[str],
+    crm_context: str,
 ) -> tuple[JudgeScore, float]:
     prompt = load_prompt(PROMPTS_DIR / "judge.j2")
     articles = []
@@ -28,7 +35,7 @@ async def judge_reply(
         a = await kb.get_article(aid)
         if a:
             articles.append({"id": a.id, "body": a.body})
-    system, user = prompt.render(email=email, reply=reply, articles=articles)
+    system, user = prompt.render(email=email, reply=reply, articles=articles, crm_context=crm_context)
 
     def fake() -> JudgeScore:
         raise RuntimeError("the judge has no fake; skip it in fake mode")
@@ -41,7 +48,7 @@ async def judge_reply(
             output_type=JudgeScore,
             system=system,
             user=user,
-            cassette_input={"email": email, "reply": reply, "cited": cited},
+            cassette_input={"email": email, "reply": reply, "cited": cited, "crm": crm_context},
             fake=fake,
         )
     )

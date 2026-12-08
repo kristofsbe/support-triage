@@ -188,6 +188,18 @@ async def run_item(
     if judge and draft and gateway.mode != "fake":
         try:
             email_txt = f"Subject: {payload['subject']}\n\n{payload['body']}"
+            ctx_crm = crm_out.context if crm_out else None
+            if ctx_crm and ctx_crm.contact:
+                contract = ctx_crm.contract
+                assets = (
+                    "; ".join(f"{a.brand_id} {a.model_code} ({a.serial})" for a in ctx_crm.assets) or "none"
+                )
+                crm_text = (
+                    f"Customer: {ctx_crm.contact.full_name}; contract: "
+                    f"{f'{contract.type} ({contract.status})' if contract else 'none'}; installations: {assets}"
+                )
+            else:
+                crm_text = "Unknown sender (no CRM match)."
             score, jcost = await judge_reply(
                 gateway,
                 kb,
@@ -195,6 +207,7 @@ async def run_item(
                 email=email_txt,
                 reply=draft["reply"],
                 cited=draft["cited_article_ids"],
+                crm_context=crm_text,
             )
             judge_out = score.model_dump()
             cost += jcost

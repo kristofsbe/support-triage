@@ -312,5 +312,7 @@ def test_anthropic_client_ignores_ambient_base_url(tmp_path: Path, monkeypatch: 
     monkeypatch.setenv("ANTHROPIC_BASE_URL", "https://proxy.invalid")
     s = settings(tmp_path)
     s.anthropic_api_key = SecretStr("sk-ant-test")
-    model = LlmGateway(s, mode="live", fixtures=FixtureBook())._default_model_factory("anthropic:claude-haiku-5-5")
+    model = LlmGateway(s, mode="live", fixtures=FixtureBook())._default_model_factory(
+        "anthropic:claude-haiku-5-5"
+    )
     assert str(model.client.base_url).startswith("https://api.anthropic.com")
