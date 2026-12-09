@@ -14,6 +14,7 @@ import { Route as KbRouteImport } from './routes/kb'
 import { Route as PolicyRouteImport } from './routes/policy'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as EvalsIndexRouteImport } from './routes/evals.index'
+import { Route as EvalsCheckRouteImport } from './routes/evals.check'
 import { Route as EvalsLabelsRouteImport } from './routes/evals.labels'
 import { Route as TicketsIdRouteImport } from './routes/tickets.$id'
 
@@ -42,6 +43,11 @@ const EvalsIndexRoute = EvalsIndexRouteImport.update({
   path: '/evals/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EvalsCheckRoute = EvalsCheckRouteImport.update({
+  id: '/evals/check',
+  path: '/evals/check',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EvalsLabelsRoute = EvalsLabelsRouteImport.update({
   id: '/evals/labels',
   path: '/evals/labels',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/kb': typeof KbRoute
   '/policy': typeof PolicyRoute
   '/review': typeof ReviewRoute
+  '/evals/check': typeof EvalsCheckRoute
   '/evals/labels': typeof EvalsLabelsRoute
   '/tickets/$id': typeof TicketsIdRoute
   '/evals/': typeof EvalsIndexRoute
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/kb': typeof KbRoute
   '/policy': typeof PolicyRoute
   '/review': typeof ReviewRoute
+  '/evals/check': typeof EvalsCheckRoute
   '/evals/labels': typeof EvalsLabelsRoute
   '/tickets/$id': typeof TicketsIdRoute
   '/evals': typeof EvalsIndexRoute
@@ -77,6 +85,7 @@ export interface FileRoutesById {
   '/kb': typeof KbRoute
   '/policy': typeof PolicyRoute
   '/review': typeof ReviewRoute
+  '/evals/check': typeof EvalsCheckRoute
   '/evals/labels': typeof EvalsLabelsRoute
   '/tickets/$id': typeof TicketsIdRoute
   '/evals/': typeof EvalsIndexRoute
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
     | '/kb'
     | '/policy'
     | '/review'
+    | '/evals/check'
     | '/evals/labels'
     | '/tickets/$id'
     | '/evals/'
@@ -97,6 +107,7 @@ export interface FileRouteTypes {
     | '/kb'
     | '/policy'
     | '/review'
+    | '/evals/check'
     | '/evals/labels'
     | '/tickets/$id'
     | '/evals'
@@ -106,6 +117,7 @@ export interface FileRouteTypes {
     | '/kb'
     | '/policy'
     | '/review'
+    | '/evals/check'
     | '/evals/labels'
     | '/tickets/$id'
     | '/evals/'
@@ -116,6 +128,7 @@ export interface RootRouteChildren {
   KbRoute: typeof KbRoute
   PolicyRoute: typeof PolicyRoute
   ReviewRoute: typeof ReviewRoute
+  EvalsCheckRoute: typeof EvalsCheckRoute
   EvalsLabelsRoute: typeof EvalsLabelsRoute
   TicketsIdRoute: typeof TicketsIdRoute
   EvalsIndexRoute: typeof EvalsIndexRoute
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EvalsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/evals/check': {
+      id: '/evals/check'
+      path: '/evals/check'
+      fullPath: '/evals/check'
+      preLoaderRoute: typeof EvalsCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/evals/labels': {
       id: '/evals/labels'
       path: '/evals/labels'
@@ -180,6 +200,7 @@ const rootRouteChildren: RootRouteChildren = {
   KbRoute: KbRoute,
   PolicyRoute: PolicyRoute,
   ReviewRoute: ReviewRoute,
+  EvalsCheckRoute: EvalsCheckRoute,
   EvalsLabelsRoute: EvalsLabelsRoute,
   TicketsIdRoute: TicketsIdRoute,
   EvalsIndexRoute: EvalsIndexRoute,

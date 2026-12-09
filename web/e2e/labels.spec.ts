@@ -301,6 +301,39 @@ async function mockLabels(
 					],
 				}),
 			);
+		if (method === "GET" && path === "check") {
+			const queue = m.items.map((i) => ({
+				id: i.id,
+				reviewed: i.reviewed,
+				disputes:
+					i.id === "eval-901" && i.expected.priority !== "normal"
+						? [{ field: "priority", models: "normal", key: i.expected.priority }]
+						: [],
+				issues:
+					i.id === "eval-902"
+						? [
+								{
+									field: "contact_id",
+									message: "The contact is empty, but the sender address belongs to CUST-0006 in the CRM.",
+								},
+							]
+						: [],
+			}));
+			return route.fulfill(
+				json({
+					items: queue,
+					total: queue.length,
+					reviewed: queue.filter((q) => q.reviewed).length,
+					disputed: 1,
+					start: Math.max(
+						queue.findIndex((q) => !q.reviewed),
+						0,
+					),
+					editing_enabled: m.editing,
+					model_setups: ["default"],
+				}),
+			);
+		}
 		const [id, action] = path.split("/");
 		const item = m.items.find((i) => i.id === id);
 		if (!item) return route.fulfill(json({ detail: "no such eval item" }, 404));
@@ -474,4 +507,56 @@ test("labels: shows what the AI wrote, why it routed so, and the CRM context it 
 	await expect(tickets.locator('[data-repeat="true"]')).toContainText("TCK-00040");
 	await expect(tickets.locator('[data-repeat="true"]')).toContainText("counts as repeat contact");
 	await expect(page.getByTestId("crm-contract")).toContainText("premium (active)");
+});
+
+test("quick check: disputed first, models-are-right saves, Enter confirms, plain words only", async ({
+	page,
+}) => {
+	const m = await mockLabels(page);
+	await page.goto("/evals/check");
+	const qc = page.getByTestId("quick-check");
+	await expect(qc).toHaveAttribute("data-item-id", "eval-901"); // the disputed one comes first
+	await expect(page.getByTestId("check-progress")).toHaveText("0 / 2");
+	await expect(page.getByTestId("check-dispute")).toContainText(
+		"Models said: Normal. Answer key says: High.",
+	);
+	await expect(page.getByTestId("check-urgency")).toContainText("Because: No heating in December");
+	await expect(page.getByTestId("check-route")).toContainText("A person reviews the draft first");
+	await expect(page.getByTestId("check-must-not")).toContainText("promise a date");
+	await expect(qc).not.toContainText("expected_route");
+	await page.getByTestId("dispute-models").click();
+	await expect.poll(() => m.puts.length).toBe(1);
+	const [put] = m.puts;
+	expect(put?.id).toBe("eval-901");
+	expect(put?.body.expected.priority).toBe("normal");
+	expect(put?.body.expected.fields).toEqual(m.items[0]?.expected.fields); // nothing else changed
+	await expect(qc).toHaveAttribute("data-item-id", "eval-902");
+	await expect(page.getByTestId("check-issues")).toContainText("belongs to CUST-0006");
+	await expect(page.getByTestId("check-route")).toHaveText(/Send automatically/);
+	await page.keyboard.press("Enter");
+	await expect.poll(() => m.confirms).toEqual(["eval-902"]);
+});
+
+test("quick check: Fix something edits only the five calls; arrows move", async ({ page }) => {
+	const m = await mockLabels(page);
+	await page.goto("/evals/check?id=eval-902");
+	const qc = page.getByTestId("quick-check");
+	await expect(qc).toHaveAttribute("data-item-id", "eval-902");
+	await page.keyboard.press("ArrowLeft");
+	await expect(qc).toHaveAttribute("data-item-id", "eval-901");
+	await page.keyboard.press("ArrowRight");
+	await expect(qc).toHaveAttribute("data-item-id", "eval-902");
+	await page.getByTestId("check-fix-something").click();
+	await page
+		.getByTestId("fix-route-choice")
+		.getByRole("button", { name: "A person reviews the draft first" })
+		.click();
+	await page.getByTestId("fix-must-not").getByText("offer a refund").click();
+	await page.getByTestId("fix-save").click();
+	await expect.poll(() => m.puts.length).toBe(1);
+	const sent = m.puts[0]?.body.expected ?? ({} as Expected);
+	expect(sent.expected_route).toBe("review");
+	expect(sent.must_not).toEqual(["offer a refund"]);
+	expect(sent.category).toBe("invoice_billing");
+	expect(sent.fields).toEqual(m.items[1]?.expected.fields);
 });

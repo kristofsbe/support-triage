@@ -710,6 +710,27 @@
         }
       }
     },
+    "/v1/evals/labels/check": {
+      "get": {
+        "tags": [
+          "labels"
+        ],
+        "summary": "Check Queue",
+        "operationId": "check_queue_v1_evals_labels_check_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckQueue"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/evals/labels/{item_id}": {
       "get": {
         "tags": [
@@ -1119,6 +1140,91 @@
         ],
         "title": "Category"
       },
+      "CheckItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "reviewed": {
+            "type": "boolean",
+            "title": "Reviewed"
+          },
+          "disputes": {
+            "items": {
+              "$ref": "#/components/schemas/Dispute"
+            },
+            "type": "array",
+            "title": "Disputes"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/FieldIssue"
+            },
+            "type": "array",
+            "title": "Issues",
+            "description": "failed automatic checks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "reviewed"
+        ],
+        "title": "CheckItem"
+      },
+      "CheckQueue": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CheckItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "reviewed": {
+            "type": "integer",
+            "title": "Reviewed"
+          },
+          "disputed": {
+            "type": "integer",
+            "title": "Disputed"
+          },
+          "start": {
+            "type": "integer",
+            "title": "Start",
+            "description": "index of the first unreviewed item (where to resume)"
+          },
+          "editing_enabled": {
+            "type": "boolean",
+            "title": "Editing Enabled"
+          },
+          "model_setups": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Model Setups",
+            "description": "the setups whose majority defines a dispute"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "reviewed",
+          "disputed",
+          "start",
+          "editing_enabled",
+          "model_setups"
+        ],
+        "title": "CheckQueue",
+        "description": "Quick check order: items the models dispute first, then the rest (each by id)."
+      },
       "CitedArticle": {
         "properties": {
           "id": {
@@ -1415,6 +1521,57 @@
         ],
         "title": "DemoResponse"
       },
+      "Dispute": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "category",
+              "priority",
+              "safety",
+              "route"
+            ],
+            "title": "Field"
+          },
+          "models": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Models",
+            "description": "what most model setups said"
+          },
+          "key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key",
+            "description": "what the answer key says"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "models",
+          "key"
+        ],
+        "title": "Dispute"
+      },
       "DraftView": {
         "properties": {
           "reply": {
@@ -1677,6 +1834,24 @@
         ],
         "title": "ExpectedLabels",
         "description": "The editable label set of one eval item (mirrors the `expected` object in emails.jsonl)."
+      },
+      "FieldIssue": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "message"
+        ],
+        "title": "FieldIssue"
       },
       "GateView": {
         "properties": {

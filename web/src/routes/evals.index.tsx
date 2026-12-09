@@ -31,13 +31,22 @@ function EmptyState() {
 
 function LabelsLink() {
 	return (
-		<Link
-			to="/evals/labels"
-			className="text-sm font-medium text-primary hover:underline"
-			data-testid="labels-link"
-		>
-			Review labels →
-		</Link>
+		<span className="flex items-center gap-4">
+			<Link
+				to="/evals/check"
+				className="text-sm font-medium text-primary hover:underline"
+				data-testid="quick-check-link"
+			>
+				Check labels (quick) →
+			</Link>
+			<Link
+				to="/evals/labels"
+				className="text-sm text-muted-foreground hover:underline"
+				data-testid="labels-link"
+			>
+				Edit everything
+			</Link>
+		</span>
 	);
 }
 

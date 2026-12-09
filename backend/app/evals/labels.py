@@ -83,6 +83,18 @@ def _blank(v: Any) -> Any:
     return None if isinstance(v, str) and not v.strip() else v
 
 
+#: written to dataset_meta.json once every item is confirmed or edited
+REVIEW_SCOPE: dict[str, Any] = {
+    "reviewed_by_human": ["category", "priority", "safety", "expected_route", "must_not"],
+    "checked_automatically": {
+        "fields": "every extracted value appears in the email text (app/evals/mechanical.py)",
+        "contact_id": "equals the seed-CRM contact of the sender address",
+        "language": "matches the keyword detector, or every model agreed with the label",
+    },
+    "not_reviewed": ["sentiment", "notes"],
+}
+
+
 class LabelStore:
     def __init__(self, settings: Settings) -> None:
         self.dir = settings.eval_dataset_dir
@@ -221,8 +233,13 @@ class LabelStore:
     def _update_meta(self, records: list[dict[str, Any]]) -> None:
         meta = json.loads(self.meta_path.read_text(encoding="utf-8"))
         done = bool(records) and all(r.get("reviewed_by_human") for r in records)
-        if meta.get("labels_reviewed_by_human") != done:
+        scope = REVIEW_SCOPE if done else None
+        if meta.get("labels_reviewed_by_human") != done or meta.get("review_scope") != scope:
             meta["labels_reviewed_by_human"] = done
+            if scope:
+                meta["review_scope"] = scope  # say exactly what "reviewed by a human" covers
+            else:
+                meta.pop("review_scope", None)
             _atomic_write(self.meta_path, json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
 
 

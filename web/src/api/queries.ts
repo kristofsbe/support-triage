@@ -29,6 +29,7 @@ export const keys = {
 	labels: ["labels"] as const,
 	labelList: ["labels", "list"] as const,
 	labelMeta: ["labels", "meta"] as const,
+	labelCheck: ["labels", "check"] as const,
 	label: (id: string) => ["labels", "item", id] as const,
 };
 
@@ -123,6 +124,10 @@ export const evalReportQuery = (name: string) =>
 
 export const labelsQuery = () =>
 	queryOptions({ queryKey: keys.labelList, queryFn: () => unwrap(api.GET("/v1/evals/labels")) });
+
+/** Quick-check order (disputed first), with the automatic field checks per item. */
+export const checkQueueQuery = () =>
+	queryOptions({ queryKey: keys.labelCheck, queryFn: () => unwrap(api.GET("/v1/evals/labels/check")) });
 
 export const labelMetaQuery = () =>
 	queryOptions({

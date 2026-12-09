@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AlertTriangle, CheckCircle2, Circle, Lock, ShieldAlert } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -299,6 +299,14 @@ function LabelsPage() {
 			<div className="flex min-h-0 flex-1">
 				<div className="flex w-[360px] shrink-0 flex-col border-r">
 					{list.data && <Progress reviewed={list.data.reviewed} total={total} />}
+					<Link
+						to="/evals/check"
+						search={{ id: selectedId ?? undefined }}
+						className="border-b px-4 py-2 text-xs font-medium text-primary hover:underline"
+						data-testid="labels-quick-check-link"
+					>
+						← Quick check (only the five judgment calls)
+					</Link>
 					<div className="flex flex-wrap items-center gap-2 border-b px-4 py-2">
 						<label
 							htmlFor="unreviewed-only"

@@ -74,9 +74,15 @@ First recorded run (60 emails, 2026-12-08; replays offline from `cassettes/recor
 | `default-jev` | 96.7% | **0%** | 8.3% | **100%** | 100% | $0.014 |
 | `haiku` | 96.7% | 1.7% (1) | 11.7% | 85.7% | 100% | $0.0012 |
 
-Cost is what production pays per email (classify + draft, + Jev), without the eval-only judge. The labels
-still await human review at **/evals/labels** in the web app, which shows each setup's predictions next to
-the labels (`just labels` enables editing, dev only). Full reports: [`evals/reports/`](evals/reports/).
+Cost is what production pays per email (classify + draft, + Jev), without the eval-only judge.
+
+**Label review (still to do).** `just labels`, then **/evals/check**: one email per screen, the 17 items most
+models disagree with first. A person confirms or fixes only the judgment calls: topic, urgency, safety, route
+and what the reply must not do. Extracted fields, contact and language are checked automatically
+([`evals/mechanical.py`](backend/app/evals/mechanical.py), also run by the test suite) and only shown when a
+check fails. When all 60 are confirmed, `dataset_meta.json` records that split (`review_scope`). The full
+editor at /evals/labels shows everything, including each setup's draft, gate reasons and judge score.
+Full reports: [`evals/reports/`](evals/reports/).
 
 ## Repository
 

@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+from collections import Counter
 from datetime import datetime
 from functools import cache
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
@@ -351,6 +352,95 @@ async def label_meta() -> LabelMeta:
         must_not_vocabulary=list(MUST_NOT_VOCABULARY),
         field_names=list(FIELD_NAMES),
         contacts=_contacts(),
+    )
+
+
+DisputeField = Literal["category", "priority", "safety", "route"]
+
+
+class Dispute(BaseModel):
+    field: DisputeField
+    models: str | bool | None = Field(description="what most model setups said")
+    key: str | bool | None = Field(description="what the answer key says")
+
+
+class FieldIssue(BaseModel):
+    field: str
+    message: str
+
+
+class CheckItem(BaseModel):
+    id: str
+    reviewed: bool
+    disputes: list[Dispute] = Field(default_factory=list)
+    issues: list[FieldIssue] = Field(default_factory=list, description="failed automatic checks")
+
+
+class CheckQueue(BaseModel):
+    """Quick check order: items the models dispute first, then the rest (each by id)."""
+
+    items: list[CheckItem]
+    total: int
+    reviewed: int
+    disputed: int
+    start: int = Field(description="index of the first unreviewed item (where to resume)")
+    editing_enabled: bool
+    model_setups: list[str] = Field(description="the setups whose majority defines a dispute")
+
+
+DISPUTE_FIELDS: tuple[tuple[DisputeField, str], ...] = (
+    ("category", "category"),
+    ("priority", "priority"),
+    ("safety", "safety"),
+    ("route", "expected_route"),
+)
+
+
+def _disputes(expected: dict[str, Any], preds: list[dict[str, Any]]) -> list[Dispute]:
+    """A field is disputed when most model setups (the rules baseline excluded) disagree with the key."""
+    models = [p for p in preds if p["setup"] != "rules" and not p.get("error")]
+    out: list[Dispute] = []
+    for field, key in DISPUTE_FIELDS:
+        wrong = [p.get(field) for p in models if p.get(field) != expected.get(key)]
+        if models and len(wrong) * 2 > len(models):
+            out.append(
+                Dispute(field=field, models=Counter(wrong).most_common(1)[0][0], key=expected.get(key))
+            )
+    return out
+
+
+@router.get("/check", response_model=CheckQueue)
+async def check_queue() -> CheckQueue:
+    from app.evals.mechanical import check_item
+
+    s = store()
+    records, preds = await asyncio.to_thread(lambda: (s.records(), s.predictions()))
+    contacts = {c.email.lower(): c.id for c in _contacts()}
+    items: list[CheckItem] = []
+    for r in records:
+        p = preds.get(r["id"], [])
+        models = [x for x in p if x["setup"] != "rules" and not x.get("error")]
+        lang_ok = bool(models) and all(x.get("language") == r["expected"].get("language") for x in models)
+        issues = check_item(r, contacts_by_email=contacts, models_agree_on_language=lang_ok)
+        items.append(
+            CheckItem(
+                id=r["id"],
+                reviewed=bool(r.get("reviewed_by_human")),
+                disputes=_disputes(r["expected"], p),
+                issues=[FieldIssue(field=i.field, message=i.message) for i in issues],
+            )
+        )
+    items.sort(key=lambda i: (not i.disputes, i.id))
+    start = next((n for n, i in enumerate(items) if not i.reviewed), 0)
+    setups = sorted({x["setup"] for v in preds.values() for x in v if x["setup"] != "rules"})
+    return CheckQueue(
+        items=items,
+        total=len(items),
+        reviewed=sum(i.reviewed for i in items),
+        disputed=sum(1 for i in items if i.disputes),
+        start=start,
+        editing_enabled=get_settings().label_editing,
+        model_setups=setups,
     )
 
 

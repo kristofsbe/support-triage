@@ -44,6 +44,7 @@ const TITLES: [RegExp, string][] = [
 	[/^\/tickets\//, "Ticket"],
 	[/^\/kb/, "Knowledge base"],
 	[/^\/evals\/labels/, "Eval labels"],
+	[/^\/evals\/check/, "Quick check"],
 	[/^\/evals/, "Evals"],
 	[/^\/policy/, "Policy"],
 ];

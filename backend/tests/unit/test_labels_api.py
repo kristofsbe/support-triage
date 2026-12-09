@@ -116,9 +116,14 @@ async def test_meta_flag_flips_only_when_all_reviewed(client: httpx.AsyncClient,
         await client.post(f"/v1/evals/labels/{i}/confirm")
     meta = json.loads((dataset / "dataset_meta.json").read_text())
     assert meta["labels_reviewed_by_human"] is False
+    assert "review_scope" not in meta
     await client.post(f"/v1/evals/labels/{ids[-1]}/confirm")
     meta = json.loads((dataset / "dataset_meta.json").read_text())
     assert meta["labels_reviewed_by_human"] is True
+    # honest about what "reviewed" means
+    scope = meta["review_scope"]
+    assert scope["reviewed_by_human"] == ["category", "priority", "safety", "expected_route", "must_not"]
+    assert set(scope["checked_automatically"]) == {"fields", "contact_id", "language"}
     assert (await client.get("/v1/evals/labels")).json()["reviewed"] == 60
 
 
@@ -191,3 +196,47 @@ async def test_unknown_sender_has_no_crm_card(client: httpx.AsyncClient) -> None
     known = {c.email.lower() for c in JsonCrm().contacts}
     unknown = next(i for i in items if i["from_email"].lower() not in known)
     assert (await client.get(f"/v1/evals/labels/{unknown['id']}")).json()["crm"] is None
+
+
+@pytest.fixture
+def with_model_reports(dataset: Path) -> None:
+    for s in ("default", "default-jev", "haiku"):
+        shutil.copy(REPORTS / f"2026-12-08-{s}.json", get_settings().eval_reports_dir)
+
+
+@pytest.mark.usefixtures("with_model_reports")
+async def test_quick_check_queue_puts_disputed_items_first(client: httpx.AsyncClient) -> None:
+    q = (await client.get("/v1/evals/labels/check")).json()
+    assert q["total"] == 60 and q["model_setups"] == ["default", "default-jev", "haiku"]
+    n = q["disputed"]
+    assert n == sum(1 for i in q["items"] if i["disputes"]) and n > 0
+    assert all(i["disputes"] for i in q["items"][:n]) and not any(i["disputes"] for i in q["items"][n:])
+    assert [i["id"] for i in q["items"][:n]] == sorted(i["id"] for i in q["items"][:n])
+    assert q["start"] == 0 and all(
+        not i["issues"] for i in q["items"]
+    )  # the committed dataset passes the checks
+    e005 = next(i for i in q["items"] if i["id"] == "eval-005")
+    assert e005["disputes"] == [{"field": "route", "models": "review", "key": "auto_send"}]
+
+
+@pytest.mark.usefixtures("with_model_reports")
+async def test_quick_check_resumes_at_first_unreviewed_and_follows_the_label(
+    client: httpx.AsyncClient,
+) -> None:
+    q = (await client.get("/v1/evals/labels/check")).json()
+    first = q["items"][0]["id"]
+    await client.post(f"/v1/evals/labels/{first}/confirm")
+    q2 = (await client.get("/v1/evals/labels/check")).json()
+    assert q2["start"] == 1 and q2["reviewed"] == 1
+    # accepting the models' answer removes the dispute
+    d = (await client.get("/v1/evals/labels/eval-005")).json()
+    await client.put(
+        "/v1/evals/labels/eval-005", json={"expected": d["expected"] | {"expected_route": "review"}}
+    )
+    q3 = (await client.get("/v1/evals/labels/check")).json()
+    assert next(i for i in q3["items"] if i["id"] == "eval-005")["disputes"] == []
+
+
+async def test_quick_check_without_model_reports_has_no_disputes(client: httpx.AsyncClient) -> None:
+    q = (await client.get("/v1/evals/labels/check")).json()
+    assert q["disputed"] == 0 and q["model_setups"] == []  # only the rules baseline report is present

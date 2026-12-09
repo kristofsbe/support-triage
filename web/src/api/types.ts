@@ -26,6 +26,8 @@ export type ExpectedLabels = S["ExpectedLabels"];
 export type LabelPrediction = S["Prediction"];
 export type LabelHistoryEntry = S["HistoryEntry"];
 export type ContactOption = S["ContactOption"];
+export type CheckQueue = S["CheckQueue"];
+export type CheckItem = S["CheckItem"];
 
 /** `LabelDetail.input` (free-form on the API side; shape of an eval email). */
 export interface LabelEmailInput {

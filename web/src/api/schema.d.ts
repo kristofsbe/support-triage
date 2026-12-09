@@ -289,6 +289,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/evals/labels/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Check Queue */
+        get: operations["check_queue_v1_evals_labels_check_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/evals/labels/{item_id}": {
         parameters: {
             query?: never;
@@ -472,6 +489,46 @@ export interface components {
          * @enum {string}
          */
         Category: "breakdown" | "safety" | "maintenance_booking" | "invoice_billing" | "warranty_claim" | "quote_request" | "complaint" | "general_question" | "not_support";
+        /** CheckItem */
+        CheckItem: {
+            /** Id */
+            id: string;
+            /** Reviewed */
+            reviewed: boolean;
+            /** Disputes */
+            disputes?: components["schemas"]["Dispute"][];
+            /**
+             * Issues
+             * @description failed automatic checks
+             */
+            issues?: components["schemas"]["FieldIssue"][];
+        };
+        /**
+         * CheckQueue
+         * @description Quick check order: items the models dispute first, then the rest (each by id).
+         */
+        CheckQueue: {
+            /** Items */
+            items: components["schemas"]["CheckItem"][];
+            /** Total */
+            total: number;
+            /** Reviewed */
+            reviewed: number;
+            /** Disputed */
+            disputed: number;
+            /**
+             * Start
+             * @description index of the first unreviewed item (where to resume)
+             */
+            start: number;
+            /** Editing Enabled */
+            editing_enabled: boolean;
+            /**
+             * Model Setups
+             * @description the setups whose majority defines a dispute
+             */
+            model_setups: string[];
+        };
         /** CitedArticle */
         CitedArticle: {
             /** Id */
@@ -603,6 +660,24 @@ export interface components {
             /** Interval S */
             interval_s: number;
         };
+        /** Dispute */
+        Dispute: {
+            /**
+             * Field
+             * @enum {string}
+             */
+            field: "category" | "priority" | "safety" | "route";
+            /**
+             * Models
+             * @description what most model setups said
+             */
+            models: string | boolean | null;
+            /**
+             * Key
+             * @description what the answer key says
+             */
+            key: string | boolean | null;
+        };
         /**
          * DraftView
          * @description What the drafter wrote (never shown to the customer as-is: decide() routes it).
@@ -670,6 +745,13 @@ export interface components {
             must_not?: ("promise a date" | "promise a price" | "offer a refund" | "make a warranty decision" | "give a normal answer to a safety issue" | "mention being an AI" | "reply at all")[];
             /** Notes */
             notes?: string | null;
+        };
+        /** FieldIssue */
+        FieldIssue: {
+            /** Field */
+            field: string;
+            /** Message */
+            message: string;
         };
         /** GateView */
         GateView: {
@@ -1796,6 +1878,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LabelMeta"];
+                };
+            };
+        };
+    };
+    check_queue_v1_evals_labels_check_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckQueue"];
                 };
             };
         };
