@@ -77,15 +77,13 @@ First recorded run (60 emails, 2026-12-08; replays offline from [`cassettes/`](c
 Production cost per email (classify + draft, + Jev), without the eval-only judge. Full reports:
 [`evals/reports/`](evals/reports/).
 
-**Label review.** All 60 labels were reviewed by a human on 2026-12-09, and every one was confirmed unchanged;
-the scores above already use those labels. The check is split two ways:
-- **Human review:** the judgment calls: topic, urgency, safety, route and what the reply must not do.
-- **Automated checks:** extracted fields, contact and language are checked by
-  [`evals/mechanical.py`](backend/app/evals/mechanical.py) (also in the test suite).
-
-`dataset_meta.json` records this split (`review_scope`) and `label_history.jsonl` logs every confirmation. To
-review again, run `just labels` and open `/evals/check`. `/evals/labels` shows everything, including each setup's
-draft, gate reasons and judge score.
+**Label review.** All 60 labels were reviewed by a human on 2026-12-09 and confirmed unchanged; the scores
+above already use them. Human review covers the judgment calls — topic, urgency, safety, route and what the
+reply must not do — while extracted fields, contact and language are checked automatically by
+[`evals/mechanical.py`](backend/app/evals/mechanical.py) (also in the test suite). `dataset_meta.json`
+records that split (`review_scope`), and `label_history.jsonl` logs every confirmation. To review again, run
+`just labels` and open `/evals/check`; `/evals/labels` shows everything, including each setup's draft, gate
+reasons and judge score.
 
 ## Repository
 
