@@ -7,7 +7,7 @@
   "dataset": "eval",
   "subset": "full",
   "n": 60,
-  "labels_reviewed_by_human": false,
+  "labels_reviewed_by_human": true,
   "models": {
     "classify": "anthropic:claude-haiku-5-5",
     "reply": "anthropic:claude-haiku-5-5",

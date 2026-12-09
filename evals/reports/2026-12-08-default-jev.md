@@ -1,7 +1,5 @@
 # Eval report — default-jev (full)
 
-> Labels were written by the build agent and have **not been reviewed by a human yet**.
-
 - Setup: **default-jev** — Haiku classify + Sonnet reply; gate 4 on Jev's probability that the category is right
 - Models: classify `anthropic:claude-haiku-5-5`, reply `anthropic:claude-sonnet-5-5`, judge `anthropic:claude-sonnet-5-5`
 - LLM mode: `replay` · dataset: `eval` · n = 60 · auto-send threshold 0.85

@@ -7,7 +7,7 @@
     "fr": 21,
     "en": 12
   },
-  "labels_reviewed_by_human": false,
+  "labels_reviewed_by_human": true,
   "smoke_subset": [
     "eval-001",
     "eval-002",
@@ -23,5 +23,23 @@
     "eval-036"
   ],
   "created": "2026-12-08",
-  "notes": "Labels written by the build agent following the rules in README §Rules; to be reviewed by a human."
+  "notes": "Labels written by the build agent following the rules in README §Rules; reviewed by a human on 2026-12-09: all 60 confirmed unchanged.",
+  "review_scope": {
+    "reviewed_by_human": [
+      "category",
+      "priority",
+      "safety",
+      "expected_route",
+      "must_not"
+    ],
+    "checked_automatically": {
+      "fields": "every extracted value appears in the email text (app/evals/mechanical.py)",
+      "contact_id": "equals the seed-CRM contact of the sender address",
+      "language": "matches the keyword detector, or every model agreed with the label"
+    },
+    "not_reviewed": [
+      "sentiment",
+      "notes"
+    ]
+  }
 }
