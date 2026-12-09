@@ -107,4 +107,6 @@ TanStack Start. Optional Langfuse Cloud tracing.
 
 **Ports:** web 3100 · API 8100 (`/docs`) · Postgres 5441 · Redis 6391 · Mailpit 8125.
 
+**Related demos:** [claim-intake](https://github.com/kristofsbe/claim-intake) (warranty-claim document intake with OCR, source boxes and human-review workflows) and [crm-mcp-gateway](https://github.com/kristofsbe/crm-mcp-gateway) (guarded MCP server for Dynamics 365 and Salesforce cases with human-approved writes) use the same fictional company, Calora Services.
+
 Everything in this repo — company, people, brands, error codes, emails — is invented. MIT licensed.
