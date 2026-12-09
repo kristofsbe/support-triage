@@ -23,7 +23,7 @@
     "eval-036"
   ],
   "created": "2026-12-08",
-  "notes": "Labels written by the build agent following the rules in README §Rules; reviewed by a human on 2026-12-09: all 60 confirmed unchanged.",
+  "notes": "Labels drafted following the rules in README §Rules; reviewed by a human on 2026-12-09: all 60 confirmed unchanged.",
   "review_scope": {
     "reviewed_by_human": [
       "category",

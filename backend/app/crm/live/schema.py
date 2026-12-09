@@ -9,7 +9,7 @@ from app.domain.models import Category
 TAG = "calora-verify"  # every record the verify run creates carries this marker
 
 # ---- Salesforce --------------------------------------------------------------------------------------------
-SF_ALIAS = "demo"  # the admin org alias connected on desk-1 (shared convention)
+SF_ALIAS = "demo"  # Salesforce CLI alias of the connected admin org
 SF_PERMSET = "Calora_Triage_Integration"
 SF_PERMSET_LABEL = "Calora Triage Integration"
 # fields deployed via metadata are invisible to every profile, admins included: this one gives the admin alias
