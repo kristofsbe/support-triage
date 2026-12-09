@@ -19,8 +19,13 @@ REPORTS = REPO_ROOT / "evals" / "reports"
 def dataset(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     d = tmp_path / "dataset"
     d.mkdir()
-    for name in ("emails.jsonl", "dataset_meta.json"):
-        shutil.copy(DATASET / name, d / name)
+    # start from an unreviewed copy, whatever the committed review state is
+    emails = (DATASET / "emails.jsonl").read_text()
+    (d / "emails.jsonl").write_text(emails.replace('"reviewed_by_human": true', '"reviewed_by_human": false'))
+    meta = json.loads((DATASET / "dataset_meta.json").read_text())
+    meta["labels_reviewed_by_human"] = False
+    meta.pop("review_scope", None)
+    (d / "dataset_meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
     reports = tmp_path / "reports"
     reports.mkdir()
     shutil.copy(
