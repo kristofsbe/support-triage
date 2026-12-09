@@ -31,9 +31,7 @@ def render_markdown(r: dict[str, Any]) -> str:
     lines.append(f"# Eval report — {r['setup']} ({r['subset']})")
     lines.append("")
     if not r.get("labels_reviewed_by_human"):
-        lines.append(
-            "> Labels have **not been reviewed by a human yet**."
-        )
+        lines.append("> Labels have **not been reviewed by a human yet**.")
         lines.append("")
     lines.append(f"- Setup: **{r['setup']}** — {r.get('description', '')}")
     lines.append(
