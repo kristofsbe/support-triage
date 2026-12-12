@@ -127,7 +127,6 @@ eval-smoke:
 eval-all mode="record":
     {{py}} python -m app.evals.run --setup all --mode {{mode}}
 
-# Screenshots + README GIF with Playwright (stack must be up, demo mode on)
+# Screenshots, GIF and MP4 with Playwright (empty replay inbox and Mailpit)
 media:
-    cd backend && uv run python -m app.cli reset
     cd web && pnpm media

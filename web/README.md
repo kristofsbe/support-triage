@@ -40,7 +40,7 @@ pnpm build          # production build → .output (node .output/server/index.mj
 
 ## End-to-end tests
 
-Needs the backend + worker running in fake/demo mode (`LLM_MODE=fake`, `DEMO_MODE=true`):
+Use the [seeded local stack](../README.md#run-locally) with `LLM_MODE=replay`, `DEMO_MODE=true` and the default Postgres CRM.
 
 ```bash
 pnpm exec playwright install chromium   # once
@@ -53,16 +53,18 @@ from the review queue and ends up `sent`, and the evals page renders (empty stat
 
 ## Demo media
 
-```bash
-(cd ../backend && uv run python -m app.cli reset)   # optional: start from an empty inbox
-pnpm media
-```
+Start with a freshly seeded local stack and an empty ticket inbox. Keep SMTP pointed at the bundled
+Mailpit instance. Install the web dependencies, Playwright Chromium and FFmpeg with libx264 support.
+From this directory run `pnpm media`, or run `just media` at the repository root.
 
-`scripts/media.ts` (Playwright project `media`) opens the inbox, presses **Play demo**, watches the 20 emails
-arrive and get triaged, opens the escalated safety ticket, approves a review item with the keyboard, then
-visits a ticket, the KB search and the evals page. It writes `../media/{inbox,ticket,review,kb,evals}.png`
-and `../media/demo.gif` (built with ffmpeg from lossless DevTools screencast frames, ~12 fps, 1200 px wide,
-kept under 8 MB). The raw WebM recording stays in `media-tmp/` (git-ignored). Requires `ffmpeg` on `PATH`.
+[The capture script](scripts/media.ts) checks the API host, replay settings and empty inbox before
+scheduling the 20 demo emails at half-second intervals. It visits Emma's ticket, opens the cited article,
+edits the reply and checks the sent ticket against the message in Mailpit, including the ticket header.
+It leaves the tickets in place. Neither command resets the database.
+
+Playwright captures the real panels at double resolution and adds captions outside them. FFmpeg encodes
+the [GIF](../media/demo.gif) and [MP4](../media/demo.mp4) from the same timed frames. Full-screen PNGs
+go to [media](../media/). The source frames remain in the ignored `media-tmp/walkthrough/` directory.
 
 ## Docker
 

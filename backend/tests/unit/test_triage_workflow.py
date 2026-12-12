@@ -44,25 +44,24 @@ def ticket(deps: TriageDeps, payload: dict) -> dict:
     return deps.sink.tickets[UUID(payload["ticket_id"])]
 
 
-async def test_auto_send_path(deps: TriageDeps, crm: JsonCrm) -> None:
+@pytest.mark.parametrize("citation", ["KB-NL-006", "KB-EN-002"])
+async def test_auto_send_requires_retrieved_citation(deps: TriageDeps, crm: JsonCrm, citation: str) -> None:
     c = contact(crm)
     p = make_payload(
         from_email=c.email,
         subject="Factuur betalen",
         body="Beste, hoe kan ik mijn factuur betalen met domiciliëring? Groeten",
     )
-    draft = {
-        "reply": "Beste Jan,\n\nOnze facturen zijn betaalbaar binnen 30 dagen, ook via domiciliëring.\n\nMet vriendelijke groeten,\nHet Calora-team",
-        "language": "nl",
-        "cited_article_ids": ["KB-NL-006"],
-        "promises_action": False,
-        "enough_information": True,
-        "reasoning": "Payment terms from KB-NL-006.",
-    }
+    draft = {**INVOICE_DRAFT, "cited_article_ids": [citation]}
     deps.llm.script = (  # type: ignore[attr-defined]
         {p["message_id"]: {"classify": confident_invoice(), "draft_reply": draft}}
     )
     res = await run(deps, p)
+    if citation == "KB-EN-002":  # An existing heat-pump article, absent from the invoice prompt.
+        assert res.parked_at == "review"
+        assert ticket(deps, p)["reasons"] == ["validation_failed"]
+        assert not deps.mailer.sent  # type: ignore[attr-defined]
+        return
     assert res.status == "completed" and res.path[-2:] == ["crm_write", "send_reply"]
     t = ticket(deps, p)
     assert t["status"] == "auto_sent" and t["route"] == "auto_send" and t["reasons"] == []

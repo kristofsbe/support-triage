@@ -36,7 +36,7 @@ export interface DraftEditorHandle {
 	isEdited: () => boolean;
 }
 
-const isEditedReply = (reply: string, draft: string) => reply.trim() !== "" && reply !== draft;
+const isEditedReply = (reply: string, draft: string) => reply !== draft;
 
 export function DraftEditor({
 	ticket,
@@ -168,7 +168,7 @@ export function DraftEditor({
 										type="submit"
 										size="sm"
 										variant="secondary"
-										disabled={busy || !edited}
+										disabled={busy || !edited || !reply.trim()}
 										data-testid="edit-send-button"
 									>
 										<Send className="size-3.5" /> Edit &amp; send

@@ -51,16 +51,16 @@ class RetrieveNode(Node[TriageDeps]):
         return RetrieveOut(query=query, hits=hits)
 
 
-def make_validator(lang: ReplyLanguage, known_ids: set[str]):
+def make_validator(lang: ReplyLanguage, retrieved_ids: set[str]):
     def validate(d: DraftReply) -> list[str]:
         errs: list[str] = []
         if not d.reply.strip() or len(d.reply.strip()) < 20:
             errs.append("reply is empty")
         if d.language != lang:
             errs.append(f"reply language must be {lang}, got {d.language}")
-        unknown = [a for a in d.cited_article_ids if a not in known_ids]
+        unknown = [a for a in d.cited_article_ids if a not in retrieved_ids]
         if unknown:
-            errs.append(f"cited article ids do not exist: {', '.join(unknown)}")
+            errs.append(f"cited article ids do not exist in the retrieved set: {', '.join(unknown)}")
         if mentions_ai(d.reply):
             errs.append("reply must not mention being an AI or assistant")
         pc = check_promises(d.reply)
@@ -108,7 +108,7 @@ class DraftReplyNode(AgentNode[TriageDeps]):
             subject=subject_for_llm(ctx, deps),
             body=n.text_for_llm,
         )
-        known = await deps.kb.article_ids()
+        retrieved_ids = {h.article_id for h in r.hits}
 
         return LlmCall(
             node=self.name,
@@ -125,7 +125,7 @@ class DraftReplyNode(AgentNode[TriageDeps]):
                 "contact": crm.contact.id if crm.contact else None,
             },
             ref=email(ctx).message_id,
-            validator=make_validator(lang, known),
+            validator=make_validator(lang, retrieved_ids),
         )
 
     async def audit(self, ctx: TaskContext, deps: TriageDeps, result: LlmResult[Any]) -> None:

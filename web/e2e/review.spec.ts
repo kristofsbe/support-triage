@@ -15,7 +15,15 @@ test("review approve flow: approve from the queue, ticket ends up sent", async (
 	await item.click();
 	await expect(item).toHaveAttribute("data-selected", "true");
 	await expect(page.getByTestId("review-preview")).toContainText(subject);
-	await expect(page.getByTestId("reply-textarea")).not.toBeEmpty();
+	const editor = page.getByTestId("reply-textarea");
+	await expect(editor).not.toBeEmpty();
+	await editor.fill("");
+	await editor.press("Escape");
+	await expect(page.getByTestId("approve-button")).toBeDisabled();
+	await expect(page.getByTestId("edit-send-button")).toBeDisabled();
+	await page.keyboard.press("a");
+	await expect(page.getByText(/You edited the draft/)).toBeVisible();
+	await page.getByRole("button", { name: "Revert to AI draft" }).click();
 
 	await page.getByTestId("approve-button").click();
 	await expect(item).toHaveCount(0);
