@@ -68,6 +68,9 @@ async def test_review_approve_send(api, db, worker_factory) -> None:  # type: ig
     await wait_for(lambda: _status_in(api, tid, {"awaiting_review"}))
     review = (await api.get("/v1/review")).json()
     assert any(i["id"] == tid for i in review["items"])
+    for blank in ("", "   "):
+        invalid = await api.post(f"/v1/tickets/{tid}/decision", json={"action": "approve", "reply": blank})
+        assert invalid.status_code == 422
     d = await api.post(f"/v1/tickets/{tid}/decision", json={"action": "approve", "actor": "it"})
     assert d.status_code == 202
     again = await api.post(f"/v1/tickets/{tid}/decision", json={"action": "approve"})

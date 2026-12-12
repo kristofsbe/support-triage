@@ -192,16 +192,12 @@ async def decide_ticket(ticket_id: UUID, body: DecisionRequest, session: Session
     if t.status not in REVIEW_STATUSES:
         raise HTTPException(status.HTTP_409_CONFLICT, f"ticket is {t.status}, not awaiting review")
     reply = body.reply
-    if body.action == "edit" and not (reply and reply.strip()):
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "edit needs a reply text")
-    if body.action == "approve":
-        reply = reply or t.draft_reply
-        if not reply:
-            raise HTTPException(
-                status.HTTP_422_UNPROCESSABLE_ENTITY, "no draft to approve; use edit with a reply"
-            )
+    if body.action == "approve" and reply is None:
+        reply = t.draft_reply
+    if body.action != "reject" and not (reply and reply.strip()):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "a non-empty reply is required")
     action = body.action
-    if action == "approve" and body.reply and body.reply != t.draft_reply:
+    if action == "approve" and reply != t.draft_reply:
         action = "edit"
     decision = {"action": action, "reply": reply if action != "reject" else None, "actor": body.actor}
     # claim the ticket atomically: two concurrent decisions cannot both pass
