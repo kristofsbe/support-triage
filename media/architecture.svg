@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="580" viewBox="0 0 1120 580" role="img" aria-labelledby="title description">
+  <title id="title">How Calora routes incoming support email</title>
+  <desc id="description">FastAPI creates a ticket and queues a Celery worker. The worker stores progress in Postgres. Safety rules send a fixed notice before CRM escalation. Other support requests go through classification, retrieval and eight checks. The review queue accepts edits, approvals and rejections. Accepted replies go through the CRM and outbox to Mailpit.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8Z" fill="#798da6"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; text-anchor: middle; fill: #d3deeb; font-size: 19px }
+      .name { font-weight: 650; font-size: 23px; fill: white }
+      .edge { stroke: #798da6; stroke-width: 2.5; fill: none; marker-end: url(#arrow) }
+      .label { font-size: 17px; fill: #b7c8dd }
+      rect { stroke-width: 1.5 }
+    </style>
+  </defs>
+  <rect width="1120" height="580" rx="18" fill="#101927"/>
+  <g fill="#1c2a3d" stroke="#455772">
+    <rect x="28" y="30" width="310" height="102" rx="12"/>
+    <rect x="405" y="30" width="310" height="102" rx="12"/>
+    <rect x="782" y="30" width="310" height="102" rx="12"/>
+    <rect x="405" y="211" width="310" height="116" rx="12"/>
+    <rect x="782" y="211" width="310" height="116" rx="12"/>
+  </g>
+  <rect x="28" y="211" width="310" height="116" rx="12" fill="#392533" stroke="#ad5267"/>
+  <rect x="28" y="422" width="310" height="128" rx="12" fill="#392e24" stroke="#ac7740"/>
+  <rect x="405" y="422" width="310" height="128" rx="12" fill="#163a3c" stroke="#358b85"/>
+  <rect x="782" y="422" width="310" height="128" rx="12" fill="#163a3c" stroke="#358b85"/>
+  <text x="183" y="74" class="name">FastAPI</text>
+  <text x="183" y="104">One ticket per Message-ID</text>
+  <text x="560" y="74" class="name">Redis → Celery</text>
+  <text x="560" y="104">Guard and safety rules</text>
+  <text x="937" y="74" class="name">Postgres + pgvector</text>
+  <text x="937" y="104">Step results and articles</text>
+  <text x="183" y="246" class="name">Safety response</text>
+  <text x="183" y="277">Send a fixed notice</text>
+  <text x="183" y="303">then escalate in the CRM</text>
+  <text x="560" y="246" class="name">Customer context</text>
+  <text x="560" y="277">Look up the sender</text>
+  <text x="560" y="303">and classify the request</text>
+  <text x="937" y="246" class="name">Reply policy</text>
+  <text x="937" y="277">Search, draft and check</text>
+  <text x="937" y="303">all eight conditions</text>
+  <text x="183" y="461" class="name">React review queue</text>
+  <text x="183" y="494">Approve or edit to send</text>
+  <text x="183" y="522">Reject to log and close</text>
+  <text x="560" y="461" class="name">CRM case</text>
+  <text x="560" y="494">Create or update by</text>
+  <text x="560" y="522">external reference</text>
+  <text x="937" y="461" class="name">SMTP outbox</text>
+  <text x="937" y="494">Send the final text</text>
+  <text x="937" y="522">to Mailpit in the demo</text>
+  <path class="edge" d="M338 81H400"/>
+  <path class="edge" marker-start="url(#arrow)" d="M720 81H777"/>
+  <path class="edge" d="M463 132V162H183V206"/>
+  <text class="label" x="309" y="152">Safety rule</text>
+  <path class="edge" d="M560 132V206"/>
+  <text class="label" x="654" y="175">Other requests</text>
+  <path class="edge" d="M405 269H343"/>
+  <path class="edge" d="M715 269H777"/>
+  <path class="edge" d="M183 327V417"/>
+  <text class="label" x="109" y="379">Urgent</text>
+  <path class="edge" d="M845 327V368H287V417"/>
+  <text class="label" x="559" y="358">Any failed check</text>
+  <path class="edge" d="M1023 327V395H656V417"/>
+  <text class="label" x="938" y="383">All pass</text>
+  <path class="edge" d="M338 485H400"/>
+  <path class="edge" d="M715 485H777"/>
+</svg>

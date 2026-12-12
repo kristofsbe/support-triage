@@ -4,15 +4,15 @@
 
 ```mermaid
 flowchart TD
-    IN["Email<br/>(POST /v1/events/email · seed CLI)"] --> API["FastAPI<br/>store event, idempotent on Message-ID"]
-    API -->|enqueue| W["Celery worker<br/>runs the triage workflow"]
+    IN["Email<br/>(POST /v1/events/email)"] --> API["FastAPI<br/>store event, idempotent on Message-ID"]
+    API -->|enqueue via Redis| W["Celery worker<br/>runs the triage workflow"]
     API --- PG[("Postgres + pgvector")]
     W --- PG
     subgraph WF["Workflow 'triage' — each node's output persisted in ticket_steps"]
         G[Guard<br/>own mail · auto-reply · bounce · bulk] -->|stop| CL[Close]
         G --> N[Normalise<br/>quotes · signature · HTML · language hint]
         N --> S{Safety rules<br/>NL/FR/EN, raw + normalised}
-        S -->|hit: no CRM or model call| ST[Safety template] --> E[Escalate] --> RV
+        S -->|rule match| ST[Send fixed template] --> E[CRM escalation] --> RV
         S --> C[CRM lookup]
         C --> K["Classify<br/>(Haiku)"]
         K --> R{Router}
@@ -26,9 +26,10 @@ flowchart TD
     end
     W --> WF
     SR -->|SMTP| MP[Mailpit]
+    ST -->|SMTP| MP
     UI["Web UI (TanStack Start)"] -->|decision| API
     API -->|enqueue resume| W
-    B[Celery beat] -->|SLA sweep · recovery sweep · retention| PG
+    B[Celery beat] -->|schedule sweeps and retention| W
     W -.->|Redis pub/sub → SSE| UI
     W -.->|OTel, optional| LF[Langfuse Cloud]
 ```
@@ -36,7 +37,7 @@ flowchart TD
 Code map: the DAG is declared in `backend/app/triage/schema.py`; nodes live in `backend/app/triage/nodes/`;
 the engine in `backend/app/engine/`; every business rule in `backend/app/domain/`.
 
-## The model proposes, code decides
+## When a draft can be sent automatically
 
 `backend/app/domain/decide.py` is a pure function, unit- and property-tested (Hypothesis). A reply is
 auto-sent only if **all** eight gates pass; otherwise it goes to the review queue with one reason code per
@@ -47,17 +48,19 @@ failing gate. Thresholds and windows come from `backend/app/domain/policy.py`.
 | 1 | category is one of the auto-send categories (general question, maintenance booking, invoice) | `category_not_auto_sendable` |
 | 2 | not safety — by rules **or** model | `safety` |
 | 3 | sender matched in the CRM and not flagged vulnerable | `unknown_contact`, `vulnerable_contact` |
-| 4 | the category is probably right: Jev's probability (TypeSafe, a yes/no decision model) ≥ its threshold, or — without a TypeSafe key — the classifier's self-reported confidence ≥ 0.85 | `low_confidence` |
+| 4 | category score ≥ 0.85 from Jev when enabled, otherwise the classifier’s self-reported confidence | `low_confidence` |
 | 5 | model says no human needed, enough information, no promise | `needs_human`, `not_enough_information`, `promises_action` |
-| 6 | output validators passed (language, citations exist, no AI mention, no price/date/refund/warranty promise — a deterministic NL/FR/EN check) and ≥ 1 citation | `validation_failed`, `no_citations` |
+| 6 | output validators passed (language field, all cited IDs in the retrieved set, no AI mention, no price/date/refund/warranty promise — a deterministic NL/FR/EN check) and ≥ 1 citation | `validation_failed`, `no_citations` |
 | 7 | no attachments | `has_attachments` |
 | 8 | no other open ticket from this contact in the last 7 days | `repeat_contact` |
 
 Checked properties: never auto-sends when safety is flagged; never to an unknown contact; adding a failing
 gate never turns `review` into `auto_send`; reason codes are exactly the failing gates.
 
-Nothing disappears without a human: only the deterministic guard closes mail (own mail, auto-replies,
-bounces, bulk mail). When the model says `not_support` (spam, sales), the email goes to low-priority review.
+The guard closes self-sent mail, auto-replies, bounces and bulk mail. A model-only `not_support` verdict
+goes to low-priority review. In replay mode, the application uses recorded Jev checks for eligible
+categories even without a key. Live and record modes skip that check without a TypeSafe key. The
+evaluation setups explicitly select whether to run Jev.
 
 ## Design decisions
 
@@ -70,8 +73,9 @@ bounces, bulk mail). When the model says `not_support` (spam, sales), the email 
   context persisted; the decision endpoint enqueues a resume, which re-runs the workflow, skips every completed
   node and continues from `review`. Deliberately the simple option — the companion demo _claim-intake_ solves
   the same problem with a durable workflow engine.
-- **Safety first, literally.** When the deterministic rules fire, the fixed template goes out and the ticket
-  escalates *before* the CRM lookup and the model call, so neither an outage nor a model error can delay it.
+- **Safety response.** When a rule matches, the worker sends the fixed template before looking up the
+  customer. It then writes the CRM case and marks the ticket urgent. A CRM outage can delay escalation,
+  but the template has already gone out. This path skips the model.
   The rules read the raw body too (a gas mention in a PS under the signature isn't lost), and negations are
   scoped to their clause ("pas de chauffage et fuite de gaz" is a gas leak).
 - **One retrieval path.** `RetrieveNode` runs hybrid search — pgvector cosine (local multilingual
@@ -108,10 +112,12 @@ bounces, bulk mail). When the model says `not_support` (spam, sales), the email 
   trace) with a span per node and PydanticAI's GenAI spans for the model calls. Without keys, nothing is traced.
 - **Audit**: `ai_calls` stores model, prompt version, input hash, output, tokens, cost and latency for every
   call; `human_actions` stores every approve/edit/reject/reassign with a diff against the AI output.
-- **Privacy**: everything except the model API runs in your own infrastructure (Postgres, Redis, local
-  embeddings). For production, use an EU-resident model endpoint (e.g. Claude on AWS Bedrock or Google Vertex
-  AI in an EU region) under the provider's DPA. A beat task deletes closed and sent tickets after
-  `RETENTION_DAYS` (365). `PII_MASKING=true` replaces phone numbers and IBANs before text reaches the model.
+- **Privacy.** The default replay stack uses local storage and embeddings. Live models, external CRM
+  adapters and tracing can send data outside that stack. Check processing regions and agreements before use.
+  A scheduled task deletes closed and sent tickets and their inbound events after `RETENTION_DAYS` (365 by
+  default), based on receipt time. CRM cases and delivered mail have their own retention policies.
+  `PII_MASKING=true` masks phone numbers and IBANs in the email subject and cleaned body for prompts.
+  Sender and CRM fields can still identify a person.
 
 ## CRM integration
 
@@ -141,11 +147,12 @@ publisher *Calora (demo)* (`calora`, prefix `cal`, option values from 10000). Sh
 `Vulnerable__c` / `cal_vulnerable` on Contact) are reused when present, never redeployed.
 
 ```bash
-just crm-setup salesforce|dataverse --offline   # print the plan, contact nothing
-just crm-setup salesforce|dataverse --dry-run   # read the org, print what exists and what would be created
-just crm-setup salesforce|dataverse             # create what is missing (idempotent)
-just crm-verify salesforce|dataverse            # seed tagged records, check the adapter + one workflow run
-just crm-verify salesforce|dataverse --cleanup  # delete the tagged records
+crm=salesforce  # or dataverse
+just crm-setup "$crm" --offline   # print the plan, contact nothing
+just crm-setup "$crm" --dry-run   # read the org, print what exists and what would be created
+just crm-setup "$crm"             # create what is missing (idempotent)
+just crm-verify "$crm"            # seed tagged records, check the adapter + one workflow run
+just crm-verify "$crm" --cleanup  # delete the tagged records
 ```
 
 - **Salesforce:** missing fields and two permission sets are deployed with `sf` (alias `demo`):
